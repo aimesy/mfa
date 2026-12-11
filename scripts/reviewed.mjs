@@ -16,6 +16,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     for (const fy of r.processed || []) a[5] |= bit(fy);
     for (const fy of r.held || []) a[4] |= bit(fy);
     a[4] |= a[5];
+    if (r.names) a[7] = [...new Set([...(a[7] || []), ...r.names])];
   }
   for (const r of review.noApplicableFees || []) {
     const a = find(r.agency, "municipal");

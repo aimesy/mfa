@@ -1,5 +1,5 @@
 {
-  "commit": "8b8419fa46747cc2b397f890da7548d4a96c015a",
+  "commit": "126cb22d3892a7a05e3a59b09a6d206f1b31903d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -295,6 +295,187 @@
         "2024-25"
       ],
       "source": "Park Development Fee Disclosure Report, December 7, 2026"
+    },
+    {
+      "agency": "Bakersfield city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2017-18",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Bakersfield"
+      ]
+    },
+    {
+      "agency": "El Monte city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of El Monte"
+      ]
+    },
+    {
+      "agency": "Hawthorne city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2018-19",
+        "2021-22"
+      ],
+      "names": [
+        "City of Hawthorne"
+      ]
+    },
+    {
+      "agency": "Huntington Beach city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Huntington Beach"
+      ]
+    },
+    {
+      "agency": "Lemon Grove city",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "City of Lemon Grove"
+      ]
+    },
+    {
+      "agency": "Napa County",
+      "group": "municipal",
+      "held": [
+        "2019-20"
+      ],
+      "names": [
+        "County of Napa",
+        "Napa County"
+      ]
+    },
+    {
+      "agency": "Pacifica city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Pacifica"
+      ]
+    },
+    {
+      "agency": "Rancho Cucamonga city",
+      "group": "municipal",
+      "held": [
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Rancho Cucamonga"
+      ]
+    },
+    {
+      "agency": "Roseville city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Roseville"
+      ]
+    },
+    {
+      "agency": "Santee city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Santee"
+      ]
+    },
+    {
+      "agency": "Sunnyvale city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Sunnyvale"
+      ]
+    },
+    {
+      "agency": "Tulare city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Tulare"
+      ]
+    },
+    {
+      "agency": "Wheatland city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Wheatland"
+      ]
+    },
+    {
+      "agency": "Whittier city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Whittier"
+      ]
     }
   ],
   "nonposting": [],
