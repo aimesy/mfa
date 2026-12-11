@@ -16,6 +16,7 @@ import { entityTypeLabel, fmtInt, NONE } from "../lib/model.js";
 import { facetOptions, boxSummary } from "../lib/filter-box.js";
 import { csvText } from "../lib/export.js";
 import { categoryLabel, categoryParam, NOT_CLASSIFIED } from "../lib/taxonomy.js";
+import { EXAMPLES, EXAMPLES_PATH, filterExample, parseExamples } from "../lib/schedule-examples.js";
 import {
   SCHEDULES_PATH, SCHEDULE_COLUMNS, FEE_TYPES, PURPOSES, BASES, RATE_STATUSES, LAND_USES, REVIEW_STATUSES,
   NO_BASIS, PURPOSE_CATEGORY, rowProblems, parseSchedules, rateValue, buildSchedules, groupByPurpose,
@@ -189,6 +190,27 @@ const ROWS = [
 
 const csvOf = (rows, columns = SCHEDULE_COLUMNS) => toCsv(columns, rows);
 
+const CATEGORY_ROWS = [
+  ...ROWS.slice(0, 3),
+  row({ schedule_row_id: "alpha-p3-003", fee_program: "Fire Fee", purpose_category: "fire",
+    rate: "25.25", rate_as_printed: "$25.25", row_as_printed: "Single Family Detached $25.25 per unit" }),
+];
+const CATEGORY_EXAMPLES_CSV = `agency,example,row_type,fee_program,schedule_row_id,amount,total,complete
+City of Alpha,detached_house,line,Park Facilities Fee,alpha-p3-001,1200.50,,
+City of Alpha,detached_house,line,Storm Drain Fee,alpha-p3-002,,,
+City of Alpha,detached_house,line,Traffic Fee,alpha-p4-001,300.25,,
+City of Alpha,detached_house,line,Fire Fee,alpha-p3-003,25.25,,
+City of Alpha,detached_house,total,,,,1526.00,no
+City of Alpha,townhome,line,Park Facilities Fee,alpha-p3-001,700.25,,
+City of Alpha,townhome,line,Traffic Fee,alpha-p4-001,100.25,,
+City of Alpha,townhome,line,Fire Fee,alpha-p3-003,30.50,,
+City of Alpha,townhome,total,,,,831.00,yes
+City of Alpha,apartment,line,Park Facilities Fee,alpha-p3-001,400.25,,
+City of Alpha,apartment,line,Traffic Fee,alpha-p4-001,50.25,,
+City of Alpha,apartment,line,Fire Fee,alpha-p3-003,15.25,,
+City of Alpha,apartment,total,,,,465.75,yes
+`;
+
 // ------------------------------------------------------------ the contract
 
 {
@@ -232,10 +254,16 @@ const csvOf = (rows, columns = SCHEDULE_COLUMNS) => toCsv(columns, rows);
   const bad = [...ROWS, { ...ROWS[0] }, row({ schedule_row_id: "alpha-p9-001", rate: "12" })];
   const { rows, rejected } = parseSchedules(csvOf(bad));
   assert.equal(rows.length, ROWS.length);
+  assert.deepEqual(rows.map((r) => r.fee_category), ["parks/", "water/stormwater", "transport/", "water/supply", "schools/"]);
   assert.deepEqual(rejected, [
     { id: "alpha-p3-001", problems: ["schedule_row_id repeats an earlier row"] },
     { id: "alpha-p9-001", problems: ["rate does not match rate_as_printed"] },
   ]);
+  const unknownPurpose = row({ schedule_row_id: "alpha-unmapped", fee_program: "Water Fee", purpose_category: "unmapped" });
+  const unmapped = parseSchedules(csvOf([unknownPurpose]));
+  assert.deepEqual(unmapped.rows, [], "the fee name cannot supply a category when the release purpose is unknown");
+  assert.equal(unmapped.rejected[0].id, "alpha-unmapped");
+  assert.match(unmapped.rejected[0].problems.join("; "), /no fee category mapping.*City of Alpha: Water Fee/);
   // A quoted comma, quote and line break inside a printed cell survive the round trip.
   const odd = row({ row_as_printed: 'Single Family, "detached"\n$1,200.50' });
   assert.equal(parseSchedules(csvOf([odd])).rows[0].row_as_printed, odd.row_as_printed);
@@ -312,10 +340,42 @@ const csvOf = (rows, columns = SCHEDULE_COLUMNS) => toCsv(columns, rows);
     ["alpha-p3-001", "alpha-p3-002", "gamma-p1-001", "beta-p5-001", "alpha-p4-001"]);
   assert.deepEqual(ids(sortSchedules(ROWS, { col: "agency", dir: "asc" })),
     ["gamma-p1-001", "beta-p5-001", "alpha-p3-001", "alpha-p3-002", "alpha-p4-001"]);
+  const categorized = parseSchedules(csvOf(ROWS)).rows;
+  assert.deepEqual(ids(filterSchedules(categorized, { category: "parks|water/stormwater" })), ["alpha-p3-001", "alpha-p3-002"]);
+  assert.deepEqual(ids(filterSchedules(categorized, { category: "water" })), ["alpha-p3-002", "beta-p5-001"]);
+  assert.deepEqual(ids(sortSchedules(categorized, { col: "category", dir: "asc" })),
+    ["beta-p5-001", "alpha-p3-002", "alpha-p4-001", "alpha-p3-001", "gamma-p1-001"]);
   assert.deepEqual(ids(sortSchedules(ROWS, { col: "nonsense" })), ids(sortSchedules(ROWS, { col: "agency", dir: "asc" })));
   const before = ids(ROWS);
   sortSchedules(ROWS, { col: "rate", dir: "desc" });
   assert.deepEqual(ids(ROWS), before, "sorting copies");
+}
+
+// Each prototype counts only its included fee lines. A cell without an
+// amount contributes no dollars, and it is not a zero if it is the only one.
+{
+  const { rows } = parseSchedules(csvOf(CATEGORY_ROWS));
+  const examples = parseExamples(CATEGORY_EXAMPLES_CSV).get("City of Alpha");
+  const detached = examples.get("detached_house");
+  const idsFor = (category) => new Set(filterSchedules(rows, { category }).map((r) => r.schedule_row_id));
+  const totals = (ids) => EXAMPLES.map(({ id }) => filterExample(examples.get(id), ids).total);
+  const lineIds = (ids) => filterExample(detached, ids).lines.map((line) => line.rowId);
+
+  assert.equal(filterExample(detached, undefined), detached, "default keeps the published example");
+  assert.deepEqual(totals(undefined), [1526, 831, 465.75]);
+  assert.deepEqual(totals(idsFor("")), [1526, 831, 465.75]);
+  assert.deepEqual(lineIds(undefined), ["alpha-p3-001", "alpha-p3-002", "alpha-p4-001", "alpha-p3-003"]);
+
+  const withoutTransport = idsFor("parks|safety|water");
+  assert.deepEqual(totals(withoutTransport), [1225.75, 730.75, 415.5]);
+  assert.deepEqual(lineIds(withoutTransport), ["alpha-p3-001", "alpha-p3-002", "alpha-p3-003"]);
+
+  const onlyTransport = idsFor("transport");
+  assert.deepEqual(totals(onlyTransport), [300.25, 100.25, 50.25]);
+  assert.deepEqual(lineIds(onlyTransport), ["alpha-p4-001"]);
+  assert.deepEqual(totals(idsFor("water/stormwater")), [null, null, null]);
+  assert.deepEqual(lineIds(idsFor("water/stormwater")), ["alpha-p3-002"]);
+  assert.equal(filterExample({ ...detached, lines: [{ rowId: "free", amount: 0 }] }, new Set(["free"])).total, 0);
 }
 
 // Evidence, joined fields and labels.
@@ -467,7 +527,7 @@ const fetchOk = (text) => async (p) => {
   const unpriced = byClass(content, "sched-unpriced");
   assert.deepEqual(texts(unpriced), ["N/A"]);
   assert.equal(unpriced[0].getAttribute("title"), "No amount printed in this cell");
-  assert.equal(texts(body.children[1].children.slice(3, 4))[0], "$0");
+  assert.equal(body.children[1].children[4].textContent, "$0");
 
   // Evidence: the release's copy when it holds the document, else the agency's file at that page.
   const alphaTr = body.children[2];
@@ -492,12 +552,13 @@ const fetchOk = (text) => async (p) => {
   assert.deepEqual(texts(byTag(printed, "dd")).slice(2, 4), ["First note", "Second note"]);
   assert.equal(texts(byTag(printed, "dd"))[5], "Government Code 66000 et seq. (p.2)");
 
-  // A box for each filter, and a ▾ on the Agency, Basis and Status columns.
+  // A box for each filter, with matching controls on filterable columns.
   const spec = (key) => calls.boxes.filter((b) => b.key === key).at(-1);
   const opts = async (key) => (await spec(key).options()).map((o) => [o.value, o.label, o.count]).sort((a, b) => a[0].localeCompare(b[0]));
   const countText = () => byClass(content, "count")[0].textContent;
-  assert.deepEqual([...new Set(calls.boxes.map((b) => b.key))], ["scagencies", "sccounty", "sctype", "scbasis", "scpurpose", "scstatus"]);
-  assert.deepEqual(calls.cols.map((b) => b.key), ["scagencies", "scbasis", "scstatus"]);
+  assert.deepEqual([...new Set(calls.boxes.map((b) => b.key))].sort(),
+    ["scagencies", "scbasis", "sccategory", "sccounty", "scpurpose", "scstatus", "sctype"]);
+  for (const key of ["scagencies", "scbasis", "scstatus"]) assert.ok(calls.cols.some((b) => b.key === key), key);
   assert.equal(spec("scagencies").many, true, "agencies are a long list to search");
   assert.equal(byId(content, "sched-filters").classes.includes("filters-more"), true);
 
@@ -520,7 +581,7 @@ const fetchOk = (text) => async (p) => {
   assert.equal((await opts("scbasis")).length, 5);
   spec("sctype").apply("capacity_charge");
   assert.equal(byTag(content, "tbody")[0].textContent, "No rate matches these filters.");
-  assert.equal(byTag(content, "tbody")[0].children[0].children[0].getAttribute("colspan"), "10");
+  assert.equal(byTag(content, "tbody")[0].children[0].children[0].getAttribute("colspan"), "11");
   // A tag removes its filter.
   byClass(content, "filter-tag").find((t) => t.textContent.startsWith("Fee type")).fire("click");
   assert.equal(countText(), "1 row · 1 agency");
@@ -546,14 +607,14 @@ const fetchOk = (text) => async (p) => {
   assert.deepEqual(x.columns.map((c) => c.label).slice(0, 4), ["Agency", "County", "Program", "Fee type"]);
   const csv = csvText(x.csv, x.rows).replace(/^\uFEFF/, "").split("\r\n");
   assert.deepEqual(csv[0].split(",").slice(0, 3), ["schedule_row_id", "agency", "agency_as_printed"]);
-  assert.ok(csv[0].endsWith(",fee_type_label,purpose_label,basis_label,rate_status_label,land_use_label,page_url"));
+  assert.ok(csv[0].endsWith(",fee_type_label,purpose_label,basis_label,rate_status_label,land_use_label,fee_category,fee_category_label,page_url"));
   assert.equal(csv.length, 6, "header, four rows and the closing line break");
   spec("sccounty").apply("");
 
   // Sorting by rate puts the largest first and the unpriced cell last.
   const rateTh = byTag(content, "th").find((th) => th.textContent === "Rate");
   byTag(rateTh, "button")[0].fire("click");
-  const rateCol = () => texts(byTag(content, "tbody")[0].children.map((tr) => tr.children[3]));
+  const rateCol = () => texts(byTag(content, "tbody")[0].children.map((tr) => tr.children[4]));
   assert.deepEqual(rateCol(), ["$1,200.50", "$300", "$5.17", "$0", "N/A"]);
   assert.equal(byTag(content, "th").find((th) => th.textContent === "Rate").getAttribute("aria-sort"), "descending");
   byTag(byTag(content, "th").find((th) => th.textContent === "Rate"), "button")[0].fire("click");
@@ -575,6 +636,56 @@ const fetchOk = (text) => async (p) => {
   assert.equal(link.fire("click").defaultPrevented, true);
   assert.equal(byTag(content, "h2")[0].textContent, "City of Alpha");
   assert.equal(content.scrolled, 1);
+}
+
+// The visible rates, prototype totals and downloads share the category
+// selection, including when the reader opens a particular agency.
+{
+  const { content, ctx, calls } = mount(async (p) => {
+    if (p === EXAMPLES_PATH) return CATEGORY_EXAMPLES_CSV;
+    assert.equal(p, SCHEDULES_PATH);
+    return csvOf(CATEGORY_ROWS);
+  });
+  renderSchedules(content, ctx);
+  await settle();
+
+  const categoryBox = () => calls.boxes.filter((b) => b.key === "sccategory").at(-1);
+  const printedRows = () => byTag(byClass(content, "schedules-grid")[0], "tbody")[0].children;
+  const screenPrograms = () => printedRows().map((tr) => tr.children[1].textContent);
+  const summary = () => byTag(byClass(content, "sched-ex-summary")[0], "tbody")[0].children[0];
+  const displayedTotals = () => byTag(summary(), "td").slice(1).map((td) => td.textContent.match(/\$[\d,.]+/)?.[0]);
+  const download = () => exportSchedules(ctx, { page: true });
+  const screenAgreesWithDownload = async (expectedIds) => {
+    const report = await download();
+    assert.deepEqual(report.rows.map((r) => r.schedule_row_id), expectedIds);
+    assert.deepEqual(screenPrograms(), report.rows.map((r) => r.fee_program));
+    return report;
+  };
+
+  assert.deepEqual(displayedTotals(), ["$1,526", "$831", "$466"]);
+  await screenAgreesWithDownload(["alpha-p3-001", "alpha-p3-002", "alpha-p4-001", "alpha-p3-003"]);
+  const categorySort = byClass(content, "th-btn").find((button) => button.textContent === "Category");
+  categorySort.fire("click");
+  assert.deepEqual(screenPrograms(), ["Storm Drain Fee", "Traffic Fee", "Park Facilities Fee", "Fire Fee"]);
+  assert.equal(byClass(content, "th-btn").find((button) => button.textContent === "Category")
+    .parentNode.parentNode.getAttribute("aria-sort"), "ascending");
+
+  categoryBox().apply("parks|safety|water");
+  assert.deepEqual(displayedTotals(), ["$1,226", "$731", "$416"]);
+  await screenAgreesWithDownload(["alpha-p3-002", "alpha-p3-001", "alpha-p3-003"]);
+
+  categoryBox().apply("transport");
+  assert.deepEqual(displayedTotals(), ["$300", "$100", "$50"]);
+  const report = await screenAgreesWithDownload(["alpha-p4-001"]);
+  assert.equal(report.rows[0].fee_category, "transport/");
+  assert.ok(report.filters.some(({ label, value }) => label === "Category" && value === "Transportation"));
+
+  byTag(summary(), "a")[0].fire("click");
+  assert.deepEqual(texts(byClass(content, "sched-ex-amount")), ["$300", "$100", "$50"]);
+  assert.ok(!content.textContent.includes("Park Facilities Fee"), "excluded fees do not appear on the agency schedule");
+  assert.ok(!content.textContent.includes("Total with school fees"), "an excluded category cannot enter through the school estimate");
+  assert.deepEqual((await download()).rows.map((r) => r.schedule_row_id), ["alpha-p4-001"]);
+  assert.equal(categoryBox().get(), "transport");
 }
 
 // One agency: grouped by purpose, then by program, with fund and authority columns.
@@ -627,11 +738,13 @@ const fetchOk = (text) => async (p) => {
   byClass(content, "back")[0].fire("click");
   assert.equal(seen.length, 1);
   assert.deepEqual(Object.keys(seen[0]), SELECTION_KEYS);
-  for (const k of ["agency", "agencies", "county", "type", "basis", "purpose", "status"]) assert.ok(SELECTION_KEYS.includes(k), k);
-  assert.deepEqual(Object.keys(SELECTION_PARTS).sort(), ["agencies", "basis", "county", "purpose", "status", "type"]);
+  for (const k of ["agency", "agencies", "category", "county", "type", "basis", "purpose", "status"]) assert.ok(SELECTION_KEYS.includes(k), k);
+  assert.deepEqual(Object.keys(SELECTION_PARTS).sort(), ["agencies", "basis", "category", "county", "purpose", "status", "type"]);
   assert.equal(SELECTION_PARTS.type("capacity_charge"), true);
   assert.equal(SELECTION_PARTS.type("nonsense"), false);
   assert.equal(SELECTION_PARTS.basis(NO_BASIS), true);
+  assert.equal(SELECTION_PARTS.category("water/stormwater"), true);
+  assert.equal(SELECTION_PARTS.category("water/not-a-category"), false);
   assert.equal(seen[0].agency, "");
   assert.equal(byTag(content, "h2").length, 0);
   // A selection the page did not make (the back button) wins over the last one it did.
@@ -683,6 +796,7 @@ const realCsv = [process.env.MFA_SCHEDULES_CSV, path.join(dataRoot, SCHEDULES_PA
 if (realCsv) {
   const { rows, rejected } = parseSchedules(readFileSync(realCsv, "utf8"));
   assert.deepEqual(rejected, [], `${realCsv}: rows fail the contract`);
+  assert.deepEqual(rows.filter((r) => !r.fee_category).map((r) => r.schedule_row_id), [], "every released row maps to a fee category");
   const built = buildSchedules(rows);
   for (const a of built.agencies) for (const g of a.purposes) assert.ok(PURPOSE_CATEGORY[g.purpose], g.purpose);
   const s = scheduleStats(rows);
