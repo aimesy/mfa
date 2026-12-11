@@ -1,0 +1,311 @@
+{
+  "commit": "8b8419fa46747cc2b397f890da7548d4a96c015a",
+  "reports": [
+    {
+      "agency": "Anaheim Elementary",
+      "group": "school",
+      "processed": [
+        "2017-18",
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Azusa city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "Chula Vista city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Fillmore city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2019-20",
+        "2020-21"
+      ]
+    },
+    {
+      "agency": "La Quinta city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ]
+    },
+    {
+      "agency": "Livermore city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    {
+      "agency": "Coalinga-Huron Unified School District",
+      "group": "school",
+      "processed": [
+        "2021-22",
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Napa County",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ]
+    },
+    {
+      "agency": "Davis city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "East Side Union High",
+      "group": "school",
+      "processed": [
+        "2016-17"
+      ]
+    },
+    {
+      "agency": "Garden Grove Unified",
+      "group": "school",
+      "processed": [
+        "2016-17",
+        "2018-19"
+      ]
+    },
+    {
+      "agency": "Glendale Unified",
+      "group": "school",
+      "processed": [
+        "2021-22"
+      ]
+    },
+    {
+      "agency": "Grossmont Union High",
+      "group": "school",
+      "processed": [
+        "2020-21"
+      ]
+    },
+    {
+      "agency": "Hesperia Unified",
+      "group": "school",
+      "processed": [
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Hollister Elementary School District",
+      "group": "school",
+      "processed": [
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Huntington Beach City School District",
+      "group": "school",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Huntington Beach Union High",
+      "group": "school",
+      "processed": [
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Imperial County Air Pollution Control District",
+      "group": "special",
+      "processed": [
+        "2015-16",
+        "2016-17"
+      ]
+    },
+    {
+      "agency": "Morgan Hill city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ]
+    },
+    {
+      "agency": "Placentia Library District",
+      "group": "special",
+      "processed": [
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Red Bluff city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "River Delta Joint Unified",
+      "group": "school",
+      "processed": [
+        "2018-19",
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "San Buenaventura (Ventura) city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "San Rafael Sanitation District",
+      "group": "special",
+      "processed": [
+        "2021-22"
+      ]
+    },
+    {
+      "agency": "San Ramon Valley Unified",
+      "group": "school",
+      "processed": [
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "Santa Barbara Unified",
+      "group": "school",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "Santa Maria-Bonita",
+      "group": "school",
+      "processed": [
+        "2020-21"
+      ]
+    },
+    {
+      "agency": "Sequoia Union High",
+      "group": "school",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Twain Harte Community Services District",
+      "group": "special",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Valley Sanitary District (Riverside)",
+      "group": "special",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Ventura County",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19"
+      ]
+    },
+    {
+      "agency": "Ventura Fire Protection District",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19"
+      ]
+    },
+    {
+      "agency": "West Bay Sanitary District (San Mateo)",
+      "group": "special",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Western Municipal Water District",
+      "group": "special",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2018-19"
+      ]
+    },
+    {
+      "agency": "Yuba City Unified",
+      "group": "school",
+      "processed": [
+        "2022-23"
+      ]
+    },
+    {
+      "agency": "Lawndale city",
+      "group": "municipal",
+      "held": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "Park Development Fee Disclosure Report, December 7, 2026"
+    }
+  ],
+  "nonposting": [],
+  "noApplicableFees": [
+    {
+      "agency": "Piedmont city",
+      "source": "December 9, 2026 response to request 26-244. Piedmont reports no fees subject to section 66006. The sewer connection fee is separate."
+    },
+    {
+      "agency": "Trinity County",
+      "source": "November 23, 2026 PRA response. The county reports no applicable fees for FY 2014-15 through 2024-25."
+    }
+  ]
+}

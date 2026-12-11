@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { applyReviewed } from "../scripts/reviewed.mjs";
+const data = () => ({years:["2023-24","2024-25"], classes:[{key:"municipal"}], agencies:[["Example city",0,0,0,0,0,0]]});
+const reports = [{agency:"Example city",group:"municipal",held:["2023-24"]}];
+const evidence = {agency:"Example city",checked:"2026-12-11",online:false,custodianConfirmation:"letter",archiveReview:"minutes",websiteReview:"finance"};
+const red = {...evidence,year:"2024-25"};
+const yellow = {...evidence,year:"2023-24",praReport:"annual report"};
+assert.deepEqual(applyReviewed(data(), {reports,nonposting:[]}).nonposting, []);
+for (const bad of [{...red,online:true},{...red,archiveReview:""},{...red,custodianConfirmation:""},{...red,praReport:"report"},{...yellow,praReport:""}]) {
+  assert.throws(() => applyReviewed(data(),{reports,nonposting:[bad]}));
+}
+const d = applyReviewed(data(),{reports,nonposting:[red,yellow]});
+assert.deepEqual(d.nonposting.map(r=>r.pra),[false,true]);
+assert.deepEqual(d.agencies[0].slice(4),[1,0,0]);

@@ -30,7 +30,7 @@
   --warn-bg: #fbf3df;
   --warn-ink: #725414;
   --bar-fill: #9a7a35;
-  --nofee: #f0c419;
+  --nofee: #9974cb;
   --row-hover: #f8f4ec;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --font-serif: Georgia, "Times New Roman", serif;
@@ -1183,3 +1183,7 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .sched-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.8rem; font-size: 0.78rem; margin: 0.4rem 0 0.8rem; max-width: 60rem; }
 .sched-facts dt { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; color: var(--ink-2); padding-top: 0.1rem; }
 .sched-facts dd { margin: 0; }
+
+.cov-bar .cov-fill.unposted, .cov-yr.r { background: #d33035; border-color: #d33035; }
+.cov-bar .cov-fill.pra-only, .cov-yr.y { background: #f0c419; border-color: #f0c419; }
+.cov-bar .cov-fill { flex-shrink: 1; }

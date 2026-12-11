@@ -11,7 +11,7 @@
 // figures for it; processed means the release publishes figures for it (its
 // published_years). Agencies the inventory shows do not charge development
 // fees (screening_status excluded_with_evidence) stay in the counts with
-// no_fees set: the tab fills their share of each bar in yellow, since they
+// no_fees set: the tab fills their share of each bar in purple, since they
 // have no report to harvest. Merged duplicates and entries recorded on another
 // roster are left out of every count; none holds a report.
 //
@@ -28,6 +28,7 @@
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { parseCsvObjects } from "../lib/csv.js";
+import { applyReviewed } from "./reviewed.mjs";
 
 const opt = {};
 const positional = [];
@@ -169,6 +170,7 @@ for (const c of data.classes) {
   if (c.roster !== null && kept + dropped !== c.roster) throw new Error(`${c.key}: ${kept} kept + ${dropped} left out != roster ${c.roster}`);
 }
 
+applyReviewed(data);
 const tmp = `${out}.tmp`;
 writeFileSync(tmp, `${JSON.stringify(data)}\n`);
 renameSync(tmp, out);

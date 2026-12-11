@@ -1,0 +1,38 @@
+import { readFileSync } from "node:fs";
+
+export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("reviewed-reports.json", import.meta.url)))) {
+  const find = (name, group) => {
+    const rows = d.agencies.filter(a => a[0] === name && d.classes[a[1]].key === group);
+    if (rows.length !== 1) throw Error("Ambiguous or unknown agency " + name);
+    return rows[0];
+  };
+  const bit = fy => {
+    const i = d.years.indexOf(fy);
+    if (i < 0) throw Error("Unknown fiscal year " + fy);
+    return 1 << i;
+  };
+  for (const r of review.reports) {
+    const a = find(r.agency, r.group);
+    for (const fy of r.processed || []) a[5] |= bit(fy);
+    for (const fy of r.held || []) a[4] |= bit(fy);
+    a[4] |= a[5];
+  }
+  for (const r of review.noApplicableFees || []) {
+    const a = find(r.agency, "municipal");
+    if (!a[4] && !a[5] && r.source && d.years.every(y => y >= "2014-15" && y <= "2024-25")) a[6] = 1;
+  }
+  d.reviewed_release = review.commit;
+  d.nonposting = [];
+  for (const r of review.nonposting) {
+    const a = find(r.agency, "municipal");
+    const held = Boolean(a[4] & bit(r.year));
+    // Confirm the specific report and year with the custodian, then independently
+    // check the website and meeting archive. Never infer this from missing bits.
+    if (a[6] || !r.custodianConfirmation?.trim() || !r.websiteReview?.trim() ||
+        !r.archiveReview?.trim() || r.online !== false || !/^\d{4}-\d\d-\d\d$/.test(r.checked) ||
+        held !== Boolean(r.praReport) || d.nonposting.some(x => x.agency === r.agency && x.year === r.year))
+      throw Error("Inconsistent nonposting review for " + r.agency);
+    d.nonposting.push({agency:r.agency, year:r.year, checked:r.checked, pra:held});
+  }
+  return d;
+}
