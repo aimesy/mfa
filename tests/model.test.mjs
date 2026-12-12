@@ -8,12 +8,18 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsv, parseCsvObjects, toCsv } from "../lib/csv.js";
-import { buildModel, filterFigures, sortFigures, summarize, entityMatrix, fyRanges, fmtUsd, fmtSum, NONE, searchTerms, scopeLabel, scopeKey, scopeSymbol, basisLabel, grossNetLabel, feeLabel, feeKey } from "../lib/model.js";
+import { buildModel, filterFigures, sortFigures, summarize, entityMatrix, fyRanges, fmtFy, fmtUsd, fmtSum, NONE, searchTerms, scopeLabel, scopeKey, scopeSymbol, basisLabel, grossNetLabel, feeLabel, feeKey } from "../lib/model.js";
 import { FEE_LINKS } from "../lib/fee-links.js";
 import { classifyRow, categoryLabel, categoryParam, categoryMatches, categoryTree, lawLabel, NOT_CLASSIFIED } from "../lib/taxonomy.js";
 import { readArithmetic } from "../lib/arith.js";
 import { outlineToPdfRect, outlineAgrees, isOutlineRed } from "../lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "../lib/pagelines.js";
+
+assert.equal(fmtFy('["2020-21", "2021-22"]'), "2020–21, 2021–22");
+assert.equal(fmtFy('["2020-21"]'), "2020–21");
+assert.equal(fmtFy('["2020-21", "partial"]'), '["2020-21", "partial"]');
+assert.equal(fmtFy("[see note]"), "[see note]");
+assert.equal(fmtFy("2021-22"), "2021–22");
 
 // CSV: quoted commas, doubled quotes, embedded CRLF, BOM
 {
