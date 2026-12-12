@@ -1,5 +1,5 @@
 {
-  "commit": "3d4884fbb1a78ecfb30ecee21402b466d1e4ebde",
+  "commit": "78c5a71687beb5d0a5a37d5599b14a756ec02afd",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -45,8 +45,15 @@
       "agency": "Livermore city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22"
+      ],
+      "names": [
+        "City of Livermore"
       ]
     },
     {
@@ -745,9 +752,13 @@
         "2018-19"
       ],
       "processed": [
-        "2018-19"
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
       ],
       "names": [
+        "City of San Luis Obispo",
         "San Luis Obispo city"
       ]
     },
@@ -981,6 +992,8 @@
         "2017-18"
       ],
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17"
       ],
       "names": [
