@@ -1,5 +1,5 @@
 {
-  "commit": "e84789315c14baba969cff9ed1141643a8222fa2",
+  "commit": "7a438f48261815d1356b1ff2376393859b7ba34b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3110,6 +3110,21 @@
       ],
       "names": [
         "County of Riverside"
+      ]
+    },
+    {
+      "agency": "Moreno Valley city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of Moreno Valley"
       ]
     }
   ],
