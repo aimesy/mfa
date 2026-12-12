@@ -1,5 +1,5 @@
 {
-  "commit": "aeee826893a032a5b76b40eef9922f2bbb6ae7d6",
+  "commit": "91e306ab5a426d42f79319396cbc0eab68a2104d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -924,9 +924,11 @@
         "2020-21"
       ],
       "processed": [
-        "2020-21"
+        "2020-21",
+        "2021-22"
       ],
       "names": [
+        "City of Galt",
         "Galt city"
       ]
     },
@@ -1236,7 +1238,8 @@
         "2018-19",
         "2020-21",
         "2021-22",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Coachella",
@@ -2489,7 +2492,8 @@
       "agency": "San Bruno city",
       "group": "municipal",
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2024-25"
       ],
       "names": [
         "City of San Bruno"
@@ -2564,7 +2568,8 @@
       "group": "municipal",
       "processed": [
         "2016-17",
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "County of Stanislaus"
@@ -3292,7 +3297,8 @@
       "processed": [
         "2018-19",
         "2019-20",
-        "2021-22"
+        "2021-22",
+        "2024-25"
       ],
       "names": [
         "County of Contra Costa"
@@ -3346,6 +3352,7 @@
       "agency": "Lancaster city",
       "group": "municipal",
       "processed": [
+        "2020-21",
         "2023-24"
       ],
       "names": [
@@ -3636,6 +3643,83 @@
       ],
       "names": [
         "City of Perris"
+      ]
+    },
+    {
+      "agency": "Colton city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Colton"
+      ]
+    },
+    {
+      "agency": "Humboldt County",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "County of Humboldt"
+      ]
+    },
+    {
+      "agency": "Kerman city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Kerman"
+      ]
+    },
+    {
+      "agency": "Sierra Madre city",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "City of Sierra Madre"
+      ]
+    },
+    {
+      "agency": "Tracy city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Tracy"
+      ]
+    },
+    {
+      "agency": "Victorville city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Victorville"
+      ]
+    },
+    {
+      "agency": "Watsonville city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "City of Watsonville"
       ]
     }
   ],
