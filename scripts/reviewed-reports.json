@@ -390,6 +390,14 @@
       ],
       "names": [
         "City of Pacifica"
+      ],
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
       ]
     },
     {
@@ -466,6 +474,10 @@
       ],
       "names": [
         "City of Wheatland"
+      ],
+      "held": [
+        "2017-18",
+        "2018-19"
       ]
     },
     {
@@ -583,6 +595,7 @@
       "agency": "Morro Bay city",
       "group": "municipal",
       "held": [
+        "2016-17",
         "2017-18"
       ],
       "processed": [
@@ -855,6 +868,63 @@
         "2019-20",
         "2021-22",
         "2023-24"
+      ]
+    },
+    {
+      "agency": "Milpitas city",
+      "group": "municipal",
+      "held": [
+        "2014-15"
+      ]
+    },
+    {
+      "agency": "Windsor town",
+      "group": "municipal",
+      "held": [
+        "2014-15"
+      ]
+    },
+    {
+      "agency": "Live Oak city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ]
+    },
+    {
+      "agency": "Fontana city",
+      "group": "municipal",
+      "held": [
+        "2015-16",
+        "2017-18"
+      ]
+    },
+    {
+      "agency": "Turlock city",
+      "group": "municipal",
+      "held": [
+        "2018-19"
+      ]
+    },
+    {
+      "agency": "Monterey County",
+      "group": "municipal",
+      "held": [
+        "2021-22"
+      ]
+    },
+    {
+      "agency": "Carlsbad city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
       ]
     }
   ],
