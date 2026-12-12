@@ -1,5 +1,5 @@
 {
-  "commit": "2ff502cd624069eb4607050a17b4ad4a81bf06b9",
+  "commit": "b7e054a4c0c3311c3eaaf1749195f48f223b5507",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -75,6 +75,11 @@
         "Napa County"
       ],
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2021-22"
       ]
     },
@@ -2015,6 +2020,10 @@
       "agency": "Vallejo city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21"
       ],
@@ -2412,6 +2421,47 @@
       ],
       "names": [
         "County of Stanislaus"
+      ]
+    },
+    {
+      "agency": "Martinez city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Martinez"
+      ]
+    },
+    {
+      "agency": "Rohnert Park city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of Rohnert Park"
+      ]
+    },
+    {
+      "agency": "Sutter Creek city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Sutter Creek"
       ]
     }
   ],
