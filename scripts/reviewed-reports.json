@@ -1,5 +1,5 @@
 {
-  "commit": "b7e054a4c0c3311c3eaaf1749195f48f223b5507",
+  "commit": "2d16a06a6d0109923e21b6c1d562e51ed7141971",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -497,7 +497,9 @@
         "2016-17",
         "2017-18",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Sunnyvale"
@@ -520,7 +522,11 @@
       "agency": "Wheatland city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2023-24",
         "2024-25"
@@ -1758,6 +1764,7 @@
       "agency": "Pismo Beach city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2021-22"
       ],
       "names": [
@@ -2324,7 +2331,9 @@
       "agency": "Belmont city",
       "group": "municipal",
       "processed": [
-        "2016-17"
+        "2016-17",
+        "2020-21",
+        "2021-22"
       ],
       "names": [
         "City of Belmont"
@@ -2462,6 +2471,17 @@
       ],
       "names": [
         "City of Sutter Creek"
+      ]
+    },
+    {
+      "agency": "Moorpark city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "City of Moorpark"
       ]
     }
   ],
