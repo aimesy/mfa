@@ -1,5 +1,5 @@
 {
-  "commit": "7da6840ef1e08f6b87f478f607aab7aa8fd1527e",
+  "commit": "6cbbb05ce491dc02a5915f8987a78d2c1d0174db",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -484,8 +484,7 @@
       "agency": "Eastvale city",
       "group": "municipal",
       "held": [
-        "2014-15",
-        "2015-16"
+        "2016-17"
       ]
     },
     {
@@ -598,6 +597,12 @@
       "group": "municipal",
       "held": [
         "2018-19"
+      ],
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Citrus Heights city"
       ]
     },
     {
@@ -617,10 +622,7 @@
       "agency": "Monterey Park city",
       "group": "municipal",
       "held": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2018-19",
+        "2017-18",
         "2020-21",
         "2023-24",
         "2024-25"
@@ -644,6 +646,7 @@
         "2018-19"
       ],
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -820,6 +823,17 @@
         "2017-18",
         "2018-19",
         "2019-20"
+      ],
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Susanville city"
       ]
     },
     {
