@@ -1,5 +1,5 @@
 {
-  "commit": "e0ff1ef036ed20547a0361b52dc1284980add998",
+  "commit": "2ff502cd624069eb4607050a17b4ad4a81bf06b9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1708,6 +1708,7 @@
       "agency": "Sonoma County",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2018-19",
         "2019-20"
       ],
@@ -2178,6 +2179,9 @@
       "agency": "Santa Cruz city",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2022-23"
       ],
       "names": [
@@ -2386,6 +2390,28 @@
       ],
       "names": [
         "City of San Ramon"
+      ]
+    },
+    {
+      "agency": "Solano County",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "County of Solano"
+      ]
+    },
+    {
+      "agency": "Stanislaus County",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "County of Stanislaus"
       ]
     }
   ],
