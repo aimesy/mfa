@@ -1,5 +1,5 @@
 {
-  "commit": "7b660da16ef201efceae1ff0105516f9e8f0e15c",
+  "commit": "9bd9ae43d81253639eab3618a65286e6db698a8a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1220,6 +1220,31 @@
       ],
       "names": [
         "City of Clearlake"
+      ]
+    },
+    {
+      "agency": "Lincoln city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Lincoln"
+      ]
+    },
+    {
+      "agency": "Westlake Village city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Westlake Village"
       ]
     }
   ],
