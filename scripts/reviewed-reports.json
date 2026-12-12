@@ -1,5 +1,5 @@
 {
-  "commit": "5405799c4e951ec4b7d653691ef701519e0dfca6",
+  "commit": "cf3a224df23e0cb26e46d3f83047528f6bd08d6d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1416,7 +1416,9 @@
       "processed": [
         "2016-17",
         "2017-18",
-        "2019-20"
+        "2018-19",
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Elk Grove"
