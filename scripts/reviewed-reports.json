@@ -1,5 +1,5 @@
 {
-  "commit": "7c6003d90768880553fe3c5c079d867a22742b03",
+  "commit": "23f52768078ad64ea18836349e3b9a78fe78768b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1885,6 +1885,57 @@
       ],
       "names": [
         "City of Vallejo"
+      ]
+    },
+    {
+      "agency": "Gonzales city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Gonzales"
+      ]
+    },
+    {
+      "agency": "Los Banos city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Los Banos"
+      ]
+    },
+    {
+      "agency": "West Sacramento city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of West Sacramento"
+      ]
+    },
+    {
+      "agency": "Winters city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Winters"
       ]
     }
   ],
