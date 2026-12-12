@@ -1,5 +1,5 @@
 {
-  "commit": "3a62da90593cafb5ea40c10ba06bccfc3aa15d9f",
+  "commit": "16e2557590bedae60daf0e6053d234e419c6b773",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -872,7 +872,8 @@
       "processed": [
         "2014-15",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2019-20"
       ],
       "names": [
         "City of Fremont",
@@ -1097,7 +1098,9 @@
       "agency": "Fullerton city",
       "group": "municipal",
       "processed": [
-        "2018-19"
+        "2017-18",
+        "2018-19",
+        "2019-20"
       ],
       "names": [
         "City of Fullerton"
@@ -2005,6 +2008,31 @@
       ],
       "names": [
         "City of Kingsburg"
+      ]
+    },
+    {
+      "agency": "Hayward city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2021-22"
+      ],
+      "names": [
+        "City of Hayward"
+      ]
+    },
+    {
+      "agency": "Los Gatos town",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2019-20",
+        "2020-21",
+        "2024-25"
+      ],
+      "names": [
+        "Town of Los Gatos"
       ]
     }
   ],
