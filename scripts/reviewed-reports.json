@@ -1,5 +1,5 @@
 {
-  "commit": "02339edcb3c8eb1405ff3fe7ac1eda564beab5dd",
+  "commit": "0807e678ca7d9ce268c3cbbf34244c25a41d5242",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2501,7 +2501,8 @@
       "group": "municipal",
       "processed": [
         "2015-16",
-        "2016-17"
+        "2016-17",
+        "2017-18"
       ],
       "names": [
         "City of Moorpark"
@@ -2588,7 +2589,8 @@
       "agency": "Stockton city",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2019-20"
       ],
       "names": [
         "City of Stockton"
@@ -2691,6 +2693,29 @@
       ],
       "names": [
         "Town of Yucca Valley"
+      ]
+    },
+    {
+      "agency": "City and County of San Francisco",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City and County of San Francisco"
+      ]
+    },
+    {
+      "agency": "Menifee city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Menifee"
       ]
     }
   ],
