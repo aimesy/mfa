@@ -1,5 +1,5 @@
 {
-  "commit": "c020256f6aae47fa106388de7cc60cea03898e1a",
+  "commit": "28c895de88f962c2ff91f7e3d4d53e084136aeb5",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1279,6 +1279,7 @@
       "agency": "Lincoln city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2018-19",
         "2019-20",
         "2021-22",
@@ -1449,6 +1450,27 @@
       ],
       "names": [
         "City of Pittsburg"
+      ]
+    },
+    {
+      "agency": "Imperial County",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Imperial County"
+      ]
+    },
+    {
+      "agency": "Petaluma city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Petaluma"
       ]
     }
   ],
