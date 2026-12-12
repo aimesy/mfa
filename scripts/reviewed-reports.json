@@ -1,5 +1,5 @@
 {
-  "commit": "d7b036788b1ae0a4379701eeb1fe0f90e199a551",
+  "commit": "af186007cdb39936b0a911dfbf66c7058993e1d2",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -347,7 +347,23 @@
         "2023-24",
         "2024-25"
       ],
-      "source": "Park Development Fee Disclosure Report, December 7, 2026"
+      "source": "Park Development Fee Disclosure Report, December 7, 2026",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Lawndale"
+      ]
     },
     {
       "agency": "Bakersfield city",
@@ -857,7 +873,10 @@
         "2017-18"
       ],
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Colfax"
