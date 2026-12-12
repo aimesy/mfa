@@ -1,5 +1,5 @@
 {
-  "commit": "0ac686d07ebb8f6ce21db627c20a294090e89157",
+  "commit": "dcac9280a9d6d53da93fecc174b993c808caec76",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -386,6 +386,7 @@
       "group": "municipal",
       "processed": [
         "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -2714,6 +2715,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2018-19",
         "2019-20"
       ],
       "names": [
@@ -3749,6 +3751,27 @@
       ],
       "names": [
         "County of Merced"
+      ]
+    },
+    {
+      "agency": "Burbank city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Burbank"
+      ]
+    },
+    {
+      "agency": "Colusa County",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2016-17"
+      ],
+      "names": [
+        "County of Colusa"
       ]
     }
   ],
