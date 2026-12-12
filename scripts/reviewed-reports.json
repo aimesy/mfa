@@ -1,5 +1,5 @@
 {
-  "commit": "e5f20344d6bc346f777417d5e21502fcab570aa6",
+  "commit": "6e3dd085fb36f7a82f27b9e52118e7443ef78179",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -530,9 +530,11 @@
         "2015-16",
         "2016-17",
         "2017-18",
-        "2019-20"
+        "2019-20",
+        "2023-24"
       ],
       "names": [
+        "City of Modesto",
         "Modesto city"
       ]
     },
@@ -925,6 +927,12 @@
       "held": [
         "2015-16",
         "2017-18"
+      ],
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of Fontana"
       ]
     },
     {
@@ -932,6 +940,13 @@
       "group": "municipal",
       "held": [
         "2018-19"
+      ],
+      "processed": [
+        "2019-20",
+        "2021-22"
+      ],
+      "names": [
+        "City of Turlock"
       ]
     },
     {
@@ -949,6 +964,15 @@
         "2015-16",
         "2016-17",
         "2017-18"
+      ],
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of Carlsbad"
       ]
     },
     {
@@ -1024,6 +1048,8 @@
       "agency": "Hemet city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2018-19",
         "2021-22"
       ],
       "names": [
@@ -1267,6 +1293,59 @@
       ],
       "names": [
         "Plymouth city"
+      ]
+    },
+    {
+      "agency": "Elk Grove city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "City of Elk Grove"
+      ]
+    },
+    {
+      "agency": "Encinitas city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Encinitas"
+      ]
+    },
+    {
+      "agency": "Goleta city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of Goleta"
+      ]
+    },
+    {
+      "agency": "Pico Rivera city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Pico Rivera"
+      ]
+    },
+    {
+      "agency": "Tiburon town",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "Town of Tiburon"
       ]
     }
   ],
