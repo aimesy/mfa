@@ -1,5 +1,5 @@
 {
-  "commit": "99e120bb1604f3335a9d0dcd9cdc090e0055392c",
+  "commit": "7b660da16ef201efceae1ff0105516f9e8f0e15c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1180,6 +1180,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -1187,6 +1188,38 @@
       ],
       "names": [
         "City of Simi Valley"
+      ]
+    },
+    {
+      "agency": "Mammoth Lakes town",
+      "group": "municipal",
+      "held": [
+        "2016-17",
+        "2017-18",
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "Bell Gardens city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Bell Gardens city"
+      ]
+    },
+    {
+      "agency": "Clearlake city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Clearlake"
       ]
     }
   ],
