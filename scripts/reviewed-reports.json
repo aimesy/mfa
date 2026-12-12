@@ -1,5 +1,5 @@
 {
-  "commit": "de9a9a66ddfb0b9adf5191c674f950fcf9eb6711",
+  "commit": "5405799c4e951ec4b7d653691ef701519e0dfca6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1415,7 +1415,8 @@
       "group": "municipal",
       "processed": [
         "2016-17",
-        "2017-18"
+        "2017-18",
+        "2019-20"
       ],
       "names": [
         "City of Elk Grove"
@@ -2256,6 +2257,37 @@
       ],
       "names": [
         "City of San Bruno"
+      ]
+    },
+    {
+      "agency": "Long Beach city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2018-19",
+        "2020-21",
+        "2024-25"
+      ],
+      "names": [
+        "City of Long Beach"
+      ]
+    },
+    {
+      "agency": "Sebastopol city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Sebastopol"
       ]
     }
   ],
