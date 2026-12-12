@@ -1,5 +1,5 @@
 {
-  "commit": "973477d5184901e522e3c57454dc34b483d2c901",
+  "commit": "6c629044def69f033c0dd82f3e9b64e5c3180bab",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1267,6 +1267,7 @@
       "processed": [
         "2015-16",
         "2016-17",
+        "2017-18",
         "2018-19"
       ],
       "names": [
@@ -2357,7 +2358,8 @@
       "group": "municipal",
       "processed": [
         "2017-18",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of San Gabriel"
@@ -4016,6 +4018,17 @@
       ],
       "names": [
         "City of Farmersville"
+      ]
+    },
+    {
+      "agency": "East Palo Alto city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2018-19"
+      ],
+      "names": [
+        "City of East Palo Alto"
       ]
     }
   ],
