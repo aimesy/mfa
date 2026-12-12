@@ -1,5 +1,5 @@
 {
-  "commit": "00ed58e100c9f493ae23873698edac9b1e862dcf",
+  "commit": "0315a2914bc0fff8121d116ad0c34592577a3efb",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -532,6 +532,8 @@
       "agency": "Whittier city",
       "group": "municipal",
       "processed": [
+        "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -1087,6 +1089,7 @@
       "agency": "Cotati city",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2016-17"
       ],
       "names": [
@@ -1588,6 +1591,7 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -2172,6 +2176,56 @@
       ],
       "names": [
         "City of Reedley"
+      ]
+    },
+    {
+      "agency": "El Dorado County",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "County of El Dorado"
+      ]
+    },
+    {
+      "agency": "Rolling Hills Estates city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Rolling Hills Estates city"
+      ]
+    },
+    {
+      "agency": "San Marcos city",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "San Marcos city"
+      ]
+    },
+    {
+      "agency": "Ukiah city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Ukiah city"
+      ]
+    },
+    {
+      "agency": "West Covina city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "City of West Covina"
       ]
     }
   ],
