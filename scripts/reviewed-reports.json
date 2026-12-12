@@ -1,5 +1,5 @@
 {
-  "commit": "9cf11082c7c072dab457a857adb83381240ae47a",
+  "commit": "f089f9b84c5fcb4ff5f500e03aaea2030f8e376a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -510,6 +510,10 @@
       "agency": "Tulare city",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -2502,6 +2506,67 @@
       ],
       "names": [
         "County of San Mateo"
+      ]
+    },
+    {
+      "agency": "Cathedral City city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Cathedral City"
+      ]
+    },
+    {
+      "agency": "Covina city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of Covina"
+      ]
+    },
+    {
+      "agency": "Grand Terrace city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Grand Terrace"
+      ]
+    },
+    {
+      "agency": "Newark city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Newark"
+      ]
+    },
+    {
+      "agency": "Wildomar city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "City of Wildomar"
       ]
     }
   ],
