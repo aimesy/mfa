@@ -1,5 +1,5 @@
 {
-  "commit": "8bc4e8cd00e1a0a96a248774329af44482936e7b",
+  "commit": "b5ec1b2e97be21879bf421ef8aafc4ee466dd46e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -735,6 +735,7 @@
       ],
       "processed": [
         "2014-15",
+        "2016-17",
         "2020-21"
       ],
       "names": [
@@ -1075,6 +1076,7 @@
       "agency": "Hemet city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2016-17",
         "2018-19",
         "2021-22"
@@ -1179,6 +1181,7 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
         "2017-18",
         "2020-21"
       ],
@@ -1539,10 +1542,64 @@
       "agency": "Sonoma County",
       "group": "municipal",
       "processed": [
+        "2018-19",
         "2019-20"
       ],
       "names": [
         "County of Sonoma"
+      ]
+    },
+    {
+      "agency": "Alameda city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Alameda city"
+      ]
+    },
+    {
+      "agency": "Dublin city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2018-19"
+      ],
+      "names": [
+        "City of Dublin"
+      ]
+    },
+    {
+      "agency": "Half Moon Bay city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Half Moon Bay city"
+      ]
+    },
+    {
+      "agency": "Pismo Beach city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Pismo Beach"
+      ]
+    },
+    {
+      "agency": "Santa Rosa city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Santa Rosa"
       ]
     }
   ],
