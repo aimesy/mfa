@@ -1,5 +1,5 @@
 {
-  "commit": "f65902d9abb302b8d10338d04d4e32b959321cef",
+  "commit": "1059d6309c7c79e9b7c160e846f2ef67d4af9d28",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1132,7 +1132,9 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2019-20",
+        "2021-22"
       ],
       "names": [
         "City of Mountain View"
@@ -1726,6 +1728,7 @@
       "agency": "Antioch city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2024-25"
       ],
       "names": [
@@ -1743,6 +1746,16 @@
       ],
       "names": [
         "City of Redwood City"
+      ]
+    },
+    {
+      "agency": "Escalon city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Escalon"
       ]
     }
   ],
