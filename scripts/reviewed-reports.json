@@ -1,5 +1,5 @@
 {
-  "commit": "2c0aa0b48304ee4f046927eb405ab4cff6446e3d",
+  "commit": "a6b931ff0650e9e79ece37e07d556e5cd18dd1c1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -384,6 +384,11 @@
       "agency": "Huntington Beach city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -1812,6 +1817,33 @@
       ],
       "names": [
         "City of Chowchilla"
+      ]
+    },
+    {
+      "agency": "Loomis town",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Town of Loomis"
+      ]
+    },
+    {
+      "agency": "Paramount city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Paramount"
       ]
     }
   ],
