@@ -1,5 +1,5 @@
 {
-  "commit": "3f87d8dd85e19884afa1d0d52353002b4f8483b2",
+  "commit": "d7b036788b1ae0a4379701eeb1fe0f90e199a551",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -568,7 +568,9 @@
       ],
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Eastvale"
@@ -705,11 +707,16 @@
         "2018-19"
       ],
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2024-25"
       ],
       "names": [
         "Citrus Heights city",
@@ -1690,6 +1697,7 @@
       "agency": "Camarillo city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2023-24"
       ],
       "names": [
@@ -2383,6 +2391,7 @@
       "agency": "El Cerrito city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2022-23"
       ],
       "names": [
@@ -2752,6 +2761,7 @@
       "agency": "Palmdale city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2020-21",
         "2022-23",
         "2023-24"
@@ -2925,6 +2935,121 @@
       ],
       "names": [
         "Woodlake city"
+      ]
+    },
+    {
+      "agency": "Amador County",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Amador County"
+      ]
+    },
+    {
+      "agency": "Calaveras County",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Calaveras County"
+      ]
+    },
+    {
+      "agency": "California City city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of California City"
+      ]
+    },
+    {
+      "agency": "Exeter city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Exeter"
+      ]
+    },
+    {
+      "agency": "Los Altos Hills town",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Town of Los Altos Hills"
+      ]
+    },
+    {
+      "agency": "Oxnard city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Oxnard"
+      ]
+    },
+    {
+      "agency": "San Rafael city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of San Rafael"
+      ]
+    },
+    {
+      "agency": "Shasta Lake city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Shasta Lake"
+      ]
+    },
+    {
+      "agency": "Suisun City city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Suisun City"
       ]
     }
   ],
