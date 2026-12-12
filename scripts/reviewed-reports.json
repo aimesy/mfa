@@ -1,5 +1,5 @@
 {
-  "commit": "a766d012c046352f85009118e25aec7ef733f977",
+  "commit": "b8c2e27c7688e53b721546b90e6e93273a979a2d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1133,7 +1133,9 @@
       "processed": [
         "2014-15",
         "2016-17",
+        "2017-18",
         "2018-19",
+        "2019-20",
         "2021-22"
       ],
       "names": [
@@ -1693,7 +1695,8 @@
       "agency": "Yuba County",
       "group": "municipal",
       "processed": [
-        "2018-19"
+        "2018-19",
+        "2019-20"
       ],
       "names": [
         "County of Yuba"
@@ -2112,6 +2115,28 @@
       ],
       "names": [
         "County of Shasta"
+      ]
+    },
+    {
+      "agency": "American Canyon city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2017-18"
+      ],
+      "names": [
+        "City of American Canyon"
+      ]
+    },
+    {
+      "agency": "Temecula city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "City of Temecula"
       ]
     }
   ],
