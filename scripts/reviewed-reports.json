@@ -1,5 +1,5 @@
 {
-  "commit": "76476862053d13d351f999fdbcd22c61aa7ee50b",
+  "commit": "973477d5184901e522e3c57454dc34b483d2c901",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3986,10 +3986,36 @@
       "agency": "Jurupa Valley city",
       "group": "municipal",
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Jurupa Valley"
+      ]
+    },
+    {
+      "agency": "Beaumont city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Beaumont"
+      ]
+    },
+    {
+      "agency": "Farmersville city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Farmersville"
       ]
     }
   ],
