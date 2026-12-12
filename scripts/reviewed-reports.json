@@ -1,5 +1,5 @@
 {
-  "commit": "af186007cdb39936b0a911dfbf66c7058993e1d2",
+  "commit": "d350f70b23aa66e64f7a6cadf8bba3e7657bd7c7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -809,7 +809,8 @@
       ],
       "processed": [
         "2014-15",
-        "2018-19"
+        "2018-19",
+        "2021-22"
       ],
       "names": [
         "Palm Desert city"
@@ -1623,6 +1624,7 @@
       "group": "municipal",
       "processed": [
         "2020-21",
+        "2021-22",
         "2023-24"
       ],
       "names": [
@@ -1817,6 +1819,7 @@
       "agency": "Pismo Beach city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2016-17",
         "2021-22"
       ],
@@ -2674,7 +2677,8 @@
         "2014-15",
         "2015-16",
         "2017-18",
-        "2019-20"
+        "2019-20",
+        "2024-25"
       ],
       "names": [
         "City of Yreka"
@@ -3069,6 +3073,42 @@
       ],
       "names": [
         "City of Suisun City"
+      ]
+    },
+    {
+      "agency": "Anderson city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Anderson"
+      ]
+    },
+    {
+      "agency": "Palm Springs city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of Palm Springs"
+      ]
+    },
+    {
+      "agency": "Riverside County",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "County of Riverside"
       ]
     }
   ],
