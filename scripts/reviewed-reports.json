@@ -1,5 +1,5 @@
 {
-  "commit": "91e306ab5a426d42f79319396cbc0eab68a2104d",
+  "commit": "0ac686d07ebb8f6ce21db627c20a294090e89157",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1384,6 +1384,8 @@
       "agency": "Rancho Cordova city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -2448,9 +2450,11 @@
       "agency": "Ukiah city",
       "group": "municipal",
       "processed": [
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
+        "City of Ukiah",
         "Ukiah city"
       ]
     },
@@ -2937,6 +2941,7 @@
       "agency": "Cloverdale city",
       "group": "municipal",
       "processed": [
+        "2020-21",
         "2021-22",
         "2022-23"
       ],
@@ -3407,7 +3412,8 @@
       "agency": "Monrovia city",
       "group": "municipal",
       "processed": [
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Monrovia"
@@ -3720,6 +3726,29 @@
       ],
       "names": [
         "City of Watsonville"
+      ]
+    },
+    {
+      "agency": "La Verne city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of La Verne"
+      ]
+    },
+    {
+      "agency": "Merced County",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "County of Merced"
       ]
     }
   ],
