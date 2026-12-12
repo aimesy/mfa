@@ -1,5 +1,5 @@
 {
-  "commit": "94c8bfb09adb280e6b672a43d3b6368fcd01e0d2",
+  "commit": "2dee46460d1127754a903d3acae69a43c66bba5a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1693,6 +1693,20 @@
       ],
       "names": [
         "City of Carpinteria"
+      ]
+    },
+    {
+      "agency": "San Clemente city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2023-24"
+      ],
+      "names": [
+        "City of San Clemente"
       ]
     }
   ],
