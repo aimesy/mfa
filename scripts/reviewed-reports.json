@@ -1,5 +1,5 @@
 {
-  "commit": "cea3316f94e5469105bd4eef713190f90ba746c8",
+  "commit": "351c339cf8cf81ef5519a8b814246b145baa90c4",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1132,6 +1132,14 @@
         "2016-17",
         "2017-18",
         "2018-19"
+      ],
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Live Oak"
       ]
     },
     {
@@ -3021,10 +3029,13 @@
       "agency": "Calaveras County",
       "group": "municipal",
       "processed": [
-        "2019-20"
+        "2018-19",
+        "2019-20",
+        "2020-21"
       ],
       "names": [
-        "Calaveras County"
+        "Calaveras County",
+        "County of Calaveras"
       ]
     },
     {
@@ -3283,10 +3294,21 @@
       "agency": "Tulare County",
       "group": "municipal",
       "processed": [
+        "2021-22",
         "2022-23"
       ],
       "names": [
         "County of Tulare"
+      ]
+    },
+    {
+      "agency": "Lancaster city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Lancaster"
       ]
     }
   ],
