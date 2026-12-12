@@ -35,7 +35,7 @@ import {
   exportPermits,
 } from "./lib/apr-view.js";
 import { renderFunds, exportFunds } from "./lib/funds-view.js";
-import { renderEntityPayments } from "./lib/payments.js";
+import { renderEntityPayments, renderRioDellLedger } from "./lib/payments.js";
 import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELECTION_PARTS as SCHEDULE_PARTS } from "./lib/schedules-view.js";
 
 // ============================================================ CONFIG
@@ -1642,6 +1642,11 @@ function renderEntityDossier(content) {
     sourcesTable(sources, { compact: true }),
   );
   renderEntityPayments(payments, e, { fetchText });
+  if (e.name === "City of Rio Dell") {
+    const ledger = el("section", { class: "dossier-permits", id: "rio-dell-ledger" });
+    payments.before(ledger);
+    renderRioDellLedger(ledger, fetchText);
+  }
   renderEntityPermits(permits, e, permitsCtx());
 }
 
