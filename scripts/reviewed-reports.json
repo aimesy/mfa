@@ -1,5 +1,5 @@
 {
-  "commit": "4ef69756c66716ec0b2c856e828004ff1fe28894",
+  "commit": "76476862053d13d351f999fdbcd22c61aa7ee50b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -31,7 +31,11 @@
       "processed": [
         "2017-18",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "City of Fillmore"
       ]
     },
     {
@@ -1694,9 +1698,11 @@
       "processed": [
         "2020-21",
         "2021-22",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
+        "City of Desert Hot Springs",
         "Desert Hot Springs city"
       ]
     },
@@ -1969,7 +1975,8 @@
       "processed": [
         "2015-16",
         "2020-21",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Murrieta"
@@ -2349,6 +2356,7 @@
       "agency": "San Gabriel city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2022-23"
       ],
       "names": [
@@ -3792,6 +3800,7 @@
       "agency": "La Verne city",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2019-20",
         "2020-21",
         "2021-22"
