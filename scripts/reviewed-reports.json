@@ -1,5 +1,5 @@
 {
-  "commit": "691fd85c3c9fc64695ac5db8197f04877f399e2c",
+  "commit": "a6d45e1904f7bd9553bb4f77905388b0aaecaa68",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3140,6 +3140,39 @@
       ],
       "names": [
         "City of Needles"
+      ]
+    },
+    {
+      "agency": "Fresno city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Fresno"
+      ]
+    },
+    {
+      "agency": "Riverside city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Riverside"
       ]
     }
   ],
