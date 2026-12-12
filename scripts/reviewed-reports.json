@@ -1,5 +1,5 @@
 {
-  "commit": "126cb22d3892a7a05e3a59b09a6d206f1b31903d",
+  "commit": "7da6840ef1e08f6b87f478f607aab7aa8fd1527e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -60,6 +60,13 @@
     {
       "agency": "Napa County",
       "group": "municipal",
+      "held": [
+        "2019-20"
+      ],
+      "names": [
+        "County of Napa",
+        "Napa County"
+      ],
       "processed": [
         "2021-22"
       ]
@@ -69,8 +76,15 @@
       "group": "municipal",
       "processed": [
         "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20"
+      ],
+      "held": [
+        "2017-18"
+      ],
+      "names": [
+        "Davis city"
       ]
     },
     {
@@ -365,17 +379,6 @@
       ]
     },
     {
-      "agency": "Napa County",
-      "group": "municipal",
-      "held": [
-        "2019-20"
-      ],
-      "names": [
-        "County of Napa",
-        "Napa County"
-      ]
-    },
-    {
       "agency": "Pacifica city",
       "group": "municipal",
       "processed": [
@@ -476,6 +479,369 @@
       "names": [
         "City of Whittier"
       ]
+    },
+    {
+      "agency": "Eastvale city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16"
+      ]
+    },
+    {
+      "agency": "Irwindale city",
+      "group": "municipal",
+      "held": [
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Modesto city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2019-20"
+      ],
+      "names": [
+        "Modesto city"
+      ]
+    },
+    {
+      "agency": "Colma town",
+      "group": "municipal",
+      "held": [
+        "2017-18",
+        "2019-20"
+      ],
+      "processed": [
+        "2017-18",
+        "2019-20"
+      ],
+      "names": [
+        "Colma town"
+      ]
+    },
+    {
+      "agency": "Highland city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Highland city"
+      ]
+    },
+    {
+      "agency": "Chino city",
+      "group": "municipal",
+      "held": [
+        "2016-17",
+        "2020-21"
+      ],
+      "processed": [
+        "2016-17",
+        "2020-21"
+      ],
+      "names": [
+        "Chino city"
+      ]
+    },
+    {
+      "agency": "Danville town",
+      "group": "municipal",
+      "held": [
+        "2021-22"
+      ],
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Danville town"
+      ]
+    },
+    {
+      "agency": "Morro Bay city",
+      "group": "municipal",
+      "held": [
+        "2017-18"
+      ],
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Morro Bay city"
+      ]
+    },
+    {
+      "agency": "Citrus Heights city",
+      "group": "municipal",
+      "held": [
+        "2018-19"
+      ]
+    },
+    {
+      "agency": "Scotts Valley city",
+      "group": "municipal",
+      "held": [
+        "2017-18"
+      ],
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Scotts Valley city"
+      ]
+    },
+    {
+      "agency": "Monterey Park city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2018-19",
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Monterey Park city"
+      ]
+    },
+    {
+      "agency": "San Luis Obispo County",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "San Luis Obispo County"
+      ]
+    },
+    {
+      "agency": "Palm Desert city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2018-19"
+      ],
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "Palm Desert city"
+      ]
+    },
+    {
+      "agency": "Manteca city",
+      "group": "municipal",
+      "held": [
+        "2015-16",
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "San Luis Obispo city",
+      "group": "municipal",
+      "held": [
+        "2017-18",
+        "2018-19"
+      ],
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "San Luis Obispo city"
+      ]
+    },
+    {
+      "agency": "Waterford city",
+      "group": "municipal",
+      "held": [
+        "2020-21"
+      ],
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Waterford city"
+      ]
+    },
+    {
+      "agency": "Colfax city",
+      "group": "municipal",
+      "held": [
+        "2016-17",
+        "2017-18"
+      ]
+    },
+    {
+      "agency": "Escondido city",
+      "group": "municipal",
+      "held": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "Galt city",
+      "group": "municipal",
+      "held": [
+        "2020-21"
+      ]
+    },
+    {
+      "agency": "Novato city",
+      "group": "municipal",
+      "held": [
+        "2014-15"
+      ]
+    },
+    {
+      "agency": "Pleasant Hill city",
+      "group": "municipal",
+      "held": [
+        "2019-20",
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Corona city",
+      "group": "municipal",
+      "held": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Corona city"
+      ]
+    },
+    {
+      "agency": "Cupertino city",
+      "group": "municipal",
+      "held": [
+        "2016-17",
+        "2019-20"
+      ],
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Cupertino city"
+      ]
+    },
+    {
+      "agency": "Fremont city",
+      "group": "municipal",
+      "held": [
+        "2014-15"
+      ],
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "Fremont city"
+      ]
+    },
+    {
+      "agency": "Lake Elsinore city",
+      "group": "municipal",
+      "held": [
+        "2015-16",
+        "2016-17",
+        "2018-19",
+        "2020-21"
+      ],
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "Lake Elsinore city"
+      ]
+    },
+    {
+      "agency": "Susanville city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    {
+      "agency": "Moraga town",
+      "group": "municipal",
+      "held": [
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Yuba City city",
+      "group": "municipal",
+      "held": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22",
+        "2023-24"
+      ]
     }
   ],
   "nonposting": [],
@@ -487,6 +853,14 @@
     {
       "agency": "Trinity County",
       "source": "November 23, 2026 PRA response. The county reports no applicable fees for FY 2014-15 through 2024-25."
+    },
+    {
+      "agency": "Maricopa city",
+      "source": "November 18, 2026 PRA response to the request covering FY 2014-15 through 2024-25. The city reports no fees under sections 66006 and 66013 and no responsive records."
+    },
+    {
+      "agency": "Siskiyou County",
+      "source": "November 4, 2026 response to request C004207-110326 covering FY 2014-15 through 2024-25. Community Development found no responsive records and confirmed the county does not charge impact fees. School districts collect their own fees."
     }
   ]
 }
