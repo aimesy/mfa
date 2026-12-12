@@ -1,5 +1,5 @@
 {
-  "commit": "351c339cf8cf81ef5519a8b814246b145baa90c4",
+  "commit": "9fe1d1199d22a063337311299e26ae182babae28",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1482,6 +1482,22 @@
         "2016-17",
         "2017-18",
         "2019-20"
+      ],
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Town of Mammoth Lakes"
       ]
     },
     {
@@ -3309,6 +3325,19 @@
       ],
       "names": [
         "City of Lancaster"
+      ]
+    },
+    {
+      "agency": "Indian Wells city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Indian Wells"
       ]
     }
   ],
