@@ -1,5 +1,5 @@
 {
-  "commit": "16e2557590bedae60daf0e6053d234e419c6b773",
+  "commit": "d19b5ef65038b0108092ac528f0a2637fe67c9ef",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -449,6 +449,11 @@
       ],
       "names": [
         "City of Rancho Cucamonga"
+      ],
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20"
       ]
     },
     {
@@ -2033,6 +2038,18 @@
       ],
       "names": [
         "Town of Los Gatos"
+      ]
+    },
+    {
+      "agency": "Foster City city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "City of Foster City"
       ]
     }
   ],
