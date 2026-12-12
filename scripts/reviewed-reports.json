@@ -1,5 +1,5 @@
 {
-  "commit": "a6b931ff0650e9e79ece37e07d556e5cd18dd1c1",
+  "commit": "7c6003d90768880553fe3c5c079d867a22742b03",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -648,7 +648,10 @@
         "2018-19"
       ],
       "processed": [
+        "2016-17",
+        "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -1227,6 +1230,9 @@
       "agency": "St. Helena city",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -1844,6 +1850,41 @@
       ],
       "names": [
         "City of Paramount"
+      ]
+    },
+    {
+      "agency": "Benicia city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Benicia"
+      ]
+    },
+    {
+      "agency": "Truckee town",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Town of Truckee"
+      ]
+    },
+    {
+      "agency": "Vallejo city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Vallejo"
       ]
     }
   ],
