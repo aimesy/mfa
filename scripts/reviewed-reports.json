@@ -1,5 +1,5 @@
 {
-  "commit": "96874d2efe97808a643a4849e9f3e69ed08f50f5",
+  "commit": "fa256e0ee18679ddf593fda6eb5f0a2de7dbca03",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1133,6 +1133,7 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2017-18",
         "2019-20",
         "2021-22"
       ],
@@ -1730,6 +1731,7 @@
       "processed": [
         "2014-15",
         "2019-20",
+        "2021-22",
         "2024-25"
       ],
       "names": [
@@ -1777,6 +1779,22 @@
       ],
       "names": [
         "Alameda County"
+      ]
+    },
+    {
+      "agency": "San Leandro city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of San Leandro"
       ]
     }
   ],
