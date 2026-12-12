@@ -1,5 +1,5 @@
 {
-  "commit": "d19b5ef65038b0108092ac528f0a2637fe67c9ef",
+  "commit": "a766d012c046352f85009118e25aec7ef733f977",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -649,7 +649,8 @@
       ],
       "processed": [
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2019-20"
       ],
       "names": [
         "City of Morro Bay",
@@ -1059,6 +1060,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2022-23"
@@ -2050,6 +2052,66 @@
       ],
       "names": [
         "City of Foster City"
+      ]
+    },
+    {
+      "agency": "Carson city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Carson"
+      ]
+    },
+    {
+      "agency": "Millbrae city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Millbrae"
+      ]
+    },
+    {
+      "agency": "San Gabriel city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of San Gabriel"
+      ]
+    },
+    {
+      "agency": "Santa Cruz city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Santa Cruz"
+      ]
+    },
+    {
+      "agency": "Saratoga city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Saratoga city"
+      ]
+    },
+    {
+      "agency": "Shasta County",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "County of Shasta"
       ]
     }
   ],
