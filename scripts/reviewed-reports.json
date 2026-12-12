@@ -1,5 +1,5 @@
 {
-  "commit": "e05780ad6c174c65d3eda6f8d7397e6841ee4d64",
+  "commit": "02339edcb3c8eb1405ff3fe7ac1eda564beab5dd",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1081,6 +1081,12 @@
       "group": "municipal",
       "held": [
         "2014-15"
+      ],
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Town of Windsor"
       ]
     },
     {
@@ -1247,6 +1253,7 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23"
       ],
@@ -1453,6 +1460,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2021-22",
@@ -1737,10 +1745,12 @@
       "agency": "Alameda city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2019-20"
       ],
       "names": [
-        "Alameda city"
+        "Alameda city",
+        "City of Alameda"
       ]
     },
     {
@@ -1758,6 +1768,7 @@
       "agency": "Half Moon Bay city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2020-21",
         "2023-24",
         "2024-25"
@@ -1921,6 +1932,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -1972,7 +1984,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2023-24"
       ],
       "names": [
         "City of Chowchilla"
@@ -2563,7 +2576,9 @@
         "2014-15",
         "2015-16",
         "2016-17",
-        "2017-18"
+        "2017-18",
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Wildomar"
@@ -2615,6 +2630,67 @@
       ],
       "names": [
         "City of Yreka"
+      ]
+    },
+    {
+      "agency": "Burlingame city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Burlingame"
+      ]
+    },
+    {
+      "agency": "Costa Mesa city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "City of Costa Mesa"
+      ]
+    },
+    {
+      "agency": "Oakland city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Oakland"
+      ]
+    },
+    {
+      "agency": "Placer County",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "County of Placer"
+      ]
+    },
+    {
+      "agency": "San Jacinto city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of San Jacinto"
+      ]
+    },
+    {
+      "agency": "Yucca Valley town",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Town of Yucca Valley"
       ]
     }
   ],
