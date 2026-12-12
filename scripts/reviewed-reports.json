@@ -1,5 +1,5 @@
 {
-  "commit": "b0040fa86467537752dd9ee5ce3205c963901eb2",
+  "commit": "4ad814b7c9954acdde2d34d9a8f9b7af2a64001d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1050,9 +1050,13 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
+        "City of Susanville",
         "Susanville city"
       ]
     },
@@ -1699,7 +1703,8 @@
       "processed": [
         "2015-16",
         "2016-17",
-        "2017-18"
+        "2017-18",
+        "2018-19"
       ],
       "names": [
         "County of San Diego"
@@ -2966,7 +2971,11 @@
       "agency": "Lakeport city",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2015-16",
+        "2016-17",
+        "2018-19",
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Lakeport"
@@ -3090,7 +3099,8 @@
         "2015-16",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2021-22"
       ],
       "names": [
         "Town of Los Altos Hills"
@@ -3415,6 +3425,36 @@
       ],
       "names": [
         "City of Rocklin"
+      ]
+    },
+    {
+      "agency": "Clayton city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Clayton"
+      ]
+    },
+    {
+      "agency": "Emeryville city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Emeryville"
+      ]
+    },
+    {
+      "agency": "Paradise town",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Town of Paradise"
       ]
     }
   ],
