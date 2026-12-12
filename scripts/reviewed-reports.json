@@ -1,5 +1,5 @@
 {
-  "commit": "1c9bb2d7b1f152778cfe4a047303af182cecd364",
+  "commit": "8bc4e8cd00e1a0a96a248774329af44482936e7b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -734,9 +734,11 @@
         "2020-21"
       ],
       "processed": [
+        "2014-15",
         "2020-21"
       ],
       "names": [
+        "City of Waterford",
         "Waterford city"
       ]
     },
@@ -1102,6 +1104,8 @@
       "group": "municipal",
       "processed": [
         "2018-19",
+        "2019-20",
+        "2020-21",
         "2022-23"
       ],
       "names": [
@@ -1148,7 +1152,8 @@
       "processed": [
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Rancho Cordova"
@@ -1172,6 +1177,7 @@
       "agency": "Santa Barbara County",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2017-18",
         "2020-21"
@@ -1485,6 +1491,58 @@
       ],
       "names": [
         "City of Lafayette"
+      ]
+    },
+    {
+      "agency": "Camarillo city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Camarillo city"
+      ]
+    },
+    {
+      "agency": "Fresno County",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Fresno County"
+      ]
+    },
+    {
+      "agency": "Rialto city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Rialto city"
+      ]
+    },
+    {
+      "agency": "Ross town",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Town of Ross"
+      ]
+    },
+    {
+      "agency": "Sonoma County",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "County of Sonoma"
       ]
     }
   ],
