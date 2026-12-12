@@ -1,5 +1,5 @@
 {
-  "commit": "a7a83d15cd13d2b5240840ee8304a8b817b08f61",
+  "commit": "8c5213798769f717a7c7b3c7dcd411064805d9c1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1098,6 +1098,8 @@
       "agency": "Ontario city",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
         "2019-20"
       ],
       "names": [
@@ -1351,6 +1353,21 @@
       ],
       "names": [
         "Town of Tiburon"
+      ]
+    },
+    {
+      "agency": "San Juan Capistrano city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "City of San Juan Capistrano"
       ]
     }
   ],
