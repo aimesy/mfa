@@ -1,5 +1,5 @@
 {
-  "commit": "1ed789f1a8dcb92acfd11fcf7389f6b56f0fe9a8",
+  "commit": "3f87d8dd85e19884afa1d0d52353002b4f8483b2",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -690,7 +690,8 @@
       "processed": [
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Morro Bay",
@@ -1616,7 +1617,8 @@
       "agency": "Marin County",
       "group": "municipal",
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2019-20"
       ],
       "names": [
         "Marin County"
@@ -1626,7 +1628,8 @@
       "agency": "San Diego County",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2015-16",
+        "2016-17"
       ],
       "names": [
         "County of San Diego"
@@ -1870,7 +1873,9 @@
       "agency": "Yolo County",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2021-22",
+        "2023-24"
       ],
       "names": [
         "County of Yolo"
@@ -2160,6 +2165,8 @@
       "processed": [
         "2015-16",
         "2016-17",
+        "2018-19",
+        "2020-21",
         "2021-22"
       ],
       "names": [
@@ -2228,7 +2235,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2022-23"
+        "2022-23",
+        "2024-25"
       ],
       "names": [
         "City of Santa Cruz"
@@ -2458,6 +2466,7 @@
       "agency": "Stanislaus County",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2019-20"
       ],
       "names": [
@@ -2678,6 +2687,7 @@
       "agency": "Placer County",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2018-19"
       ],
       "names": [
@@ -2791,6 +2801,130 @@
       ],
       "names": [
         "City of Sonora"
+      ]
+    },
+    {
+      "agency": "Chico city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Chico"
+      ]
+    },
+    {
+      "agency": "Cloverdale city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of Cloverdale"
+      ]
+    },
+    {
+      "agency": "Daly City city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "City of Daly City"
+      ]
+    },
+    {
+      "agency": "Dixon city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Dixon"
+      ]
+    },
+    {
+      "agency": "Garden Grove city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Garden Grove"
+      ]
+    },
+    {
+      "agency": "Lakeport city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "City of Lakeport"
+      ]
+    },
+    {
+      "agency": "Orange County",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2021-22"
+      ],
+      "names": [
+        "County of Orange"
+      ]
+    },
+    {
+      "agency": "Placentia city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Placentia"
+      ]
+    },
+    {
+      "agency": "San Carlos city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of San Carlos"
+      ]
+    },
+    {
+      "agency": "Sutter County",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "County of Sutter"
+      ]
+    },
+    {
+      "agency": "Woodlake city",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Woodlake city"
       ]
     }
   ],
