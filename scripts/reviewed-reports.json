@@ -1,5 +1,5 @@
 {
-  "commit": "83ae3973c3e3fbe61d90b618d0bf8e10b459e22e",
+  "commit": "9844ec1c48112f1aae5d5c07d67fc40d5c4cd8ea",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -486,6 +486,7 @@
       "agency": "Roseville city",
       "group": "municipal",
       "processed": [
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -3795,6 +3796,27 @@
       ],
       "names": [
         "County of Sacramento"
+      ]
+    },
+    {
+      "agency": "Porterville city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2019-20"
+      ],
+      "names": [
+        "City of Porterville"
+      ]
+    },
+    {
+      "agency": "Woodland city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Woodland"
       ]
     }
   ],
