@@ -1,5 +1,5 @@
 {
-  "commit": "b5ec1b2e97be21879bf421ef8aafc4ee466dd46e",
+  "commit": "f56bffd55fed01253e9f4ab8476e160bf082acd4",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1183,6 +1183,7 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -1532,6 +1533,7 @@
       "agency": "Ross town",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2021-22"
       ],
       "names": [
@@ -1600,6 +1602,26 @@
       ],
       "names": [
         "City of Santa Rosa"
+      ]
+    },
+    {
+      "agency": "Oakdale city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Oakdale"
+      ]
+    },
+    {
+      "agency": "Yuba County",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "County of Yuba"
       ]
     }
   ],
