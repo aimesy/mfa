@@ -1,5 +1,5 @@
 {
-  "commit": "5123a6f8ce3d85e9862621b05f96dd691c4f083a",
+  "commit": "2493aa0c2154aaf5fd2447e9e9d4a5a38d6796a0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2199,6 +2199,7 @@
       "agency": "Hayward city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2018-19",
@@ -2694,6 +2695,12 @@
       "agency": "Burlingame city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -3180,6 +3187,17 @@
       ],
       "names": [
         "City of Riverside"
+      ]
+    },
+    {
+      "agency": "Visalia city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "City of Visalia"
       ]
     }
   ],
