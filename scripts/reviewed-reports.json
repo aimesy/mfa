@@ -1,5 +1,5 @@
 {
-  "commit": "1059d6309c7c79e9b7c160e846f2ef67d4af9d28",
+  "commit": "96874d2efe97808a643a4849e9f3e69ed08f50f5",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1729,6 +1729,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2019-20",
         "2024-25"
       ],
       "names": [
@@ -1752,10 +1753,30 @@
       "agency": "Escalon city",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2020-21"
       ],
       "names": [
         "City of Escalon"
+      ]
+    },
+    {
+      "agency": "Alameda County",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Alameda County"
       ]
     }
   ],
