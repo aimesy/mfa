@@ -1,5 +1,5 @@
 {
-  "commit": "5a1dc7c276d4a76433ff1571e64eef633961dff3",
+  "commit": "09b022b5f946456aa3cf528376a06acd493390f6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -174,7 +174,13 @@
       "agency": "Red Bluff city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2018-19",
+        "2023-24",
         "2024-25"
+      ],
+      "names": [
+        "City of Red Bluff"
       ]
     },
     {
@@ -1418,6 +1424,16 @@
       ],
       "names": [
         "Marin County"
+      ]
+    },
+    {
+      "agency": "San Diego County",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "County of San Diego"
       ]
     }
   ],
