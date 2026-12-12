@@ -1,5 +1,5 @@
 {
-  "commit": "28c895de88f962c2ff91f7e3d4d53e084136aeb5",
+  "commit": "1c9bb2d7b1f152778cfe4a047303af182cecd364",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1471,6 +1471,20 @@
       ],
       "names": [
         "City of Petaluma"
+      ]
+    },
+    {
+      "agency": "Lafayette city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Lafayette"
       ]
     }
   ],
