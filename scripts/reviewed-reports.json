@@ -1,5 +1,5 @@
 {
-  "commit": "6fb84808eca2230186c52ebdc44a1ee9f05bd4b1",
+  "commit": "83a3072a07d4e843bd5c4179d4dd0e56c2e32db7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -573,6 +573,9 @@
       "agency": "Whittier city",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -1718,6 +1721,7 @@
       "agency": "San Diego County",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -2424,6 +2428,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2019-20"
       ],
       "names": [
@@ -2943,6 +2948,7 @@
       "agency": "Sonora city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2020-21",
         "2021-22"
       ],
@@ -3729,7 +3735,8 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2018-19"
       ],
       "names": [
         "City of Tracy"
@@ -3911,6 +3918,18 @@
       ],
       "names": [
         "City of Oakley"
+      ]
+    },
+    {
+      "agency": "San Mateo city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "City of San Mateo"
       ]
     }
   ],
