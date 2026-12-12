@@ -1,5 +1,5 @@
 {
-  "commit": "dcac9280a9d6d53da93fecc174b993c808caec76",
+  "commit": "77f68b09761a37de02db9ddf381ef6f80f702d15",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3772,6 +3772,18 @@
       ],
       "names": [
         "County of Colusa"
+      ]
+    },
+    {
+      "agency": "San Diego city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of San Diego"
       ]
     }
   ],
