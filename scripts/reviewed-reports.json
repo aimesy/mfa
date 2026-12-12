@@ -1,5 +1,5 @@
 {
-  "commit": "e52b6625abfb28c968c1716bd8c0d710871fb4ef",
+  "commit": "de9a9a66ddfb0b9adf5191c674f950fcf9eb6711",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2226,6 +2226,36 @@
       ],
       "names": [
         "City of West Covina"
+      ]
+    },
+    {
+      "agency": "Belmont city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of Belmont"
+      ]
+    },
+    {
+      "agency": "El Cerrito city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of El Cerrito"
+      ]
+    },
+    {
+      "agency": "San Bruno city",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "City of San Bruno"
       ]
     }
   ],
