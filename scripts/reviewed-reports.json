@@ -1,5 +1,5 @@
 {
-  "commit": "77f68b09761a37de02db9ddf381ef6f80f702d15",
+  "commit": "83ae3973c3e3fbe61d90b618d0bf8e10b459e22e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3525,6 +3525,7 @@
       "agency": "Lathrop city",
       "group": "municipal",
       "processed": [
+        "2020-21",
         "2021-22"
       ],
       "names": [
@@ -3784,6 +3785,16 @@
       ],
       "names": [
         "City of San Diego"
+      ]
+    },
+    {
+      "agency": "Sacramento County",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "County of Sacramento"
       ]
     }
   ],
