@@ -1,5 +1,5 @@
 {
-  "commit": "6cbbb05ce491dc02a5915f8987a78d2c1d0174db",
+  "commit": "b66b15aa1e512f364af8b2c2435dbac773475ae1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -346,6 +346,7 @@
         "2014-15",
         "2015-16",
         "2016-17",
+        "2017-18",
         "2018-19",
         "2021-22"
       ],
@@ -599,9 +600,11 @@
         "2017-18"
       ],
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2018-19"
       ],
       "names": [
+        "City of Morro Bay",
         "Morro Bay city"
       ]
     },
@@ -612,10 +615,12 @@
         "2018-19"
       ],
       "processed": [
-        "2018-19"
+        "2018-19",
+        "2020-21"
       ],
       "names": [
-        "Citrus Heights city"
+        "Citrus Heights city",
+        "City of Citrus Heights"
       ]
     },
     {
@@ -801,9 +806,12 @@
         "2014-15"
       ],
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2017-18",
+        "2018-19"
       ],
       "names": [
+        "City of Fremont",
         "Fremont city"
       ]
     },
@@ -925,6 +933,203 @@
         "2015-16",
         "2016-17",
         "2017-18"
+      ]
+    },
+    {
+      "agency": "Brawley city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2017-18",
+        "2022-23"
+      ],
+      "names": [
+        "City of Brawley"
+      ]
+    },
+    {
+      "agency": "Coachella city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "Coachella city"
+      ]
+    },
+    {
+      "agency": "Cotati city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of Cotati"
+      ]
+    },
+    {
+      "agency": "El Paso de Robles (Paso Robles) city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of El Paso de Robles (Paso Robles)"
+      ]
+    },
+    {
+      "agency": "Fullerton city",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "City of Fullerton"
+      ]
+    },
+    {
+      "agency": "Glendale city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Glendale"
+      ]
+    },
+    {
+      "agency": "Hemet city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Hemet"
+      ]
+    },
+    {
+      "agency": "Hesperia city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "City of Hesperia"
+      ]
+    },
+    {
+      "agency": "Menlo Park city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2022-23"
+      ],
+      "names": [
+        "City of Menlo Park"
+      ]
+    },
+    {
+      "agency": "Mountain View city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Mountain View"
+      ]
+    },
+    {
+      "agency": "Ontario city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Ontario"
+      ]
+    },
+    {
+      "agency": "Orinda city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Orinda"
+      ]
+    },
+    {
+      "agency": "Rancho Cordova city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Rancho Cordova"
+      ]
+    },
+    {
+      "agency": "Ripon city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2023-24"
+      ],
+      "names": [
+        "City of Ripon"
+      ]
+    },
+    {
+      "agency": "Santa Barbara County",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2020-21"
+      ],
+      "names": [
+        "County of Santa Barbara"
+      ]
+    },
+    {
+      "agency": "Santa Monica city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Santa Monica"
+      ]
+    },
+    {
+      "agency": "St. Helena city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of St Helena"
       ]
     }
   ],
