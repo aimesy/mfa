@@ -1,5 +1,5 @@
 {
-  "commit": "efa4b380fccaf813d7596da9add84dfaf697bef6",
+  "commit": "aeee826893a032a5b76b40eef9922f2bbb6ae7d6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3041,7 +3041,8 @@
       "group": "municipal",
       "processed": [
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2024-25"
       ],
       "names": [
         "City of Woodlake",
@@ -3550,6 +3551,91 @@
       ],
       "names": [
         "City of Sanger"
+      ]
+    },
+    {
+      "agency": "Arvin city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Arvin"
+      ]
+    },
+    {
+      "agency": "Avenal city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Avenal"
+      ]
+    },
+    {
+      "agency": "Baldwin Park city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Baldwin Park"
+      ]
+    },
+    {
+      "agency": "Calistoga city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Calistoga"
+      ]
+    },
+    {
+      "agency": "Fowler city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Fowler"
+      ]
+    },
+    {
+      "agency": "King City city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of King City"
+      ]
+    },
+    {
+      "agency": "Perris city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Perris"
       ]
     }
   ],
