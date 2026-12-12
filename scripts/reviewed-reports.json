@@ -1,5 +1,5 @@
 {
-  "commit": "b66b15aa1e512f364af8b2c2435dbac773475ae1",
+  "commit": "99e120bb1604f3335a9d0dcd9cdc090e0055392c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -260,8 +260,15 @@
       "agency": "Ventura County",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "County of Ventura"
       ]
     },
     {
@@ -740,6 +747,15 @@
         "2017-18",
         "2018-19",
         "2019-20"
+      ],
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Escondido"
       ]
     },
     {
@@ -1130,6 +1146,47 @@
       ],
       "names": [
         "City of St Helena"
+      ]
+    },
+    {
+      "agency": "Artesia city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "City of Artesia"
+      ]
+    },
+    {
+      "agency": "Folsom city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Folsom"
+      ]
+    },
+    {
+      "agency": "Simi Valley city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Simi Valley"
       ]
     }
   ],
