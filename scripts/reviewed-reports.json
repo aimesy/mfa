@@ -1,5 +1,5 @@
 {
-  "commit": "78c5a71687beb5d0a5a37d5599b14a756ec02afd",
+  "commit": "c4b5345dcf179093cdc3f010dcc04e4f896d517c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -964,6 +964,14 @@
       "group": "municipal",
       "held": [
         "2014-15"
+      ],
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2021-22"
+      ],
+      "names": [
+        "City of Milpitas"
       ]
     },
     {
@@ -1980,6 +1988,19 @@
       ],
       "names": [
         "Vacaville city"
+      ]
+    },
+    {
+      "agency": "Kingsburg city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Kingsburg"
       ]
     }
   ],
