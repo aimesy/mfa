@@ -1,5 +1,5 @@
 {
-  "commit": "577ce39e768349c51ffb21ce005dcf74a4472abb",
+  "commit": "efa4b380fccaf813d7596da9add84dfaf697bef6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -435,7 +435,8 @@
       "agency": "Lemon Grove city",
       "group": "municipal",
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2020-21"
       ],
       "names": [
         "City of Lemon Grove"
@@ -1232,11 +1233,13 @@
       "agency": "Coachella city",
       "group": "municipal",
       "processed": [
+        "2018-19",
         "2020-21",
         "2021-22",
         "2023-24"
       ],
       "names": [
+        "City of Coachella",
         "Coachella city"
       ]
     },
@@ -1988,6 +1991,7 @@
         "2014-15",
         "2016-17",
         "2017-18",
+        "2019-20",
         "2020-21",
         "2023-24"
       ],
@@ -3317,6 +3321,9 @@
       "agency": "Fairfield city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2020-21"
       ],
       "names": [
@@ -3455,6 +3462,94 @@
       ],
       "names": [
         "Town of Paradise"
+      ]
+    },
+    {
+      "agency": "Alhambra city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Alhambra"
+      ]
+    },
+    {
+      "agency": "Brea city",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "City of Brea"
+      ]
+    },
+    {
+      "agency": "Ceres city",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "City of Ceres"
+      ]
+    },
+    {
+      "agency": "Imperial city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Imperial"
+      ]
+    },
+    {
+      "agency": "Lathrop city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Lathrop"
+      ]
+    },
+    {
+      "agency": "Los Alamitos city",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "City of Los Alamitos"
+      ]
+    },
+    {
+      "agency": "Orange city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Orange"
+      ]
+    },
+    {
+      "agency": "Sanger city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Sanger"
       ]
     }
   ],
