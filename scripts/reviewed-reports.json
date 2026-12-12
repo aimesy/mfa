@@ -1,5 +1,5 @@
 {
-  "commit": "a08e6c6238274e8b01fc50b5b8313b9f791ec030",
+  "commit": "a341dc6be55eef92a8e884200f8a7a8b12e7b73c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -547,6 +547,13 @@
       "group": "municipal",
       "held": [
         "2016-17"
+      ],
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Eastvale"
       ]
     },
     {
@@ -692,7 +699,8 @@
         "2017-18"
       ],
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2018-19"
       ],
       "names": [
         "Scotts Valley city"
@@ -712,6 +720,8 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
+        "2020-21",
         "2023-24",
         "2024-25"
       ],
@@ -751,7 +761,8 @@
         "2018-19"
       ],
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2018-19"
       ],
       "names": [
         "Palm Desert city"
@@ -780,6 +791,7 @@
         "2018-19"
       ],
       "processed": [
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -863,6 +875,12 @@
       "group": "municipal",
       "held": [
         "2014-15"
+      ],
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "Novato city"
       ]
     },
     {
@@ -984,6 +1002,12 @@
       "group": "municipal",
       "held": [
         "2024-25"
+      ],
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Moraga town"
       ]
     },
     {
