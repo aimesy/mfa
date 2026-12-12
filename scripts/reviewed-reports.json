@@ -1,5 +1,5 @@
 {
-  "commit": "0807e678ca7d9ce268c3cbbf34244c25a41d5242",
+  "commit": "0704718739ebb42f4aab57aac2a5f13ee22fd144",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -388,7 +388,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Hawthorne"
@@ -1026,6 +1027,7 @@
         "2024-25"
       ],
       "processed": [
+        "2014-15",
         "2024-25"
       ],
       "names": [
@@ -1209,7 +1211,9 @@
       "processed": [
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2022-23"
       ],
       "names": [
         "City of Fullerton"
@@ -1552,6 +1556,8 @@
       "agency": "Pico Rivera city",
       "group": "municipal",
       "processed": [
+        "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -1907,6 +1913,7 @@
       "processed": [
         "2014-15",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2024-25"
       ],
@@ -2252,7 +2259,8 @@
       "group": "municipal",
       "processed": [
         "2015-16",
-        "2017-18"
+        "2017-18",
+        "2023-24"
       ],
       "names": [
         "City of American Canyon"
@@ -2273,6 +2281,7 @@
       "agency": "Irvine city",
       "group": "municipal",
       "processed": [
+        "2022-23",
         "2024-25"
       ],
       "names": [
@@ -2716,6 +2725,72 @@
       ],
       "names": [
         "City of Menifee"
+      ]
+    },
+    {
+      "agency": "Fort Bragg city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2018-19"
+      ],
+      "names": [
+        "City of Fort Bragg"
+      ]
+    },
+    {
+      "agency": "Palmdale city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Palmdale"
+      ]
+    },
+    {
+      "agency": "Pasadena city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Pasadena"
+      ]
+    },
+    {
+      "agency": "Santa Cruz County",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "County of Santa Cruz"
+      ]
+    },
+    {
+      "agency": "Sausalito city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2024-25"
+      ],
+      "names": [
+        "City of Sausalito"
+      ]
+    },
+    {
+      "agency": "Sonora city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Sonora"
       ]
     }
   ],
