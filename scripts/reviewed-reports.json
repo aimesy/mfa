@@ -1,5 +1,5 @@
 {
-  "commit": "aa3e89ef9b91340539c6b4dafc508a7bd86778c1",
+  "commit": "5a1dc7c276d4a76433ff1571e64eef633961dff3",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -677,9 +677,11 @@
         "2015-16",
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2019-20"
       ],
       "names": [
+        "County of San Luis Obispo",
         "San Luis Obispo County"
       ]
     },
@@ -846,9 +848,11 @@
         "2015-16",
         "2016-17",
         "2018-19",
-        "2020-21"
+        "2020-21",
+        "2021-22"
       ],
       "names": [
+        "City of Lake Elsinore",
         "Lake Elsinore city"
       ]
     },
@@ -1383,6 +1387,37 @@
       ],
       "names": [
         "City of San Juan Capistrano"
+      ]
+    },
+    {
+      "agency": "Desert Hot Springs city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2023-24"
+      ],
+      "names": [
+        "Desert Hot Springs city"
+      ]
+    },
+    {
+      "agency": "Indio city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Indio"
+      ]
+    },
+    {
+      "agency": "Marin County",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Marin County"
       ]
     }
   ],
