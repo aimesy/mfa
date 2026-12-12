@@ -1,5 +1,5 @@
 {
-  "commit": "23f52768078ad64ea18836349e3b9a78fe78768b",
+  "commit": "3d4884fbb1a78ecfb30ecee21402b466d1e4ebde",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -458,6 +458,9 @@
       "agency": "Santee city",
       "group": "municipal",
       "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -1166,7 +1169,10 @@
       "group": "municipal",
       "processed": [
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Orinda"
@@ -1381,6 +1387,9 @@
       "agency": "Encinitas city",
       "group": "municipal",
       "processed": [
+        "2018-19",
+        "2019-20",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -1936,6 +1945,28 @@
       ],
       "names": [
         "City of Winters"
+      ]
+    },
+    {
+      "agency": "Lodi city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Lodi"
+      ]
+    },
+    {
+      "agency": "Vacaville city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "Vacaville city"
       ]
     }
   ],
