@@ -1,5 +1,5 @@
 {
-  "commit": "83a3072a07d4e843bd5c4179d4dd0e56c2e32db7",
+  "commit": "ccf27a618ec35e1342e595b7c0befae19ab4f1e9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -487,6 +487,8 @@
       "agency": "Roseville city",
       "group": "municipal",
       "processed": [
+        "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -3349,7 +3351,9 @@
       "agency": "Sacramento city",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2015-16",
+        "2019-20",
+        "2021-22"
       ],
       "names": [
         "City of Sacramento"
@@ -3930,6 +3934,16 @@
       ],
       "names": [
         "City of San Mateo"
+      ]
+    },
+    {
+      "agency": "Los Angeles city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Los Angeles"
       ]
     }
   ],
