@@ -1,5 +1,5 @@
 {
-  "commit": "6e3dd085fb36f7a82f27b9e52118e7443ef78179",
+  "commit": "a7a83d15cd13d2b5240840ee8304a8b817b08f61",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1279,7 +1279,12 @@
       "processed": [
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Marina"
