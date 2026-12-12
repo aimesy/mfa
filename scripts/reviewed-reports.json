@@ -1,5 +1,5 @@
 {
-  "commit": "78386a58a8ce9b2d0ad07acb292a85a176c6c095",
+  "commit": "fb22ba837c2580a30c3f9ddcfb3cba6317cce001",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -297,6 +297,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -1307,7 +1308,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2021-22"
+        "2021-22",
+        "2023-24"
       ],
       "names": [
         "City of Hemet"
@@ -1488,7 +1490,8 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Simi Valley"
@@ -1615,6 +1618,7 @@
       "agency": "Encinitas city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2018-19",
@@ -1895,6 +1899,11 @@
       "agency": "Santa Rosa city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20"
       ],
       "names": [
@@ -2805,6 +2814,7 @@
       "group": "municipal",
       "processed": [
         "2015-16",
+        "2017-18",
         "2018-19"
       ],
       "names": [
@@ -2981,6 +2991,7 @@
       "agency": "Garden Grove city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2019-20"
       ],
       "names": [
@@ -3295,6 +3306,7 @@
       "agency": "Visalia city",
       "group": "municipal",
       "processed": [
+        "2018-19",
         "2022-23",
         "2024-25"
       ],
@@ -3844,6 +3856,26 @@
       ],
       "names": [
         "City of Pinole"
+      ]
+    },
+    {
+      "agency": "Redlands city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Redlands"
+      ]
+    },
+    {
+      "agency": "Thousand Oaks city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Thousand Oaks"
       ]
     }
   ],
