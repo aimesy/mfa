@@ -1,5 +1,5 @@
 {
-  "commit": "ccf27a618ec35e1342e595b7c0befae19ab4f1e9",
+  "commit": "4b93c62b6dd549284e3227e6a24db1285cd01691",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -188,6 +188,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2017-18",
         "2018-19",
         "2023-24",
         "2024-25"
@@ -2408,6 +2409,7 @@
       "agency": "Irvine city",
       "group": "municipal",
       "processed": [
+        "2021-22",
         "2022-23",
         "2024-25"
       ],
@@ -3158,6 +3160,7 @@
       "agency": "Oxnard city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2020-21"
       ],
       "names": [
@@ -3248,6 +3251,7 @@
       "agency": "Riverside County",
       "group": "municipal",
       "processed": [
+        "2021-22",
         "2023-24"
       ],
       "names": [
