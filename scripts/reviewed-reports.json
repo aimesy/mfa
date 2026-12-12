@@ -1,5 +1,5 @@
 {
-  "commit": "b8c2e27c7688e53b721546b90e6e93273a979a2d",
+  "commit": "00ed58e100c9f493ae23873698edac9b1e862dcf",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -381,6 +381,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2021-22"
       ],
       "names": [
@@ -877,6 +878,7 @@
       ],
       "processed": [
         "2014-15",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20"
@@ -1420,6 +1422,8 @@
       "agency": "Encinitas city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
         "2018-19",
         "2019-20",
         "2021-22",
@@ -2137,6 +2141,37 @@
       ],
       "names": [
         "City of Temecula"
+      ]
+    },
+    {
+      "agency": "Irvine city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Irvine"
+      ]
+    },
+    {
+      "agency": "Nevada County",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "County of Nevada"
+      ]
+    },
+    {
+      "agency": "Reedley city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2019-20"
+      ],
+      "names": [
+        "City of Reedley"
       ]
     }
   ],
