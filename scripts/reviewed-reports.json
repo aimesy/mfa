@@ -1,5 +1,5 @@
 {
-  "commit": "15b100e3b1518015507043cea1965e2d77d869c3",
+  "commit": "e5f20344d6bc346f777417d5e21502fcab570aa6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1257,6 +1257,16 @@
       ],
       "names": [
         "City of Marina"
+      ]
+    },
+    {
+      "agency": "Plymouth city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Plymouth city"
       ]
     }
   ],
