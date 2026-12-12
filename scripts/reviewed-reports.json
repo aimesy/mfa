@@ -1,5 +1,5 @@
 {
-  "commit": "82c5993ea0d685e9e34d7bd80a4e58080fa0a68b",
+  "commit": "cea3316f94e5469105bd4eef713190f90ba746c8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -796,7 +796,8 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "County of San Luis Obispo",
@@ -2439,6 +2440,7 @@
       "agency": "El Cerrito city",
       "group": "municipal",
       "processed": [
+        "2018-19",
         "2019-20",
         "2022-23"
       ],
@@ -2462,6 +2464,7 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
         "2018-19",
         "2020-21",
         "2024-25"
@@ -2782,6 +2785,12 @@
       "agency": "City and County of San Francisco",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -2895,6 +2904,7 @@
       "group": "municipal",
       "processed": [
         "2021-22",
+        "2022-23",
         "2023-24"
       ],
       "names": [
@@ -3042,6 +3052,8 @@
       "agency": "Los Altos Hills town",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2018-19",
         "2019-20",
         "2020-21"
@@ -3113,8 +3125,13 @@
       "agency": "Anderson city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Anderson"
@@ -3158,6 +3175,7 @@
         "2020-21",
         "2021-22",
         "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -3224,7 +3242,8 @@
       "group": "municipal",
       "processed": [
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2021-22"
       ],
       "names": [
         "County of Contra Costa"
@@ -3238,6 +3257,36 @@
       ],
       "names": [
         "City of Sacramento"
+      ]
+    },
+    {
+      "agency": "Clovis city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Clovis"
+      ]
+    },
+    {
+      "agency": "Fairfield city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Fairfield"
+      ]
+    },
+    {
+      "agency": "Tulare County",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "County of Tulare"
       ]
     }
   ],
