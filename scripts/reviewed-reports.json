@@ -1,5 +1,5 @@
 {
-  "commit": "9844ec1c48112f1aae5d5c07d67fc40d5c4cd8ea",
+  "commit": "78386a58a8ce9b2d0ad07acb292a85a176c6c095",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1117,7 +1117,8 @@
       "processed": [
         "2015-16",
         "2016-17",
-        "2021-22"
+        "2021-22",
+        "2024-25"
       ],
       "names": [
         "City of Milpitas"
@@ -2853,6 +2854,8 @@
       "agency": "Menifee city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -3817,6 +3820,30 @@
       ],
       "names": [
         "City of Woodland"
+      ]
+    },
+    {
+      "agency": "El Centro city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "City of El Centro"
+      ]
+    },
+    {
+      "agency": "Pinole city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Pinole"
       ]
     }
   ],
