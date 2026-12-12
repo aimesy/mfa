@@ -1,5 +1,5 @@
 {
-  "commit": "94a44a88404b6f99b2c122d97f052cf2a34bfd9a",
+  "commit": "febb2da3bf80ebe561c4e6f0f32f6531357b417c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1183,6 +1183,7 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21"
       ],
@@ -1652,6 +1653,27 @@
       ],
       "names": [
         "City of Murrieta"
+      ]
+    },
+    {
+      "agency": "Seaside city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Seaside"
+      ]
+    },
+    {
+      "agency": "Yolo County",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "County of Yolo"
       ]
     }
   ],
