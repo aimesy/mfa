@@ -1,5 +1,5 @@
 {
-  "commit": "9fe1d1199d22a063337311299e26ae182babae28",
+  "commit": "b0040fa86467537752dd9ee5ce3205c963901eb2",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -814,9 +814,13 @@
       "processed": [
         "2014-15",
         "2018-19",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
+        "City of Palm Desert",
         "Palm Desert city"
       ]
     },
@@ -2799,6 +2803,9 @@
       "agency": "Yucca Valley town",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2023-24"
       ],
       "names": [
@@ -3331,6 +3338,11 @@
       "agency": "Indian Wells city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2022-23",
         "2023-24",
@@ -3338,6 +3350,71 @@
       ],
       "names": [
         "City of Indian Wells"
+      ]
+    },
+    {
+      "agency": "Barstow city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Barstow"
+      ]
+    },
+    {
+      "agency": "Los Altos city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2020-21",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Los Altos"
+      ]
+    },
+    {
+      "agency": "Monrovia city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Monrovia"
+      ]
+    },
+    {
+      "agency": "National City city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of National City"
+      ]
+    },
+    {
+      "agency": "Rocklin city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Rocklin"
       ]
     }
   ],
