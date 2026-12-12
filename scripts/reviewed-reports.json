@@ -1,5 +1,5 @@
 {
-  "commit": "f089f9b84c5fcb4ff5f500e03aaea2030f8e376a",
+  "commit": "e05780ad6c174c65d3eda6f8d7397e6841ee4d64",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2567,6 +2567,54 @@
       ],
       "names": [
         "City of Wildomar"
+      ]
+    },
+    {
+      "agency": "Stockton city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Stockton"
+      ]
+    },
+    {
+      "agency": "Walnut Creek city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Walnut Creek"
+      ]
+    },
+    {
+      "agency": "Yorba Linda city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Yorba Linda"
+      ]
+    },
+    {
+      "agency": "Yreka city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2019-20"
+      ],
+      "names": [
+        "City of Yreka"
       ]
     }
   ],
