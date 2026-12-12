@@ -1,5 +1,5 @@
 {
-  "commit": "a6d45e1904f7bd9553bb4f77905388b0aaecaa68",
+  "commit": "5123a6f8ce3d85e9862621b05f96dd691c4f083a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1747,9 +1747,14 @@
       "agency": "Rialto city",
       "group": "municipal",
       "processed": [
-        "2016-17"
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2018-19",
+        "2019-20"
       ],
       "names": [
+        "City of Rialto",
         "Rialto city"
       ]
     },
@@ -2955,9 +2960,11 @@
       "agency": "Woodlake city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2018-19"
       ],
       "names": [
+        "City of Woodlake",
         "Woodlake city"
       ]
     },
