@@ -1,5 +1,5 @@
 {
-  "commit": "2493aa0c2154aaf5fd2447e9e9d4a5a38d6796a0",
+  "commit": "82c5993ea0d685e9e34d7bd80a4e58080fa0a68b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -514,8 +514,11 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21",
+        "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -1165,6 +1168,14 @@
       "group": "municipal",
       "held": [
         "2021-22"
+      ],
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "County of Monterey"
       ]
     },
     {
@@ -1658,7 +1669,8 @@
       "group": "municipal",
       "processed": [
         "2015-16",
-        "2016-17"
+        "2016-17",
+        "2017-18"
       ],
       "names": [
         "County of San Diego"
@@ -1751,7 +1763,8 @@
         "2015-16",
         "2016-17",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Rialto",
@@ -2202,7 +2215,9 @@
         "2014-15",
         "2015-16",
         "2016-17",
+        "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22"
       ],
@@ -2378,9 +2393,13 @@
       "agency": "San Marcos city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18"
       ],
       "names": [
+        "City of San Marcos",
         "San Marcos city"
       ]
     },
@@ -3198,6 +3217,27 @@
       ],
       "names": [
         "City of Visalia"
+      ]
+    },
+    {
+      "agency": "Contra Costa County",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "County of Contra Costa"
+      ]
+    },
+    {
+      "agency": "Sacramento city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "City of Sacramento"
       ]
     }
   ],
