@@ -1,5 +1,5 @@
 {
-  "commit": "6c629044def69f033c0dd82f3e9b64e5c3180bab",
+  "commit": "21deb70c2d59c7f26d8471b0b259348285912cd0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1253,6 +1253,7 @@
         "2018-19",
         "2020-21",
         "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -1975,6 +1976,9 @@
       "group": "municipal",
       "processed": [
         "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2022-23",
         "2023-24"
@@ -2035,7 +2039,8 @@
         "2017-18",
         "2019-20",
         "2020-21",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of San Clemente"
@@ -2406,6 +2411,7 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
         "2023-24"
       ],
       "names": [
@@ -3946,7 +3952,8 @@
       "agency": "Oakley city",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2017-18"
       ],
       "names": [
         "City of Oakley"
@@ -4029,6 +4036,16 @@
       ],
       "names": [
         "City of East Palo Alto"
+      ]
+    },
+    {
+      "agency": "Brisbane city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Brisbane"
       ]
     }
   ],
