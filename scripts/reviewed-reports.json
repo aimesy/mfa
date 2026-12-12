@@ -1,5 +1,5 @@
 {
-  "commit": "6eaf06f28260a13811ce99dc50d9db45c5ea4e0b",
+  "commit": "872bc32ecaf08fc426466f56a2c5a5eaee1101e6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1720,6 +1720,16 @@
       ],
       "names": [
         "City of San Clemente"
+      ]
+    },
+    {
+      "agency": "Antioch city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Antioch"
       ]
     }
   ],
