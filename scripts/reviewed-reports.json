@@ -1,5 +1,5 @@
 {
-  "commit": "3a56619cb91382d58400cdc320a2c32ee2d3960e",
+  "commit": "3d954b2565d6968fc80c19ee0dd78f567f92125e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6671,6 +6671,8 @@
       "2024-25": "impact"
     },
     "Baldwin Park city": {
+      "2014-15": "impact",
+      "2015-16": "impact",
       "2019-20": "utility",
       "2020-21": "impact",
       "2021-22": "impact",
@@ -6926,6 +6928,8 @@
       "2024-25": "impact"
     },
     "Calaveras County": {
+      "2014-15": "impact",
+      "2015-16": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
@@ -7446,7 +7450,13 @@
     },
     "Del Mar city": {
       "2014-15": "utility",
-      "2015-16": "utility"
+      "2015-16": "utility",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact"
+    },
+    "Del Rey Oaks city": {
+      "2014-15": "impact"
     },
     "Delano city": {
       "2014-15": "utility",
@@ -8311,7 +8321,9 @@
       "2019-20": "utility",
       "2020-21": "utility",
       "2021-22": "utility",
-      "2022-23": "utility"
+      "2022-23": "utility",
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Ione city": {
       "2014-15": "utility",
@@ -8740,6 +8752,7 @@
       "2024-25": "impact"
     },
     "Los Gatos town": {
+      "2014-15": "impact",
       "2015-16": "impact",
       "2016-17": "impact",
       "2017-18": "impact",
@@ -9159,6 +9172,8 @@
       "2024-25": "utility"
     },
     "Newark city": {
+      "2014-15": "impact",
+      "2015-16": "impact",
       "2016-17": "impact",
       "2017-18": "impact",
       "2018-19": "impact",
@@ -9729,6 +9744,8 @@
       "2024-25": "impact"
     },
     "Richmond city": {
+      "2014-15": "impact",
+      "2015-16": "impact",
       "2016-17": "impact",
       "2017-18": "impact",
       "2018-19": "impact",
@@ -9815,6 +9832,7 @@
       "2024-25": "impact"
     },
     "Rocklin city": {
+      "2014-15": "impact",
       "2016-17": "impact",
       "2017-18": "impact",
       "2018-19": "impact",
@@ -10204,6 +10222,7 @@
       "2024-25": "impact"
     },
     "Santa Barbara city": {
+      "2015-16": "impact",
       "2016-17": "impact",
       "2017-18": "impact"
     },
@@ -10255,7 +10274,10 @@
       "2014-15": "utility",
       "2017-18": "impact",
       "2018-19": "impact",
-      "2019-20": "impact"
+      "2019-20": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Santa Maria city": {
       "2015-16": "impact",
@@ -10958,6 +10980,9 @@
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
+    },
+    "Westlake Village city": {
+      "2014-15": "impact"
     },
     "Westminster city": {
       "2014-15": "utility",
