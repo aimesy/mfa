@@ -1,5 +1,5 @@
 {
-  "commit": "10bb11eab572224e42dac1ddaee2f07de2c4953d",
+  "commit": "3a56619cb91382d58400cdc320a2c32ee2d3960e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3460,11 +3460,18 @@
       "agency": "Riverside County",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2023-24"
       ],
       "names": [
-        "County of Riverside"
+        "County of Riverside",
+        "Riverside County"
       ]
     },
     {
@@ -5861,9 +5868,16 @@
       "agency": "Banning city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Banning"
@@ -5890,6 +5904,26 @@
       ],
       "names": [
         "Tuolumne County"
+      ]
+    },
+    {
+      "agency": "Canyon Lake city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Canyon Lake"
       ]
     }
   ],
