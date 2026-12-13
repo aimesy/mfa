@@ -1,5 +1,5 @@
 {
-  "commit": "adfb205c91b0cb19668fc8a31f67b57d8f4a6f83",
+  "commit": "9b0f9857abf24ead4a6f2949dbd15c66835ce454",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -41770,21 +41770,6 @@
         "2017-18"
       ]
     },
-    "5850-2023": {
-      "agency": "Sacramento Area Sewer District (SacSewer)",
-      "county": "Sacramento",
-      "type": "special_district",
-      "years": [
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "utility": [
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
     "5842-2017": {
       "agency": "Sacramento County Water Agency",
       "county": "Sacramento",
@@ -41813,7 +41798,7 @@
       ]
     },
     "5850-2015": {
-      "agency": "Sacramento Regional County Sanitary (Sacramento)",
+      "agency": "Sacramento Regional County Sanitation District (Regional San, now SacSewer)",
       "county": "Sacramento",
       "type": "special_district",
       "years": [
@@ -41823,7 +41808,10 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "utility": [
         "2014-15",
@@ -41832,7 +41820,10 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ]
     },
     "8775-2017": {
@@ -44691,6 +44682,33 @@
         "2021-22"
       ],
       "utility": []
+    },
+    "2810-2015": {
+      "agency": "Sacramento Area Sewer District (former district, ID 2810)",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "utility": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ]
     }
   },
   "districtCounties": {
@@ -46633,7 +46651,7 @@
       "cell": "F1045",
       "source_url": "https://bythenumbers.sco.ca.gov/d/vi4x-fbus",
       "workbook_sha256": "f1d086bdabdfc94b63b26748931c23d163bfdaeb1e3f6c0668ea4d602d5b9a5d",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46646,7 +46664,7 @@
       "cell": "F455",
       "source_url": "https://bythenumbers.sco.ca.gov/d/vi4x-fbus",
       "workbook_sha256": "f1d086bdabdfc94b63b26748931c23d163bfdaeb1e3f6c0668ea4d602d5b9a5d",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46659,7 +46677,7 @@
       "cell": "F458",
       "source_url": "https://bythenumbers.sco.ca.gov/d/uvvz-zjub",
       "workbook_sha256": "f709f4f38b8aef21975a40b7e48b9de7143aec6500b2fda882f7274560304f83",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46672,7 +46690,7 @@
       "cell": "F953",
       "source_url": "https://bythenumbers.sco.ca.gov/d/3qib-6kft",
       "workbook_sha256": "ddb79a987291e0ec22bef819bf64888c5268dd1204f420ff2666484be72a357b",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46685,7 +46703,7 @@
       "cell": "F405",
       "source_url": "https://bythenumbers.sco.ca.gov/d/3qib-6kft",
       "workbook_sha256": "ddb79a987291e0ec22bef819bf64888c5268dd1204f420ff2666484be72a357b",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46698,7 +46716,7 @@
       "cell": "F400",
       "source_url": "https://bythenumbers.sco.ca.gov/d/c2qj-ad4e",
       "workbook_sha256": "85aad89eb1ad83f9f080c5570c02a202d5ca7b0d1347d244739a6a1c6cbfefcb",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46711,7 +46729,7 @@
       "cell": "F397",
       "source_url": "https://bythenumbers.sco.ca.gov/d/ftzy-54cr",
       "workbook_sha256": "f31b8aef9a0ef4102958cb5737175b4d8421fa8ccf37ba3393be171741cac1e2",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46724,7 +46742,7 @@
       "cell": "F390",
       "source_url": "https://bythenumbers.sco.ca.gov/d/ffcm-gghd",
       "workbook_sha256": "7a16049546a51e3bafa1b1975ba4792806b4111a09853d029a13904a1e090a09",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     },
     {
       "entity_id": "2810",
@@ -46737,7 +46755,7 @@
       "cell": "F910",
       "source_url": "https://bythenumbers.sco.ca.gov/d/dp5e-7wm8",
       "workbook_sha256": "78f4ffb9b9a516ff51d14a8b1b3a374d96f5ad1efdd34353880c1f32b4805c92",
-      "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
+      "note": "Included in coverage under ID 2810. Separate from ID 5850."
     }
   ],
   "sharedRoster": {
@@ -47981,6 +47999,23 @@
       "aliasID": "cde-cd-0961978",
       "rosterID": "09619780000000",
       "aliasType": "unified_school_district"
+    }
+  ],
+  "sewerSources": [
+    {
+      "title": "Commission action summary, item 7",
+      "url": "https://agendanet.saccounty.gov/LAFCo/Documents/DownloadFile/LAFCo_11-1-23_action_summary_Final.docx?documentType=2&meetingId=9007&itemId=426240&publishId=1337977&isSection=False&isAttachment=True",
+      "sha256": "bbbbc00e4f2be8535b94969e47ff0902d72514d88c59905f4ee1d3fcb9b83fc0"
+    },
+    {
+      "title": "Resolution LAFC 2023-12, paragraph 13",
+      "url": "https://agendanet.saccounty.gov/LAFCo/Documents/DownloadFile/2023_1101_Item_V-7_Staff_Memo_(2022-03)_Attachment_G_LAFCo_Resolution_2023-12_(Dissolution).pdf?documentType=2&meetingId=8336&itemId=419577&publishId=1313287&isSection=False&isAttachment=True",
+      "sha256": "c66804d7d8bb5de72c8b9aad6f745a02c71a6dacae2c0092ce8a5e5ec33839f4"
+    },
+    {
+      "title": "Public hearing notice",
+      "url": "https://agendanet.saccounty.gov/LAFCo/Documents/DownloadFile/Legal_Notice_2023_Nov_01_Meeting_RegionalSan-SacSewer.pdf?documentType=2&meetingId=8336&itemId=419577&publishId=1313290&isSection=False&isAttachment=True",
+      "sha256": "6a9dd9c4f11acec9db52d33c61782520190fb874fd566f278fe9c4d4d4cd61da"
     }
   ]
 }

@@ -2971,12 +2971,13 @@ function renderCoverage(content) {
   });
 }
 
-function separateSewerFilings(rows) {
+function separateSewerFilings(rows, sources) {
   const usd = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
   const columns = Object.keys(rows[0]).map(key => ({key, label:key}));
   return el("details", {class:"cov-more", id:"sacramento-2810"},
     el("summary", {class:"section-label", text:"Sacramento Area Sewer District • Controller ID 2810 (9 filings)"}),
-    el("p", {text:"These connection fees appear under ID 2810. The Controller lists a separate filing under ID 5850 (SacSewer) for FY 2022–23. These nine filings are shown separately for all years and excluded from the coverage counts. They do not establish online posting."}),
+    el("p", {text:"The commission approved dissolution of the original Sacramento Area Sewer District and named Regional San as its successor under the SacSewer name. Coverage counts nine years for Controller ID 2810 and ten for ID 5850. Both filed in FY 2022–23. Each amount belongs to its own district. The filings do not establish online posting."}),
+    el("ul", {}, (sources || []).map(s => el("li", {}, el("a", {href:s.url, target:"_blank", rel:"noopener noreferrer", text:s.title})))),
     el("button", {type:"button", class:"btn", text:"Download ID 2810 filings",
       onclick:() => downloadText(csvText(columns, rows), "sacramento-2810.csv", "text/csv")}),
     el("div", {class:"table-scroll"}, el("table", {class:"grid"},
@@ -3078,7 +3079,7 @@ function fillCoverage(view, d) {
       coverageTile("Jurisdiction-years harvested", t.yH, t.ynfH, t.years),
       coverageTile("Jurisdiction-years processed", t.yP, t.ynfP, t.years)),
     statsBlock("By class", coverageTable("Class", byClass, m)),
-    d.sewer2810 && classes.some(c => c.key === "special") ? separateSewerFilings(d.sewer2810) : null,
+    d.sewer2810 && classes.some(c => c.key === "special") ? separateSewerFilings(d.sewer2810, d.sewerSources) : null,
     d.sharedRoster && classes.some(c => c.key === "school" || c.key === "special") ? sharedRoster(d.sharedRoster) : null,
     d.historicalSchools && classes.some(c => c.key === "school") ? historicalSchools(d.historicalSchools) : null,
     statsBlock("By fiscal year", coverageYearTable(d, scope, m)),

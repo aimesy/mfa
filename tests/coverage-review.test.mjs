@@ -192,3 +192,20 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.deepEqual(snapshot.agencies, [[agency,0,1,0,3,3,0,["alias"]],[agency,0,0,1,0,0,0]]);
   assert.equal(snapshot.classes[0].left_out[0].count,1);
 }
+
+{
+  const {readFileSync} = await import("node:fs");
+  const v = JSON.parse(readFileSync(new URL("../scripts/reviewed-reports.json", import.meta.url)));
+  const {sewer2810, sewerSources} = v;
+  const districtFilings = Object.fromEntries(["2810-2015","5850-2015"].map(k => [k,v.districtFilings[k]]));
+  const inputs = {reports:[],nonposting:[],sewer2810,sewerSources,districtFilings};
+  const roster = () => ({
+    years:v.historicalSchools.years, classes:[{key:"special"}], counties:["Sacramento"], types:["special_district"],
+    agencies:[["Sacramento Area Sewer District (SacSewer)",0,0,0,0,0,0],["Sacramento Regional County Sanitary (Sacramento)",0,0,0,0,0,0]]
+  });
+  const result = applyReviewed(roster(), inputs);
+  assert.deepEqual(result.agencies.map(a => a.slice(4,6)), [[511,511],[1919,1919]]);
+  assert.deepEqual(Object.values(result.districtFilings).map(x => x.code), ["2810-2015","5850-2015"]);
+  assert.throws(() => applyReviewed(roster(), {...inputs, sewer2810:sewer2810.slice(1)}));
+  assert.throws(() => applyReviewed(roster(), {...inputs, districtFilings:{...districtFilings,"5850-2023":{}}}));
+}

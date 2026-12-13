@@ -128,6 +128,20 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     if (rows.length !== 9 || rows.some((r, i) => r.entity_id !== "2810" || r.fiscal_year !== d.years[i] ||
       !/^https:\/\/bythenumbers\.sco\.ca\.gov\/d\/\w{4}-\w{4}$/.test(r.source_url) ||
       !/^\d+$/.test(r.value_usd))) throw Error("Invalid Sacramento ID 2810 filing");
+    const original = find("Sacramento Area Sewer District (SacSewer)", "special", "Sacramento");
+    const regional = find("Sacramento Regional County Sanitary (Sacramento)", "special", "Sacramento");
+    const former = review.districtFilings["2810-2015"], successor = review.districtFilings["5850-2015"];
+    // The name SacSewer occurs on both sides of the reorganization. Bind by filer ID.
+    if (review.districtFilings["5850-2023"] || former.years.length !== rows.length ||
+        rows.some((r,i) => r.fiscal_year !== former.years[i] || r.county !== "Sacramento" ||
+          r.reported_name !== "Sacramento Area Sewer District") ||
+        !successor.years.includes("2022-23") || original[4] || original[5] || regional[4] || regional[5] ||
+        !review.sewerSources?.length || review.sewerSources.some(s =>
+          !s.url.startsWith("https://agendanet.saccounty.gov/LAFCo/Documents/") || !/^[0-9a-f]{64}$/.test(s.sha256)))
+      throw Error("Conflicting Sacramento sewer filing series");
+    original[0] = former.agency;
+    regional[0] = successor.agency;
+    d.sewerSources = review.sewerSources;
     d.sewer2810 = rows;
   }
   const archive = review.historicalSchools;
@@ -179,6 +193,10 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   }
   // Resolve confirmed duplicate names before assigning numeric filing indexes.
   const aliases = new Map();
+  if (review.sewer2810) {
+    aliases.set(find(review.districtFilings["2810-2015"].agency, "special", "Sacramento"), ["Sacramento Area Sewer District (SacSewer)"]);
+    aliases.set(find(review.districtFilings["5850-2015"].agency, "special", "Sacramento"), ["Sacramento Regional County Sanitary (Sacramento)", "Sacramento Area Sewer District (SacSewer)"]);
+  }
   for (const {alias, agency, county, aliasCounty, controllerID, program, report, website} of review.districtAliases || []) {
     const previous = find(alias, "special", aliasCounty);
     const current = find(agency, "special", county);
