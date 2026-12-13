@@ -1,5 +1,5 @@
 {
-  "commit": "cf1ae39982299dbba8ce2606522e44b478a8b0d0",
+  "commit": "db8d18abd31a491953c87fff85448d5d6ef75a51",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2348,6 +2348,12 @@
       "agency": "Loomis town",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -2355,7 +2361,37 @@
       ],
       "names": [
         "Town of Loomis"
-      ]
+      ],
+      "county": "Placer",
+      "accountReports": {
+        "label": "Seven fee accounts",
+        "pages": {
+          "2014-15": [
+            "annual-a24783a1b70ce42078",
+            1
+          ],
+          "2015-16": [
+            "annual-b27cb3d8aa84852941",
+            1
+          ],
+          "2016-17": [
+            "annual-b27cb3d8aa84852941",
+            1
+          ],
+          "2017-18": [
+            "annual-b27cb3d8aa84852941",
+            1
+          ],
+          "2018-19": [
+            "annual-b27cb3d8aa84852941",
+            1
+          ],
+          "2019-20": [
+            "annual-b27cb3d8aa84852941",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Paramount city",
