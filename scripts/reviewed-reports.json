@@ -1,5 +1,5 @@
 {
-  "commit": "e853e186facbb9f1c9b779bfb4d373e37cb7ccab",
+  "commit": "190956c98fc4c428fce498088c1307231ae68d64",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -7135,7 +7135,9 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Dixon Unified School District"
@@ -7696,7 +7698,8 @@
       "county": "Marin",
       "processed": [
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Kentfield School District"
@@ -8395,7 +8398,8 @@
       "group": "school",
       "county": "Santa Clara",
       "processed": [
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "Oak Grove Elementary"
@@ -11435,6 +11439,101 @@
         "2022-23",
         "2023-24",
         "2024-25"
+      ]
+    },
+    {
+      "agency": "Poway Unified",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Palo Alto Unified",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2022-23"
+      ]
+    },
+    {
+      "agency": "Mountain Union Elementary",
+      "group": "school",
+      "county": "Shasta",
+      "processed": [
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Live Oak Elementary",
+      "group": "school",
+      "county": "Santa Cruz",
+      "processed": [
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Fremont Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Val Verde Unified",
+      "group": "school",
+      "county": "Riverside",
+      "processed": [
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Tehachapi Unified",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Galt Joint Union Elementary",
+      "group": "school",
+      "county": "Sacramento",
+      "processed": [
+        "2023-24"
+      ]
+    },
+    {
+      "agency": "Columbia Elementary",
+      "group": "school",
+      "county": "Shasta",
+      "processed": [
+        "2022-23"
+      ]
+    },
+    {
+      "agency": "Castro Valley Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2024-25"
+      ]
+    },
+    {
+      "agency": "Old Adobe Union",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2020-21",
+        "2021-22"
       ]
     }
   ],
