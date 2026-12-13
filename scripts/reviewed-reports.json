@@ -1,5 +1,5 @@
 {
-  "commit": "789145b70c4cd25957b078ca25becf842c9fc9ef",
+  "commit": "0ec184c939d68b7196be27248d932a1c19d1751c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -853,6 +853,7 @@
       ],
       "processed": [
         "2015-16",
+        "2018-19",
         "2019-20"
       ],
       "names": [
@@ -1073,6 +1074,7 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24"
@@ -2186,6 +2188,7 @@
       "agency": "Benicia city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -2227,7 +2230,9 @@
       "processed": [
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Gonzales"
@@ -2430,7 +2435,8 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of American Canyon"
@@ -3179,6 +3185,13 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2024-25"
       ],
       "names": [
@@ -3978,6 +3991,7 @@
       "processed": [
         "2015-16",
         "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -4233,7 +4247,10 @@
       "processed": [
         "2016-17",
         "2017-18",
-        "2019-20"
+        "2019-20",
+        "2021-22",
+        "2022-23",
+        "2024-25"
       ],
       "names": [
         "City of Seal Beach"
@@ -4341,7 +4358,8 @@
       "agency": "Atwater city",
       "group": "municipal",
       "processed": [
-        "2016-17"
+        "2016-17",
+        "2024-25"
       ],
       "names": [
         "City of Atwater"
@@ -4353,7 +4371,8 @@
       "processed": [
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Biggs"
@@ -4363,10 +4382,13 @@
       "agency": "Orland city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
+        "2017-18",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Orland"
@@ -4397,6 +4419,7 @@
       "group": "municipal",
       "processed": [
         "2015-16",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2021-22"
@@ -4450,7 +4473,9 @@
       "agency": "Berkeley city",
       "group": "municipal",
       "processed": [
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Berkeley"
@@ -4506,7 +4531,9 @@
       "agency": "Solana Beach city",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2015-16",
+        "2023-24"
       ],
       "names": [
         "City of Solana Beach"
@@ -4538,6 +4565,65 @@
       ],
       "names": [
         "City of Mendota"
+      ]
+    },
+    {
+      "agency": "Angels city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Angels"
+      ]
+    },
+    {
+      "agency": "Dinuba city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Dinuba"
+      ]
+    },
+    {
+      "agency": "Firebaugh city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Firebaugh"
+      ]
+    },
+    {
+      "agency": "San Juan Bautista city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of San Juan Bautista"
+      ]
+    },
+    {
+      "agency": "Torrance city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Torrance"
       ]
     }
   ],
