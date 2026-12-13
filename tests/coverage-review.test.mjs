@@ -29,3 +29,13 @@ assert.throws(()=>applyReviewed(data(),{reports,controllerYears:{"Example city":
 const exempt = data();
 exempt.agencies[0][6] = 1;
 assert.deepEqual(applyReviewed(exempt,{reports:[],controllerSupplement:ledgerYears,nonposting:[]}).agencies[0].slice(4),[0,0,1]);
+
+const schools = () => ({
+  years: ["2023-24"], classes: [{key:"school"}], counties: ["Kern", "Marin"],
+  agencies: [["Fairfax Elementary",0,0,0,0,0,0],["Fairfax Elementary",0,0,1,0,0,0]]
+});
+const fairfax = {agency:"Fairfax Elementary", group:"school", processed:["2023-24"]};
+const schoolReview = r => applyReviewed(schools(), {reports:[r], nonposting:[]});
+assert.throws(() => schoolReview(fairfax), /Ambiguous/);
+assert.throws(() => schoolReview({...fairfax, county:"Los Angeles"}), /unknown/);
+assert.deepEqual(schoolReview({...fairfax, county:"Kern"}).agencies.map(a=>a.slice(4,6)), [[1,1],[0,0]]);

@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 
 export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("reviewed-reports.json", import.meta.url)))) {
-  const find = (name, group) => {
-    const rows = d.agencies.filter(a => a[0] === name && d.classes[a[1]].key === group);
+  const find = (name, group, county) => {
+    const rows = d.agencies.filter(a => a[0] === name && d.classes[a[1]].key === group &&
+      (county === undefined || d.counties[a[3]] === county));
     if (rows.length !== 1) throw Error("Ambiguous or unknown agency " + name);
     return rows[0];
   };
@@ -12,7 +13,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     return 1 << i;
   };
   for (const r of review.reports) {
-    const a = find(r.agency, r.group);
+    const a = find(r.agency, r.group, r.county);
     for (const fy of r.processed || []) a[5] |= bit(fy);
     for (const fy of r.held || []) a[4] |= bit(fy);
     a[4] |= a[5];

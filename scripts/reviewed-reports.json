@@ -1,5 +1,5 @@
 {
-  "commit": "4dba2d8bafbd0b407d5121df4e3842b9ac7636bd",
+  "commit": "56d531d22d5b06dee142c8f2203dc3674770f1aa",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -195,7 +195,12 @@
       "agency": "Placentia Library District",
       "group": "special",
       "processed": [
-        "2023-24"
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Placentia Library District"
       ]
     },
     {
@@ -6173,6 +6178,3556 @@
       ],
       "names": [
         "City of Belvedere"
+      ]
+    },
+    {
+      "agency": "Acalanes Union High",
+      "group": "school",
+      "county": "Contra Costa",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Acalanes Union High",
+        "Acalanes Union High School District"
+      ]
+    },
+    {
+      "agency": "Adelanto Elementary",
+      "group": "school",
+      "county": "San Bernardino",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Adelanto Elementary"
+      ]
+    },
+    {
+      "agency": "Alpine Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Alpine Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Amador Water Agency",
+      "group": "special",
+      "county": "Amador",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2023-24"
+      ],
+      "names": [
+        "Amador Water Agency"
+      ]
+    },
+    {
+      "agency": "American Canyon Fire Protection District",
+      "group": "special",
+      "county": "Napa",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "American Canyon Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Anaheim Union High",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Anaheim Union High School District"
+      ]
+    },
+    {
+      "agency": "Antioch Unified",
+      "group": "school",
+      "county": "Contra Costa",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Antioch Unified"
+      ]
+    },
+    {
+      "agency": "Apple Valley Fire Protection District",
+      "group": "special",
+      "county": "San Bernardino",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2021-22"
+      ],
+      "names": [
+        "Apple Valley Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Arcade Creek Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Arcade Creek Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Aromas - San Juan Unified",
+      "group": "school",
+      "county": "San Benito",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Aromas-San Juan Unified School District"
+      ]
+    },
+    {
+      "agency": "Arvin Union",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "Arvin Union School District"
+      ]
+    },
+    {
+      "agency": "Avila Beach Community Services District",
+      "group": "special",
+      "county": "San Luis Obispo",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Avila Beach Community Services District"
+      ]
+    },
+    {
+      "agency": "Bakersfield City",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Bakersfield City",
+        "Bakersfield City School District"
+      ]
+    },
+    {
+      "agency": "Baldwin Park Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2020-21",
+        "2023-24"
+      ],
+      "names": [
+        "Baldwin Park Unified"
+      ]
+    },
+    {
+      "agency": "Banning Unified",
+      "group": "school",
+      "county": "Riverside",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2022-23"
+      ],
+      "names": [
+        "Banning Unified",
+        "Banning Unified School District"
+      ]
+    },
+    {
+      "agency": "Bassett Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Bassett Unified"
+      ]
+    },
+    {
+      "agency": "Bear Valley Water District",
+      "group": "special",
+      "county": "Alpine",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Bear Valley Water District"
+      ]
+    },
+    {
+      "agency": "Bella Vista Elementary",
+      "group": "school",
+      "county": "Shasta",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Bella Vista Elementary"
+      ]
+    },
+    {
+      "agency": "Bellevue Union",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Bellevue Union School District"
+      ]
+    },
+    {
+      "agency": "Berkeley Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Berkeley Unified School District"
+      ]
+    },
+    {
+      "agency": "Berryessa Union Elementary",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2023-24"
+      ],
+      "names": [
+        "Berryessa Union Elementary"
+      ]
+    },
+    {
+      "agency": "Beverly Hills Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Beverly Hills Unified",
+        "Beverly Hills Unified School District"
+      ]
+    },
+    {
+      "agency": "Big Bear City Community Services District",
+      "group": "special",
+      "county": "San Bernardino",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Big Bear City Community Services District"
+      ]
+    },
+    {
+      "agency": "Big Oak Flat-Groveland Unified",
+      "group": "school",
+      "county": "Tuolumne",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Big Oak Flat-Groveland Unified School District"
+      ]
+    },
+    {
+      "agency": "Blochman Union Elementary",
+      "group": "school",
+      "county": "Santa Barbara",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Blochman Union Elementary",
+        "Blochman Union School District"
+      ]
+    },
+    {
+      "agency": "Bonita Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "Bonita Unified"
+      ]
+    },
+    {
+      "agency": "Bonita-Sunnyside Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Bonita-Sunnyside Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Bonsall Unified",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "Bonsall Unified"
+      ]
+    },
+    {
+      "agency": "Borrego Springs Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Borrego Springs Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Bret Harte Union High",
+      "group": "school",
+      "county": "Calaveras",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Bret Harte Union High School District"
+      ]
+    },
+    {
+      "agency": "Burlingame Elementary",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Burlingame Elementary"
+      ]
+    },
+    {
+      "agency": "Cajon Valley Union",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Cajon Valley Union",
+        "Cajon Valley Union School District"
+      ]
+    },
+    {
+      "agency": "Calaveras Unified",
+      "group": "school",
+      "county": "Calaveras",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Calaveras Unified School District"
+      ]
+    },
+    {
+      "agency": "Cameron Park Community Services District",
+      "group": "special",
+      "county": "El Dorado",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2023-24"
+      ],
+      "names": [
+        "Cameron Park Community Services District",
+        "Cameron Park Community Services District (Fire Protection)",
+        "Cameron Park Community Services District (Parks & Recreation)"
+      ]
+    },
+    {
+      "agency": "Campbell Union High",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "Campbell Union High School District"
+      ]
+    },
+    {
+      "agency": "Camrosa Water District",
+      "group": "special",
+      "county": "Ventura",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Camrosa Water District"
+      ]
+    },
+    {
+      "agency": "Capay Valley Fire Protection District",
+      "group": "special",
+      "county": "Yolo",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Capay Valley Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Capistrano Unified",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Capistrano Unified School District"
+      ]
+    },
+    {
+      "agency": "Carlsbad Municipal Water District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Carlsbad Municipal Water District"
+      ]
+    },
+    {
+      "agency": "Carmichael Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Carmichael Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Carpinteria - Summerland Fire Protection District",
+      "group": "special",
+      "county": "Santa Barbara",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Carpinteria - Summerland Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Caruthers Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Caruthers Unified School District"
+      ]
+    },
+    {
+      "agency": "Cascade Union Elementary",
+      "group": "school",
+      "county": "Shasta",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Cascade Union Elementary School District"
+      ]
+    },
+    {
+      "agency": "Casitas Municipal Water District",
+      "group": "special",
+      "county": "Ventura",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Casitas Municipal Water District"
+      ]
+    },
+    {
+      "agency": "Castro Valley Sanitary District (Alameda)",
+      "group": "special",
+      "county": "Alameda",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Castro Valley Sanitary District"
+      ]
+    },
+    {
+      "agency": "Castroville Community Services District",
+      "group": "special",
+      "county": "Monterey",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Castroville Community Services District"
+      ]
+    },
+    {
+      "agency": "Cayucos Elementary",
+      "group": "school",
+      "county": "San Luis Obispo",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Cayucos Elementary School District"
+      ]
+    },
+    {
+      "agency": "Center Joint Unified",
+      "group": "school",
+      "county": "Sacramento",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Center Joint Unified School District"
+      ]
+    },
+    {
+      "agency": "Centinela Valley Union High",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Centinela Valley Union High"
+      ]
+    },
+    {
+      "agency": "Central Contra Costa Sanitary District (Contra Costa)",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2014-15",
+        "2017-18",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "Central Contra Costa Sanitary District"
+      ]
+    },
+    {
+      "agency": "Chatom Union",
+      "group": "school",
+      "county": "Stanislaus",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Chatom Union School District"
+      ]
+    },
+    {
+      "agency": "Chawanakee Unified",
+      "group": "school",
+      "county": "Madera",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Chawanakee Unified School District"
+      ]
+    },
+    {
+      "agency": "Chualar Union",
+      "group": "school",
+      "county": "Monterey",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Chualar Union School District"
+      ]
+    },
+    {
+      "agency": "Clear Creek Elementary",
+      "group": "school",
+      "county": "Nevada",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Clear Creek Elementary School District"
+      ]
+    },
+    {
+      "agency": "Clovis Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Clovis Unified School District"
+      ]
+    },
+    {
+      "agency": "Colton Joint Unified",
+      "group": "school",
+      "county": "San Bernardino",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Colton Joint Unified"
+      ]
+    },
+    {
+      "agency": "Contra Costa County Flood Control and Water Conservation District",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Contra Costa County Flood Control and Water Conservation District"
+      ]
+    },
+    {
+      "agency": "Contra Costa Water District",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Contra Costa Water District"
+      ]
+    },
+    {
+      "agency": "Costa Mesa Sanitary District (Orange)",
+      "group": "special",
+      "county": "Orange",
+      "processed": [
+        "2016-17",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "COSTA MESA SANITARY DISTRICT",
+        "Costa Mesa Sanitary District"
+      ]
+    },
+    {
+      "agency": "Cottonwood Water District",
+      "group": "special",
+      "county": "Shasta",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Cottonwood Water District"
+      ]
+    },
+    {
+      "agency": "Covina-Valley Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Covina-Valley Unified"
+      ]
+    },
+    {
+      "agency": "Crockett Community Services District",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "Crockett Community Services District"
+      ]
+    },
+    {
+      "agency": "Cucamonga Elementary",
+      "group": "school",
+      "county": "San Bernardino",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Cucamonga Elementary",
+        "Cucamonga School District"
+      ]
+    },
+    {
+      "agency": "Cupertino Union",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "Cupertino Union"
+      ]
+    },
+    {
+      "agency": "Deer Springs Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Deer Springs Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Del Norte County Unified",
+      "group": "school",
+      "county": "Del Norte",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Del Norte County Unified School District"
+      ]
+    },
+    {
+      "agency": "Delano Joint Union High",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Delano Joint Union High School District"
+      ]
+    },
+    {
+      "agency": "Delano Union Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Delano Union School District"
+      ]
+    },
+    {
+      "agency": "Delta Diablo",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Delta Diablo"
+      ]
+    },
+    {
+      "agency": "Desert Recreation District",
+      "group": "special",
+      "county": "Riverside",
+      "processed": [
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "Desert Recreation District"
+      ]
+    },
+    {
+      "agency": "Desert Water Agency",
+      "group": "special",
+      "county": "Riverside",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Desert Water Agency"
+      ]
+    },
+    {
+      "agency": "Dixon Unified",
+      "group": "school",
+      "county": "Solano",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Dixon Unified School District"
+      ]
+    },
+    {
+      "agency": "Duarte Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Duarte Unified"
+      ]
+    },
+    {
+      "agency": "Dublin San Ramon Services District",
+      "group": "special",
+      "county": "Alameda",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Dublin San Ramon Services District"
+      ]
+    },
+    {
+      "agency": "Dunham Elementary",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Dunham Elementary"
+      ]
+    },
+    {
+      "agency": "East Bay Municipal Utility District",
+      "group": "special",
+      "county": "Alameda",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "East Bay Municipal Utility District"
+      ]
+    },
+    {
+      "agency": "East Contra Costa Fire Protection District",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "East Contra Costa Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Edison Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Edison Elementary School District"
+      ]
+    },
+    {
+      "agency": "El Rancho Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2016-17",
+        "2018-19",
+        "2022-23"
+      ],
+      "names": [
+        "El Rancho Unified"
+      ]
+    },
+    {
+      "agency": "El Tejon Unified",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "El Tejon Unified School District"
+      ]
+    },
+    {
+      "agency": "Eureka Union",
+      "group": "school",
+      "county": "Placer",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Eureka Union"
+      ]
+    },
+    {
+      "agency": "Evergreen Elementary",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Evergreen Elementary",
+        "Evergreen School District"
+      ]
+    },
+    {
+      "agency": "Fair Oaks Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2021-22",
+        "2024-25"
+      ],
+      "names": [
+        "Fair Oaks Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Fairfax Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Fairfax Elementary"
+      ]
+    },
+    {
+      "agency": "Fallbrook Union Elementary",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Fallbrook Union Elementary",
+        "Fallbrook Union Elementary School District"
+      ]
+    },
+    {
+      "agency": "Fallbrook Union High",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Fallbrook Union High"
+      ]
+    },
+    {
+      "agency": "Firebaugh-Las Deltas Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Firebaugh-Las Deltas Unified"
+      ]
+    },
+    {
+      "agency": "Fontana Unified",
+      "group": "school",
+      "county": "San Bernardino",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Fontana Unified School District"
+      ]
+    },
+    {
+      "agency": "Foresthill Fire Protection District",
+      "group": "special",
+      "county": "Placer",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Foresthill Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Fowler Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Fowler Unified"
+      ]
+    },
+    {
+      "agency": "Fremont Union High",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Fremont Union High"
+      ]
+    },
+    {
+      "agency": "Fresno Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Fresno Unified"
+      ]
+    },
+    {
+      "agency": "Fruitvale Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Fruitvale Elementary School District",
+        "Fruitvale School District"
+      ]
+    },
+    {
+      "agency": "Fullerton Elementary",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Fullerton School District"
+      ]
+    },
+    {
+      "agency": "Galt Joint Union High",
+      "group": "school",
+      "county": "Sacramento",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Galt Joint Union High"
+      ]
+    },
+    {
+      "agency": "General Shafter Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "General Shafter School District"
+      ]
+    },
+    {
+      "agency": "Golden Plains Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Golden Plains Unified School District"
+      ]
+    },
+    {
+      "agency": "Golden Valley Unified",
+      "group": "school",
+      "county": "Madera",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Golden Valley Unified"
+      ]
+    },
+    {
+      "agency": "Gonzales Unified",
+      "group": "school",
+      "county": "Monterey",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Gonzales Unified School District"
+      ]
+    },
+    {
+      "agency": "Greenfield Union",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Greenfield Union"
+      ]
+    },
+    {
+      "agency": "Hanford Elementary",
+      "group": "school",
+      "county": "Kings",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Hanford Elementary"
+      ]
+    },
+    {
+      "agency": "Happy Valley Union Elementary",
+      "group": "school",
+      "county": "Shasta",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Happy Valley Union Elementary School District"
+      ]
+    },
+    {
+      "agency": "Hayward Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Hayward Unified School District"
+      ]
+    },
+    {
+      "agency": "Heber Elementary",
+      "group": "school",
+      "county": "Imperial",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Heber Elementary School District"
+      ]
+    },
+    {
+      "agency": "Higgins Area Fire Protection District",
+      "group": "special",
+      "county": "Nevada",
+      "processed": [
+        "2014-15",
+        "2017-18",
+        "2019-20"
+      ],
+      "names": [
+        "Higgins Area Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Holtville Unified",
+      "group": "school",
+      "county": "Imperial",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Holtville Unified",
+        "Holtville Unified School District"
+      ]
+    },
+    {
+      "agency": "Howell Mountain Elementary",
+      "group": "school",
+      "county": "Napa",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Howell Mountain Elementary School District"
+      ]
+    },
+    {
+      "agency": "Hueneme Elementary",
+      "group": "school",
+      "county": "Ventura",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Hueneme Elementary School District"
+      ]
+    },
+    {
+      "agency": "Idyllwild Water District",
+      "group": "special",
+      "county": "Riverside",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Idyllwild Water District"
+      ]
+    },
+    {
+      "agency": "Igo, Ono, Platina Union Elementary",
+      "group": "school",
+      "county": "Shasta",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Igo, Ono, Platina Union Elementary"
+      ]
+    },
+    {
+      "agency": "Ironhouse Sanitary District (Contra Costa)",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Ironhouse Sanitary District"
+      ]
+    },
+    {
+      "agency": "Irvine Unified",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Irvine Unified School District"
+      ]
+    },
+    {
+      "agency": "Joshua Basin Water District",
+      "group": "special",
+      "county": "San Bernardino",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Joshua Basin Water District"
+      ]
+    },
+    {
+      "agency": "Jurupa Area Recreation and Park District",
+      "group": "special",
+      "county": "Riverside",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Jurupa Area Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Jurupa Unified",
+      "group": "school",
+      "county": "Riverside",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Jurupa Unified School District"
+      ]
+    },
+    {
+      "agency": "Kelseyville Fire Protection District",
+      "group": "special",
+      "county": "",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Kelseyville Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Kentfield Elementary",
+      "group": "school",
+      "county": "Marin",
+      "processed": [
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Kentfield School District"
+      ]
+    },
+    {
+      "agency": "Kern Sanitation Authority (Kern)",
+      "group": "special",
+      "county": "Kern",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Kern Sanitation Authority"
+      ]
+    },
+    {
+      "agency": "Kernville Union Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Kernville Union School District"
+      ]
+    },
+    {
+      "agency": "Laguna Beach County Water District",
+      "group": "special",
+      "county": "Orange",
+      "processed": [
+        "2018-19",
+        "2024-25"
+      ],
+      "names": [
+        "Laguna Beach County Water District"
+      ]
+    },
+    {
+      "agency": "Lake County Fire Protection District",
+      "group": "special",
+      "county": "Lake",
+      "processed": [
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Lake County Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Lake County Sanitation District",
+      "group": "special",
+      "county": "Lake",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "Lake County Sanitation District"
+      ]
+    },
+    {
+      "agency": "Lake Elsinore Unified",
+      "group": "school",
+      "county": "Riverside",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Lake Elsinore Unified"
+      ]
+    },
+    {
+      "agency": "Lakeport Fire Protection District",
+      "group": "special",
+      "county": "Lake",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Lakeport Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Lakeport Unified",
+      "group": "school",
+      "county": "Lake",
+      "processed": [
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "Lakeport Unified School District"
+      ]
+    },
+    {
+      "agency": "Lakeside Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Lakeside Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Las Virgenes Municipal Water District",
+      "group": "special",
+      "county": "Los Angeles",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Las Virgenes Municipal Water District"
+      ]
+    },
+    {
+      "agency": "Las Virgenes Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Las Virgenes Unified School District"
+      ]
+    },
+    {
+      "agency": "Lemon Grove",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Lemon Grove School District"
+      ]
+    },
+    {
+      "agency": "Lemoore Union High",
+      "group": "school",
+      "county": "Kings",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Lemoore Union High",
+        "Lemoore Union High School District"
+      ]
+    },
+    {
+      "agency": "Leucadia Wastewater District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Leucadia Wastewater District"
+      ]
+    },
+    {
+      "agency": "Liberty Elementary",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2021-22"
+      ],
+      "names": [
+        "Liberty Elementary",
+        "Liberty School District"
+      ]
+    },
+    {
+      "agency": "Lincoln Unified",
+      "group": "school",
+      "county": "San Joaquin",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Lincoln Unified School District"
+      ]
+    },
+    {
+      "agency": "Livingston Union",
+      "group": "school",
+      "county": "Merced",
+      "processed": [
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Livingston Union",
+        "Livingston Union School District"
+      ]
+    },
+    {
+      "agency": "Lodi Unified",
+      "group": "school",
+      "county": "San Joaquin",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Lodi Unified School District"
+      ]
+    },
+    {
+      "agency": "Lompoc Unified",
+      "group": "school",
+      "county": "Santa Barbara",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Lompoc Unified"
+      ]
+    },
+    {
+      "agency": "Loomis Fire Protection District",
+      "group": "special",
+      "county": "Placer",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "Loomis Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Los Altos Elementary",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Los Altos Elementary"
+      ]
+    },
+    {
+      "agency": "Los Angeles Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Los Angeles Unified School District"
+      ]
+    },
+    {
+      "agency": "Magnolia Elementary",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Magnolia Elementary"
+      ]
+    },
+    {
+      "agency": "Mark Twain Union Elementary",
+      "group": "school",
+      "county": "Calaveras",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "Mark Twain Union Elementary"
+      ]
+    },
+    {
+      "agency": "Middletown Unified",
+      "group": "school",
+      "county": "Lake",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Middletown Unified School District"
+      ]
+    },
+    {
+      "agency": "Millbrae Elementary",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Millbrae Elementary",
+        "Millbrae Elementary School District"
+      ]
+    },
+    {
+      "agency": "Mission Oaks Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Mission Oaks Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Mission Springs Water District",
+      "group": "special",
+      "county": "Riverside",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Mission Springs Water District"
+      ]
+    },
+    {
+      "agency": "Monterey County Regional Fire Protection District",
+      "group": "special",
+      "county": "Monterey",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Monterey County Regional Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Monterey One Water",
+      "group": "special",
+      "county": "Monterey",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Monterey One Water"
+      ]
+    },
+    {
+      "agency": "Montezuma Fire Protection District (San Joaquin)",
+      "group": "special",
+      "county": "San Joaquin",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Montezuma Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Moorpark Unified",
+      "group": "school",
+      "county": "Ventura",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Moorpark Unified"
+      ]
+    },
+    {
+      "agency": "Mountain View-Los Altos Union High",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2020-21",
+        "2023-24"
+      ],
+      "names": [
+        "Mountain View-Los Altos Union High",
+        "Mountain View-Los Altos Union High School District"
+      ]
+    },
+    {
+      "agency": "Mt. Diablo Unified",
+      "group": "school",
+      "county": "Contra Costa",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Mt. Diablo Unified"
+      ]
+    },
+    {
+      "agency": "Napa Sanitation District",
+      "group": "special",
+      "county": "Napa",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Napa Sanitation District"
+      ]
+    },
+    {
+      "agency": "Napa Valley Unified",
+      "group": "school",
+      "county": "Napa",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Napa Valley Unified"
+      ]
+    },
+    {
+      "agency": "Natomas Unified",
+      "group": "school",
+      "county": "Sacramento",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Natomas Unified School District"
+      ]
+    },
+    {
+      "agency": "Nevada County Consolidated Fire District",
+      "group": "special",
+      "county": "Nevada",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Nevada County Consolidated Fire District"
+      ]
+    },
+    {
+      "agency": "Nevada Joint Union High",
+      "group": "school",
+      "county": "Nevada",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2024-25"
+      ],
+      "names": [
+        "Nevada Joint Union High"
+      ]
+    },
+    {
+      "agency": "Newark Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Newark Unified"
+      ]
+    },
+    {
+      "agency": "Newcastle Elementary",
+      "group": "school",
+      "county": "Placer",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Newcastle Elementary"
+      ]
+    },
+    {
+      "agency": "Newcastle Fire Protection District",
+      "group": "special",
+      "county": "",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Newcastle Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Newhall",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Newhall"
+      ]
+    },
+    {
+      "agency": "Newhall County Water District",
+      "group": "special",
+      "county": "Los Angeles",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "Newhall County Water District"
+      ]
+    },
+    {
+      "agency": "Newport-Mesa Unified",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Newport-Mesa Unified School District"
+      ]
+    },
+    {
+      "agency": "Nipomo Community Services District",
+      "group": "special",
+      "county": "San Luis Obispo",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "Nipomo Community Services District"
+      ]
+    },
+    {
+      "agency": "North County Fire Protection District (San Diego)",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "North County Fire Protection District"
+      ]
+    },
+    {
+      "agency": "North Highlands Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "North Highlands Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "North Monterey County Unified",
+      "group": "school",
+      "county": "Monterey",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "North Monterey County Unified"
+      ]
+    },
+    {
+      "agency": "North of the River Recreation and Park District",
+      "group": "special",
+      "county": "Kern",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "North of the River Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "North San Juan Fire Protection District",
+      "group": "special",
+      "county": "Nevada",
+      "processed": [
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "North San Juan Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Novato Sanitary District (Marin)",
+      "group": "special",
+      "county": "Marin",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2021-22",
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Novato Sanitary District",
+        "Novato Sanitary District (Marin)"
+      ]
+    },
+    {
+      "agency": "Novato Unified",
+      "group": "school",
+      "county": "Marin",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Novato Unified"
+      ]
+    },
+    {
+      "agency": "Oak Grove Elementary",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Oak Grove Elementary"
+      ]
+    },
+    {
+      "agency": "Oak Grove Union Elementary",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Oak Grove Union Elementary"
+      ]
+    },
+    {
+      "agency": "Oakland Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Oakland Unified School District"
+      ]
+    },
+    {
+      "agency": "Oceano Community Services District",
+      "group": "special",
+      "county": "San Luis Obispo",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Oceano Community Services District"
+      ]
+    },
+    {
+      "agency": "Oceanside Unified",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2015-16",
+        "2023-24"
+      ],
+      "names": [
+        "Oceanside Unified"
+      ]
+    },
+    {
+      "agency": "Ophir Hill Fire Protection District",
+      "group": "special",
+      "county": "Nevada",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Ophir Hill Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Orange Unified",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2016-17",
+        "2021-22"
+      ],
+      "names": [
+        "Orange Unified",
+        "Orange Unified School District"
+      ]
+    },
+    {
+      "agency": "Oxnard Union High",
+      "group": "school",
+      "county": "Ventura",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Oxnard Union High"
+      ]
+    },
+    {
+      "agency": "Pacifica",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Pacifica"
+      ]
+    },
+    {
+      "agency": "Pajaro Valley Unified",
+      "group": "school",
+      "county": "Santa Cruz",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Pajaro Valley Unified School District"
+      ]
+    },
+    {
+      "agency": "Palo Verde Unified",
+      "group": "school",
+      "county": "Riverside",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2020-21"
+      ],
+      "names": [
+        "Palo Verde Unified School District"
+      ]
+    },
+    {
+      "agency": "Palos Verdes Peninsula Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2015-16",
+        "2018-19"
+      ],
+      "names": [
+        "Palos Verdes Peninsula Unified"
+      ]
+    },
+    {
+      "agency": "Panama-Buena Vista Union",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2014-15",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Panama-Buena Vista Union"
+      ]
+    },
+    {
+      "agency": "Parlier Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Parlier Unified"
+      ]
+    },
+    {
+      "agency": "Penn Valley Fire Protection District",
+      "group": "special",
+      "county": "Nevada",
+      "processed": [
+        "2018-19",
+        "2021-22"
+      ],
+      "names": [
+        "Penn Valley Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Piner-Olivet Union Elementary",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Piner-Olivet Union School District"
+      ]
+    },
+    {
+      "agency": "Placer Hills Fire Protection District",
+      "group": "special",
+      "county": "",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Placer Hills Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Placer Union High",
+      "group": "school",
+      "county": "Placer",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Placer Union High"
+      ]
+    },
+    {
+      "agency": "Placerville Union Elementary",
+      "group": "school",
+      "county": "El Dorado",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "Placerville Union School District"
+      ]
+    },
+    {
+      "agency": "Pleasant Valley Joint Union Elementary",
+      "group": "school",
+      "county": "San Luis Obispo",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Pleasant Valley Joint Union Elementary"
+      ]
+    },
+    {
+      "agency": "Pleasanton Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "Pleasanton Unified"
+      ]
+    },
+    {
+      "agency": "Ramona Municipal Water District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Ramona Municipal Water District"
+      ]
+    },
+    {
+      "agency": "Rancho Adobe Fire Protection District",
+      "group": "special",
+      "county": "Sonoma",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Rancho Adobe Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Rancho Santa Fe Elementary",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "Rancho Santa Fe Elementary",
+        "Rancho Santa Fe School District"
+      ]
+    },
+    {
+      "agency": "Rancho Santa Fe Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Rancho Santa Fe Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Red Bluff Joint Union High",
+      "group": "school",
+      "county": "Tehama",
+      "processed": [
+        "2014-15",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Red Bluff Joint Union High"
+      ]
+    },
+    {
+      "agency": "Red Bluff Union Elementary",
+      "group": "school",
+      "county": "Tehama",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Red Bluff Union Elementary School District"
+      ]
+    },
+    {
+      "agency": "Redwood City Elementary",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Redwood City School District"
+      ]
+    },
+    {
+      "agency": "Richland Union Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Richland Union Elementary School District"
+      ]
+    },
+    {
+      "agency": "Rim of the World Unified",
+      "group": "school",
+      "county": "San Bernardino",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Rim of the World Unified School District"
+      ]
+    },
+    {
+      "agency": "Rincon Del Diablo Municipal Water District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Rincon Del Diablo Municipal Water District"
+      ]
+    },
+    {
+      "agency": "Rio Elementary",
+      "group": "school",
+      "county": "Ventura",
+      "processed": [
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Rio School District"
+      ]
+    },
+    {
+      "agency": "Rio Linda-Elverta Community Water District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Rio Linda/Elverta Community Water District"
+      ]
+    },
+    {
+      "agency": "Ripon Consolidated Fire Protection District",
+      "group": "special",
+      "county": "San Joaquin",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Ripon Consolidated Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Ripon Unified",
+      "group": "school",
+      "county": "San Joaquin",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Ripon Unified",
+        "Ripon Unified School District"
+      ]
+    },
+    {
+      "agency": "Riverbank Unified",
+      "group": "school",
+      "county": "Stanislaus",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "Riverbank Unified"
+      ]
+    },
+    {
+      "agency": "Rodeo-Hercules Fire Protection District",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Rodeo-Hercules Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Roseland",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Roseland School District"
+      ]
+    },
+    {
+      "agency": "Ross Elementary",
+      "group": "school",
+      "county": "Marin",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Ross School District"
+      ]
+    },
+    {
+      "agency": "Ross Valley Elementary",
+      "group": "school",
+      "county": "Marin",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "Ross Valley School District"
+      ]
+    },
+    {
+      "agency": "Rowland Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Rowland Unified"
+      ]
+    },
+    {
+      "agency": "Sacramento County Water Agency",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Sacramento County Water Agency"
+      ]
+    },
+    {
+      "agency": "Sacramento Metropolitan Fire District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Sacramento Metropolitan Fire District"
+      ]
+    },
+    {
+      "agency": "Salinas City Elementary",
+      "group": "school",
+      "county": "Monterey",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Salinas City Elementary School District"
+      ]
+    },
+    {
+      "agency": "Salinas Union High",
+      "group": "school",
+      "county": "Monterey",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Salinas Union High School District"
+      ]
+    },
+    {
+      "agency": "San Carlos Elementary",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2019-20",
+        "2022-23"
+      ],
+      "names": [
+        "San Carlos Elementary"
+      ]
+    },
+    {
+      "agency": "San Diego County Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "San Diego County Fire Protection District"
+      ]
+    },
+    {
+      "agency": "San Francisco Unified",
+      "group": "school",
+      "county": "San Francisco",
+      "processed": [
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "San Francisco Unified"
+      ]
+    },
+    {
+      "agency": "San Gabriel Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "San Gabriel Unified"
+      ]
+    },
+    {
+      "agency": "San Jacinto Unified",
+      "group": "school",
+      "county": "Riverside",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "San Jacinto Unified"
+      ]
+    },
+    {
+      "agency": "San Jose Unified",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2016-17",
+        "2018-19",
+        "2023-24"
+      ],
+      "names": [
+        "San Jose Unified",
+        "San Jose Unified School District"
+      ]
+    },
+    {
+      "agency": "San Juan Water District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "San Juan Water District"
+      ]
+    },
+    {
+      "agency": "San Lorenzo Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2018-19",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "San Lorenzo Unified",
+        "San Lorenzo Unified School District"
+      ]
+    },
+    {
+      "agency": "San Marino Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "San Marino Unified"
+      ]
+    },
+    {
+      "agency": "San Mateo Union High",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "San Mateo Union High School District"
+      ]
+    },
+    {
+      "agency": "San Mateo-Foster City",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "San Mateo-Foster City"
+      ]
+    },
+    {
+      "agency": "San Miguel Community Services District",
+      "group": "special",
+      "county": "San Luis Obispo",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "San Miguel Community Services District"
+      ]
+    },
+    {
+      "agency": "San Miguel Consolidated Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "San Miguel Consolidated Fire Protection District"
+      ]
+    },
+    {
+      "agency": "San Rafael City Elementary",
+      "group": "school",
+      "county": "Marin",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "San Rafael City Elementary"
+      ]
+    },
+    {
+      "agency": "Sanger Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Sanger Unified"
+      ]
+    },
+    {
+      "agency": "Santa Clara Unified",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2019-20"
+      ],
+      "names": [
+        "Santa Clara Unified"
+      ]
+    },
+    {
+      "agency": "Santa Clarita Valley Water Agency",
+      "group": "special",
+      "county": "Los Angeles",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Santa Clarita Valley Water Agency"
+      ]
+    },
+    {
+      "agency": "Santa Ynez Community Services District",
+      "group": "special",
+      "county": "Santa Barbara",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Santa Ynez Community Services District"
+      ]
+    },
+    {
+      "agency": "Santee",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Santee School District"
+      ]
+    },
+    {
+      "agency": "Saratoga Union Elementary",
+      "group": "school",
+      "county": "Santa Clara",
+      "processed": [
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "Saratoga Union Elementary",
+        "Saratoga Union School District"
+      ]
+    },
+    {
+      "agency": "Savanna Elementary",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2015-16",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Savanna School District"
+      ]
+    },
+    {
+      "agency": "Selma Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "Selma Unified",
+        "Selma Unified School District"
+      ]
+    },
+    {
+      "agency": "Sierra County Fire Protection District No. 1",
+      "group": "special",
+      "county": "Sierra",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Sierra County Fire Protection District No. 1"
+      ]
+    },
+    {
+      "agency": "Solana Beach Elementary",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Solana Beach Elementary"
+      ]
+    },
+    {
+      "agency": "Sonora Union High",
+      "group": "school",
+      "county": "Tuolumne",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Sonora Union High School District"
+      ]
+    },
+    {
+      "agency": "South Coast Water District",
+      "group": "special",
+      "county": "Orange",
+      "processed": [
+        "2015-16",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "South Coast Water District"
+      ]
+    },
+    {
+      "agency": "South Pasadena Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2015-16",
+        "2023-24"
+      ],
+      "names": [
+        "South Pasadena Unified"
+      ]
+    },
+    {
+      "agency": "South Placer Municipal Utility District",
+      "group": "special",
+      "county": "Placer",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2024-25"
+      ],
+      "names": [
+        "South Placer Municipal Utility District"
+      ]
+    },
+    {
+      "agency": "South Whittier Elementary",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "South Whittier Elementary"
+      ]
+    },
+    {
+      "agency": "Southgate Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Southgate Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Standard Elementary",
+      "group": "school",
+      "county": "Kern",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Standard School District"
+      ]
+    },
+    {
+      "agency": "Stanislaus Consolidated Fire Protection District",
+      "group": "special",
+      "county": "Stanislaus",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Stanislaus Consolidated Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Stanislaus Union Elementary",
+      "group": "school",
+      "county": "Stanislaus",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Stanislaus Union Elementary"
+      ]
+    },
+    {
+      "agency": "Stege Sanitary District (Contra Costa)",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2019-20",
+        "2021-22"
+      ],
+      "names": [
+        "Stege Sanitary District"
+      ]
+    },
+    {
+      "agency": "Summerville Union High",
+      "group": "school",
+      "county": "Tuolumne",
+      "processed": [
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "Summerville Union High"
+      ]
+    },
+    {
+      "agency": "Sunol Glen Unified",
+      "group": "school",
+      "county": "Alameda",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Sunol Glen Unified",
+        "Sunol Glen Unified School District"
+      ]
+    },
+    {
+      "agency": "Sunrise Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Sunrise Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Tahoe-Truckee Unified",
+      "group": "school",
+      "county": "Placer",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Tahoe-Truckee Unified"
+      ]
+    },
+    {
+      "agency": "Tamalpais Union High",
+      "group": "school",
+      "county": "Marin",
+      "processed": [
+        "2017-18",
+        "2019-20",
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "Tamalpais Union High",
+        "Tamalpais Union High School District"
+      ]
+    },
+    {
+      "agency": "Temple City Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Temple City Unified School District"
+      ]
+    },
+    {
+      "agency": "Templeton Community Services District",
+      "group": "special",
+      "county": "San Luis Obispo",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Templeton Community Services District"
+      ]
+    },
+    {
+      "agency": "Tomales Village Community Services District",
+      "group": "special",
+      "county": "Marin",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Tomales Village Community Services District"
+      ]
+    },
+    {
+      "agency": "Town of Discovery Bay Community Services District",
+      "group": "special",
+      "county": "Contra Costa",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Town of Discovery Bay Community Services District"
+      ]
+    },
+    {
+      "agency": "Trabuco Canyon Water District",
+      "group": "special",
+      "county": "Orange",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Trabuco Canyon Water District"
+      ]
+    },
+    {
+      "agency": "Turlock Unified",
+      "group": "school",
+      "county": "Stanislaus",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Turlock Unified"
+      ]
+    },
+    {
+      "agency": "Tustin Unified",
+      "group": "school",
+      "county": "Orange",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Tustin Unified School District"
+      ]
+    },
+    {
+      "agency": "Twin Rivers Unified",
+      "group": "school",
+      "county": "Sacramento",
+      "processed": [
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "Twin Rivers Unified School District"
+      ]
+    },
+    {
+      "agency": "Ukiah Unified",
+      "group": "school",
+      "county": "Mendocino",
+      "processed": [
+        "2014-15",
+        "2017-18",
+        "2020-21"
+      ],
+      "names": [
+        "Ukiah Unified"
+      ]
+    },
+    {
+      "agency": "Union Hill Elementary",
+      "group": "school",
+      "county": "Nevada",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Union Hill Elementary",
+        "Union Hill Elementary School District"
+      ]
+    },
+    {
+      "agency": "Valley Center Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2021-22",
+        "2024-25"
+      ],
+      "names": [
+        "Valley Center Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Vandenberg Village Community Services District",
+      "group": "special",
+      "county": "Santa Barbara",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2020-21"
+      ],
+      "names": [
+        "Vandenberg Village Community Services District"
+      ]
+    },
+    {
+      "agency": "Vista del Mar Union",
+      "group": "school",
+      "county": "Santa Barbara",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Vista del Mar Union"
+      ]
+    },
+    {
+      "agency": "Vista Fire Protection District",
+      "group": "special",
+      "county": "San Diego",
+      "processed": [
+        "2017-18",
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "Vista Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Washington Unified",
+      "group": "school",
+      "county": "Fresno",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Washington Unified"
+      ]
+    },
+    {
+      "agency": "Waugh Elementary",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2022-23"
+      ],
+      "names": [
+        "Waugh Elementary",
+        "Waugh Elementary School District"
+      ]
+    },
+    {
+      "agency": "West Contra Costa Unified",
+      "group": "school",
+      "county": "Contra Costa",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "West Contra Costa Unified School District"
+      ]
+    },
+    {
+      "agency": "West Covina Unified",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2015-16",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "West Covina Unified",
+        "West Covina Unified School District"
+      ]
+    },
+    {
+      "agency": "Westborough County Water District",
+      "group": "special",
+      "county": "San Mateo",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Westborough County Water District"
+      ]
+    },
+    {
+      "agency": "Westport Fire Protection District",
+      "group": "special",
+      "county": "Stanislaus",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Westport Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Wheatland",
+      "group": "school",
+      "county": "Yuba",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Wheatland",
+        "Wheatland School District"
+      ]
+    },
+    {
+      "agency": "William S. Hart Union High",
+      "group": "school",
+      "county": "Los Angeles",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "William S. Hart Union High"
+      ]
+    },
+    {
+      "agency": "Woodbridge Fire Protection District",
+      "group": "special",
+      "county": "San Joaquin",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Woodbridge Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Woodside Elementary",
+      "group": "school",
+      "county": "San Mateo",
+      "processed": [
+        "2016-17",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Woodside Elementary"
+      ]
+    },
+    {
+      "agency": "Wright Elementary",
+      "group": "school",
+      "county": "Sonoma",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Wright Elementary School District"
+      ]
+    },
+    {
+      "agency": "Yucaipa-Calimesa Joint Unified",
+      "group": "school",
+      "county": "San Bernardino",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Yucaipa-Calimesa Joint Unified School District"
+      ]
+    },
+    {
+      "agency": "Zone 7 Water Agency",
+      "group": "special",
+      "county": "Alameda",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Zone 7 Water Agency"
       ]
     }
   ],
