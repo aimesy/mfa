@@ -1,5 +1,5 @@
 {
-  "commit": "c843f4a0e9d9dd1b81f510a0ec0e4c9a328d7979",
+  "commit": "2488173146bc3a36e2a8f8d13b0c58362d161eca",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -10334,6 +10334,26 @@
       "names": [
         "Rio Linda Elverta Recreation and Park District"
       ]
+    },
+    {
+      "agency": "Huntington Park city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Huntington Park"
+      ]
+    },
+    {
+      "agency": "Livingston city",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "City of Livingston"
+      ]
     }
   ],
   "nonposting": [],
@@ -12702,6 +12722,8 @@
       "2024-25": "impact"
     },
     "Huntington Park city": {
+      "2014-15": "impact",
+      "2015-16": "impact",
       "2016-17": "utility",
       "2017-18": "utility",
       "2018-19": "utility",
@@ -13070,6 +13092,7 @@
     },
     "Livingston city": {
       "2014-15": "utility",
+      "2015-16": "impact",
       "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
