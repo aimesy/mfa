@@ -1,5 +1,5 @@
 {
-  "commit": "2c6912a5b7d041638c6551784d928e31f175714c",
+  "commit": "ef1165a72db9b038c5d57dc8529e654e0475f4d3",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2654,6 +2654,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2018-19",
         "2019-20",
         "2022-23"
@@ -2900,6 +2901,7 @@
       "agency": "Walnut Creek city",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2016-17",
         "2018-19",
         "2019-20"
@@ -3053,6 +3055,7 @@
         "2015-16",
         "2018-19",
         "2021-22",
+        "2022-23",
         "2023-24"
       ],
       "names": [
@@ -3819,7 +3822,9 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Sanger"
@@ -4641,7 +4646,8 @@
       "agency": "Albany city",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2015-16",
+        "2023-24"
       ],
       "names": [
         "City of Albany"
@@ -5774,6 +5780,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2021-22",
         "2022-23"
       ],
@@ -5822,6 +5829,16 @@
       ],
       "names": [
         "City of Adelanto"
+      ]
+    },
+    {
+      "agency": "Diamond Bar city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Diamond Bar"
       ]
     }
   ],
