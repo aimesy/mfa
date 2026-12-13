@@ -1,5 +1,5 @@
 {
-  "commit": "6ec132623aed774a5a5e1c0e85f10d2441a9c8f3",
+  "commit": "a4d85b1fe6a6710cb6b8ee64477669295d562a45",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4050,6 +4050,61 @@
       ],
       "names": [
         "City of Brisbane"
+      ]
+    },
+    {
+      "agency": "Buena Park city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Buena Park"
+      ]
+    },
+    {
+      "agency": "Calexico city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Calexico"
+      ]
+    },
+    {
+      "agency": "Oroville city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Oroville"
+      ]
+    },
+    {
+      "agency": "Portola city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Portola"
+      ]
+    },
+    {
+      "agency": "Yucaipa city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2024-25"
+      ],
+      "names": [
+        "City of Yucaipa"
       ]
     }
   ],
