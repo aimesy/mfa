@@ -85,7 +85,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       const key = JSON.stringify([a[0],d.counties[a[3]],d.types[a[2]]]);
       rowsByDistrict.set(key, rowsByDistrict.has(key) ? -1 : index);
     });
-    for (const [code, {agency, county, type, years, utility}] of Object.entries(review[field] || {})) {
+    for (const [code, {agency, county, type, years, utility, balance, opening}] of Object.entries(review[field] || {})) {
       const index = rowsByDistrict.get(JSON.stringify([agency,county,type]));
       if (!pattern.test(code) || !(index >= 0) || d[field][index] || d.agencies[index][6] ||
           !Array.isArray(years) || !years.length || new Set(years).size !== years.length) {
@@ -94,6 +94,14 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       const row = d.agencies[index];
       const mask = years.reduce((sum, year) => sum | bit(year), 0);
       d[field][index] = {code, mask, only: mask & ~row[5]};
+      for (const [key, list] of Object.entries({balance, opening})) {
+        if (!list) continue;
+        if (group !== "school" || !Array.isArray(list) || list.some(y => !years.includes(y)) ||
+            new Set(list).size !== list.length || (key === "opening" && list.some(y => balance?.includes(y)))) {
+          throw Error("Invalid school balance years");
+        }
+        d[field][index][key] = list.reduce((sum, y) => sum | bit(y), 0);
+      }
       if (utility) {
         if (group !== "special" || utility.some(y => !years.includes(y))) throw Error("Invalid utility filing");
         d[field][index].utility = utility.reduce((sum, year) => sum | bit(year), 0);

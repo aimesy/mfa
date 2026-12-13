@@ -68,3 +68,9 @@ const missingCounty = {...specialRoster(),counties:["","Kern"],agencies:[["Examp
 applyReviewed(missingCounty,{reports:[],nonposting:[],districtCounties:{Example:"Kern"},districtFilings:{"2132-2023":specialFiler}});
 assert.equal(missingCounty.agencies[0][3],1);
 assert.throws(()=>applyReviewed({...missingCounty,counties:["","Kern","Orange"]},{reports:[],nonposting:[],districtCounties:{Example:"Orange"}}));
+
+const balances = applySchool({"1512345": {...filer, balance:["2023-24"], opening:["2022-23"]}});
+assert.equal(balances.schoolFilings[0].balance, 2);
+assert.equal(balances.schoolFilings[0].opening, 1);
+assert.throws(() => applySchool({"1512345": {...filer, balance:["2022-23"], opening:["2022-23"]}}), /Invalid school balance/);
+assert.throws(() => applySchool({"1512345": {...filer, opening:["2021-22"]}}), /Invalid school balance/);

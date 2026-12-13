@@ -2695,13 +2695,27 @@ function coverageRows(m, f = TABS.coverage.filter()) {
 
 // A square for each year counted; under "All years" a gap sets off the years
 // from RECENT_FROM on.
+function schoolMeasure(filing, yearBit) {
+  if (filing.opening & yearBit) return "opening balance only";
+  if (filing.balance & yearBit) return "fund balances only";
+  return "school mitigation/developer fees";
+}
+
+function schoolAccount(account) {
+  const object = account.slice(-4);
+  if (object === "9791") return "Fund 25 • Beginning fund balance";
+  if (object === "9740") return "Fund 25 • Restricted balance";
+  if (object === "8681") return "Fund " + account.slice(0, 2) + " • Mitigation/developer fees";
+  throw Error("Unknown school account");
+}
+
 function coverageYearCells(d, a, m) {
   return el("span", { class: "cov-yrs" }, d.years.flatMap((fy, i) => {
     const b = 1 << i;
     if (!(m & b)) return [];
     const kind = a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.nofee ? "n" : "m";
     const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
-    const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, school mitigation/developer fees") : { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
+    const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, " + schoolMeasure(a.filing, b)) : { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
     const said = { r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: "charges no such fees", m: "not harvested" }[kind];
     return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
@@ -2786,16 +2800,16 @@ async function showDistrictFilings(box, agency, years) {
       const [name, entries] = district.years[fy];
       const yearBit = 1 << coverageData.years.indexOf(fy);
       const stateOnly = only & yearBit;
-      const filingLabel = agency.filing.utility & yearBit ? "State filing only • operating connection fees" : "State filing only";
+      const filingLabel = !special ? "State filing only • " + schoolMeasure(agency.filing, yearBit) : agency.filing.utility & yearBit ? "State filing only • operating connection fees" : "State filing only";
       return entries.map(([account, value, cell]) => el("tr", {},
         el("td", {}, fmtFy(fy), stateOnly ? [el("br"), el("small", { text: filingLabel })] : null),
-        el("td", {}, name, el("br"), el("code", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, text: account })),
+        el("td", {}, name, el("br"), special ? null : [schoolAccount(account), el("br")], el("code", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, text: account })),
         el("td", { class: "num", text: money.format(Number(value)) }),
         el("td", { text: special ? cell : sources[fy].database + " • UserGL" })));
     });
     content.replaceChildren(
-      el("p", { text: special ? "California State Controller • Entity " + code.split("-")[0] + " • Utility connection fees and transportation developer fees" : "California Department of Education • District " + code + " • Fund 25, Capital Facilities Fund • Object 8681, Mitigation/Developer Fees." }),
-      el("p", { class: "note", text: special ? "The source column distinguishes capital contributions from operating revenue. The older waste disposal worksheet lists connection fees separately from service charges. An operating fee alone does not establish that §66006 applies. These figures may overlap annual reports. Do not add the two series. A filing alone does not establish online posting." : "These are unaudited actuals from the district’s state accounting filing. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
+      el("p", { text: special ? "California State Controller • Entity " + code.split("-")[0] + " • Utility connection fees and transportation developer fees" : "California Department of Education • District " + code + " • Fund 25, Capital Facilities Fund, and Fund 01, General Fund." }),
+      el("p", { class: "note", text: special ? "The source column distinguishes capital contributions from operating revenue. The older waste disposal worksheet lists connection fees separately from service charges. An operating fee alone does not establish that §66006 applies. These figures may overlap annual reports. Do not add the two series. A filing alone does not establish online posting." : "These are unaudited actuals from the district’s state accounting filing. Object 8681 records mitigation and developer fees. Objects 9791 and 9740 show beginning and restricted balances in Fund 25 resources with fee entries during the period. Balances can include other money and do not measure annual receipts. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
       el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
         el("thead", {}, el("tr", {}, ["Fiscal year", special ? "District and measure" : "District and account", "Reported amount", special ? "Worksheet and cell" : "Database and table"].map(text => el("th", { scope: "col", text })))),
         el("tbody", {}, body))),
@@ -2967,7 +2981,7 @@ function fillCoverage(view, d) {
       el("strong", { text: "Processed" }),
       " means the release publishes figures for it. ",
       "The State filings button shows the Controller’s reported fee amounts and exact workbook cells. A year can be supported by a water or sewer connection fee alone. State filings do not establish §66006 posting. ",
-      "For schools, State filings shows the California Department of Education’s Fund 25 mitigation and developer fee entries. State-only years are identified in the table and year tooltips. ",
+      "For schools, State filings shows the California Department of Education’s mitigation and developer fee entries and related Fund 25 balances. A year can be supported by a beginning balance alone. State-only years are identified in the table and year tooltips. ",
       "A PRA ledger button opens the payment records for the selected years. Ledger entries alone do not establish annual disclosure posting. ",
       "Purple counts agencies that charge no such fees toward the filled percentage. Gray means we have no matching report."),
     el("p", {},
@@ -4149,7 +4163,7 @@ async function tabExport(view, { page = true } = {}) {
         { key: "years_processed", value: (a) => bitCount(a.p & m) },
         { key: "cde_district_code", value: (a) => a.cls === "school" ? a.filing?.code || "" : "" },
         { key: "state_filing_years", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.mask & (1 << i)).join("; ") : a.cls === "municipal" ? d.years.filter((fy, i) => (m & (1 << i)) && d.controllerYears?.[a.name]?.includes(fy)).join("; ") : "" },
-        { key: "state_filing_only", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.only & (1 << i)).map(fy => fy + " " + (a.filing.utility & (1 << d.years.indexOf(fy)) ? "utility" : a.cls)).join("; ") : a.cls === "municipal" ? Object.entries(d.controllerOnly?.[a.name] || {}).filter(([fy]) => m & (1 << d.years.indexOf(fy))).map(([fy, kind]) => fy + " " + kind).join("; ") : "" },
+        { key: "state_filing_only", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.only & (1 << i)).map(fy => fy + " " + (a.filing.utility & (1 << d.years.indexOf(fy)) ? "utility" : a.cls === "school" ? schoolMeasure(a.filing, 1 << d.years.indexOf(fy)) : a.cls)).join("; ") : a.cls === "municipal" ? Object.entries(d.controllerOnly?.[a.name] || {}).filter(([fy]) => m & (1 << d.years.indexOf(fy))).map(([fy, kind]) => fy + " " + kind).join("; ") : "" },
         ...coverageYearWords(d, m),
       ],
     };
