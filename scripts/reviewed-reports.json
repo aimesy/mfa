@@ -1,5 +1,5 @@
 {
-  "commit": "e999e1afef8b0e3988a4e0f4ecd690de5c8491b8",
+  "commit": "745ccb203578a1b8a1cf68cd02ce4ed4f12ebbb0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -444,7 +444,13 @@
       "group": "municipal",
       "processed": [
         "2017-18",
-        "2020-21"
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Lemon Grove"
@@ -4462,7 +4468,8 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Biggs"
@@ -4652,7 +4659,14 @@
         "2014-15",
         "2015-16",
         "2016-17",
-        "2017-18"
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of McFarland"
@@ -5161,6 +5175,56 @@
       ],
       "names": [
         "City of Grover Beach"
+      ]
+    },
+    {
+      "agency": "Grass Valley city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "City of Grass Valley"
+      ]
+    },
+    {
+      "agency": "Guadalupe city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "City of Guadalupe"
+      ]
+    },
+    {
+      "agency": "Marysville city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Marysville"
+      ]
+    },
+    {
+      "agency": "Woodside town",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Town of Woodside"
       ]
     }
   ],
