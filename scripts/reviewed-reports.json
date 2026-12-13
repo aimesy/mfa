@@ -1,5 +1,5 @@
 {
-  "commit": "e630a0e5fdd38469739837f181cb4f928e5c675d",
+  "commit": "d9b61c569a102e4f06c5ea9f7b2760d24469a2f1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -7143,13 +7143,35 @@
       "group": "special",
       "county": "Contra Costa",
       "processed": [
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Contra Costa County Flood Control and Water Conservation District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Drainage fee reports",
+        "pages": {
+          "2021-22": [
+            "annual-9d6f77dee4152e1103",
+            3
+          ],
+          "2024-25": [
+            "contra-costa-drainage-04caf231ae7f9297",
+            10
+          ],
+          "2022-23": [
+            "contra-costa-drainage-bb787d1807e3cd4c",
+            10
+          ],
+          "2023-24": [
+            "annual-9a34231b3ca3519e14",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Contra Costa Water District",
@@ -12742,6 +12764,101 @@
           "2022-23": [
             "annual-e03a49e1622e0ac888",
             1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Bizz Johnson Highway Interchange Joint Powers Authority",
+      "county": "Placer",
+      "group": "special",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Bizz Johnson Highway Interchange Joint Powers Authority"
+      ],
+      "accountReports": {
+        "label": "Highway 65 fees",
+        "pages": {
+          "2021-22": [
+            "annual-f5b07401c2c34d955e",
+            3
+          ],
+          "2022-23": [
+            "annual-56d5be049215757e1c",
+            3
+          ],
+          "2023-24": [
+            "annual-8bba4e35c82a190a63",
+            3
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Vacaville Unified School Library District",
+      "county": "Solano",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Vacaville Unified School Library District"
+      ],
+      "accountReports": {
+        "label": "Vacaville library fee accounts",
+        "pages": {
+          "2014-15": [
+            "annual-eeee2e8a878255e280",
+            1
+          ],
+          "2015-16": [
+            "annual-ff4d2d8b209bef84c3",
+            1
+          ],
+          "2016-17": [
+            "annual-949d839d6b573c5ac6",
+            1
+          ],
+          "2017-18": [
+            "annual-b00b18201e7d389a78",
+            1
+          ],
+          "2018-19": [
+            "annual-d148797da7c4b1b6ac",
+            1
+          ],
+          "2019-20": [
+            "annual-b9839d7517948eccd3",
+            1
+          ],
+          "2020-21": [
+            "annual-88b0e732e3f0959403",
+            2
+          ],
+          "2022-23": [
+            "annual-cf91f43677117c9bc8",
+            2
+          ],
+          "2023-24": [
+            "annual-da4c3c4c72950bfb04",
+            2
+          ],
+          "2024-25": [
+            "annual-b81bbf96235d94ebf0",
+            2
           ]
         }
       }
