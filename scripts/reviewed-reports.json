@@ -1,5 +1,5 @@
 {
-  "commit": "3e5bfb69610a580e2348c9d0fdc466b5f929c562",
+  "commit": "8556aec1d4988636e2d95656b570ac9ff44ab7f7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5818,8 +5818,13 @@
       "agency": "Tehama County",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
+        "2022-23",
         "2024-25"
       ],
       "names": [
