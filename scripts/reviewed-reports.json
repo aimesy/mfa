@@ -1,5 +1,5 @@
 {
-  "commit": "08c877a0f1767262d8e621e4df2e33ee09274211",
+  "commit": "164b58e450d130265ed044e7ec5c8c2f7c365729",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3170,6 +3170,7 @@
       "agency": "Exeter city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2024-25"
       ],
       "names": [
@@ -3211,6 +3212,7 @@
         "2018-19",
         "2019-20",
         "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -3778,7 +3780,11 @@
       "agency": "Sierra Madre city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21"
       ],
@@ -4121,6 +4127,10 @@
       "agency": "Yucaipa city",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2023-24",
         "2024-25"
@@ -4137,7 +4147,9 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
         "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -4180,6 +4192,9 @@
       "agency": "Madera city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2024-25"
       ],
       "names": [
@@ -4212,6 +4227,8 @@
       "agency": "South Pasadena city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
         "2023-24"
       ],
       "names": [
@@ -4243,6 +4260,8 @@
       "agency": "Lomita city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -4268,6 +4287,7 @@
       "agency": "South Gate city",
       "group": "municipal",
       "processed": [
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -4280,11 +4300,73 @@
       "agency": "Walnut city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2022-23",
         "2024-25"
       ],
       "names": [
         "City of Walnut"
+      ]
+    },
+    {
+      "agency": "Atwater city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of Atwater"
+      ]
+    },
+    {
+      "agency": "Biggs city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Biggs"
+      ]
+    },
+    {
+      "agency": "Orland city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Orland"
+      ]
+    },
+    {
+      "agency": "Placerville city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of Placerville"
+      ]
+    },
+    {
+      "agency": "Willows city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "City of Willows"
       ]
     }
   ],
