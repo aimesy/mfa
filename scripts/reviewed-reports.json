@@ -1,5 +1,5 @@
 {
-  "commit": "5d6ace77f95475e7a89cfc54f63da82bf4880c5f",
+  "commit": "1ce5bcdb784d509616e1775a8dec881a889ee26f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -860,6 +860,7 @@
       ],
       "processed": [
         "2015-16",
+        "2016-17",
         "2018-19",
         "2019-20"
       ],
@@ -2833,6 +2834,8 @@
       "agency": "Yorba Linda city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -4431,7 +4434,8 @@
       "agency": "Willows city",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2015-16",
+        "2019-20"
       ],
       "names": [
         "City of Willows"
@@ -4676,6 +4680,28 @@
       ],
       "names": [
         "City of Selma"
+      ]
+    },
+    {
+      "agency": "Fairfax town",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Town of Fairfax"
+      ]
+    },
+    {
+      "agency": "Sand City city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Sand City"
       ]
     }
   ],
