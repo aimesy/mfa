@@ -1,5 +1,5 @@
 {
-  "commit": "a29bddf463b6b8be2e6d42fb76c703452d913ad5",
+  "commit": "789145b70c4cd25957b078ca25becf842c9fc9ef",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4523,6 +4523,21 @@
       ],
       "names": [
         "City of McFarland"
+      ]
+    },
+    {
+      "agency": "Mendota city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22"
+      ],
+      "names": [
+        "City of Mendota"
       ]
     }
   ],
