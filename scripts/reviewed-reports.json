@@ -1,5 +1,5 @@
 {
-  "commit": "cd48613bbad17e695e36f1f1859954c39dddee0c",
+  "commit": "049325cc4de429cc73a95f906e92cc1e8fd671e0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5928,6 +5928,8 @@
       "agency": "Adelanto city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2017-18",
         "2024-25"
       ],
       "names": [
@@ -7812,7 +7814,9 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Lakeside Fire Protection District"
@@ -8820,6 +8824,8 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2017-18",
+        "2018-19",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -9293,6 +9299,8 @@
       "group": "special",
       "county": "Sierra",
       "processed": [
+        "2020-21",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -10369,6 +10377,11 @@
       "county": "Sacramento",
       "group": "special",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2023-24"
       ],
       "names": [
@@ -11381,10 +11394,36 @@
       "county": "Mariposa",
       "group": "special",
       "processed": [
+        "2022-23",
         "2023-24"
       ],
       "names": [
         "Mariposa Public Utility District"
+      ]
+    },
+    {
+      "agency": "Tehachapi Valley Recreation and Park District",
+      "county": "Kern",
+      "group": "special",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Tehachapi Valley Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Fallbrook Public Utility District",
+      "county": "San Diego",
+      "group": "special",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Fallbrook Public Utility District"
       ]
     }
   ],
