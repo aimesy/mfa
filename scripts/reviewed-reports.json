@@ -1,5 +1,5 @@
 {
-  "commit": "fe763ceedbfebd61091a260a1d40a950c5be0a70",
+  "commit": "fb9aa286e94e9548f70ff2c3df31d0a0e6ac3f94",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5121,6 +5121,7 @@
         "2016-17",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2022-23"
       ],
       "names": [
@@ -5485,6 +5486,48 @@
       ],
       "names": [
         "City of Westminster"
+      ]
+    },
+    {
+      "agency": "Campbell city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Campbell"
+      ]
+    },
+    {
+      "agency": "Coalinga city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Coalinga"
+      ]
+    },
+    {
+      "agency": "Del Mar city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Del Mar"
+      ]
+    },
+    {
+      "agency": "Hercules city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Hercules"
       ]
     }
   ],
