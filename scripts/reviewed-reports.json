@@ -1,5 +1,5 @@
 {
-  "commit": "b802da96b7c5a6d3f750adabfb669dfecb345cd1",
+  "commit": "e999e1afef8b0e3988a4e0f4ecd690de5c8491b8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1506,6 +1506,8 @@
       "agency": "Artesia city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2016-17",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -1598,6 +1600,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -3140,6 +3143,8 @@
       "agency": "Placentia city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
         "2022-23",
         "2023-24"
       ],
@@ -4198,6 +4203,7 @@
       "agency": "Oroville city",
       "group": "municipal",
       "processed": [
+        "2022-23",
         "2024-25"
       ],
       "names": [
@@ -5143,6 +5149,18 @@
       ],
       "names": [
         "City of Richmond"
+      ]
+    },
+    {
+      "agency": "Grover Beach city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "City of Grover Beach"
       ]
     }
   ],
