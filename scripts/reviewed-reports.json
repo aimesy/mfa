@@ -1,5 +1,5 @@
 {
-  "commit": "99ad8675bb5a94ae3a09081426f437a2cfbee0c5",
+  "commit": "0a17422936b5fa168f41aaf3d57dd448e767a916",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5060,6 +5060,26 @@
       ],
       "names": [
         "City of South Lake Tahoe"
+      ]
+    },
+    {
+      "agency": "Rancho Palos Verdes city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Rancho Palos Verdes"
       ]
     }
   ],
