@@ -1,5 +1,5 @@
 {
-  "commit": "745ccb203578a1b8a1cf68cd02ce4ed4f12ebbb0",
+  "commit": "58999399ecf63dcbcf8fecf963891e7460aa8c82",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -392,6 +392,9 @@
       "agency": "El Monte city",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -2482,6 +2485,8 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2020-21"
       ],
@@ -3708,7 +3713,8 @@
       "agency": "Los Alamitos city",
       "group": "municipal",
       "processed": [
-        "2018-19"
+        "2018-19",
+        "2024-25"
       ],
       "names": [
         "City of Los Alamitos"
@@ -4805,7 +4811,8 @@
       "agency": "Calabasas city",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2020-21"
       ],
       "names": [
         "City of Calabasas"
@@ -5130,7 +5137,13 @@
       "agency": "Lake County",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -5225,6 +5238,54 @@
       ],
       "names": [
         "Town of Woodside"
+      ]
+    },
+    {
+      "agency": "Corte Madera town",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "Town of Corte Madera"
+      ]
+    },
+    {
+      "agency": "Kern County",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2022-23"
+      ],
+      "names": [
+        "Kern County"
+      ]
+    },
+    {
+      "agency": "Parlier city",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Parlier"
       ]
     }
   ],
