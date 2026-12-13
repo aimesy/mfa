@@ -1,5 +1,5 @@
 {
-  "commit": "88d5768e684f2fce65bc5f19a0954c54c4b0f4d5",
+  "commit": "e312eeab5ceeba09736ff198c67756b8edd8a0c9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -14,7 +14,11 @@
       "group": "municipal",
       "processed": [
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2023-24"
+      ],
+      "names": [
+        "City of Azusa"
       ]
     },
     {
@@ -600,6 +604,7 @@
       "agency": "Whittier city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -750,7 +755,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2024-25"
       ],
       "names": [
         "City of Morro Bay",
@@ -1321,6 +1327,7 @@
       "agency": "El Paso de Robles (Paso Robles) city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2019-20"
       ],
       "names": [
@@ -1611,6 +1618,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -2506,6 +2514,7 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
         "2021-22",
         "2022-23",
         "2024-25"
@@ -2598,6 +2607,8 @@
       "agency": "Belmont city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2020-21",
         "2021-22"
@@ -2802,6 +2813,7 @@
       "agency": "Grand Terrace city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2019-20",
         "2020-21",
         "2024-25"
@@ -3218,7 +3230,8 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2024-25"
       ],
       "names": [
         "Amador County"
@@ -3519,7 +3532,11 @@
         "2014-15",
         "2015-16",
         "2016-17",
-        "2020-21"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Fairfield"
@@ -4146,6 +4163,7 @@
       "agency": "Farmersville city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -4448,6 +4466,7 @@
       "agency": "Walnut city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -4483,7 +4502,8 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Biggs"
@@ -4606,6 +4626,7 @@
       "agency": "Bishop city",
       "group": "municipal",
       "processed": [
+        "2020-21",
         "2023-24",
         "2024-25"
       ],
@@ -4985,6 +5006,7 @@
       "agency": "Hollister city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -5327,6 +5349,142 @@
       ],
       "names": [
         "City of Yountville"
+      ]
+    },
+    {
+      "agency": "Agoura Hills city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "City of Agoura Hills"
+      ]
+    },
+    {
+      "agency": "Atascadero city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Atascadero"
+      ]
+    },
+    {
+      "agency": "Beverly Hills city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Beverly Hills"
+      ]
+    },
+    {
+      "agency": "Blue Lake city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Blue Lake"
+      ]
+    },
+    {
+      "agency": "El Cajon city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of El Cajon"
+      ]
+    },
+    {
+      "agency": "Fountain Valley city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Fountain Valley"
+      ]
+    },
+    {
+      "agency": "Hermosa Beach city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Hermosa Beach"
+      ]
+    },
+    {
+      "agency": "Laguna Woods city",
+      "group": "municipal",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "City of Laguna Woods"
+      ]
+    },
+    {
+      "agency": "Ojai city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2024-25"
+      ],
+      "names": [
+        "City of Ojai"
+      ]
+    },
+    {
+      "agency": "Redding city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Redding"
+      ]
+    },
+    {
+      "agency": "Santa Paula city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Santa Paula"
+      ]
+    },
+    {
+      "agency": "Westminster city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Westminster"
       ]
     }
   ],
