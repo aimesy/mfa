@@ -1,5 +1,5 @@
 {
-  "commit": "8d6065d4f113296f3db65f2e7937402a9fc90f85",
+  "commit": "e53e40266eed43c652c021390fc8e4dd9eee0944",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5760,6 +5760,10 @@
       "agency": "South El Monte city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
