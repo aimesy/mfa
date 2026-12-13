@@ -1,5 +1,5 @@
 {
-  "commit": "06e9fbe6d6aabac647c8cb44de9627fa39ac1772",
+  "commit": "65616bd7b0fa544a3541b5f9879a569cb04792fd",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -7584,7 +7584,14 @@
       "group": "special",
       "county": "Riverside",
       "processed": [
-        "2022-23"
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Jurupa Area Recreation and Park District"
@@ -8825,6 +8832,10 @@
       "group": "special",
       "county": "Sacramento",
       "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -9254,6 +9265,8 @@
       "group": "special",
       "county": "Sacramento",
       "processed": [
+        "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24"
       ],
@@ -9354,6 +9367,8 @@
       "group": "special",
       "county": "Sacramento",
       "processed": [
+        "2020-21",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -9837,6 +9852,113 @@
       ],
       "names": [
         "San Diego Unified"
+      ]
+    },
+    {
+      "agency": "North Tahoe Fire Protection District",
+      "county": "Placer",
+      "group": "special",
+      "processed": [
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "North Tahoe Fire Protection District"
+      ]
+    },
+    {
+      "agency": "South Placer Fire Protection District",
+      "county": "Placer",
+      "group": "special",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "South Placer Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Clarksburg Fire Protection District",
+      "county": "Yolo",
+      "group": "special",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Clarksburg Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Mokelumne Rural Fire Protection District",
+      "county": "San Joaquin",
+      "group": "special",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Mokelumne Rural Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Riverside County Flood Control and Water Conservation",
+      "county": "Riverside",
+      "group": "special",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Riverside County Flood Control and Water Conservation"
+      ]
+    },
+    {
+      "agency": "Georgetown Divide Recreation District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Georgetown Divide Recreation District"
+      ]
+    },
+    {
+      "agency": "El Dorado Hills Community Services District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "El Dorado Hills Community Services District"
+      ]
+    },
+    {
+      "agency": "Cosumnes Community Services District",
+      "county": "Sacramento",
+      "group": "special",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Cosumnes Community Services District"
+      ]
+    },
+    {
+      "agency": "West Contra Costa Transportation Advisory Committee (WCCTAC)",
+      "county": "Contra Costa",
+      "group": "special",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "West Contra Costa Transportation Advisory Committee (WCCTAC)"
       ]
     }
   ],
