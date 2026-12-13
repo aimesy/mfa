@@ -1,5 +1,5 @@
 {
-  "commit": "8556aec1d4988636e2d95656b570ac9ff44ab7f7",
+  "commit": "df90d0dc67bb5222937b6bf86e7793a97d0565d2",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5932,6 +5932,17 @@
       ],
       "names": [
         "City of Canyon Lake"
+      ]
+    },
+    {
+      "agency": "Santa Clara County",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "County of Santa Clara"
       ]
     }
   ],
