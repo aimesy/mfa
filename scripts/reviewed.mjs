@@ -13,11 +13,12 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     return 1 << i;
   };
   // Correct misattributed provisional documents only in the reviewed inventory snapshot.
-  for (const r of review.misfiledSchoolReports || []) {
+  for (const r of [...(review.misfiledSchoolReports || []), ...(review.misfiledReports || [])]) {
     if (r.inventory !== d.inventory_utc) continue;
-    const held = find(r.agency, "school", r.county);
-    const recipient = find(r.recipient, "school", r.county);
-    if (recipient === held) throw Error("Conflicting school report recipient");
+    const group = r.group ?? "school";
+    const held = find(r.agency, group, r.county);
+    const recipient = find(r.recipient, group, r.recipientCounty ?? r.county);
+    if (recipient === held) throw Error("Conflicting report recipient");
     for (const year of r.years) {
       const mask = bit(year);
       if (!(held[5] & mask)) held[4] &= ~mask;

@@ -155,3 +155,13 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.deepEqual(correct({...fix,inventory:"prior"}).agencies,twoSchools().agencies);
   assert.throws(()=>correct({...fix,recipient:"Authority"}));
 }
+{
+  const roster = () => ({inventory_utc:"v1",years:["2023-24"],classes:[{key:"special"}],
+    counties:["","Monterey"],agencies:[["Host",0,0,0,1,0,0],["JPA",0,0,1,0,0,0]]});
+  const fix = {group:"special",agency:"Host",county:"",recipient:"JPA",recipientCounty:"Monterey",inventory:"v1",years:["2023-24"]};
+  const apply = correction => applyReviewed(roster(),{reports:[{agency:"JPA",county:"Monterey",group:"special",processed:fix.years}],
+    nonposting:[],misfiledReports:[correction]}).agencies.map(a=>a.slice(4,6));
+  assert.deepEqual(apply(fix),[[0,0],[1,1]]);
+  assert.deepEqual(apply({...fix,inventory:"old"}),[[1,0],[1,1]]);
+  assert.throws(()=>apply({...fix,recipientCounty:""}));
+}
