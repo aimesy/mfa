@@ -1,5 +1,5 @@
 {
-  "commit": "263a445e490f7d59fb4b6c4698473a1822649c34",
+  "commit": "fb62d380fff3fa52e8b75d848133cf6a1e01a5cd",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -454,6 +454,12 @@
       "agency": "Pacifica city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
