@@ -1,5 +1,5 @@
 {
-  "commit": "cf45a26ee0fd1c71b6ded094c6f961e70aadbfac",
+  "commit": "cc65c1f0c3f777e39b7cf78463b1195cd1117676",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4273,6 +4273,16 @@
       "agency": "Salinas city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
