@@ -1,5 +1,5 @@
 {
-  "commit": "f7854e2b7a8d3652aa961c194bcd3b14743994ef",
+  "commit": "2c6912a5b7d041638c6551784d928e31f175714c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3790,6 +3790,7 @@
         "2017-18",
         "2018-19",
         "2021-22",
+        "2022-23",
         "2024-25"
       ],
       "names": [
@@ -4173,6 +4174,8 @@
       "agency": "Los Angeles city",
       "group": "municipal",
       "processed": [
+        "2018-19",
+        "2020-21",
         "2024-25"
       ],
       "names": [
@@ -5685,6 +5688,7 @@
       "processed": [
         "2016-17",
         "2017-18",
+        "2019-20",
         "2020-21"
       ],
       "names": [
@@ -5803,10 +5807,21 @@
       "agency": "Los Angeles County",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2017-18"
       ],
       "names": [
         "Los Angeles County"
+      ]
+    },
+    {
+      "agency": "Adelanto city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Adelanto"
       ]
     }
   ],
