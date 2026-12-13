@@ -1,5 +1,5 @@
 {
-  "commit": "e53e40266eed43c652c021390fc8e4dd9eee0944",
+  "commit": "670caebd753dc47128c003dad262edb88b85dfb7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4506,6 +4506,7 @@
       "agency": "Glendora city",
       "group": "municipal",
       "processed": [
+        "2020-21",
         "2023-24",
         "2024-25"
       ],
@@ -7759,6 +7760,7 @@
       "2024-25": "impact"
     },
     "El Segundo city": {
+      "2015-16": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
@@ -9639,6 +9641,7 @@
       "2024-25": "impact"
     },
     "Placentia city": {
+      "2014-15": "impact",
       "2017-18": "impact",
       "2018-19": "impact",
       "2019-20": "impact",
