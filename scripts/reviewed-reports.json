@@ -1,5 +1,5 @@
 {
-  "commit": "2793e181c5099456bcec68b2758cd99250686e83",
+  "commit": "352c6add67fcb3eeac9f15688267ee6f71f66c6f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4952,6 +4952,9 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2020-21",
         "2021-22",
         "2022-23",
