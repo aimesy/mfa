@@ -1,5 +1,5 @@
 {
-  "commit": "7222793be95f0414e7c02d0729239cd00a27aa93",
+  "commit": "921349eea7de2895b1fef342321c31e62879705d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5729,12 +5729,33 @@
       "agency": "Del Mar city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2024-25"
       ],
       "names": [
         "City of Del Mar"
-      ]
+      ],
+      "county": "San Diego",
+      "accountReports": {
+        "label": "RTCIP balances",
+        "pages": {
+          "2016-17": [
+            "annual-4c097647881bdf5767",
+            1
+          ],
+          "2017-18": [
+            "annual-13f19fb8b7638c9c43",
+            1
+          ],
+          "2024-25": [
+            "annual-65e66dc7b4b9ffc4f9",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Hercules city",
@@ -6681,6 +6702,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -6690,7 +6712,16 @@
         "Cameron Park Community Services District",
         "Cameron Park Community Services District (Fire Protection)",
         "Cameron Park Community Services District (Parks & Recreation)"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            16
+          ]
+        }
+      }
     },
     {
       "agency": "Campbell Union High",
@@ -10235,13 +10266,23 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "Georgetown Divide Recreation District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            24
+          ]
+        }
+      }
     },
     {
       "agency": "El Dorado Hills Community Services District",
@@ -10251,13 +10292,23 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "El Dorado Hills Community Services District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            6
+          ]
+        }
+      }
     },
     {
       "agency": "Cosumnes Community Services District",
@@ -10331,13 +10382,23 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "El Dorado County Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Diamond Springs/El Dorado Fire Protection District",
@@ -10347,13 +10408,23 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "Diamond Springs/El Dorado Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            10
+          ]
+        }
+      }
     },
     {
       "agency": "Georgetown Fire Protection District",
@@ -10364,13 +10435,23 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "Georgetown Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            20
+          ]
+        }
+      }
     },
     {
       "agency": "El Dorado Hills County Water District",
@@ -10380,6 +10461,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -10389,7 +10471,16 @@
       "names": [
         "El Dorado Hills County Water District",
         "El Dorado Hills County Water District (El Dorado Hills Fire)"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            14
+          ]
+        }
+      }
     },
     {
       "agency": "Rescue Fire Protection District",
@@ -10400,6 +10491,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -10409,11 +10501,15 @@
         "Rescue Fire Protection District"
       ],
       "accountReports": {
-        "label": "Fire fee account balances",
+        "label": "Impact fee reports",
         "pages": {
           "2015-16": [
             "annual-4baea04b11e3787107",
             2
+          ],
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            12
           ]
         }
       }
@@ -10423,16 +10519,31 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "Lake Valley Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            22
+          ],
+          "2015-16": [
+            "annual-17ba740a17c3f2ea80",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Mosquito Fire Protection District",
@@ -10469,6 +10580,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23"
@@ -10477,11 +10589,15 @@
         "Pioneer Fire Protection District"
       ],
       "accountReports": {
-        "label": "Fire fee account balances",
+        "label": "Impact fee reports",
         "pages": {
           "2015-16": [
             "annual-31b64b12791e98049f",
             3
+          ],
+          "2019-20": [
+            "annual-105690ccdccbf3f350",
+            26
           ]
         }
       }
@@ -12107,6 +12223,61 @@
           ],
           "2020-21": [
             "source-e9055ac4c1e584b9",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Vista city",
+      "county": "San Diego",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Vista"
+      ],
+      "accountReports": {
+        "label": "RTCIP balances",
+        "pages": {
+          "2016-17": [
+            "annual-4c097647881bdf5767",
+            2
+          ],
+          "2017-18": [
+            "annual-13f19fb8b7638c9c43",
+            2
+          ],
+          "2018-19": [
+            "annual-24bb07679069a288fa",
+            1
+          ],
+          "2019-20": [
+            "annual-3153996f6ad02d6ee9",
+            1
+          ],
+          "2020-21": [
+            "annual-3153996f6ad02d6ee9",
+            1
+          ],
+          "2021-22": [
+            "annual-e36d27010f6115e905",
+            1
+          ],
+          "2022-23": [
+            "annual-dade455393a6f4b2be",
+            1
+          ],
+          "2023-24": [
+            "annual-ba8aef80c5e4709bb5",
             1
           ]
         }
