@@ -67,6 +67,12 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     years.forEach(bit);
     d.controllerYears[name] = years;
   }
+  for (const [name, county] of Object.entries(review.districtCounties || {})) {
+    const row = find(name, "special");
+    const id = d.counties.indexOf(county);
+    if (id <= 0 || (row[3] && row[3] !== id)) throw Error("District county conflict for " + name);
+    row[3] = id;
+  }
   // Resolve each state filer once. A district name can recur within a county.
   for (const [group, field, pattern] of [
     ["school", "schoolFilings", /^\d{7}$/],
@@ -79,7 +85,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       const key = JSON.stringify([a[0],d.counties[a[3]],d.types[a[2]]]);
       rowsByDistrict.set(key, rowsByDistrict.has(key) ? -1 : index);
     });
-    for (const [code, {agency, county, type, years}] of Object.entries(review[field] || {})) {
+    for (const [code, {agency, county, type, years, utility}] of Object.entries(review[field] || {})) {
       const index = rowsByDistrict.get(JSON.stringify([agency,county,type]));
       if (!pattern.test(code) || !(index >= 0) || d[field][index] || d.agencies[index][6] ||
           !Array.isArray(years) || !years.length || new Set(years).size !== years.length) {
@@ -88,6 +94,10 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       const row = d.agencies[index];
       const mask = years.reduce((sum, year) => sum | bit(year), 0);
       d[field][index] = {code, mask, only: mask & ~row[5]};
+      if (utility) {
+        if (group !== "special" || utility.some(y => !years.includes(y))) throw Error("Invalid utility filing");
+        d[field][index].utility = utility.reduce((sum, year) => sum | bit(year), 0);
+      }
       row[4] |= mask;
       row[5] |= mask;
     }
