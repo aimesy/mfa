@@ -1,5 +1,5 @@
 {
-  "commit": "64eb4c44418005dad273d5b7278141d3ae23711a",
+  "commit": "f79a703dad717095b1ffeb08d812b5c0f9972868",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2550,6 +2550,7 @@
         "2014-15",
         "2015-16",
         "2016-17",
+        "2017-18",
         "2021-22",
         "2022-23",
         "2024-25"
@@ -3219,6 +3220,8 @@
       "agency": "Orange County",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2021-22"
@@ -4851,6 +4854,9 @@
       "agency": "San Juan Bautista city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -4880,7 +4886,10 @@
       "agency": "Anaheim city",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19"
       ],
       "names": [
         "City of Anaheim"
@@ -5968,6 +5977,28 @@
       ],
       "names": [
         "City of San Joaquin"
+      ]
+    },
+    {
+      "agency": "Laguna Niguel city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Laguna Niguel"
+      ]
+    },
+    {
+      "agency": "Tustin city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Tustin"
       ]
     }
   ],
