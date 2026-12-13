@@ -1,5 +1,5 @@
 {
-  "commit": "d15f37e607394bbfbd901a9484ed92bf0ca9fcb5",
+  "commit": "98eb3cdbe158d0bc509c9ca12558eb0d9a2a3ace",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -9764,7 +9764,16 @@
       "group": "special",
       "county": "San Mateo",
       "processed": [
-        "2021-22"
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Westborough County Water District"
@@ -10168,6 +10177,7 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -10845,7 +10855,17 @@
       "county": "Fresno",
       "group": "special",
       "processed": [
-        "2022-23"
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Fresno Metropolitan Flood Control District"
@@ -10896,6 +10916,134 @@
       ],
       "names": [
         "Ukiah Valley Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Arvin Community Services District",
+      "county": "Kern",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Arvin Community Services District"
+      ]
+    },
+    {
+      "agency": "Bear Valley Community Services District",
+      "county": "Kern",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Bear Valley Community Services District"
+      ]
+    },
+    {
+      "agency": "Blanchard/Santa Paula Public Library District",
+      "county": "Ventura",
+      "group": "special",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Blanchard/Santa Paula Public Library District"
+      ]
+    },
+    {
+      "agency": "Fort Ord Reuse Authority",
+      "county": "Monterey",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Fort Ord Reuse Authority"
+      ]
+    },
+    {
+      "agency": "Golden Hills Community Service District",
+      "county": "Kern",
+      "group": "special",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Golden Hills Community Service District"
+      ]
+    },
+    {
+      "agency": "Indian Wells Valley Water District",
+      "county": "Kern",
+      "group": "special",
+      "processed": [
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "Indian Wells Valley Water District"
+      ]
+    },
+    {
+      "agency": "Northstar Community Services District",
+      "county": "Placer",
+      "group": "special",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Northstar Community Services District"
+      ]
+    },
+    {
+      "agency": "West Valley Water District",
+      "county": "San Bernardino",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "West Valley Water District"
       ]
     }
   ],
