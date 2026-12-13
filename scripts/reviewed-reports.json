@@ -1,5 +1,5 @@
 {
-  "commit": "921349eea7de2895b1fef342321c31e62879705d",
+  "commit": "adfb205c91b0cb19668fc8a31f67b57d8f4a6f83",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6571,12 +6571,22 @@
       "processed": [
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Blochman Union Elementary",
         "Blochman Union School District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Developer fee reports",
+        "pages": {
+          "2024-25": [
+            "annual-1b25ed2d4315f4ed61",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Bonita Unified",
@@ -6753,11 +6763,21 @@
       "processed": [
         "2021-22",
         "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
         "Capay Valley Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2023-24": [
+            "annual-b32fbfb59d6143861d",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Capistrano Unified",
@@ -6806,11 +6826,26 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2023-24"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Carpinteria - Summerland Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2022-23": [
+            "annual-871f48583ebce35b5c",
+            5
+          ],
+          "2024-25": [
+            "annual-25c3638166e2496918",
+            4
+          ]
+        }
+      }
     },
     {
       "agency": "Caruthers Unified",
@@ -7372,13 +7407,23 @@
       "group": "school",
       "county": "San Diego",
       "processed": [
+        "2021-22",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Fallbrook Union Elementary",
         "Fallbrook Union Elementary School District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Developer fee reports",
+        "pages": {
+          "2021-22": [
+            "annual-7c1ca831bedd0a9844",
+            5
+          ]
+        }
+      }
     },
     {
       "agency": "Fallbrook Union High",
@@ -8689,11 +8734,21 @@
       "county": "Nevada",
       "processed": [
         "2018-19",
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "Penn Valley Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2022-23": [
+            "annual-1c3110e323d2f6a3f5",
+            5
+          ]
+        }
+      }
     },
     {
       "agency": "Piner-Olivet Union Elementary",
@@ -8950,13 +9005,28 @@
         "2015-16",
         "2017-18",
         "2018-19",
+        "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Ripon Consolidated Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2020-21": [
+            "annual-eb233b6e7074c5cd74",
+            1
+          ],
+          "2021-22": [
+            "annual-a83235ce9afc390693",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Ripon Unified",
@@ -8992,11 +9062,21 @@
       "group": "special",
       "county": "Contra Costa",
       "processed": [
+        "2020-21",
         "2024-25"
       ],
       "names": [
         "Rodeo-Hercules Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2020-21": [
+            "annual-7987232cb59b105843",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Roseland",
@@ -9425,6 +9505,7 @@
       "group": "special",
       "county": "Sierra",
       "processed": [
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -9443,6 +9524,10 @@
           ],
           "2024-25": [
             "annual-f7d3c002efd872e62b",
+            2
+          ],
+          "2019-20": [
+            "annual-8b5d29165087c7a8ed",
             2
           ]
         }
@@ -9803,12 +9888,27 @@
       "county": "Mendocino",
       "processed": [
         "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2020-21"
       ],
       "names": [
         "Ukiah Unified"
-      ]
+      ],
+      "accountReports": {
+        "label": "Developer fee reports",
+        "pages": {
+          "2015-16": [
+            "annual-e2e93fe4be9f83a33c",
+            1
+          ],
+          "2016-17": [
+            "annual-0c0b26b2905c97715f",
+            4
+          ]
+        }
+      }
     },
     {
       "agency": "Union Hill Elementary",
@@ -10222,13 +10322,43 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Clarksburg Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2017-18": [
+            "annual-90f804fec6d96c4739",
+            1
+          ],
+          "2018-19": [
+            "annual-90f804fec6d96c4739",
+            1
+          ],
+          "2019-20": [
+            "annual-e8f4a43260d712d2ee",
+            1
+          ],
+          "2020-21": [
+            "annual-e8f4a43260d712d2ee",
+            1
+          ],
+          "2021-22": [
+            "annual-e8f4a43260d712d2ee",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Mokelumne Rural Fire Protection District",
@@ -10879,6 +11009,7 @@
       "county": "Nevada",
       "group": "special",
       "processed": [
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -10890,7 +11021,16 @@
       ],
       "names": [
         "Truckee Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fee reports",
+        "pages": {
+          "2016-17": [
+            "annual-85bcac333ad5d1c8cb",
+            4
+          ]
+        }
+      }
     },
     {
       "agency": "Arbuckle-College City Fire Protection District",
@@ -11175,14 +11315,34 @@
       "county": "Tehama",
       "group": "special",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2020-21",
+        "2021-22",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Tehama County Air Pollution Control District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fee reports",
+        "pages": {
+          "2014-15": [
+            "annual-228fdfc36173190036",
+            3
+          ],
+          "2015-16": [
+            "annual-063a36d41c1e55d754",
+            3
+          ],
+          "2021-22": [
+            "annual-fa53e1c9cc5fb62a82",
+            4
+          ]
+        }
+      }
     },
     {
       "agency": "Penryn Fire Protection District",
@@ -11262,11 +11422,21 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "San Joaquin Valley Unified Air Pollution Control District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fee reports",
+        "pages": {
+          "2024-25": [
+            "annual-51a21669a36e0ee1f0",
+            5
+          ]
+        }
+      }
     },
     {
       "agency": "South Placer Regional Transportation Authority",
@@ -12278,6 +12448,151 @@
           ],
           "2023-24": [
             "annual-ba8aef80c5e4709bb5",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Bellflower Unified",
+      "county": "Los Angeles",
+      "group": "school",
+      "processed": [
+        "2016-17",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "Bellflower Unified"
+      ],
+      "accountReports": {
+        "label": "Developer fee reports",
+        "pages": {
+          "2018-19": [
+            "annual-41592335bf8af8df39",
+            1
+          ],
+          "2019-20": [
+            "annual-fdc020da3ca3e7597e",
+            1
+          ],
+          "2016-17": [
+            "annual-3a43b41a281f159152",
+            1
+          ],
+          "2020-21": [
+            "annual-7c32c0721dd810d492",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Claremont Unified",
+      "county": "Los Angeles",
+      "group": "school",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "Claremont Unified"
+      ],
+      "accountReports": {
+        "label": "Developer fee reports",
+        "pages": {
+          "2020-21": [
+            "annual-1d273b85b83d3738ec",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "South Santa Clara County Fire District",
+      "county": "Santa Clara",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "South Santa Clara County Fire District"
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2014-15": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2015-16": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2016-17": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2017-18": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2018-19": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2019-20": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2020-21": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2021-22": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2022-23": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ],
+          "2023-24": [
+            "annual-d5739b6dc199102d1a",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Happy Camp Union Elementary",
+      "county": "Siskiyou",
+      "group": "school",
+      "processed": [
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Happy Camp Union Elementary"
+      ],
+      "accountReports": {
+        "label": "Developer fee reports",
+        "pages": {
+          "2021-22": [
+            "annual-c0ee0ad82fb62b1fac",
+            2
+          ],
+          "2022-23": [
+            "annual-e03a49e1622e0ac888",
             1
           ]
         }
@@ -17637,1326 +17952,6 @@
     ]
   },
   "schoolFilings": {
-    "0161119": {
-      "agency": "Alameda Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161127": {
-      "agency": "Albany City Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161143": {
-      "agency": "Berkeley Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161150": {
-      "agency": "Castro Valley Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161168": {
-      "agency": "Emery Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "balance": [
-        "2024-25"
-      ]
-    },
-    "0161176": {
-      "agency": "Fremont Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161192": {
-      "agency": "Hayward Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161200": {
-      "agency": "Livermore Valley Joint Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161234": {
-      "agency": "Newark Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161242": {
-      "agency": "New Haven Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161259": {
-      "agency": "Oakland Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161291": {
-      "agency": "San Leandro Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0161309": {
-      "agency": "San Lorenzo Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0175093": {
-      "agency": "Dublin Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0175101": {
-      "agency": "Pleasanton Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0175119": {
-      "agency": "Sunol Glen Unified",
-      "county": "Alameda",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "opening": [
-        "2018-19"
-      ]
-    },
-    "0261333": {
-      "agency": "Alpine County Unified",
-      "county": "Alpine",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0373981": {
-      "agency": "Amador County Unified",
-      "county": "Amador",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461382": {
-      "agency": "Bangor Union Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "balance": [
-        "2020-21",
-        "2024-25"
-      ]
-    },
-    "0461408": {
-      "agency": "Biggs Unified",
-      "county": "Butte",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461424": {
-      "agency": "Chico Unified",
-      "county": "Butte",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461432": {
-      "agency": "Durham Unified",
-      "county": "Butte",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461440": {
-      "agency": "Feather Falls Union Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20"
-      ],
-      "balance": [
-        "2019-20"
-      ]
-    },
-    "0461457": {
-      "agency": "Golden Feather Union Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461499": {
-      "agency": "Manzanita Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "opening": [
-        "2016-17",
-        "2017-18",
-        "2018-19"
-      ],
-      "balance": [
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461507": {
-      "agency": "Oroville City Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461515": {
-      "agency": "Oroville Union High",
-      "county": "Butte",
-      "type": "high_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461523": {
-      "agency": "Palermo Union Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461531": {
-      "agency": "Paradise Unified",
-      "county": "Butte",
-      "type": "school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0461549": {
-      "agency": "Thermalito Union Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0473379": {
-      "agency": "Pioneer Union Elementary",
-      "county": "Butte",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0475507": {
-      "agency": "Gridley Unified",
-      "county": "Butte",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0561556": {
-      "agency": "Bret Harte Union High",
-      "county": "Calaveras",
-      "type": "high_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0561564": {
-      "agency": "Calaveras Unified",
-      "county": "Calaveras",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0561572": {
-      "agency": "Mark Twain Union Elementary",
-      "county": "Calaveras",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0561580": {
-      "agency": "Vallecito Union",
-      "county": "Calaveras",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0661598": {
-      "agency": "Colusa Unified",
-      "county": "Colusa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0661606": {
-      "agency": "Maxwell Unified",
-      "county": "Colusa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "balance": [
-        "2023-24"
-      ]
-    },
-    "0661614": {
-      "agency": "Pierce Joint Unified",
-      "county": "Colusa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0661622": {
-      "agency": "Williams Unified",
-      "county": "Colusa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761630": {
-      "agency": "Acalanes Union High",
-      "county": "Contra Costa",
-      "type": "high_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761648": {
-      "agency": "Antioch Unified",
-      "county": "Contra Costa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761655": {
-      "agency": "Brentwood Union",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761663": {
-      "agency": "Byron Union Elementary",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761697": {
-      "agency": "John Swett Unified",
-      "county": "Contra Costa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761705": {
-      "agency": "Knightsen Elementary",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761713": {
-      "agency": "Lafayette Elementary",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761721": {
-      "agency": "Liberty Union High",
-      "county": "Contra Costa",
-      "type": "high_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761739": {
-      "agency": "Martinez Unified",
-      "county": "Contra Costa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761747": {
-      "agency": "Moraga Elementary",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761754": {
-      "agency": "Mt. Diablo Unified",
-      "county": "Contra Costa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761762": {
-      "agency": "Oakley Union Elementary",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761770": {
-      "agency": "Orinda Union",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761788": {
-      "agency": "Pittsburg Unified",
-      "county": "Contra Costa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761796": {
-      "agency": "West Contra Costa Unified",
-      "county": "Contra Costa",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761804": {
-      "agency": "San Ramon Valley Unified",
-      "county": "Contra Costa",
-      "type": "school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0761812": {
-      "agency": "Walnut Creek Elementary",
-      "county": "Contra Costa",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0861820": {
-      "agency": "Del Norte County Unified",
-      "county": "Del Norte",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961838": {
-      "agency": "Buckeye Union Elementary",
-      "county": "El Dorado",
-      "type": "school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961846": {
-      "agency": "Camino Union Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961853": {
-      "agency": "El Dorado Union High",
-      "county": "El Dorado",
-      "type": "high_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961879": {
-      "agency": "Gold Oak Union Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961887": {
-      "agency": "Gold Trail Union Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961903": {
-      "agency": "Lake Tahoe Unified",
-      "county": "El Dorado",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961911": {
-      "agency": "Latrobe",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961929": {
-      "agency": "Mother Lode Union Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961945": {
-      "agency": "Pioneer Union",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961952": {
-      "agency": "Placerville Union Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961960": {
-      "agency": "Pollock Pines Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961978": {
-      "agency": "Rescue Union Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
-    "0961986": {
-      "agency": "Silver Fork Elementary",
-      "county": "El Dorado",
-      "type": "elementary_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "balance": [
-        "2015-16",
-        "2017-18",
-        "2019-20",
-        "2020-21"
-      ]
-    },
-    "0973783": {
-      "agency": "Black Oak Mine Unified",
-      "county": "El Dorado",
-      "type": "unified_school_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
     "1061994": {
       "agency": "Alvina Elementary",
       "county": "Fresno",
@@ -33888,6 +32883,1326 @@
         "2023-24",
         "2024-25"
       ]
+    },
+    "0161119": {
+      "agency": "Alameda Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161127": {
+      "agency": "Albany City Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161143": {
+      "agency": "Berkeley Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161150": {
+      "agency": "Castro Valley Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161168": {
+      "agency": "Emery Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2024-25"
+      ]
+    },
+    "0161176": {
+      "agency": "Fremont Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161192": {
+      "agency": "Hayward Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161200": {
+      "agency": "Livermore Valley Joint Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161234": {
+      "agency": "Newark Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161242": {
+      "agency": "New Haven Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161259": {
+      "agency": "Oakland Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161291": {
+      "agency": "San Leandro Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0161309": {
+      "agency": "San Lorenzo Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0175093": {
+      "agency": "Dublin Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0175101": {
+      "agency": "Pleasanton Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0175119": {
+      "agency": "Sunol Glen Unified",
+      "county": "Alameda",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "opening": [
+        "2018-19"
+      ]
+    },
+    "0261333": {
+      "agency": "Alpine County Unified",
+      "county": "Alpine",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0373981": {
+      "agency": "Amador County Unified",
+      "county": "Amador",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461382": {
+      "agency": "Bangor Union Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2020-21",
+        "2024-25"
+      ]
+    },
+    "0461408": {
+      "agency": "Biggs Unified",
+      "county": "Butte",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461424": {
+      "agency": "Chico Unified",
+      "county": "Butte",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461432": {
+      "agency": "Durham Unified",
+      "county": "Butte",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461440": {
+      "agency": "Feather Falls Union Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "balance": [
+        "2019-20"
+      ]
+    },
+    "0461457": {
+      "agency": "Golden Feather Union Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461499": {
+      "agency": "Manzanita Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "opening": [
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "balance": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461507": {
+      "agency": "Oroville City Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461515": {
+      "agency": "Oroville Union High",
+      "county": "Butte",
+      "type": "high_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461523": {
+      "agency": "Palermo Union Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461531": {
+      "agency": "Paradise Unified",
+      "county": "Butte",
+      "type": "school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0461549": {
+      "agency": "Thermalito Union Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0473379": {
+      "agency": "Pioneer Union Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0475507": {
+      "agency": "Gridley Unified",
+      "county": "Butte",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0561556": {
+      "agency": "Bret Harte Union High",
+      "county": "Calaveras",
+      "type": "high_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0561564": {
+      "agency": "Calaveras Unified",
+      "county": "Calaveras",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0561572": {
+      "agency": "Mark Twain Union Elementary",
+      "county": "Calaveras",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0561580": {
+      "agency": "Vallecito Union",
+      "county": "Calaveras",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0661598": {
+      "agency": "Colusa Unified",
+      "county": "Colusa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0661606": {
+      "agency": "Maxwell Unified",
+      "county": "Colusa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2023-24"
+      ]
+    },
+    "0661614": {
+      "agency": "Pierce Joint Unified",
+      "county": "Colusa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0661622": {
+      "agency": "Williams Unified",
+      "county": "Colusa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761630": {
+      "agency": "Acalanes Union High",
+      "county": "Contra Costa",
+      "type": "high_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761648": {
+      "agency": "Antioch Unified",
+      "county": "Contra Costa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761655": {
+      "agency": "Brentwood Union",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761663": {
+      "agency": "Byron Union Elementary",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761697": {
+      "agency": "John Swett Unified",
+      "county": "Contra Costa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761705": {
+      "agency": "Knightsen Elementary",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761713": {
+      "agency": "Lafayette Elementary",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761721": {
+      "agency": "Liberty Union High",
+      "county": "Contra Costa",
+      "type": "high_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761739": {
+      "agency": "Martinez Unified",
+      "county": "Contra Costa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761747": {
+      "agency": "Moraga Elementary",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761754": {
+      "agency": "Mt. Diablo Unified",
+      "county": "Contra Costa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761762": {
+      "agency": "Oakley Union Elementary",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761770": {
+      "agency": "Orinda Union",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761788": {
+      "agency": "Pittsburg Unified",
+      "county": "Contra Costa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761796": {
+      "agency": "West Contra Costa Unified",
+      "county": "Contra Costa",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761804": {
+      "agency": "San Ramon Valley Unified",
+      "county": "Contra Costa",
+      "type": "school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0761812": {
+      "agency": "Walnut Creek Elementary",
+      "county": "Contra Costa",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0861820": {
+      "agency": "Del Norte County Unified",
+      "county": "Del Norte",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961838": {
+      "agency": "Buckeye Union Elementary",
+      "county": "El Dorado",
+      "type": "school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961846": {
+      "agency": "Camino Union Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961853": {
+      "agency": "El Dorado Union High",
+      "county": "El Dorado",
+      "type": "high_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961879": {
+      "agency": "Gold Oak Union Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961887": {
+      "agency": "Gold Trail Union Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961903": {
+      "agency": "Lake Tahoe Unified",
+      "county": "El Dorado",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961911": {
+      "agency": "Latrobe",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961929": {
+      "agency": "Mother Lode Union Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961945": {
+      "agency": "Pioneer Union",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961952": {
+      "agency": "Placerville Union Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961960": {
+      "agency": "Pollock Pines Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961978": {
+      "agency": "Rescue Union Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "0961986": {
+      "agency": "Silver Fork Elementary",
+      "county": "El Dorado",
+      "type": "elementary_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2015-16",
+        "2017-18",
+        "2019-20",
+        "2020-21"
+      ]
+    },
+    "0973783": {
+      "agency": "Black Oak Mine Unified",
+      "county": "El Dorado",
+      "type": "unified_school_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
     }
   },
   "districtFilings": {
@@ -47656,6 +47971,16 @@
         "2022-23",
         "2023-24"
       ]
+    }
+  ],
+  "schoolDuplicates": [
+    {
+      "agency": "Rescue Union Elementary",
+      "county": "El Dorado",
+      "code": "0961978",
+      "aliasID": "cde-cd-0961978",
+      "rosterID": "09619780000000",
+      "aliasType": "unified_school_district"
     }
   ]
 }

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { applyReviewed } from "../scripts/reviewed.mjs";
+import { applyReviewed, mergeSchoolDuplicates } from "../scripts/reviewed.mjs";
 const data = () => ({years:["2023-24","2024-25"], classes:[{key:"municipal"}], agencies:[["Example city",0,0,0,0,0,0]]});
 const reports = [{agency:"Example city",group:"municipal",held:["2023-24"]}];
 const evidence = {agency:"Example city",checked:"2026-12-11",online:false,custodianConfirmation:"letter",archiveReview:"minutes",websiteReview:"finance"};
@@ -177,4 +177,18 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.throws(() => apply("2024-25", "source-1", 2));
   assert.throws(() => apply("2023-24", "source-1", 0));
   assert.throws(() => apply("2023-24", "x&pg=5", 2));
+}
+
+{
+  const agency = "Example elementary", county = "Example";
+  const rule = {agency, county, code:"0961978", aliasID:"cde-cd-0961978", rosterID:"09619780000000", aliasType:"unified_school_district"};
+  const review = {schoolDuplicates:[rule], schoolFilings:{"0961978":{agency,county,type:"elementary_school_district"}}};
+  const snapshot = {classes:[{key:"school",left_out:[]}], counties:[county,"Other"],
+    types:[rule.aliasType,"elementary_school_district"], agencies:[
+      [agency,0,0,0,2,2,0,["alias"]], [agency,0,1,0,1,1,0], [agency,0,0,1,0,0,0]]};
+  assert.throws(() => mergeSchoolDuplicates(snapshot, {...review,schoolDuplicates:[{...rule,code:"0961979"}]}));
+  mergeSchoolDuplicates(snapshot, review);
+  mergeSchoolDuplicates(snapshot, review);
+  assert.deepEqual(snapshot.agencies, [[agency,0,1,0,3,3,0,["alias"]],[agency,0,0,1,0,0,0]]);
+  assert.equal(snapshot.classes[0].left_out[0].count,1);
 }

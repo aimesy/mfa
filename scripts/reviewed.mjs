@@ -1,6 +1,32 @@
 import { readFileSync } from "node:fs";
 
+export function mergeSchoolDuplicates(d, review) {
+  for (const {agency, county, code, aliasID, rosterID, aliasType} of review.schoolDuplicates || []) {
+    const filing = review.schoolFilings?.[code];
+    if (!/^\d{7}$/.test(code) || aliasID !== "cde-cd-" + code || rosterID !== code + "0000000" ||
+        filing?.agency !== agency || filing.county !== county || filing.type === aliasType)
+      throw Error("Invalid school identity for " + agency);
+    const matching = type => d.agencies.filter(a => a[0] === agency && d.classes[a[1]].key === "school" &&
+      d.counties[a[3]] === county && d.types[a[2]] === type);
+    const aliases = matching(aliasType);
+    if (!aliases.length) continue;
+    const canonical = matching(filing.type);
+    const [alias] = aliases, [row] = canonical;
+    if (aliases.length !== 1 || canonical.length !== 1 || alias[6] || row[6])
+      throw Error("Conflicting school duplicate for " + agency);
+    row[4] |= alias[4];
+    row[5] |= alias[5];
+    if (alias[7]) row[7] = [...new Set([...(row[7] || []), ...alias[7]])];
+    d.agencies.splice(d.agencies.indexOf(alias), 1);
+    const skipped = d.classes[row[1]].left_out;
+    let entry = skipped.find(x => x.label === "Merged duplicates");
+    if (!entry) skipped.push(entry = {label:"Merged duplicates", count:0});
+    entry.count++;
+  }
+}
+
 export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("reviewed-reports.json", import.meta.url)))) {
+  mergeSchoolDuplicates(d, review);
   const find = (name, group, county) => {
     const rows = d.agencies.filter(a => a[0] === name && d.classes[a[1]].key === group &&
       (county === undefined || d.counties[a[3]] === county));
