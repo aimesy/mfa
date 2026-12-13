@@ -1,5 +1,5 @@
 {
-  "commit": "98ff14a75645cbc112328ded449efc13db1d9f43",
+  "commit": "8d6065d4f113296f3db65f2e7937402a9fc90f85",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3388,6 +3388,7 @@
       "agency": "San Rafael city",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -4336,6 +4337,7 @@
       "agency": "Oroville city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2022-23",
         "2024-25"
       ],
@@ -5045,7 +5047,9 @@
       "group": "municipal",
       "processed": [
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Manhattan Beach"
@@ -5578,6 +5582,8 @@
         "2018-19",
         "2019-20",
         "2020-21",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
