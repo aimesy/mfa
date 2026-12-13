@@ -1,5 +1,5 @@
 {
-  "commit": "d9b61c569a102e4f06c5ea9f7b2760d24469a2f1",
+  "commit": "bf9e04e4c07ab59b038bd3c3fbab89e68846d205",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2889,6 +2889,7 @@
       "agency": "Sutter Creek city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2020-21",
         "2022-23",
         "2023-24",
@@ -2896,7 +2897,17 @@
       ],
       "names": [
         "City of Sutter Creek"
-      ]
+      ],
+      "county": "Amador",
+      "accountReports": {
+        "label": "ACTC fee contributions",
+        "pages": {
+          "2014-15": [
+            "annual-6dccd9104253077d1d",
+            4
+          ]
+        }
+      }
     },
     {
       "agency": "Moorpark city",
@@ -3664,14 +3675,45 @@
       "agency": "Contra Costa County",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2024-25"
       ],
       "names": [
         "County of Contra Costa"
-      ]
+      ],
+      "county": "Contra Costa",
+      "accountReports": {
+        "label": "TVTC contributions, including possible interest",
+        "pages": {
+          "2014-15": [
+            "annual-38a838bf55183a329b",
+            1
+          ],
+          "2015-16": [
+            "annual-1e4c7d6356018d1f57",
+            1
+          ],
+          "2016-17": [
+            "annual-875a7f2e1216400763",
+            1
+          ],
+          "2017-18": [
+            "annual-f7232e2493bea2c129",
+            1
+          ],
+          "2020-21": [
+            "annual-8017969471131b9a5a",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Sacramento city",
@@ -12859,6 +12901,71 @@
           "2024-25": [
             "annual-b81bbf96235d94ebf0",
             2
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Jackson city",
+      "county": "Amador",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Jackson"
+      ],
+      "accountReports": {
+        "label": "ACTC fee contributions",
+        "pages": {
+          "2014-15": [
+            "annual-6dccd9104253077d1d",
+            4
+          ],
+          "2015-16": [
+            "annual-6dccd9104253077d1d",
+            4
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Amador City city",
+      "county": "Amador",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2022-23"
+      ],
+      "names": [
+        "Amador City city"
+      ],
+      "accountReports": {
+        "label": "ACTC fee contributions",
+        "pages": {
+          "2015-16": [
+            "annual-6dccd9104253077d1d",
+            4
+          ],
+          "2016-17": [
+            "annual-6dccd9104253077d1d",
+            4
+          ],
+          "2017-18": [
+            "annual-6dccd9104253077d1d",
+            4
+          ],
+          "2018-19": [
+            "annual-6dccd9104253077d1d",
+            4
+          ],
+          "2022-23": [
+            "annual-6dccd9104253077d1d",
+            4
           ]
         }
       }
