@@ -1,5 +1,5 @@
 {
-  "commit": "48d672475784f58e1b501388ff63b3fc678f90d1",
+  "commit": "d150ca7c4dff97a9bdc96d875785bd42a8291813",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1534,6 +1534,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2016-17",
         "2019-20",
         "2020-21",
@@ -2262,6 +2263,7 @@
       "agency": "Truckee town",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2019-20",
         "2020-21"
       ],
@@ -2634,6 +2636,7 @@
       "agency": "El Cerrito city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2018-19",
         "2019-20",
         "2022-23"
@@ -2827,6 +2830,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2019-20",
         "2020-21",
         "2024-25"
@@ -3245,6 +3249,8 @@
       "agency": "Amador County",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -3756,7 +3762,12 @@
       "agency": "Los Alamitos city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
+        "2021-22",
         "2024-25"
       ],
       "names": [
@@ -4475,6 +4486,7 @@
       "group": "municipal",
       "processed": [
         "2016-17",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -4772,6 +4784,7 @@
       "agency": "Firebaugh city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2024-25"
       ],
       "names": [
@@ -4901,6 +4914,7 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -4951,7 +4965,8 @@
       "agency": "Manhattan Beach city",
       "group": "municipal",
       "processed": [
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Manhattan Beach"
@@ -5148,8 +5163,10 @@
         "2018-19",
         "2019-20",
         "2020-21",
+        "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Aliso Viejo"
@@ -5260,6 +5277,7 @@
       "agency": "Grass Valley city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -5461,6 +5479,8 @@
       "agency": "Laguna Woods city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17"
       ],
       "names": [
@@ -5471,6 +5491,7 @@
       "agency": "Ojai city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -5623,6 +5644,8 @@
       "agency": "Monte Sereno city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2019-20",
         "2020-21",
         "2022-23"
@@ -5646,10 +5669,44 @@
       "agency": "South El Monte city",
       "group": "municipal",
       "processed": [
-        "2019-20"
+        "2018-19",
+        "2019-20",
+        "2022-23"
       ],
       "names": [
         "City of South El Monte"
+      ]
+    },
+    {
+      "agency": "Lakewood city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Lakewood"
+      ]
+    },
+    {
+      "agency": "Lynwood city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Lynwood"
+      ]
+    },
+    {
+      "agency": "Nevada City city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Nevada City"
       ]
     }
   ],
