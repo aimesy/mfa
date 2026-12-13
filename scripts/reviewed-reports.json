@@ -1,5 +1,5 @@
 {
-  "commit": "57e140936f49249d9390a1037dd6db297ad4936c",
+  "commit": "e2d29593fe7f8ee56bb57aff9ef9d0de0f48263a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -8789,6 +8789,7 @@
       "county": "San Joaquin",
       "processed": [
         "2014-15",
+        "2015-16",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -9803,6 +9804,7 @@
       "county": "San Joaquin",
       "processed": [
         "2014-15",
+        "2015-16",
         "2021-22"
       ],
       "names": [
@@ -10000,6 +10002,7 @@
       "group": "special",
       "processed": [
         "2014-15",
+        "2015-16",
         "2019-20"
       ],
       "names": [
@@ -10254,6 +10257,7 @@
       "group": "special",
       "processed": [
         "2014-15",
+        "2015-16",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -10319,6 +10323,14 @@
       "county": "Colusa",
       "group": "special",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -10371,7 +10383,10 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Dixon Public Library District"
@@ -10382,7 +10397,8 @@
       "county": "San Joaquin",
       "group": "special",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2015-16"
       ],
       "names": [
         "Clements Fire Protection District"
@@ -10393,7 +10409,8 @@
       "county": "San Joaquin",
       "group": "special",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2015-16"
       ],
       "names": [
         "Escalon Consolidated Fire Protection District"
@@ -10404,7 +10421,8 @@
       "county": "San Joaquin",
       "group": "special",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2015-16"
       ],
       "names": [
         "Tracy Fire Protection District"
@@ -10415,10 +10433,157 @@
       "county": "San Joaquin",
       "group": "special",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2015-16"
       ],
       "names": [
         "Waterloo-Morada Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Truckee Fire Protection District",
+      "county": "Nevada",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2021-22"
+      ],
+      "names": [
+        "Truckee Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Arbuckle-College City Fire Protection District",
+      "county": "Colusa",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Arbuckle-College City Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Glenn-Colusa Fire Protection District",
+      "county": "Glenn",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Glenn-Colusa Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Maxwell Fire Protection District",
+      "county": "Colusa",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Maxwell Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Princeton Fire Protection District",
+      "county": "Colusa",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Princeton Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Williams Fire Protection District",
+      "county": "Colusa",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Williams Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Sacramento River Fire District",
+      "county": "Colusa",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Sacramento River Fire District"
+      ]
+    },
+    {
+      "agency": "Arbuckle Park and Recreation District",
+      "county": "Colusa",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Arbuckle Park and Recreation District"
       ]
     }
   ],
