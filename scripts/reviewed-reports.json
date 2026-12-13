@@ -1,5 +1,5 @@
 {
-  "commit": "98eb3cdbe158d0bc509c9ca12558eb0d9a2a3ace",
+  "commit": "2452c67042267f4bffba8b0f5bfbdea4a7298988",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6538,7 +6538,9 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Bonita-Sunnyside Fire Protection District"
@@ -8697,7 +8699,9 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Rancho Santa Fe Fire Protection District"
@@ -9654,6 +9658,8 @@
         "2019-20",
         "2020-21",
         "2021-22",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -9697,7 +9703,8 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Vista Fire Protection District"
@@ -10497,9 +10504,11 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Truckee Fire Protection District"
@@ -11003,6 +11012,7 @@
       "county": "Kern",
       "group": "special",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17"
       ],
@@ -11044,6 +11054,221 @@
       ],
       "names": [
         "West Valley Water District"
+      ]
+    },
+    {
+      "agency": "Cordova Recreation and Park District",
+      "county": "Sacramento",
+      "group": "special",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Cordova Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Olivenhain Municipal Water District",
+      "county": "San Diego",
+      "group": "special",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Olivenhain Municipal Water District"
+      ]
+    },
+    {
+      "agency": "Sweetwater Authority",
+      "county": "San Diego",
+      "group": "special",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Sweetwater Authority"
+      ]
+    },
+    {
+      "agency": "San Diego Unified Port District",
+      "county": "San Diego",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "San Diego Unified Port District"
+      ]
+    },
+    {
+      "agency": "Aromas Water District",
+      "county": "San Benito",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18"
+      ],
+      "names": [
+        "Aromas Water District"
+      ]
+    },
+    {
+      "agency": "Coastside County Water District",
+      "county": "San Mateo",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "Coastside County Water District"
+      ]
+    },
+    {
+      "agency": "Ukiah Valley Sanitation District (Mendocino)",
+      "county": "Mendocino",
+      "group": "special",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Ukiah Valley Sanitation District (Mendocino)"
+      ]
+    },
+    {
+      "agency": "Cambria Community Services District",
+      "county": "San Luis Obispo",
+      "group": "special",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "Cambria Community Services District"
+      ]
+    },
+    {
+      "agency": "Adelanto Public Utility Authority",
+      "county": "San Bernardino",
+      "group": "special",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Adelanto Public Utility Authority"
+      ]
+    },
+    {
+      "agency": "Western Gateway Regional Recreation and Park District",
+      "county": "Nevada",
+      "group": "special",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Western Gateway Regional Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "North County Fire Protection District (Monterey)",
+      "county": "Monterey",
+      "group": "special",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "North County Fire Protection District (Monterey)"
+      ]
+    },
+    {
+      "agency": "El Toro Water District",
+      "county": "Orange",
+      "group": "special",
+      "processed": [
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "El Toro Water District"
+      ]
+    },
+    {
+      "agency": "Callayomi County Water District",
+      "county": "Lake",
+      "group": "special",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Callayomi County Water District"
+      ]
+    },
+    {
+      "agency": "North Coast County Water District",
+      "county": "San Mateo",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "North Coast County Water District"
+      ]
+    },
+    {
+      "agency": "Weaverville Community Services District",
+      "county": "Trinity",
+      "group": "special",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Weaverville Community Services District"
+      ]
+    },
+    {
+      "agency": "Rubidoux Community Services District",
+      "county": "Riverside",
+      "group": "special",
+      "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Rubidoux Community Services District"
       ]
     }
   ],
