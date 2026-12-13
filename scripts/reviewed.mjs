@@ -73,6 +73,29 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     if (id <= 0 || (row[3] && row[3] !== id)) throw Error("District county conflict for " + name);
     row[3] = id;
   }
+  // Resolve confirmed duplicate names before assigning numeric filing indexes.
+  const aliases = new Map();
+  for (const {alias, agency, county, aliasCounty, controllerID, program, report, website} of review.districtAliases || []) {
+    const previous = find(alias, "special", aliasCounty);
+    const current = find(agency, "special", county);
+    if (previous === current || aliases.has(previous) || previous[6] !== current[6] ||
+        (aliasCounty && aliasCounty !== county) ||
+        !(/^\d+$/.test(controllerID || "") || (program && report && website))) {
+      throw Error("Invalid district alias " + alias);
+    }
+    current[4] |= previous[4];
+    current[5] |= previous[5];
+    if (previous[7]?.length) current[7] = [...new Set([...(current[7] || []), ...previous[7]])];
+    aliases.set(current, [...(aliases.get(current) || []), alias]);
+    d.agencies.splice(d.agencies.indexOf(previous), 1);
+    const cls = d.classes[current[1]];
+    let merged = cls.left_out.find(x => x.label === "Merged duplicates");
+    if (!merged) cls.left_out.push(merged = {label: "Merged duplicates", count: 0});
+    merged.count++;
+  }
+  if (aliases.size) d.districtAliases = Object.fromEntries(
+    [...aliases].map(([row, names]) => [d.agencies.indexOf(row), names])
+  );
   // Resolve each state filer once. A district name can recur within a county.
   for (const [group, field, pattern] of [
     ["school", "schoolFilings", /^\d{7}$/],

@@ -42954,5 +42954,51 @@
     "Lower Lake County Waterworks District No. 1 (Lake)": "Lake",
     "Monte Vista Water District": "San Bernardino",
     "Montecito Sanitary District (Santa Barbara)": "Santa Barbara"
-  }
+  },
+  "districtAliases": [
+    {
+      "alias": "Aromas County Water District",
+      "agency": "Aromas Water District",
+      "county": "San Benito",
+      "aliasCounty": "San Benito",
+      "controllerID": "2200"
+    },
+    {
+      "alias": "Bolinas Community Public Utility",
+      "agency": "Bolinas Community Public Utility District",
+      "county": "Marin",
+      "aliasCounty": "Marin",
+      "controllerID": "2348"
+    },
+    {
+      "alias": "Meridian Fire Protection",
+      "agency": "Meridian Fire Protection District",
+      "county": "Sutter",
+      "aliasCounty": "Sutter",
+      "controllerID": "4926"
+    },
+    {
+      "alias": "Tomales Community Services District",
+      "agency": "Tomales Village Community Services District",
+      "county": "Marin",
+      "aliasCounty": "Marin",
+      "controllerID": "6500"
+    },
+    {
+      "alias": "Flood Control Maintenance Area No. 12 (Colusa)",
+      "agency": "Flood Control Maintenance Area No. 12",
+      "county": "Colusa",
+      "aliasCounty": "Colusa",
+      "controllerID": "4065"
+    },
+    {
+      "alias": "Sacramento County Transportation Authority",
+      "agency": "Sacramento Transportation Authority",
+      "county": "Sacramento",
+      "aliasCounty": "",
+      "program": "Sacramento Countywide Transportation Mitigation Fee Program",
+      "website": "https://www.sacta.org/",
+      "report": "4dacb52029da08dd"
+    }
+  ]
 }

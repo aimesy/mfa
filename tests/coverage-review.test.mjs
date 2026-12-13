@@ -74,3 +74,20 @@ assert.equal(balances.schoolFilings[0].balance, 2);
 assert.equal(balances.schoolFilings[0].opening, 1);
 assert.throws(() => applySchool({"1512345": {...filer, balance:["2022-23"], opening:["2022-23"]}}), /Invalid school balance/);
 assert.throws(() => applySchool({"1512345": {...filer, opening:["2021-22"]}}), /Invalid school balance/);
+
+const roster = () => ({
+  years: ["2023-24","2024-25"], counties: ["Marin"], types: ["special_district"],
+  classes: [{key:"special", left_out:[]}],
+  agencies: [["Former",0,0,0,1,1,0],["Current",0,0,0,2,0,0]]
+});
+const alias = {alias:"Former",agency:"Current",county:"Marin",aliasCounty:"Marin",controllerID:"1234"};
+const reviewAliases = {reports:[],nonposting:[],districtAliases:[alias],
+  districtFilings:{"1234-2025":{agency:"Current",county:"Marin",type:"special_district",years:["2024-25"]}}};
+const consolidated = applyReviewed(roster(),reviewAliases);
+assert.deepEqual(consolidated.agencies,[["Current",0,0,0,3,3,0]]);
+assert.deepEqual(consolidated.districtAliases,{0:["Former"]});
+assert.equal(consolidated.districtFilings[0].mask,2);
+assert.deepEqual(consolidated.classes[0].left_out,[{label:"Merged duplicates",count:1}]);
+for (const bad of [{controllerID:""},{agency:"Former"},{aliasCounty:"Elsewhere"}]) {
+  assert.throws(()=>applyReviewed(roster(),{...reviewAliases,districtAliases:[{...alias,...bad}]}));
+}

@@ -2339,6 +2339,7 @@ function loadCoverage() {
       coverageData = {
         ...d,
         agencies: d.agencies.map((a, index) => ({
+          aliases: d.districtAliases?.[index] || [],
           filing: d.schoolFilings?.[index] || d.districtFilings?.[index],
           name: a[col.name], cls: d.classes[a[col.class]].key, type: d.types[a[col.type]], county: d.counties[a[col.county]],
           h: a[col.harvested], p: a[col.processed], nofee: Boolean(a[col.no_fees]), names: a[col.release_names] || [],
@@ -2666,7 +2667,7 @@ function coverageMatches(d, f = TABS.coverage.filter()) {
   const m = coverageMask(d);
   const terms = searchTerms(f.cq);
   return coverageScope(d, f).filter((a) => coverageStatus(a, m, f) &&
-    terms.every((t) => `${a.name} ${a.county} ${a.names.join(" ")}`.toLowerCase().includes(t)));
+    terms.every((t) => `${a.name} ${a.county} ${a.names.join(" ")} ${a.aliases.join(" ")}`.toLowerCase().includes(t)));
 }
 
 function coverageStatusOptions(rows) {
