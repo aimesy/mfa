@@ -1,5 +1,5 @@
 {
-  "commit": "8c83ca4070a1cdb79388e66e664e6faf516b9539",
+  "commit": "a8da9137d2137d810eb7a0f4674f1f032f97a8b4",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -28652,6 +28652,2606 @@
         "2021-22",
         "2022-23",
         "2023-24"
+      ]
+    }
+  },
+  "districtFilings": {
+    "2132-2017": {
+      "agency": "Alpine Springs County Water District",
+      "county": "Placer",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2141-2017": {
+      "agency": "Alto Sanitary District (Marin)",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2152-2019": {
+      "agency": "Amador Water Agency",
+      "county": "Amador",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2209-2023": {
+      "agency": "Arvin Community Services District",
+      "county": "Kern",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2232-2024": {
+      "agency": "Avila Beach Community Services District",
+      "county": "San Luis Obispo",
+      "type": "special_district",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2260-2019": {
+      "agency": "Bayshore Sanitary District (San Mateo)",
+      "county": "San Mateo",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    "2270-2023": {
+      "agency": "Bear Valley Water District",
+      "county": "Alpine",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    "12355-2017": {
+      "agency": "Beaumont Utility Authority",
+      "county": "Riverside",
+      "type": "joint_powers_authority",
+      "years": [
+        "2016-17",
+        "2017-18"
+      ]
+    },
+    "2274-2017": {
+      "agency": "Beaumont-Cherry Valley Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2311-2017": {
+      "agency": "Big Bear Area Regional Wastewater Agency",
+      "county": "San Bernardino",
+      "type": "joint_powers_authority",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2312-2017": {
+      "agency": "Big Bear City Community Services District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2329-2018": {
+      "agency": "Bighorn-Desert View Water Agency",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2370-2017": {
+      "agency": "Bridgeport Public Utility District",
+      "county": "Mono",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2375-2019": {
+      "agency": "Brooktrails Township Community Services District",
+      "county": "Mendocino",
+      "type": "special_district",
+      "years": [
+        "2018-19"
+      ]
+    },
+    "2382-2017": {
+      "agency": "Buena County Sanitation District (San Diego)",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18"
+      ]
+    },
+    "2382-2025": {
+      "agency": "Buena Sanitation District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2024-25"
+      ]
+    },
+    "2420-2025": {
+      "agency": "Calaveras County Water District",
+      "county": "Calaveras",
+      "type": "special_district",
+      "years": [
+        "2024-25"
+      ]
+    },
+    "2458-2017": {
+      "agency": "Camarillo Sanitary District (Ventura)",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2470-2017": {
+      "agency": "Camrosa Water District",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    "2499-2023": {
+      "agency": "Carmichael Water District",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    "2505-2025": {
+      "agency": "Carpinteria Sanitary District (Santa Barbara)",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2024-25"
+      ]
+    },
+    "2502-2018": {
+      "agency": "Carpinteria Valley Water District",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2512-2017": {
+      "agency": "Castaic Lake Water Agency",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18"
+      ]
+    },
+    "2516-2017": {
+      "agency": "Castro Valley Sanitary District (Alameda)",
+      "county": "Alameda",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2521-2021": {
+      "agency": "Cawelo Water District",
+      "county": "Kern",
+      "type": "special_district",
+      "years": [
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2523-2017": {
+      "agency": "Cayucos Sanitary District (San Luis Obispo)",
+      "county": "San Luis Obispo",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2552-2017": {
+      "agency": "Central Contra Costa Sanitary District (Contra Costa)",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2557-2018": {
+      "agency": "Central Marin Sanitation Agency",
+      "county": "Marin",
+      "type": "joint_powers_authority",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2578-2018": {
+      "agency": "Channel Islands Beach Community Services District",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2017-18"
+      ]
+    },
+    "2698-2017": {
+      "agency": "Coachella Valley Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2764-2017": {
+      "agency": "Contra Costa Water District",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "8660-2017": {
+      "agency": "Corona Utility Authority",
+      "county": "Riverside",
+      "type": "joint_powers_authority",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2807-2017": {
+      "agency": "County Sanitation District No. 1 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2815-2017": {
+      "agency": "County Sanitation District No. 14 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2818-2017": {
+      "agency": "County Sanitation District No. 15 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2024-25"
+      ]
+    },
+    "2819-2017": {
+      "agency": "County Sanitation District No. 16 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2820-2017": {
+      "agency": "County Sanitation District No. 17 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2821-2017": {
+      "agency": "County Sanitation District No. 18 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2823-2017": {
+      "agency": "County Sanitation District No. 19 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2824-2017": {
+      "agency": "County Sanitation District No. 2 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2828-2017": {
+      "agency": "County Sanitation District No. 20 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2829-2017": {
+      "agency": "County Sanitation District No. 21 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2830-2017": {
+      "agency": "County Sanitation District No. 22 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2831-2017": {
+      "agency": "County Sanitation District No. 23 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2833-2018": {
+      "agency": "County Sanitation District No. 27 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2017-18"
+      ]
+    },
+    "2834-2017": {
+      "agency": "County Sanitation District No. 28 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2835-2017": {
+      "agency": "County Sanitation District No. 29 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2836-2017": {
+      "agency": "County Sanitation District No. 3 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2841-2017": {
+      "agency": "County Sanitation District No. 4 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "2843-2017": {
+      "agency": "County Sanitation District No. 5 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2848-2017": {
+      "agency": "County Sanitation District No. 8 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "2849-2019": {
+      "agency": "County Sanitation District No. 9 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3146-2017": {
+      "agency": "County Service Area No. 17 (Shasta)",
+      "county": "Shasta",
+      "type": "special_district",
+      "years": [
+        "2016-17"
+      ]
+    },
+    "3762-2018": {
+      "agency": "Crestline Village Water District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24"
+      ]
+    },
+    "3776-2017": {
+      "agency": "Cucamonga Valley Water District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3818-2020": {
+      "agency": "Delta Diablo",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3818-2019": {
+      "agency": "Delta Diablo Sanitation District (Contra Costa)",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2018-19"
+      ]
+    },
+    "3834-2024": {
+      "agency": "Desert Water Agency",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3839-2019": {
+      "agency": "Diablo Water District",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3853-2017": {
+      "agency": "Donner Summit Public Utility District",
+      "county": "Nevada",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2024-25"
+      ]
+    },
+    "3875-2021": {
+      "agency": "Dublin San Ramon Services District",
+      "county": "Alameda",
+      "type": "special_district",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3893-2017": {
+      "agency": "East Bay Municipal Utility District",
+      "county": "Alameda",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3911-2019": {
+      "agency": "East Orange County Water District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    "3915-2024": {
+      "agency": "East Palo Alto Sanitary District (San Mateo)",
+      "county": "San Mateo",
+      "type": "special_district",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3921-2022": {
+      "agency": "East Valley Water District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2021-22",
+        "2022-23"
+      ]
+    },
+    "3925-2017": {
+      "agency": "Eastern Municipal Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3957-2017": {
+      "agency": "El Dorado Irrigation District",
+      "county": "El Dorado",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3970-2022": {
+      "agency": "El Toro Water District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2021-22"
+      ]
+    },
+    "3984-2022": {
+      "agency": "Elsinore Valley Municipal Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4020-2017": {
+      "agency": "Fair Oaks Water District",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4025-2017": {
+      "agency": "Fairfield-Suisun Sewer District",
+      "county": "Solano",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4037-2018": {
+      "agency": "Fallbrook Public Utility District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4072-2023": {
+      "agency": "Florin County Water District",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "13032-2018": {
+      "agency": "Foothill/Eastern Transportation Corridor Agency",
+      "county": "Orange",
+      "type": "joint_powers_authority",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4200-2017": {
+      "agency": "Goleta Sanitary District (Santa Barbara)",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4201-2017": {
+      "agency": "Goleta Water District",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2020-21",
+        "2024-25"
+      ]
+    },
+    "12668-2017": {
+      "agency": "Granada Community Services District",
+      "county": "San Mateo",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ]
+    },
+    "9313-2017": {
+      "agency": "Graton Community Services District",
+      "county": "Sonoma",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4293-2022": {
+      "agency": "Heber Public Utility District",
+      "county": "Imperial",
+      "type": "special_district",
+      "years": [
+        "2021-22"
+      ]
+    },
+    "9978-2019": {
+      "agency": "Helendale Community Services District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4294-2020": {
+      "agency": "Heritage Ranch Community Services District",
+      "county": "San Luis Obispo",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4298-2017": {
+      "agency": "Hi-Desert Water District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4329-2023": {
+      "agency": "Homestead Valley Sanitary District (Marin)",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2024-25"
+      ]
+    },
+    "4346-2020": {
+      "agency": "Humboldt Community Services District",
+      "county": "Humboldt",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "4377-2018": {
+      "agency": "Indian Wells Valley Water District",
+      "county": "Kern",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "9118-2025": {
+      "agency": "Indio Water Authority",
+      "county": "Riverside",
+      "type": "joint_powers_authority",
+      "years": [
+        "2024-25"
+      ]
+    },
+    "4387-2017": {
+      "agency": "Inland Empire Utilities Agency",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4404-2017": {
+      "agency": "Irvine Ranch Water District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4430-2017": {
+      "agency": "Joshua Basin Water District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4440-2017": {
+      "agency": "Jurupa Community Services District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4508-2020": {
+      "agency": "La Habra Heights County Water District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2024-25"
+      ]
+    },
+    "4517-2019": {
+      "agency": "Laguna Beach County Water District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4522-2024": {
+      "agency": "Lake Arrowhead Community Services District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4533-2025": {
+      "agency": "Lake Don Pedro Community Services District",
+      "county": "Mariposa",
+      "type": "special_district",
+      "years": [
+        "2024-25"
+      ]
+    },
+    "4537-2017": {
+      "agency": "Lake Hemet Municipal Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "4562-2017": {
+      "agency": "Las Gallinas Valley Sanitary District (Marin)",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2016-17"
+      ]
+    },
+    "4563-2017": {
+      "agency": "Las Virgenes Municipal Water District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4592-2017": {
+      "agency": "Leucadia Wastewater District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "13338-2024": {
+      "agency": "Lincoln-SMD 1 Wastewater Authority",
+      "county": "Placer",
+      "type": "joint_powers_authority",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4666-2017": {
+      "agency": "Los Alamos Community Services District",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    "4694-2021": {
+      "agency": "Lost Hills Utility District (Kern)",
+      "county": "Kern",
+      "type": "special_district",
+      "years": [
+        "2020-21"
+      ]
+    },
+    "4836-2017": {
+      "agency": "Manila Community Services District",
+      "county": "Humboldt",
+      "type": "special_district",
+      "years": [
+        "2016-17"
+      ]
+    },
+    "4856-2019": {
+      "agency": "Marin Municipal Water District",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4861-2017": {
+      "agency": "Marina Coast Water District",
+      "county": "Monterey",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4891-2017": {
+      "agency": "McKinleyville Community Services District",
+      "county": "Humboldt",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4935-2018": {
+      "agency": "Metropolitan Water District of Southern California",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4938-2017": {
+      "agency": "Mid Peninsula Water District",
+      "county": "San Mateo",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "4957-2022": {
+      "agency": "Mission Hills Community Services District",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2021-22"
+      ]
+    },
+    "4961-2017": {
+      "agency": "Mission Springs Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4997-2023": {
+      "agency": "Montara Sanitary District (San Mateo)",
+      "county": "San Mateo",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5006-2017": {
+      "agency": "Montecito Water District",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5054-2017": {
+      "agency": "Moulton-Niguel Water District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5063-2017": {
+      "agency": "Mountain View Sanitary District (Contra Costa)",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5113-2020": {
+      "agency": "Nevada Irrigation District",
+      "county": "Nevada",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "12614-2025": {
+      "agency": "Newhall Ranch Sanitation District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2024-25"
+      ]
+    },
+    "5138-2018": {
+      "agency": "Nipomo Community Services District",
+      "county": "San Luis Obispo",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5167-2017": {
+      "agency": "North Marin Water District",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5181-2017": {
+      "agency": "North Tahoe Public Utility District",
+      "county": "Placer",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2022-23"
+      ]
+    },
+    "5210-2017": {
+      "agency": "Novato Sanitary District (Marin)",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5245-2017": {
+      "agency": "Oakdale Irrigation District",
+      "county": "Stanislaus",
+      "type": "special_district",
+      "years": [
+        "2016-17"
+      ]
+    },
+    "5251-2020": {
+      "agency": "Occidental County Sanitation District (Sonoma)",
+      "county": "Sonoma",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21"
+      ]
+    },
+    "5258-2018": {
+      "agency": "Ojai Valley Sanitary District (Ventura)",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5262-2019": {
+      "agency": "Olivehurst Public Utility District",
+      "county": "Yuba",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5279-2017": {
+      "agency": "Orange County Sanitation District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5301-2017": {
+      "agency": "Oro Loma Sanitary District (Alameda)",
+      "county": "Alameda",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5325-2017": {
+      "agency": "Padre Dam Municipal Water District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5336-2017": {
+      "agency": "Palmdale Water District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5356-2022": {
+      "agency": "Paradise Irrigation District",
+      "county": "Butte",
+      "type": "special_district",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5425-2021": {
+      "agency": "Pico Water District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5516-2017": {
+      "agency": "Purissima Hills Water District",
+      "county": "Santa Clara",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18"
+      ]
+    },
+    "5518-2017": {
+      "agency": "Quartz Hill Water District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18"
+      ]
+    },
+    "5528-2018": {
+      "agency": "Rainbow Municipal Water District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5535-2017": {
+      "agency": "Ramona Municipal Water District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2021-22"
+      ]
+    },
+    "5539-2017": {
+      "agency": "Rancho California Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5542-2021": {
+      "agency": "Rancho Murieta Community Services District",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2020-21"
+      ]
+    },
+    "5733-2017": {
+      "agency": "Richardson Bay Sanitary District (Marin)",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5749-2017": {
+      "agency": "Rincon Del Diablo Municipal Water District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ]
+    },
+    "5756-2017": {
+      "agency": "Rio Linda-Elverta Community Water District",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    "6007-2021": {
+      "agency": "Ross Valley Sanitary District",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5822-2023": {
+      "agency": "Rubidoux Community Services District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5824-2017": {
+      "agency": "Running Springs Water District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2016-17"
+      ]
+    },
+    "5828-2019": {
+      "agency": "Russian River County Sanitation District (Sonoma)",
+      "county": "Sonoma",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "8775-2017": {
+      "agency": "Sacramento Suburban Water District",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "13039-2018": {
+      "agency": "Sacramento Transportation Authority",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5866-2017": {
+      "agency": "Salton Community Services District",
+      "county": "Imperial",
+      "type": "special_district",
+      "years": [
+        "2016-17"
+      ]
+    },
+    "5906-2017": {
+      "agency": "San Diego County Water Authority",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5921-2018": {
+      "agency": "San Dieguito Water District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5929-2020": {
+      "agency": "San Gabriel County Water District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21"
+      ]
+    },
+    "13043-2018": {
+      "agency": "San Joaquin Hills Transportation Corridor Agency",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5961-2021": {
+      "agency": "San Juan Water District",
+      "county": "Sacramento",
+      "type": "special_district",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5986-2022": {
+      "agency": "San Miguel Community Services District",
+      "county": "San Luis Obispo",
+      "type": "special_district",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5992-2019": {
+      "agency": "San Rafael Sanitation District",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6009-2020": {
+      "agency": "Sanitary District No. 5 (Marin)",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2019-20"
+      ]
+    },
+    "2838-2017": {
+      "agency": "Santa Clarita Valley Sanitation District of Los Angeles County",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6046-2017": {
+      "agency": "Santa Fe Irrigation District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ]
+    },
+    "6050-2024": {
+      "agency": "Santa Margarita Water District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6059-2017": {
+      "agency": "Santa Nella County Water District",
+      "county": "Merced",
+      "type": "special_district",
+      "years": [
+        "2016-17"
+      ]
+    },
+    "6062-2017": {
+      "agency": "Santa Ynez Community Services District",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6073-2017": {
+      "agency": "Sausalito-Marin City Sanitary (Marin)",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ]
+    },
+    "6214-2017": {
+      "agency": "Sonoma County Water Agency",
+      "county": "Sonoma",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6216-2019": {
+      "agency": "Sonoma Valley County Sanitation District",
+      "county": "Sonoma",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6219-2017": {
+      "agency": "Soquel Creek Water District",
+      "county": "Santa Cruz",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6222-2017": {
+      "agency": "South Bay Cities Sanitation District (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "6231-2018": {
+      "agency": "South Coast Water District",
+      "county": "Orange",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5308-2025": {
+      "agency": "South Feather Water and Power Agency",
+      "county": "Butte",
+      "type": "special_district",
+      "years": [
+        "2024-25"
+      ]
+    },
+    "6248-2019": {
+      "agency": "South Park County Sanitation District (Sonoma)",
+      "county": "Sonoma",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6251-2017": {
+      "agency": "South Placer Municipal Utility District",
+      "county": "Placer",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "13048-2018": {
+      "agency": "South Placer Regional Transportation Authority",
+      "county": "Placer",
+      "type": "joint_powers_authority",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6254-2021": {
+      "agency": "South San Luis Obispo County Sanitation District (San Luis Obispo)",
+      "county": "San Luis Obispo",
+      "type": "special_district",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6314-2018": {
+      "agency": "Stallion Springs Community Services District",
+      "county": "Kern",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6324-2019": {
+      "agency": "Stege Sanitary District (Contra Costa)",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6327-2019": {
+      "agency": "Stinson Beach County Water District",
+      "county": "Marin",
+      "type": "special_district",
+      "years": [
+        "2018-19"
+      ]
+    },
+    "6332-2017": {
+      "agency": "Stockton-East Water District",
+      "county": "San Joaquin",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6373-2020": {
+      "agency": "Stratford Public Utility District",
+      "county": "Kings",
+      "type": "special_district",
+      "years": [
+        "2019-20"
+      ]
+    },
+    "6396-2020": {
+      "agency": "Sunnyslope County Water District",
+      "county": "San Benito",
+      "type": "special_district",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6421-2017": {
+      "agency": "Sweetwater Authority",
+      "county": "San Diego",
+      "type": "joint_powers_authority",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    "6435-2017": {
+      "agency": "Tahoe-Truckee Sanitation Agency",
+      "county": "Placer",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6466-2017": {
+      "agency": "Templeton Community Services District",
+      "county": "San Luis Obispo",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6536-2017": {
+      "agency": "Truckee Sanitary District (Nevada)",
+      "county": "Nevada",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6565-2017": {
+      "agency": "Tuolumne Utilities District",
+      "county": "Tuolumne",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6569-2017": {
+      "agency": "Turner Island Water District",
+      "county": "Merced",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "6582-2017": {
+      "agency": "Union Sanitary District (Alameda)",
+      "county": "Alameda",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6606-2018": {
+      "agency": "Vallejo Flood and Wastewater District",
+      "county": "Solano",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6610-2017": {
+      "agency": "Valley Center Municipal Water District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6629-2023": {
+      "agency": "Vandenberg Village Community Services District",
+      "county": "Santa Barbara",
+      "type": "special_district",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "13012-2024": {
+      "agency": "Ventura County Waterworks District No. 38",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2023-24"
+      ]
+    },
+    "6638-2019": {
+      "agency": "Ventura County Waterworks No. 1",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6641-2019": {
+      "agency": "Ventura County Waterworks No. 19",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ]
+    },
+    "6642-2017": {
+      "agency": "Ventura County Waterworks No. 8",
+      "county": "Ventura",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    "6649-2017": {
+      "agency": "Victor Valley Wastewater Reclamation Authority",
+      "county": "San Bernardino",
+      "type": "joint_powers_authority",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6650-2017": {
+      "agency": "Victorville Water District",
+      "county": "San Bernardino",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6684-2017": {
+      "agency": "Walnut Valley Water District",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6699-2019": {
+      "agency": "Waterworks District No. 21 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6700-2017": {
+      "agency": "Waterworks District No. 29 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6701-2017": {
+      "agency": "Waterworks District No. 36 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6702-2019": {
+      "agency": "Waterworks District No. 37 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6703-2019": {
+      "agency": "Waterworks District No. 40 (Los Angeles)",
+      "county": "Los Angeles",
+      "type": "special_district",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6716-2017": {
+      "agency": "West Bay Sanitary District (San Mateo)",
+      "county": "San Mateo",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6720-2017": {
+      "agency": "West County Wastewater District (Contra Costa)",
+      "county": "Contra Costa",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6763-2017": {
+      "agency": "Western Municipal Water District",
+      "county": "Riverside",
+      "type": "special_district",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "13051-2018": {
+      "agency": "Western Riverside Council of Governments",
+      "county": "Riverside",
+      "type": "joint_powers_authority",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "6827-2021": {
+      "agency": "Woodbridge Irrigation District",
+      "county": "San Joaquin",
+      "type": "special_district",
+      "years": [
+        "2020-21"
+      ]
+    },
+    "6867-2018": {
+      "agency": "Yuima Municipal Water District",
+      "county": "San Diego",
+      "type": "special_district",
+      "years": [
+        "2017-18",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ]
     }
   }

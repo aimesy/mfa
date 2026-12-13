@@ -54,3 +54,10 @@ assert.throws(()=>applySchool({"1512345":filer,"1512346":filer}));
 for(const invalid of [{type:"unknown"},{county:"Orange"},{years:["2024-25"]},{years:[]},{years:["2023-24","2023-24"]}]) {
   assert.throws(()=>applySchool({"1512345":{...filer,...invalid}}));
 }
+const specialRoster = () => ({...schoolRoster(), classes:[{key:"special"}], types:["special_district","authority"]});
+const specialFiler = {...filer, type:"special_district"};
+const applySpecial = entry => applyReviewed(specialRoster(), {reports:[], nonposting:[], districtFilings:entry});
+const district = applySpecial({"2132-2023":specialFiler});
+assert.deepEqual(district.districtFilings[0],{code:"2132-2023",mask:3,only:2});
+assert.deepEqual(district.schoolFilings,{});
+assert.throws(()=>applySpecial({"2132-2023":{...specialFiler,county:"Orange"}}));

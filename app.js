@@ -2339,7 +2339,7 @@ function loadCoverage() {
       coverageData = {
         ...d,
         agencies: d.agencies.map((a, index) => ({
-          filing: d.schoolFilings?.[index],
+          filing: d.schoolFilings?.[index] || d.districtFilings?.[index],
           name: a[col.name], cls: d.classes[a[col.class]].key, type: d.types[a[col.type]], county: d.counties[a[col.county]],
           h: a[col.harvested], p: a[col.processed], nofee: Boolean(a[col.no_fees]), names: a[col.release_names] || [],
         })),
@@ -2701,7 +2701,7 @@ function coverageYearCells(d, a, m) {
     if (!(m & b)) return [];
     const kind = a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.nofee ? "n" : "m";
     const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
-    const fromState = a.filing?.only & b ? "state filing only, school mitigation/developer fees" : { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
+    const fromState = a.filing?.only & b ? (a.cls === "special" ? "state filing only, capital connection or developer fees" : "state filing only, school mitigation/developer fees") : { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
     const said = { r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: "charges no such fees", m: "not harvested" }[kind];
     return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
@@ -2756,11 +2756,11 @@ async function showFeeActivity(box, agency, years) {
 }
 
 // Keep the state accounting series separate from amounts in district fee reports.
-let schoolData;
-async function showSchoolFilings(box, agency, years) {
+const filingData = new Map();
+async function showDistrictFilings(box, agency, years) {
   const trigger = document.activeElement;
   const section = el("section", { class: "dossier-permits", tabIndex: -1 });
-  const content = el("div", { role: "status", text: "Loading school filings…" });
+  const content = el("div", { role: "status", text: "Loading district filings…" });
   section.append(el("h3", { class: "section-label", text: agency.name + " • State filings" }),
     el("button", { class: "btn", type: "button", text: "Close filings",
       onclick: () => { box.replaceChildren(); trigger?.focus(); } }), content);
@@ -2768,8 +2768,12 @@ async function showSchoolFilings(box, agency, years) {
   section.focus({ preventScroll: true });
   section.scrollIntoView({ block: "start" });
   try {
-    schoolData ??= fetchJson("data/school-filings.json").catch(err => { schoolData = null; throw err; });
-    const { sources, districts } = await schoolData;
+    const special = agency.cls === "special";
+    const path = special ? "data/district-filings.json" : "data/school-filings.json";
+    if (!filingData.has(path)) {
+      filingData.set(path, fetchJson(path).catch(err => { filingData.delete(path); throw err; }));
+    }
+    const { sources, districts } = await filingData.get(path);
     if (!section.isConnected) return;
     const { code, only } = agency.filing;
     const district = districts[code];
@@ -2781,25 +2785,25 @@ async function showSchoolFilings(box, agency, years) {
     const body = selected.flatMap(fy => {
       const [name, entries] = district.years[fy];
       const stateOnly = only & (1 << coverageData.years.indexOf(fy));
-      return entries.map(([account, value]) => el("tr", {},
+      return entries.map(([account, value, cell]) => el("tr", {},
         el("td", {}, fmtFy(fy), stateOnly ? [el("br"), el("small", { text: "State filing only" })] : null),
         el("td", {}, name, el("br"), el("code", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, text: account })),
         el("td", { class: "num", text: money.format(Number(value)) }),
-        el("td", { text: sources[fy].database + " • UserGL" })));
+        el("td", { text: special ? cell : sources[fy].database + " • UserGL" })));
     });
     content.replaceChildren(
-      el("p", { text: "California Department of Education • District " + code + " • Fund 25, Capital Facilities Fund • Object 8681, Mitigation/Developer Fees." }),
-      el("p", { class: "note", text: "These are unaudited actuals from the district’s state accounting filing. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
+      el("p", { text: special ? "California State Controller • Entity " + code.split("-")[0] + " • Capital connection fees and transportation developer fees" : "California Department of Education • District " + code + " • Fund 25, Capital Facilities Fund • Object 8681, Mitigation/Developer Fees." }),
+      el("p", { class: "note", text: special ? "Water and sewer connection fees shown here were reported as capital contributions. These figures may overlap annual reports. Do not add the two series. A filing alone does not establish online posting." : "These are unaudited actuals from the district’s state accounting filing. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
       el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
-        el("thead", {}, el("tr", {}, ["Fiscal year", "District and account", "Reported amount", "Database and table"].map(text => el("th", { scope: "col", text })))),
+        el("thead", {}, el("tr", {}, ["Fiscal year", special ? "District and measure" : "District and account", "Reported amount", special ? "Worksheet and cell" : "Database and table"].map(text => el("th", { scope: "col", text })))),
         el("tbody", {}, body))),
       el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
-        el("p", { text: "The state distributes these Access databases in self-extracting archives (.exe). The district code is the two-digit county code followed by the five-digit district code. SchoolCode 0000000, period A, column BA." }),
+        el("p", { text: special ? "Select the fiscal year to open the Controller’s workbook listing. The hash identifies the original workbook." : "The state distributes these Access databases in self-extracting archives (.exe). The district code is the two-digit county code followed by the five-digit district code. SchoolCode 0000000, period A, column BA." }),
         el("ul", {}, selected.map(fy => el("li", {},
-          el("a", { href: sources[fy].url, target: "_blank", rel: "noopener noreferrer", text: fmtFy(fy) + " • CDE archive (.exe)" }),
+          el("a", { href: sources[fy].url, target: "_blank", rel: "noopener noreferrer", text: fmtFy(fy) + (special ? " • Controller workbook" : " • CDE archive (.exe)") }),
           el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[fy].sha256 }))))));
   } catch (err) {
-    content.textContent = "Could not load school filings. " + err.message;
+    content.textContent = "Could not load district filings. " + err.message;
   }
 }
 
@@ -2867,7 +2871,7 @@ function coverageList(d, m) {
             "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted) })] : null,
       a.filing?.mask & m
         ? [el("br"), el("button", { type: "button", class: "btn", text: "State filings",
-            "aria-label": "State filings for " + a.name, onclick: () => showSchoolFilings(ledgerBox, a, counted) })] : null,
+            "aria-label": "State filings for " + a.name, onclick: () => showDistrictFilings(ledgerBox, a, counted) })] : null,
       a.cls === "municipal" && d.controllerYears?.[a.name]?.some(fy => counted.includes(fy))
         ? [el("br"), el("button", { type: "button", class: "btn", text: "State filings",
             "aria-label": "State filings for " + a.name, onclick: () => showController(ledgerBox, a.name, counted) })] : null),
@@ -4141,9 +4145,9 @@ async function tabExport(view, { page = true } = {}) {
         { key: "years_counted", value: () => span },
         { key: "years_harvested", value: (a) => bitCount(a.h & m) },
         { key: "years_processed", value: (a) => bitCount(a.p & m) },
-        { key: "cde_district_code", value: (a) => a.filing?.code || "" },
+        { key: "cde_district_code", value: (a) => a.cls === "school" ? a.filing?.code || "" : "" },
         { key: "state_filing_years", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.mask & (1 << i)).join("; ") : a.cls === "municipal" ? d.years.filter((fy, i) => (m & (1 << i)) && d.controllerYears?.[a.name]?.includes(fy)).join("; ") : "" },
-        { key: "state_filing_only", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.only & (1 << i)).map(fy => fy + " school").join("; ") : a.cls === "municipal" ? Object.entries(d.controllerOnly?.[a.name] || {}).filter(([fy]) => m & (1 << d.years.indexOf(fy))).map(([fy, kind]) => fy + " " + kind).join("; ") : "" },
+        { key: "state_filing_only", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.only & (1 << i)).map(fy => fy + " " + a.cls).join("; ") : a.cls === "municipal" ? Object.entries(d.controllerOnly?.[a.name] || {}).filter(([fy]) => m & (1 << d.years.indexOf(fy))).map(([fy, kind]) => fy + " " + kind).join("; ") : "" },
         ...coverageYearWords(d, m),
       ],
     };
