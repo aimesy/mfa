@@ -1,5 +1,5 @@
 {
-  "commit": "ab8c6b38d60474a9d62bbfe5b13947be101d33ee",
+  "commit": "ac2fdac6716134b5b0394428f34b689ce5a95567",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6225,11 +6225,22 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Pacific Grove"
-      ]
+      ],
+      "county": "Monterey",
+      "accountReports": {
+        "label": "General Plan Maintenance Fee Fund",
+        "pages": {
+          "2024-25": [
+            "annual-8cf08ddf72f0807874",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Capitola city",
