@@ -2973,6 +2973,25 @@ function separateSewerFilings(rows) {
         el("td", {}, el("a", {href:r.source_url, text:r.sheet + " • " + r.cell}))))))));
 }
 
+function sharedRoster({matches, sources}) {
+  const columns = [
+    ["agency", "Agency"], ["county", "County"], ["roster", "Counted under"],
+    ["controllerID", "Controller ID"], ["sheet", "Worksheet"], ["row", "Row"], ["url", "Workbook"]
+  ].map(([key, label]) => ({key, label}));
+  const rows = matches.map(m => ({...m, ...sources[m.source],
+    roster: m.keep === "school" ? "School districts" : "Special districts"}));
+  return el("details", {class:"cov-more", id:"shared-roster"},
+    el("summary", {class:"section-label", text:"Agencies on both district rosters (" + fmtInt(rows.length) + ")"}),
+    el("p", {}, "The school and special district lists use the same agency name and county for each entry below. We checked each match against the State Controller’s entity records. Each agency counts once. The retained entry preserves any existing records or fee findings."),
+    el("button", {type:"button", class:"btn", text:"Download roster matches",
+      onclick: () => downloadText(csvText([...columns, {key:"sha256", label:"Workbook SHA-256"}], rows),
+        "district-roster-matches.csv", "text/csv")}),
+    el("div", {class:"table-scroll"}, el("table", {class:"grid"},
+      el("thead", {}, el("tr", {}, columns.map(c => el("th", {text:c.label})))),
+      el("tbody", {}, rows.map(r => el("tr", {}, columns.map(c => el("td", {},
+        c.key === "url" ? el("a", {href:r.url, text:"Controller"}) : String(r[c.key])))))))));
+}
+
 function historicalSchools(archive) {
   const rows = archive.districts;
   const columns = [
@@ -3045,6 +3064,7 @@ function fillCoverage(view, d) {
       coverageTile("Jurisdiction-years processed", t.yP, t.ynfP, t.years)),
     statsBlock("By class", coverageTable("Class", byClass, m)),
     d.sewer2810 && classes.some(c => c.key === "special") ? separateSewerFilings(d.sewer2810) : null,
+    d.sharedRoster && classes.some(c => c.key === "school" || c.key === "special") ? sharedRoster(d.sharedRoster) : null,
     d.historicalSchools && classes.some(c => c.key === "school") ? historicalSchools(d.historicalSchools) : null,
     statsBlock("By fiscal year", coverageYearTable(d, scope, m)),
     statsBlock("By agency type", coverageTable("Type", coverageGroups(scope, (a) => a.type, (k) => (k ? humanize(k) : "(not recorded)"), (k, items) => coveragePairsOf(items)), m)),

@@ -45567,5 +45567,1201 @@
       "workbook_sha256": "78f4ffb9b9a516ff51d14a8b1b3a374d96f5ad1efdd34353880c1f32b4805c92",
       "note": "Separate Controller filing. Unlinked to current roster. Do not attribute to ID 5850."
     }
-  ]
+  ],
+  "sharedRoster": {
+    "sources": {
+      "fa4g-4fpq": {
+        "sheet": "1 ENTITIES",
+        "sha256": "6dd483f73309149084de7accbbe8540d0256e2e70bd2c7e5723ce954d90c7bda",
+        "url": "https://bythenumbers.sco.ca.gov/d/fa4g-4fpq"
+      },
+      "dp5e-7wm8": {
+        "sheet": "1 ENTITIES",
+        "sha256": "78f4ffb9b9a516ff51d14a8b1b3a374d96f5ad1efdd34353880c1f32b4805c92",
+        "url": "https://bythenumbers.sco.ca.gov/d/dp5e-7wm8"
+      },
+      "ffcm-gghd": {
+        "sheet": "1 ENTITIES",
+        "sha256": "7a16049546a51e3bafa1b1975ba4792806b4111a09853d029a13904a1e090a09",
+        "url": "https://bythenumbers.sco.ca.gov/d/ffcm-gghd"
+      },
+      "ftzy-54cr": {
+        "sheet": "1 ENTITIES",
+        "sha256": "f31b8aef9a0ef4102958cb5737175b4d8421fa8ccf37ba3393be171741cac1e2",
+        "url": "https://bythenumbers.sco.ca.gov/d/ftzy-54cr"
+      },
+      "c2qj-ad4e": {
+        "sheet": "ENTITIES",
+        "sha256": "85aad89eb1ad83f9f080c5570c02a202d5ca7b0d1347d244739a6a1c6cbfefcb",
+        "url": "https://bythenumbers.sco.ca.gov/d/c2qj-ad4e"
+      },
+      "3qib-6kft": {
+        "sheet": "ENTITIES",
+        "sha256": "ddb79a987291e0ec22bef819bf64888c5268dd1204f420ff2666484be72a357b",
+        "url": "https://bythenumbers.sco.ca.gov/d/3qib-6kft"
+      },
+      "uvvz-zjub": {
+        "sheet": "ENTITIES",
+        "sha256": "f709f4f38b8aef21975a40b7e48b9de7143aec6500b2fda882f7274560304f83",
+        "url": "https://bythenumbers.sco.ca.gov/d/uvvz-zjub"
+      },
+      "vi4x-fbus": {
+        "sheet": "SD_ENTITIES",
+        "sha256": "f1d086bdabdfc94b63b26748931c23d163bfdaeb1e3f6c0668ea4d602d5b9a5d",
+        "url": "https://bythenumbers.sco.ca.gov/d/vi4x-fbus"
+      }
+    },
+    "matches": [
+      {
+        "agency": "Alameda-Contra Costa Schools Financing Authority",
+        "county": "Alameda",
+        "controllerID": "11419",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 42
+      },
+      {
+        "agency": "Baldwin Park/Monrovia School Facilities Grant Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "11932",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 192
+      },
+      {
+        "agency": "Bay Area Community College Districts Joint Power Agency",
+        "county": "Santa Clara",
+        "controllerID": "2255",
+        "keep": "special",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "dp5e-7wm8",
+        "row": 211
+      },
+      {
+        "agency": "Bolinas-Stinson Union School District Educational Facilities Corporation",
+        "county": "Marin",
+        "controllerID": "2351",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 322
+      },
+      {
+        "agency": "Calaveras County School Financing Authority",
+        "county": "Calaveras",
+        "controllerID": "12391",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 401
+      },
+      {
+        "agency": "California Charter Schools Joint Powers Authority",
+        "county": "Placer",
+        "controllerID": "11556",
+        "keep": "special",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 418
+      },
+      {
+        "agency": "California Community College Financing Authority",
+        "county": "Sacramento",
+        "controllerID": "13009",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 424
+      },
+      {
+        "agency": "California Educational Facilities Authority",
+        "county": "Sacramento",
+        "controllerID": "10503",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 430
+      },
+      {
+        "agency": "California Qualified School Bond Joint Powers Authority",
+        "county": "San Diego",
+        "controllerID": "10397",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 450
+      },
+      {
+        "agency": "California School Cash Reserve Program Authority",
+        "county": "Ventura",
+        "controllerID": "12724",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 455
+      },
+      {
+        "agency": "California School Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "10393",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 456
+      },
+      {
+        "agency": "California School Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "11024",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "dp5e-7wm8",
+        "row": 464
+      },
+      {
+        "agency": "Carlsbad Unified School District Educational Facilities Corporation",
+        "county": "San Diego",
+        "controllerID": "2490",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 522
+      },
+      {
+        "agency": "Central California Schools Authority (CCSA)",
+        "county": "Fresno",
+        "controllerID": "13064",
+        "keep": "special",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 577
+      },
+      {
+        "agency": "Central Valley Schools Joint Powers Authority",
+        "county": "Los Angeles",
+        "controllerID": "9127",
+        "keep": "special",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 609
+      },
+      {
+        "agency": "Chino Unified School District Capital Facilities Corporation",
+        "county": "San Bernardino",
+        "controllerID": "2586",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "ffcm-gghd",
+        "row": 638
+      },
+      {
+        "agency": "Chino Unified School District Land Acquisition Corporation",
+        "county": "San Bernardino",
+        "controllerID": "2587",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "ffcm-gghd",
+        "row": 639
+      },
+      {
+        "agency": "Chowchilla Union High School District Public Improvement Corporation",
+        "county": "Madera",
+        "controllerID": "2593",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 633
+      },
+      {
+        "agency": "College of The Redwoods Financing Corporation",
+        "county": "Humboldt",
+        "controllerID": "2717",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "c2qj-ad4e",
+        "row": 771
+      },
+      {
+        "agency": "Corona-Norco Unified School District Public Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12420",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 853
+      },
+      {
+        "agency": "Culver City School Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12381",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 1612
+      },
+      {
+        "agency": "Desert Sands Unified School District Building Corporation",
+        "county": "Riverside",
+        "controllerID": "3832",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 1671
+      },
+      {
+        "agency": "Downey School Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12406",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 1704
+      },
+      {
+        "agency": "East Whittier City Schools Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12405",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 1763
+      },
+      {
+        "agency": "El Dorado Schools Financing Authority",
+        "county": "El Dorado",
+        "controllerID": "11926",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 1816
+      },
+      {
+        "agency": "El Dorado Union High School District Financing Corporation",
+        "county": "El Dorado",
+        "controllerID": "3959",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 1817
+      },
+      {
+        "agency": "Encinitas Union School District Educational Facilities Corporation",
+        "county": "San Diego",
+        "controllerID": "4000",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 2059
+      },
+      {
+        "agency": "Etiwanda School District Public Financing Authority",
+        "county": "San Bernardino",
+        "controllerID": "12733",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 1868
+      },
+      {
+        "agency": "Fairfield-Suisun Unified School District Public Financing Authority",
+        "county": "Solano",
+        "controllerID": "11431",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 1885
+      },
+      {
+        "agency": "Fontana Unified School District Public Financing Authority",
+        "county": "San Bernardino",
+        "controllerID": "12747",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 1946
+      },
+      {
+        "agency": "Fullerton School District Financing Authority",
+        "county": "Orange",
+        "controllerID": "12426",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2014
+      },
+      {
+        "agency": "Galt Middle School JPA",
+        "county": "Sacramento",
+        "controllerID": "4144",
+        "keep": "school",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "vi4x-fbus",
+        "row": 2230
+      },
+      {
+        "agency": "Galt Schools Joint Powers Authority",
+        "county": "Sacramento",
+        "controllerID": "12411",
+        "keep": "school",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "dp5e-7wm8",
+        "row": 2029
+      },
+      {
+        "agency": "Gilroy School Facilities Financing Authority",
+        "county": "Santa Clara",
+        "controllerID": "11903",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2047
+      },
+      {
+        "agency": "Gilroy Unified School District School Building Corporation",
+        "county": "Santa Clara",
+        "controllerID": "7352",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 2048
+      },
+      {
+        "agency": "Golden Valley Unified School District Financing Authority",
+        "county": "Madera",
+        "controllerID": "13225",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2080
+      },
+      {
+        "agency": "Golden West Schools Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "5935",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "c2qj-ad4e",
+        "row": 2135
+      },
+      {
+        "agency": "Hacienda La Puente Unified School District Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12714",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2146
+      },
+      {
+        "agency": "Healdsburg School Facilities Financing Authority",
+        "county": "Sonoma",
+        "controllerID": "12637",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2173
+      },
+      {
+        "agency": "Hemet Unified School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12647",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2183
+      },
+      {
+        "agency": "High Desert Schools Joint Powers Authority",
+        "county": "San Bernardino",
+        "controllerID": "12143",
+        "keep": "special",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "c2qj-ad4e",
+        "row": 2260
+      },
+      {
+        "agency": "Huntington Beach Union High School District Financing Corporation",
+        "county": "Orange",
+        "controllerID": "12739",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 2263
+      },
+      {
+        "agency": "Imperial Valley Schools Joint Powers Authority (IVSJPA)",
+        "county": "San Diego",
+        "controllerID": "11645",
+        "keep": "special",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2282
+      },
+      {
+        "agency": "Inglewood USD School Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12715",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2308
+      },
+      {
+        "agency": "Inyo-Kern Schools Financing Authority",
+        "county": "Kern",
+        "controllerID": "4396",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2325
+      },
+      {
+        "agency": "Irvine Unified School District Financing Authority",
+        "county": "Orange",
+        "controllerID": "11400",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2337
+      },
+      {
+        "agency": "Jefferson Elementary School Facilities Financing Authority",
+        "county": "San Mateo",
+        "controllerID": "12734",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "ffcm-gghd",
+        "row": 2385
+      },
+      {
+        "agency": "Jurupa Unified School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "13281",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2373
+      },
+      {
+        "agency": "Kern Community College District Public Facilities Financing Corporation",
+        "county": "Kern",
+        "controllerID": "4457",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 2392
+      },
+      {
+        "agency": "Lake Elsinore School Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12489",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2493
+      },
+      {
+        "agency": "Lammersville Schools Finance Authority",
+        "county": "San Joaquin",
+        "controllerID": "12477",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2514
+      },
+      {
+        "agency": "Local Public Schools Funding Authority",
+        "county": "Los Angeles",
+        "controllerID": "11934",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2611
+      },
+      {
+        "agency": "Manteca Unified School District Public Facilities Financing Corporation",
+        "county": "San Joaquin",
+        "controllerID": "12973",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 2842
+      },
+      {
+        "agency": "Menifee Union School District Public Financing Authority",
+        "county": "Riverside",
+        "controllerID": "11538",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2931
+      },
+      {
+        "agency": "Merced Community College District School Facilities Financing Authority",
+        "county": "Merced",
+        "controllerID": "12716",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2935
+      },
+      {
+        "agency": "Modesto City Schools Joint Powers Authority",
+        "county": "Stanislaus",
+        "controllerID": "12468",
+        "keep": "school",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 2995
+      },
+      {
+        "agency": "Modesto Sylvan Schools Infrastructure Financing Agency",
+        "county": "Stanislaus",
+        "controllerID": "13284",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3000
+      },
+      {
+        "agency": "Modoc County Schools Joint Powers Authority",
+        "county": "Modoc",
+        "controllerID": "4970",
+        "keep": "special",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "vi4x-fbus",
+        "row": 3218
+      },
+      {
+        "agency": "Monterey County Educational Delinquent Tax Finance Authority",
+        "county": "Monterey",
+        "controllerID": "12479",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3047
+      },
+      {
+        "agency": "Moreno Valley Unified School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12718",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3081
+      },
+      {
+        "agency": "Murrieta Valley Unified School District Public Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12490",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3134
+      },
+      {
+        "agency": "Newark Unified School District School Building Corporation",
+        "county": "Alameda",
+        "controllerID": "5121",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 3387
+      },
+      {
+        "agency": "Newark Unified School District School Building Corporation No. 2",
+        "county": "Alameda",
+        "controllerID": "5122",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 3388
+      },
+      {
+        "agency": "Nor-Cal Schools Joint Powers Association",
+        "county": "Sacramento",
+        "controllerID": "12502",
+        "keep": "school",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3187
+      },
+      {
+        "agency": "Nuview-Perris School Facilities Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12519",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "special_district",
+        "source": "fa4g-4fpq",
+        "row": 3296
+      },
+      {
+        "agency": "Orange Unified School District Public Financing Authority",
+        "county": "Orange",
+        "controllerID": "12512",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3358
+      },
+      {
+        "agency": "Pacific Valley Schools Financing Authority",
+        "county": "Santa Clara",
+        "controllerID": "12541",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "uvvz-zjub",
+        "row": 4723
+      },
+      {
+        "agency": "Paso Robles Joint Unified School District Educational Facilities Corporation",
+        "county": "San Luis Obispo",
+        "controllerID": "5387",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "ffcm-gghd",
+        "row": 3493
+      },
+      {
+        "agency": "Perris Union High School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "11561",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3502
+      },
+      {
+        "agency": "Pittsburg Unified School District Financing Authority",
+        "county": "Contra Costa",
+        "controllerID": "12663",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3537
+      },
+      {
+        "agency": "Pittsburg Unified School District Financing Corporation",
+        "county": "Contra Costa",
+        "controllerID": "5445",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 3538
+      },
+      {
+        "agency": "Porterville Schools Improvement Corporation",
+        "county": "Tulare",
+        "controllerID": "5493",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 3587
+      },
+      {
+        "agency": "Riverside County Board of Education Service Center Building Corporation",
+        "county": "Riverside",
+        "controllerID": "5775",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 3878
+      },
+      {
+        "agency": "Riverside Unified School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "11524",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3891
+      },
+      {
+        "agency": "RNR School Financing Authority",
+        "county": "Kern",
+        "controllerID": "13006",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3896
+      },
+      {
+        "agency": "Romoland School District Public Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12738",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3910
+      },
+      {
+        "agency": "Sacramento City Schools Joint Powers Financing Authority",
+        "county": "Sacramento",
+        "controllerID": "12624",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3944
+      },
+      {
+        "agency": "Saddleback Valley Unified School District Public Financing Authority",
+        "county": "Orange",
+        "controllerID": "11527",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 3971
+      },
+      {
+        "agency": "San Bruno Park School Facilities Financing Authority",
+        "county": "San Mateo",
+        "controllerID": "12547",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4009
+      },
+      {
+        "agency": "San Diego City Schools Financing Authority",
+        "county": "San Diego",
+        "controllerID": "11784",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4012
+      },
+      {
+        "agency": "San Diego Unified School District Public School Building Corporation",
+        "county": "San Diego",
+        "controllerID": "5919",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 4270
+      },
+      {
+        "agency": "San Dieguito Schools Facilities Financing Authority",
+        "county": "San Diego",
+        "controllerID": "12810",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4035
+      },
+      {
+        "agency": "San Jacinto Unified School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12880",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4057
+      },
+      {
+        "agency": "San Marcos Schools Financing Authority",
+        "county": "San Diego",
+        "controllerID": "12736",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4110
+      },
+      {
+        "agency": "San Mateo-Foster City School Facilities Financing Authority",
+        "county": "San Mateo",
+        "controllerID": "12546",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4127
+      },
+      {
+        "agency": "San Ramon Valley Unified District Joint Powers Financing Authority",
+        "county": "Contra Costa",
+        "controllerID": "10357",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4136
+      },
+      {
+        "agency": "San Ramon Valley Unified School District Financing Corporation",
+        "county": "Contra Costa",
+        "controllerID": "5996",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 4363
+      },
+      {
+        "agency": "Santa Cruz City Schools Financing Authority",
+        "county": "Santa Cruz",
+        "controllerID": "11584",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "special_district",
+        "source": "fa4g-4fpq",
+        "row": 4176
+      },
+      {
+        "agency": "Santa Paula School Financing Authority",
+        "county": "Ventura",
+        "controllerID": "12712",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "ffcm-gghd",
+        "row": 4264
+      },
+      {
+        "agency": "Santa Ynez Valley Union High School Building Corporation",
+        "county": "Santa Barbara",
+        "controllerID": "6064",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "ffcm-gghd",
+        "row": 4272
+      },
+      {
+        "agency": "Saugus Union School District Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "13235",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4222
+      },
+      {
+        "agency": "Saugus-Castaic School Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12735",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4223
+      },
+      {
+        "agency": "Saugus/Hart School Facilities Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12782",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4224
+      },
+      {
+        "agency": "School Facilities Financing Authority",
+        "county": "Sacramento",
+        "controllerID": "12732",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "special_district",
+        "source": "fa4g-4fpq",
+        "row": 4233
+      },
+      {
+        "agency": "School Projects Financing Corporation of Sacramento County",
+        "county": "Sacramento",
+        "controllerID": "6081",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 4235
+      },
+      {
+        "agency": "Schools Infrastructure Financing Agency",
+        "county": "Stanislaus",
+        "controllerID": "11563",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4239
+      },
+      {
+        "agency": "Simi Valley School Financing Authority",
+        "county": "Ventura",
+        "controllerID": "12711",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "dp5e-7wm8",
+        "row": 4354
+      },
+      {
+        "agency": "Solana Beach School District Public Financing Authority",
+        "county": "San Diego",
+        "controllerID": "12562",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4368
+      },
+      {
+        "agency": "South Orange County Community College District Facilities Corporation",
+        "county": "Orange",
+        "controllerID": "6246",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 4653
+      },
+      {
+        "agency": "Sweetwater Union High School District Public Financing Authority",
+        "county": "San Diego",
+        "controllerID": "12764",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4611
+      },
+      {
+        "agency": "Tahoe-Truckee Unified School District Financing Corporation",
+        "county": "Placer",
+        "controllerID": "6436",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 4624
+      },
+      {
+        "agency": "Temecula Valley Unified School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "12648",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4651
+      },
+      {
+        "agency": "Templeton Unified School District Educational Facilities Corporation",
+        "county": "San Luis Obispo",
+        "controllerID": "6467",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 4871
+      },
+      {
+        "agency": "Tracy School Facilities Financing Authority",
+        "county": "San Joaquin",
+        "controllerID": "12557",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4705
+      },
+      {
+        "agency": "Travis Unified School District Financing Corporation",
+        "county": "Solano",
+        "controllerID": "6513",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 4928
+      },
+      {
+        "agency": "Tulare-Porterville Schools Financing Authority",
+        "county": "Tulare",
+        "controllerID": "12559",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "c2qj-ad4e",
+        "row": 4839
+      },
+      {
+        "agency": "Turlock Public Schools Financing Authority",
+        "county": "Stanislaus",
+        "controllerID": "12587",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4779
+      },
+      {
+        "agency": "Tustin Unified School District Financing Authority",
+        "county": "Orange",
+        "controllerID": "12619",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4784
+      },
+      {
+        "agency": "Ukiah Unified School District School Building Corporation",
+        "county": "Mendocino",
+        "controllerID": "6576",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "vi4x-fbus",
+        "row": 5003
+      },
+      {
+        "agency": "Val Verde Unified School District Financing Authority",
+        "county": "Riverside",
+        "controllerID": "11522",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4823
+      },
+      {
+        "agency": "West Side Education Authority",
+        "county": "Santa Clara",
+        "controllerID": "13294",
+        "keep": "school",
+        "schoolType": "school_jpa_function_unresolved",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 4959
+      },
+      {
+        "agency": "William S. Hart Joint School Financing Authority",
+        "county": "Los Angeles",
+        "controllerID": "12573",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "fa4g-4fpq",
+        "row": 5025
+      },
+      {
+        "agency": "Woodlake Schools Financing Authority",
+        "county": "Tulare",
+        "controllerID": "12580",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "joint_powers_authority",
+        "source": "ffcm-gghd",
+        "row": 5133
+      },
+      {
+        "agency": "Y/S School Facilities Finance Authority",
+        "county": "San Diego",
+        "controllerID": "12344",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "special_district",
+        "source": "fa4g-4fpq",
+        "row": 5066
+      },
+      {
+        "agency": "Yuba City Unified School District Financing Corporation",
+        "county": "Yuba",
+        "controllerID": "6855",
+        "keep": "school",
+        "schoolType": "school_facilities_or_financing_authority",
+        "specialType": "nonprofit_public_benefit_corporation",
+        "source": "fa4g-4fpq",
+        "row": 5085
+      }
+    ]
+  }
 }

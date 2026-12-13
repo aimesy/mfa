@@ -103,6 +103,32 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     });
     d.historicalSchools = archive;
   }
+  // Match the education and special district inventories before assigning filing indexes.
+  if (review.sharedRoster) {
+    const {sources, matches} = review.sharedRoster;
+    const used = new Set();
+    for (const m of matches) {
+      const school = find(m.agency, "school", m.county);
+      const special = find(m.agency, "special", m.county);
+      const omit = m.keep === "school" ? special : school;
+      const source = sources[m.source];
+      if (!m.county || !["special", "school"].includes(m.keep) ||
+          d.types[school[2]] !== m.schoolType || d.types[special[2]] !== m.specialType ||
+          omit[4] || omit[5] || omit[6] || omit[7]?.length ||
+          !/^\d+$/.test(m.controllerID) || used.has(m.controllerID) ||
+          !source?.sheet || !/^[a-f0-9]{64}$/.test(source.sha256) ||
+          !/^[a-z0-9]{4}-[a-z0-9]{4}$/.test(m.source) ||
+          source.url !== "https://bythenumbers.sco.ca.gov/d/" + m.source ||
+          !Number.isInteger(m.row) || m.row < 2) throw Error("Conflicting roster entry for " + m.agency);
+      used.add(m.controllerID);
+      d.agencies.splice(d.agencies.indexOf(omit), 1);
+      const skipped = d.classes[omit[1]].left_out;
+      let entry = skipped.find(e => e.label === "Recorded on another roster");
+      if (!entry) skipped.push(entry = {label:"Recorded on another roster", count:0});
+      entry.count++;
+    }
+    d.sharedRoster = review.sharedRoster;
+  }
   // Resolve confirmed duplicate names before assigning numeric filing indexes.
   const aliases = new Map();
   for (const {alias, agency, county, aliasCounty, controllerID, program, report, website} of review.districtAliases || []) {

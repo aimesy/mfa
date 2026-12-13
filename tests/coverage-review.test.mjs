@@ -122,3 +122,24 @@ assert.equal(paired.schoolFilings[1].shared,"4910002");
 for (const members of [[pair[0]], [pair[0],pair[0]], [pair[0],{...pair[1],directoryCode:"5010002"}]])
   assert.throws(()=>applyReviewed(pairedSchools(),pairReview(members)));
 assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{"4910001":{...pair[0],years:["2020-21"]}}}));
+
+{
+  const both = () => ({
+    years:["2024-25"], counties:["Example"], types:["education","authority"],
+    classes:[{key:"school",left_out:[]},{key:"special",left_out:[]}],
+    agencies:[["Joint authority",0,0,0,1,0,0],["Joint authority",1,1,0,0,0,0]]
+  });
+  const src = "aaaa-1234";
+  const match = {agency:"Joint authority", county:"Example", schoolType:"education", specialType:"authority",
+    keep:"school", controllerID:"345", source:src, row:3};
+  const rules = m => ({reports:[], nonposting:[], sharedRoster:{matches:[m],
+    sources:{[src]:{sheet:"ENTITIES",sha256:"b".repeat(64),url:"https://bythenumbers.sco.ca.gov/d/"+src}}}});
+  const out = applyReviewed(both(),rules(match));
+  assert.deepEqual(out.agencies,[both().agencies[0]]);
+  assert.equal(out.classes[1].left_out[0].count,1);
+  for (const bad of [{county:""}, {row:1}, {controllerID:""}, {specialType:"other"}, {keep:"special"}])
+    assert.throws(()=>applyReviewed(both(),rules({...match,...bad})));
+  const screened = both();
+  screened.agencies[1][6]=1;
+  assert.throws(()=>applyReviewed(screened,rules(match)));
+}
