@@ -39,3 +39,18 @@ const schoolReview = r => applyReviewed(schools(), {reports:[r], nonposting:[]})
 assert.throws(() => schoolReview(fairfax), /Ambiguous/);
 assert.throws(() => schoolReview({...fairfax, county:"Los Angeles"}), /unknown/);
 assert.deepEqual(schoolReview({...fairfax, county:"Kern"}).agencies.map(a=>a.slice(4,6)), [[1,1],[0,0]]);
+
+const schoolRoster = () => ({
+  years: ["2022-23","2023-24"], classes: [{key:"school"}], counties: ["Kern"],
+  types: ["unified_school_district","elementary_school_district"],
+  agencies: [["Example",0,0,0,1,1,0],["Example",0,1,0,0,0,0]]
+});
+const filer = {agency:"Example", county:"Kern", type:"unified_school_district", years:["2022-23","2023-24"]};
+const applySchool = (entry) => applyReviewed(schoolRoster(), {reports:[], nonposting:[], schoolFilings:entry});
+const applied = applySchool({"1512345":filer});
+assert.deepEqual(applied.agencies.map(a=>a.slice(4,6)),[[3,3],[0,0]]);
+assert.deepEqual(applied.schoolFilings[0],{code:"1512345",mask:3,only:2});
+assert.throws(()=>applySchool({"1512345":filer,"1512346":filer}));
+for(const invalid of [{type:"unknown"},{county:"Orange"},{years:["2024-25"]},{years:[]},{years:["2023-24","2023-24"]}]) {
+  assert.throws(()=>applySchool({"1512345":{...filer,...invalid}}));
+}

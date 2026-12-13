@@ -67,5 +67,25 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     years.forEach(bit);
     d.controllerYears[name] = years;
   }
+  // Resolve each state filer once. A district name can recur within a county.
+  d.schoolFilings = {};
+  const rowsByDistrict = new Map();
+  d.agencies.forEach((a, index) => {
+    if (!review.schoolFilings || d.classes[a[1]].key !== "school") return;
+    const key = JSON.stringify([a[0],d.counties[a[3]],d.types[a[2]]]);
+    rowsByDistrict.set(key, rowsByDistrict.has(key) ? -1 : index);
+  });
+  for (const [code, {agency, county, type, years}] of Object.entries(review.schoolFilings || {})) {
+    const index = rowsByDistrict.get(JSON.stringify([agency,county,type]));
+    if (!/^\d{7}$/.test(code) || !(index >= 0) || d.schoolFilings[index] || d.agencies[index][6] ||
+        !Array.isArray(years) || !years.length || new Set(years).size !== years.length) {
+      throw Error("Unresolved school filing " + code);
+    }
+    const row = d.agencies[index];
+    const mask = years.reduce((sum, year) => sum | bit(year), 0);
+    d.schoolFilings[index] = {code, mask, only: mask & ~row[5]};
+    row[4] |= mask;
+    row[5] |= mask;
+  }
   return d;
 }
