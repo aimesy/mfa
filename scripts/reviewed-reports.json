@@ -1,5 +1,5 @@
 {
-  "commit": "e0290a6cde1e6a4d89e36bd6f8d6f1e4f2f0a2e7",
+  "commit": "fc3ac76d0eb69d3a6eedee80f506e4d17ea3c3c6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1246,6 +1246,7 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
         "2022-23"
       ],
       "names": [
@@ -2230,6 +2231,7 @@
       "agency": "Los Banos city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -4093,11 +4095,16 @@
       "agency": "Calexico city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Calexico"
@@ -4117,7 +4124,10 @@
       "agency": "Portola city",
       "group": "municipal",
       "processed": [
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Portola"
@@ -4227,8 +4237,12 @@
       "agency": "South Pasadena city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2023-24"
       ],
       "names": [
@@ -4287,6 +4301,7 @@
       "agency": "South Gate city",
       "group": "municipal",
       "processed": [
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -4308,6 +4323,7 @@
         "2020-21",
         "2021-22",
         "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -4396,6 +4412,94 @@
       ],
       "names": [
         "City of Culver City"
+      ]
+    },
+    {
+      "agency": "Albany city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "City of Albany"
+      ]
+    },
+    {
+      "agency": "Apple Valley town",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Town of Apple Valley"
+      ]
+    },
+    {
+      "agency": "Berkeley city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Berkeley"
+      ]
+    },
+    {
+      "agency": "Bishop city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Bishop"
+      ]
+    },
+    {
+      "agency": "Dana Point city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2018-19"
+      ],
+      "names": [
+        "City of Dana Point"
+      ]
+    },
+    {
+      "agency": "La Puente city",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2020-21",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of La Puente"
+      ]
+    },
+    {
+      "agency": "Norwalk city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Norwalk"
+      ]
+    },
+    {
+      "agency": "Solana Beach city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Solana Beach"
       ]
     }
   ],
