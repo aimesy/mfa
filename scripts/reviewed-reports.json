@@ -1,5 +1,5 @@
 {
-  "commit": "fbc75ea9b60251c40055c84341f3c4d760395dc3",
+  "commit": "08c877a0f1767262d8e621e4df2e33ee09274211",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3210,7 +3210,10 @@
       "processed": [
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of San Rafael"
@@ -3918,7 +3921,8 @@
         "2015-16",
         "2017-18",
         "2018-19",
-        "2020-21"
+        "2020-21",
+        "2022-23"
       ],
       "names": [
         "City of El Centro"
@@ -4222,6 +4226,65 @@
       ],
       "names": [
         "City of El Segundo"
+      ]
+    },
+    {
+      "agency": "Glendora city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Glendora"
+      ]
+    },
+    {
+      "agency": "Lomita city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Lomita"
+      ]
+    },
+    {
+      "agency": "San Fernando city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of San Fernando"
+      ]
+    },
+    {
+      "agency": "South Gate city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of South Gate"
+      ]
+    },
+    {
+      "agency": "Walnut city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "City of Walnut"
       ]
     }
   ],
