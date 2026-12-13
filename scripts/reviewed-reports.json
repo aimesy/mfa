@@ -1,5 +1,5 @@
 {
-  "commit": "57268081b57691ec97ea0e95a61fb5e08298c1bd",
+  "commit": "fb339621c53a78da9a6d055f4d38b008b5b0ca27",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -8283,6 +8283,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22"
       ],
@@ -10854,10 +10855,46 @@
       "county": "Sacramento",
       "group": "special",
       "processed": [
+        "2020-21",
         "2021-22"
       ],
       "names": [
         "Sacramento Regional Transit System"
+      ]
+    },
+    {
+      "agency": "Sonoma Valley Fire District",
+      "county": "Sonoma",
+      "group": "special",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Sonoma Valley Fire District"
+      ]
+    },
+    {
+      "agency": "Contra Costa Fire Protection District",
+      "county": "Contra Costa",
+      "group": "special",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Contra Costa Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Ukiah Valley Fire Protection District",
+      "county": "Mendocino",
+      "group": "special",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Ukiah Valley Fire Protection District"
       ]
     }
   ],
