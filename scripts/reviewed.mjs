@@ -273,7 +273,30 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       row[5] |= mask;
     }
   }
+  applyIncorporations(d, review.incorporations);
   return d;
+}
+
+// Exclude only complete fiscal years before a city existed. Never move its
+// predecessor's records, or hide an existing figure or posting finding.
+export function applyIncorporations(d, reviews = []) {
+  d.incorporations = [];
+  for (const r of reviews) {
+    const rows = d.agencies.filter(a => a[0] === r.agency &&
+      d.classes[a[1]].key === "municipal" && d.counties[a[3]] === r.county);
+    const date = new Date(r.date);
+    if (rows.length !== 1 || d.types[rows[0][2]] !== "city" || !r.source?.trim() ||
+        !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== r.date ||
+        d.incorporations.some(entry => entry.agency === r.agency))
+      throw Error("Invalid incorporation review for " + r.agency);
+    const before = d.years.reduce((mask, fy, i) =>
+      (Number(fy.slice(0, 4)) + 1) + "-06-30" < r.date ? mask | (1 << i) : mask, 0);
+    const a = rows[0];
+    if (a[6] || ((a[4] | a[5]) & before) || before === (1 << d.years.length) - 1 ||
+        d.nonposting.some(x => x.agency === r.agency && (before & (1 << d.years.indexOf(x.year)))))
+      throw Error("Conflicting incorporation review for " + r.agency);
+    d.incorporations.push({...r, before});
+  }
 }
 
 // The collection inventory matched these release rows by name across county lines.

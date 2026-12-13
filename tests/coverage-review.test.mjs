@@ -236,3 +236,16 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   excludeMisfiledHoldings(inventory,review);
   assert.deepEqual(marin.annual_years_held_provisional,[]);
 }
+
+const newlyIncorporated = () => ({...data(), types:["city"], counties:["Example"]});
+const incorporation = {agency:"Example city", county:"Example", date:"2024-07-01", source:"City clerk"};
+const incorporated = (r, other = {}) => applyReviewed(newlyIncorporated(), {
+  reports:[], nonposting:[], incorporations:[r], ...other,
+});
+assert.equal(incorporated(incorporation).incorporations[0].before, 1);
+assert.equal(incorporated({...incorporation,date:"2024-06-30"}).incorporations[0].before, 0);
+for (const invalid of [{date:"2024-02-31"},{date:"2025-07-01"},{source:" "},{county:"Unknown"}])
+  assert.throws(() => incorporated({...incorporation,...invalid}));
+assert.throws(() => incorporated(incorporation, {reports}));
+assert.throws(() => incorporated(incorporation, {nonposting:[{...red,year:"2023-24"}]}));
+assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,incorporation]}));

@@ -1187,3 +1187,5 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .cov-bar .cov-fill.unposted, .cov-yr.r { background: #d33035; border-color: #d33035; }
 .cov-bar .cov-fill.pra-only, .cov-yr.y { background: #f0c419; border-color: #f0c419; }
 .cov-bar .cov-fill { flex-shrink: 1; }
+
+.cov-yr.before { background: linear-gradient(135deg, transparent 42%, currentColor 43% 57%, transparent 58%); opacity: .65; }

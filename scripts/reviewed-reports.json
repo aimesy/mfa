@@ -48474,5 +48474,14 @@
       "url": "https://agendanet.saccounty.gov/LAFCo/Documents/DownloadFile/Legal_Notice_2023_Nov_01_Meeting_RegionalSan-SacSewer.pdf?documentType=2&meetingId=8336&itemId=419577&publishId=1313290&isSection=False&isAttachment=True",
       "sha256": "6a9dd9c4f11acec9db52d33c61782520190fb874fd566f278fe9c4d4d4cd61da"
     }
+  ],
+  "incorporations": [
+    {
+      "agency": "Mountain House city",
+      "county": "San Joaquin",
+      "date": "2024-07-01",
+      "source": "City of Mountain House PRA response #26-10 confirms the incorporation date and identifies San Joaquin County as the prior administrator. California Department of Finance E-4, Table 2, first lists a city population in January 2025.",
+      "url": "https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/e-4-population-estimates-for-cities-counties-and-the-state-2021-2026-with-2020-census-benchmark/E-4_2026_InternetVersion.xlsx"
+    }
   ]
 }
