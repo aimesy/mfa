@@ -1,5 +1,5 @@
 {
-  "commit": "f104d139b5ebd9134574da6f9f7868bece0b1068",
+  "commit": "8460d30daf1e3fea64ca63dc50476382454ead7a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4518,11 +4518,15 @@
       "agency": "Apple Valley town",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "Town of Apple Valley"
@@ -4990,6 +4994,23 @@
       ],
       "names": [
         "City of Solvang"
+      ]
+    },
+    {
+      "agency": "Cudahy city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Cudahy"
       ]
     }
   ],
