@@ -1,5 +1,5 @@
 {
-  "commit": "64352358868c8778a0da24b864c058c75249219b",
+  "commit": "64eb4c44418005dad273d5b7278141d3ae23711a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4587,6 +4587,7 @@
       "agency": "Biggs city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -5944,6 +5945,29 @@
       ],
       "names": [
         "County of Santa Clara"
+      ]
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2020-21"
+      ],
+      "names": [
+        "City of Hawaiian Gardens"
+      ]
+    },
+    {
+      "agency": "San Joaquin city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "City of San Joaquin"
       ]
     }
   ],
