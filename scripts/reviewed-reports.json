@@ -1,5 +1,5 @@
 {
-  "commit": "d8af46407a7e4f431bf1b753638f61abe17cffd2",
+  "commit": "bf73b258a3fcbc4714449b0f334118cadaf35a7f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1316,6 +1316,9 @@
       "agency": "Fullerton city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -4828,6 +4831,62 @@
       ],
       "names": [
         "City of San Dimas"
+      ]
+    },
+    {
+      "agency": "Crescent City city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Crescent City"
+      ]
+    },
+    {
+      "agency": "Malibu city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Malibu"
+      ]
+    },
+    {
+      "agency": "Tehachapi city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Tehachapi"
       ]
     }
   ],
