@@ -2956,6 +2956,23 @@ function renderCoverage(content) {
   });
 }
 
+function separateSewerFilings(rows) {
+  const usd = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+  const columns = Object.keys(rows[0]).map(key => ({key, label:key}));
+  return el("details", {class:"cov-more", id:"sacramento-2810"},
+    el("summary", {class:"section-label", text:"Sacramento Area Sewer District • Controller ID 2810 (9 filings)"}),
+    el("p", {text:"These connection fees appear under ID 2810. The Controller lists a separate filing under ID 5850 (SacSewer) for FY 2022–23. These nine filings are shown separately for all years and excluded from the coverage counts. They do not establish online posting."}),
+    el("button", {type:"button", class:"btn", text:"Download ID 2810 filings",
+      onclick:() => downloadText(csvText(columns, rows), "sacramento-2810.csv", "text/csv")}),
+    el("div", {class:"table-scroll"}, el("table", {class:"grid"},
+      el("thead", {}, el("tr", {}, ["Fiscal year","Measure","Amount","State workbook"].map(text => el("th", {scope:"col", text})))),
+      el("tbody", {}, rows.map(r => el("tr", {},
+        el("th", {scope:"row", text:fmtFy(r.fiscal_year)}),
+        el("td", {text:r.measure.replaceAll("_", " • ")}),
+        el("td", {class:"num", text:usd.format(r.value_usd)}),
+        el("td", {}, el("a", {href:r.source_url, text:r.sheet + " • " + r.cell}))))))));
+}
+
 function historicalSchools(archive) {
   const rows = archive.districts;
   const columns = [
@@ -3027,6 +3044,7 @@ function fillCoverage(view, d) {
       coverageTile("Jurisdiction-years harvested", t.yH, t.ynfH, t.years),
       coverageTile("Jurisdiction-years processed", t.yP, t.ynfP, t.years)),
     statsBlock("By class", coverageTable("Class", byClass, m)),
+    d.sewer2810 && classes.some(c => c.key === "special") ? separateSewerFilings(d.sewer2810) : null,
     d.historicalSchools && classes.some(c => c.key === "school") ? historicalSchools(d.historicalSchools) : null,
     statsBlock("By fiscal year", coverageYearTable(d, scope, m)),
     statsBlock("By agency type", coverageTable("Type", coverageGroups(scope, (a) => a.type, (k) => (k ? humanize(k) : "(not recorded)"), (k, items) => coveragePairsOf(items)), m)),

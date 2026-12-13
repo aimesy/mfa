@@ -75,6 +75,13 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   }
   // These historical district identities predate the whole coverage window.
   // Resolve them before any filing or alias receives an array index.
+  if (review.sewer2810) {
+    const rows = review.sewer2810;
+    if (rows.length !== 9 || rows.some((r, i) => r.entity_id !== "2810" || r.fiscal_year !== d.years[i] ||
+      !/^https:\/\/bythenumbers\.sco\.ca\.gov\/d\/\w{4}-\w{4}$/.test(r.source_url) ||
+      !/^\d+$/.test(r.value_usd))) throw Error("Invalid Sacramento ID 2810 filing");
+    d.sewer2810 = rows;
+  }
   const archive = review.historicalSchools;
   if (archive) {
     const cutoff = d.years[0].slice(0, 4) + "-07-01";
