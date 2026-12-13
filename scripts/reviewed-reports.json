@@ -1,5 +1,5 @@
 {
-  "commit": "51dfa006a638a321a254da5e4a88cf8f04c0fd74",
+  "commit": "faaebe007fa27442adf82b779c81563c356fe3ac",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4663,7 +4663,13 @@
       "agency": "Selma city",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Selma"
