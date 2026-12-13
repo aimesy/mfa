@@ -1,5 +1,5 @@
 {
-  "commit": "00c7ab005b27370b52cdaa2006ca0632b768291d",
+  "commit": "ea31990736708a30284aa8f9b47bbb72d029d546",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1654,6 +1654,13 @@
       "agency": "Westlake Village city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2023-24"
       ],
       "names": [
