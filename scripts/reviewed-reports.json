@@ -1,5 +1,5 @@
 {
-  "commit": "2488173146bc3a36e2a8f8d13b0c58362d161eca",
+  "commit": "16f9aa2b9d5dab02bde791cc6b156ac8ea72840c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -10353,6 +10353,24 @@
       ],
       "names": [
         "City of Livingston"
+      ]
+    },
+    {
+      "agency": "Dixon Public Library District",
+      "county": "Solano",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "Dixon Public Library District"
       ]
     }
   ],
