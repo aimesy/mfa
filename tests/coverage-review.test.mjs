@@ -109,3 +109,16 @@ for(const change of [{updated:"2014-07-01"},{lastCampus:"2014-07-01"},{status:"A
 const withHeldReport=formerSchool();
 withHeldReport.agencies[0][4]=1;
 assert.throws(()=>applyReviewed(withHeldReport,archiveReview()));
+
+const pairedSchools = () => ({years:["2020-21"], counties:["Sonoma"], types:["elementary","high"],
+  classes:[{key:"school"}],agencies:[["Elementary",0,0,0,0,0,0],["High",0,1,0,1,0,0]]});
+const pair = [{agency:"Elementary",type:"elementary",county:"Sonoma",directoryCode:"4910001"},
+  {agency:"High",type:"high",county:"Sonoma",directoryCode:"4910002"}];
+const pairReview = (members=pair) => ({reports:[],nonposting:[],sharedSchoolFilings:{"4940000":{members,years:["2020-21"]}}});
+const paired = applyReviewed(pairedSchools(),pairReview());
+assert.deepEqual(paired.agencies.map(a=>a.slice(4,6)),[[1,1],[1,1]]);
+assert.equal(paired.schoolFilings[0].code,paired.schoolFilings[1].code);
+assert.equal(paired.schoolFilings[1].shared,"4910002");
+for (const members of [[pair[0]], [pair[0],pair[0]], [pair[0],{...pair[1],directoryCode:"5010002"}]])
+  assert.throws(()=>applyReviewed(pairedSchools(),pairReview(members)));
+assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{"4910001":{...pair[0],years:["2020-21"]}}}));

@@ -1,5 +1,5 @@
 {
-  "commit": "fb339621c53a78da9a6d055f4d38b008b5b0ca27",
+  "commit": "a8eac3ab324fa64c8efba915681f272169d93784",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -23244,6 +23244,13 @@
       "county": "Orange",
       "type": "elementary_school_district",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -44756,5 +44763,152 @@
         "lastCampus": "1986-09-03"
       }
     ]
+  },
+  "sharedSchoolFilings": {
+    "2376349": {
+      "members": [
+        {
+          "agency": "Arena Union Elementary",
+          "county": "Mendocino",
+          "type": "elementary_school_district",
+          "directoryCode": "2365557"
+        },
+        {
+          "agency": "Point Arena Joint Union High",
+          "county": "Mendocino",
+          "type": "high_school_district",
+          "directoryCode": "2365599"
+        }
+      ],
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4440261": {
+      "members": [
+        {
+          "agency": "Santa Cruz City Elementary",
+          "county": "Santa Cruz",
+          "type": "school_district",
+          "directoryCode": "4469815"
+        },
+        {
+          "agency": "Santa Cruz City High",
+          "county": "Santa Cruz",
+          "type": "school_district",
+          "directoryCode": "4469823"
+        }
+      ],
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4940246": {
+      "members": [
+        {
+          "agency": "Petaluma City Elementary",
+          "county": "Sonoma",
+          "type": "elementary_school_district",
+          "directoryCode": "4970854"
+        },
+        {
+          "agency": "Petaluma Joint Union High",
+          "county": "Sonoma",
+          "type": "high_school_district",
+          "directoryCode": "4970862"
+        }
+      ],
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4940253": {
+      "members": [
+        {
+          "agency": "Santa Rosa Elementary",
+          "county": "Sonoma",
+          "type": "elementary_school_district",
+          "directoryCode": "4970912"
+        },
+        {
+          "agency": "Santa Rosa High",
+          "county": "Sonoma",
+          "type": "high_school_district",
+          "directoryCode": "4970920"
+        }
+      ],
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "5040717": {
+      "members": [
+        {
+          "agency": "Modesto City Elementary",
+          "county": "Stanislaus",
+          "type": "school_district",
+          "directoryCode": "5071167"
+        },
+        {
+          "agency": "Modesto City High",
+          "county": "Stanislaus",
+          "type": "school_district",
+          "directoryCode": "5071175"
+        }
+      ],
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    }
   }
 }

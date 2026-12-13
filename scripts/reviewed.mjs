@@ -156,5 +156,23 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       row[5] |= mask;
     }
   }
+  // A common administration files once for both districts. Both rows
+  // reference that single filing and never receive separate dollar amounts.
+  for (const [code, {members, years}] of Object.entries(review.sharedSchoolFilings || {})) {
+    if (!/^\d{7}$/.test(code) || review.schoolFilings?.[code] || members.length !== 2 ||
+        new Set(members.map(r => r.directoryCode)).size !== 2 || !years.length ||
+        new Set(years).size !== years.length) throw Error("Invalid shared school filing " + code);
+    const mask = years.reduce((m, year) => m | bit(year), 0);
+    for (const r of members) {
+      const row = find(r.agency, "school", r.county);
+      const index = d.agencies.indexOf(row);
+      if (!/^\d{7}$/.test(r.directoryCode) || r.directoryCode.slice(0,2) !== code.slice(0,2) ||
+          r.county !== members[0].county || d.types[row[2]] !== r.type || row[6] ||
+          d.schoolFilings[index]) throw Error("Shared filing conflict for " + r.agency);
+      d.schoolFilings[index] = {code, mask, only: mask & ~row[5], shared: r.directoryCode};
+      row[4] |= mask;
+      row[5] |= mask;
+    }
+  }
   return d;
 }

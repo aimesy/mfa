@@ -2697,6 +2697,7 @@ function coverageRows(m, f = TABS.coverage.filter()) {
 // A square for each year counted; under "All years" a gap sets off the years
 // from RECENT_FROM on.
 function schoolMeasure(filing, yearBit) {
+  if (filing.shared) return "shared school fees, no district split";
   if (filing.opening & yearBit) return "opening balance only";
   if (filing.balance & yearBit) return "fund balances only";
   return "school mitigation/developer fees";
@@ -2792,7 +2793,9 @@ async function showDistrictFilings(box, agency, years) {
     if (!section.isConnected) return;
     const { code, only } = agency.filing;
     const district = districts[code];
-    if (district?.agency !== agency.name || district.county !== agency.county || district.type !== agency.type) {
+    const shared = !special && agency.filing.shared;
+    const recipient = shared ? district?.members?.find(m => m.directoryCode === shared) : district;
+    if (recipient?.agency !== agency.name || recipient.county !== agency.county || recipient.type !== agency.type) {
       throw Error("District identifier mismatch");
     }
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -2804,15 +2807,19 @@ async function showDistrictFilings(box, agency, years) {
       const filingLabel = !special ? "State filing only • " + schoolMeasure(agency.filing, yearBit) : agency.filing.utility & yearBit ? "State filing only • operating connection fees" : "State filing only";
       return entries.map(([account, value, cell]) => el("tr", {},
         el("td", {}, fmtFy(fy), stateOnly ? [el("br"), el("small", { text: filingLabel })] : null),
-        el("td", {}, name, el("br"), special ? null : [schoolAccount(account), el("br")], el("code", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, text: account })),
+        el("td", {}, name, el("br"), special ? null : [el("small", {text: "Filing code " + (district.priorCodes?.[fy] || code)}), el("br"), schoolAccount(account), el("br")], el("code", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, text: account })),
         el("td", { class: "num", text: money.format(Number(value)) }),
         el("td", { text: special ? cell : sources[fy].database + " • UserGL" })));
     });
     content.replaceChildren(
-      el("p", { text: special ? "California State Controller • Entity " + code.split("-")[0] + " • Utility connection fees and transportation developer fees" : "California Department of Education • District " + code + " • Fund 25, Capital Facilities Fund, and Fund 01, General Fund." }),
+      shared ? el("p", {class: "note"}, el("strong", {text:"Shared filing. "}),
+        "The state reports one total for " + district.members.map(m => m.agency).join(" and ") +
+        ". No individual district share is reported. Both coverage rows open this same filing. Count it once.") : "",
+      district.priorCodes ? el("p", {class:"note", text:"Lowell Joint filed under Los Angeles County code 1964766 through FY 2020–21 and Orange County code 3064766 beginning in FY 2021–22."}) : "",
+      el("p", { text: special ? "California State Controller • Entity " + code.split("-")[0] + " • Utility connection fees and transportation developer fees" : "California Department of Education • " + (shared ? "Common administration " : "District ") + code + " • Fund 25, Capital Facilities Fund, and Fund 01, General Fund." }),
       el("p", { class: "note", text: special ? "The source column distinguishes capital contributions from operating revenue. The older waste disposal worksheet lists connection fees separately from service charges. An operating fee alone does not establish that §66006 applies. These figures may overlap annual reports. Do not add the two series. A filing alone does not establish online posting." : "These are unaudited actuals from the district’s state accounting filing. Object 8681 records mitigation and developer fees. Objects 9791 and 9740 show beginning and restricted balances in Fund 25 resources with fee entries during the period. Balances can include other money and do not measure annual receipts. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
       el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
-        el("thead", {}, el("tr", {}, ["Fiscal year", special ? "District and measure" : "District and account", "Reported amount", special ? "Worksheet and cell" : "Database and table"].map(text => el("th", { scope: "col", text })))),
+        el("thead", {}, el("tr", {}, ["Fiscal year", special ? "District and measure" : "District and account", shared ? "Shared amount" : "Reported amount", special ? "Worksheet and cell" : "Database and table"].map(text => el("th", { scope: "col", text })))),
         el("tbody", {}, body))),
       el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
         el("p", { text: special ? "Select the fiscal year to open the Controller’s workbook listing. The hash identifies the original workbook." : "The state distributes these Access databases in self-extracting archives (.exe). The district code is the two-digit county code followed by the five-digit district code. SchoolCode 0000000, period A, column BA." }),
@@ -3004,7 +3011,7 @@ function fillCoverage(view, d) {
       el("strong", { text: "Processed" }),
       " means the release publishes figures for it. ",
       "The State filings button shows the Controller’s reported fee amounts and exact workbook cells. A year can be supported by a water or sewer connection fee alone. State filings do not establish §66006 posting. ",
-      "For schools, State filings shows the California Department of Education’s mitigation and developer fee entries and related Fund 25 balances. A year can be supported by a beginning balance alone. State-only years are identified in the table and year tooltips. ",
+      "For schools, State filings shows the California Department of Education’s mitigation and developer fee entries and related Fund 25 balances. A year can be supported by a beginning balance alone. State-only years are identified in the table and year tooltips. A shared school filing covers both member districts. Each member counts for coverage, and the financial data record each amount once. ",
       "A PRA ledger button opens the payment records for the selected years. Ledger entries alone do not establish annual disclosure posting. ",
       "Purple counts agencies that charge no such fees toward the filled percentage. Gray means we have no matching report."),
     el("p", {},
