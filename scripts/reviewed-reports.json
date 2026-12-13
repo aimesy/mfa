@@ -1,5 +1,5 @@
 {
-  "commit": "d150ca7c4dff97a9bdc96d875785bd42a8291813",
+  "commit": "4af80546d8c7746c7cc13faa23e887edd3d5f74f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1077,6 +1077,7 @@
         "2020-21"
       ],
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2018-19",
@@ -5614,6 +5615,8 @@
       "agency": "Duarte city",
       "group": "municipal",
       "processed": [
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -5658,6 +5661,7 @@
       "agency": "Portola Valley town",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2017-18",
         "2020-21"
       ],
@@ -5707,6 +5711,23 @@
       ],
       "names": [
         "City of Nevada City"
+      ]
+    },
+    {
+      "agency": "La Palma city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2022-23"
+      ],
+      "names": [
+        "City of La Palma"
       ]
     }
   ],
