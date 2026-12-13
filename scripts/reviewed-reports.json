@@ -1,5 +1,5 @@
 {
-  "commit": "ef1165a72db9b038c5d57dc8529e654e0475f4d3",
+  "commit": "82502f3d2fb02e581415f4cef324e1b34a179c75",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -403,6 +403,7 @@
       "agency": "El Monte city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -457,6 +458,9 @@
       "agency": "Lemon Grove city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -1618,6 +1622,8 @@
       "agency": "Clearlake city",
       "group": "municipal",
       "processed": [
+        "2018-19",
+        "2019-20",
         "2023-24",
         "2024-25"
       ],
@@ -2556,10 +2562,14 @@
       "agency": "Nevada County",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2018-19",
         "2020-21"
       ],
       "names": [
-        "County of Nevada"
+        "County of Nevada",
+        "Nevada County"
       ]
     },
     {
@@ -2823,6 +2833,7 @@
       "agency": "Cathedral City city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21"
@@ -2901,6 +2912,7 @@
       "agency": "Walnut Creek city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2018-19",
@@ -5191,6 +5203,7 @@
         "2014-15",
         "2015-16",
         "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -5707,6 +5720,7 @@
       "processed": [
         "2018-19",
         "2019-20",
+        "2020-21",
         "2022-23"
       ],
       "names": [
@@ -5839,6 +5853,28 @@
       ],
       "names": [
         "City of Diamond Bar"
+      ]
+    },
+    {
+      "agency": "Banning city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Banning"
+      ]
+    },
+    {
+      "agency": "Monterey city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Monterey"
       ]
     }
   ],
