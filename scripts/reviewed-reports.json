@@ -1,5 +1,5 @@
 {
-  "commit": "2d5e3252afd02392e6a29566caa397bea20a3d06",
+  "commit": "9034707007fc4de8030ff527f05254f9b4014f58",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -505,6 +505,10 @@
       "agency": "Santee city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -2345,6 +2349,7 @@
       "agency": "Carson city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2022-23"
       ],
       "names": [
@@ -3189,6 +3194,8 @@
       "agency": "Oxnard city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2020-21"
       ],
@@ -4115,7 +4122,13 @@
       "agency": "Mission Viejo city",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Mission Viejo"
@@ -4132,6 +4145,23 @@
       ],
       "names": [
         "City of Rancho Mirage"
+      ]
+    },
+    {
+      "agency": "Santa Clarita city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "City of Santa Clarita"
       ]
     }
   ],
