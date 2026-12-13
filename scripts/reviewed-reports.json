@@ -10587,7 +10587,41 @@
       ]
     }
   ],
-  "nonposting": [],
+  "nonposting": [
+    {
+      "agency": "Calimesa city",
+      "year": "2014-15",
+      "online": false,
+      "checked": "2026-12-13",
+      "praReport": "pra-20261120h-calimesa-city-2014-15-9e27fbad65f2",
+      "sha256": "9e27fbad65f237b19325451becf7d40c0d2140201e1f87e91862335271c7c84d",
+      "custodianConfirmation": "On November 19, 2026 the Calimesa City Clerk confirmed that the FY 2014-15 through 2016-17 reports were unavailable by link and supplied the three annual reports by email.",
+      "websiteReview": "The Finance page links to https://ca-calimesa.civicplus.com/260/Development-Impact-Fee-Transparency where the annual reports listed begin in FY 2019-20. Searches for the three earlier reports yielded no matching public copy.",
+      "archiveReview": "The council archive at https://calimesa.gov/AgendaCenter lists years back to 2021. No matching earlier disclosure was found in the Archive Center or indexed council packets. This finding addresses present access only."
+    },
+    {
+      "agency": "Calimesa city",
+      "year": "2015-16",
+      "online": false,
+      "checked": "2026-12-13",
+      "praReport": "pra-20261120h-calimesa-city-2015-16-fcb1222fe02e",
+      "sha256": "fcb1222fe02eafd60c6bb56ea5fc0a6773ca1c08542e9b0ffcf064ec5713ed21",
+      "custodianConfirmation": "On November 19, 2026 the Calimesa City Clerk confirmed that the FY 2014-15 through 2016-17 reports were unavailable by link and supplied the three annual reports by email.",
+      "websiteReview": "The Finance page links to https://ca-calimesa.civicplus.com/260/Development-Impact-Fee-Transparency where the annual reports listed begin in FY 2019-20. Searches for the three earlier reports yielded no matching public copy.",
+      "archiveReview": "The council archive at https://calimesa.gov/AgendaCenter lists years back to 2021. No matching earlier disclosure was found in the Archive Center or indexed council packets. This finding addresses present access only."
+    },
+    {
+      "agency": "Calimesa city",
+      "year": "2016-17",
+      "online": false,
+      "checked": "2026-12-13",
+      "praReport": "pra-20261120h-calimesa-city-2016-17-7a6b7b2c14bf",
+      "sha256": "7a6b7b2c14bfad17c9ea20e03822240d56caddce424968d29afbcccbf2a70827",
+      "custodianConfirmation": "On November 19, 2026 the Calimesa City Clerk confirmed that the FY 2014-15 through 2016-17 reports were unavailable by link and supplied the three annual reports by email.",
+      "websiteReview": "The Finance page links to https://ca-calimesa.civicplus.com/260/Development-Impact-Fee-Transparency where the annual reports listed begin in FY 2019-20. Searches for the three earlier reports yielded no matching public copy.",
+      "archiveReview": "The council archive at https://calimesa.gov/AgendaCenter lists years back to 2021. No matching earlier disclosure was found in the Archive Center or indexed council packets. This finding addresses present access only."
+    }
+  ],
   "noApplicableFees": [
     {
       "agency": "Piedmont city",
