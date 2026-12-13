@@ -1,5 +1,5 @@
 {
-  "commit": "9df54ac37b00275fd2bfca458f970411bae30e79",
+  "commit": "212ab11c7f99e2d885d5e828a4fcfda78f96ef42",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -9333,11 +9333,26 @@
       "processed": [
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Sierra County Fire Protection District No. 1"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire mitigation fee reports",
+        "pages": {
+          "2023-24": [
+            "annual-f7d3c002efd872e62b",
+            2
+          ],
+          "2024-25": [
+            "annual-f7d3c002efd872e62b",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Solana Beach Elementary",
@@ -9755,12 +9770,22 @@
         "2019-20",
         "2020-21",
         "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Vista Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire mitigation fee reports",
+        "pages": {
+          "2022-23": [
+            "annual-c6443c4ec3007d1cc2",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Washington Unified",
@@ -10819,12 +10844,32 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
+        "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Penryn Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire mitigation fee reports",
+        "pages": {
+          "2020-21": [
+            "annual-e3279610198714fce5",
+            3
+          ],
+          "2021-22": [
+            "annual-e3279610198714fce5",
+            3
+          ],
+          "2024-25": [
+            "annual-e3279610198714fce5",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Capay Fire Protection District",
@@ -11679,6 +11724,26 @@
           "2015-16": [
             "s1-45b613559e81a3b4",
             11
+          ]
+        }
+      }
+    },
+    {
+      "agency": "South Lake County Fire Protection District",
+      "county": "Lake",
+      "group": "special",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "South Lake County Fire Protection District"
+      ],
+      "accountReports": {
+        "label": "Fire mitigation fee reports",
+        "pages": {
+          "2024-25": [
+            "annual-3cf598d6a8d24d0c69",
+            3
           ]
         }
       }
