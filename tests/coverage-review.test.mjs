@@ -12,3 +12,10 @@ for (const bad of [{...red,online:true},{...red,archiveReview:""},{...red,custod
 const d = applyReviewed(data(),{reports,nonposting:[red,yellow]});
 assert.deepEqual(d.nonposting.map(r=>r.pra),[false,true]);
 assert.deepEqual(d.agencies[0].slice(4),[1,0,0]);
+const ledgerYears = { "Example city": ["2023-24", "2024-25"] };
+const paid = applyReviewed(data(), { reports, ledgerYears, nonposting: [] });
+assert.deepEqual(paid.agencies[0].slice(4), [3,3,0]);
+assert.deepEqual(paid.ledgerYears, ledgerYears);
+for (const years of [["2010-11"], ["2023-24","2023-24"], []]) {
+  assert.throws(() => applyReviewed(data(), {reports,ledgerYears:{"Example city":years},nonposting:[]}));
+}

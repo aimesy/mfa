@@ -2704,7 +2704,56 @@ function coverageYearCells(d, a, m) {
   }));
 }
 
+// The release keeps ledger payments separate from amounts printed in annual reports.
+let feeActivity;
+async function showFeeActivity(box, agency, years) {
+  const section = el("section", { class: "dossier-permits", tabIndex: -1 });
+  const close = el("button", { class: "btn", type: "button", text: "Close ledger",
+    onclick: () => { box.replaceChildren(); trigger?.focus(); } });
+  const trigger = document.activeElement;
+  const content = el("div", { role: "status", text: "Loading fee entries…" });
+  section.append(el("h3", { class: "section-label", text: agency + " • PRA ledger" }), close, content);
+  box.replaceChildren(section);
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ block: "center" });
+  try {
+    feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
+    const { note, sources, entries } = (await feeActivity)[agency];
+    if (!section.isConnected) return;
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const files = Object.keys(sources);
+    const list = entries.filter(row => years.includes(row[0]));
+    const panels = [];
+    for (const fy of years.slice().reverse()) {
+      const rows = list.filter(r => r[0] === fy).sort((a,b) => a[4].localeCompare(b[4]));
+      if (!rows.length) continue;
+      const details = el("details", {}, el("summary", { text: "FY " + fmtFy(fy) + " • " + fmtInt(rows.length) + " entries" }));
+      const columns = ["Date", "Fee or account", "Status", "Amount", "Refund", "Source"];
+      details.addEventListener("toggle", () => {
+        if (!details.open || details.querySelector("table")) return;
+        const body = rows.map(([, fee, file, ref, date, status, amount, refund]) =>
+          el("tr", {}, el("td", { text: date }), el("th", { scope: "row", text: fee }), el("td", { text: status }),
+            el("td", { class: "num", text: money.format(amount / 100) }),
+            el("td", { class: "num", text: money.format(refund / 100) }),
+            el("td", { title: file, text: "[" + (files.indexOf(file) + 1) + "] " + ref })));
+        details.append(el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list" },
+          el("thead", {}, el("tr", {}, columns.map(text => el("th", { scope: "col", text })))),
+          el("tbody", {}, body))));
+      });
+      panels.push(details);
+    }
+    content.replaceChildren(el("p", { text: note }),
+      el("p", { class: "note", text: fmtInt(list.length) + " entries in the selected years. These entries are separate from annual report totals. Payer details are omitted." }),
+      ...panels, el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
+        el("ol", {}, files.map(file => el("li", {}, file, el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[file] }))))));
+    if (panels.length) panels[0].open = true;
+  } catch (err) {
+    content.textContent = "Could not load the fee ledger. " + err.message;
+  }
+}
+
 function coverageList(d, m) {
+  const ledgerBox = el("div", { id: "coverage-ledger" });
   const f = TABS.coverage.filter();
   const list = coverageRows(m, f);
   const pages = Math.max(1, Math.ceil(list.length / COVERAGE_PAGE));
@@ -2717,7 +2766,10 @@ function coverageList(d, m) {
   const body = el("tbody", {}, list.slice(start, start + COVERAGE_PAGE).map((a) => el("tr", {},
     el("td", { class: "col-entity" }, a.names.length
       ? el("a", { href: entityHref(a.names[0]), title: `Open ${a.names.join(", ")} in the release`, onclick: (ev) => { ev.preventDefault(); openEntity(a.names[0]); }, text: a.name })
-      : a.name),
+      : a.name,
+      a.cls === "municipal" && d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy))
+        ? [el("br"), el("button", { type: "button", class: "btn", text: "PRA ledger",
+            "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted) })] : null),
     el("td", { text: humanize(a.type) }),
     el("td", { text: a.county || "" }),
     el("td", { class: "cov-yrs-cell" }, coverageYearCells(d, a, m)),
@@ -2733,6 +2785,7 @@ function coverageList(d, m) {
       el("span", { class: "active-filters" }, searchTag(f.cq, () => setFilter("coverage", "cq", "")), ...boxTags("coverage")),
       districtNote(),
       el("span", { class: "cov-legend" }, swatch("p", "Processed"), swatch("h", "Harvested, not yet processed"), swatch("r", "Confirmed unposted, no copy"), swatch("y", "Unposted, obtained by PRA"), swatch("n", "Charges no such fees"), swatch("m", "Not harvested"))),
+    ledgerBox,
     el("div", { class: "table-scroll" }, el("table", { class: "grid cov-list" },
       el("thead", {}, el("tr", {},
         sortHeader("Jurisdiction", "name", s, onSort, "col-entity"),
@@ -2806,6 +2859,7 @@ function fillCoverage(view, d) {
       " means its annual fee report for that year (Gov. Code § 66006) is in hand, or the release already publishes figures for it. ",
       el("strong", { text: "Processed" }),
       " means the release publishes figures for it. ",
+      "A PRA ledger button opens the payment records for the selected years. Ledger entries alone do not establish annual disclosure posting. ",
       "Purple counts agencies that charge no such fees toward the filled percentage. Gray means we have no matching report."),
     el("p", {},
       "Red marks a city or county report confirmed absent online for that year when we have no copy. Yellow means we obtained that unposted report by public records request. We require agency confirmation and checks of both the website and meeting archives. A failed search or a PRA response alone proves neither. Colors do not change the counts. Any-year bars use red or yellow only when every selected year has the same finding."),

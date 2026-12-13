@@ -1,5 +1,5 @@
 {
-  "commit": "9422f0adb62b92d768ab44ca0d2fc754c0788a01",
+  "commit": "0adb727647103256c3a69c879ab3b745c5349275",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5063,5 +5063,33 @@
       "agency": "Tehama city",
       "source": "November 3, 2026 response to the request covering FY 2014-15 through 2024-25. The City of Tehama reports it has collected no fees subject to section 66006. Tehama County issues building permits and keeps any fees charged."
     }
-  ]
+  ],
+  "ledgerYears": {
+    "Poway city": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Wasco city": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ]
+  }
 }

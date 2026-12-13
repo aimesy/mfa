@@ -22,6 +22,16 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     const a = find(r.agency, "municipal");
     if (!a[4] && !a[5] && r.source && d.years.every(y => y >= "2014-15" && y <= "2024-25")) a[6] = 1;
   }
+  d.ledgerYears = {};
+  for (const [agency, years] of Object.entries(review.ledgerYears || {})) {
+    const a = find(agency, "municipal");
+    if (a[6] || !years.length || new Set(years).size !== years.length) throw Error("Invalid ledger years for " + agency);
+    for (const fy of years) {
+      a[4] |= bit(fy);
+      a[5] |= bit(fy);
+    }
+    d.ledgerYears[agency] = years;
+  }
   d.reviewed_release = review.commit;
   d.nonposting = [];
   for (const r of review.nonposting) {
