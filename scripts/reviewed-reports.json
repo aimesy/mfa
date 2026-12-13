@@ -1,5 +1,5 @@
 {
-  "commit": "99115270d32711503164d344aa13f6f692632361",
+  "commit": "99ad8675bb5a94ae3a09081426f437a2cfbee0c5",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4041,7 +4041,9 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2017-18"
+        "2015-16",
+        "2017-18",
+        "2018-19"
       ],
       "names": [
         "City of Oakley"
@@ -5038,6 +5040,26 @@
       ],
       "names": [
         "City of Aliso Viejo"
+      ]
+    },
+    {
+      "agency": "San Jose city",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "City of San Jose"
+      ]
+    },
+    {
+      "agency": "South Lake Tahoe city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of South Lake Tahoe"
       ]
     }
   ],
