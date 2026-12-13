@@ -1,5 +1,5 @@
 {
-  "commit": "fa35b65400179f93f57cf38f409e4392ba78c7b1",
+  "commit": "57268081b57691ec97ea0e95a61fb5e08298c1bd",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6294,7 +6294,11 @@
       "processed": [
         "2018-19",
         "2019-20",
-        "2021-22"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Apple Valley Fire Protection District"
@@ -10770,8 +10774,15 @@
       "group": "special",
       "processed": [
         "2014-15",
+        "2015-16",
         "2016-17",
-        "2020-21"
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "San Joaquin Valley Unified Air Pollution Control District"
@@ -10818,7 +10829,9 @@
       "county": "",
       "group": "special",
       "processed": [
+        "2014-15",
         "2018-19",
+        "2021-22",
         "2024-25"
       ],
       "names": [
@@ -10834,6 +10847,17 @@
       ],
       "names": [
         "Fresno Metropolitan Flood Control District"
+      ]
+    },
+    {
+      "agency": "Sacramento Regional Transit System",
+      "county": "Sacramento",
+      "group": "special",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "Sacramento Regional Transit System"
       ]
     }
   ],
