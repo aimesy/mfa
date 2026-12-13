@@ -1,5 +1,5 @@
 {
-  "commit": "71ab738fe3dae40273d04423f994d13e486c1d45",
+  "commit": "e6b97d872d9ccf9fd8999b0952133338e6de5c8a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6077,7 +6077,8 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Pacific Grove"
@@ -6129,6 +6130,26 @@
       ],
       "names": [
         "Mendocino County"
+      ]
+    },
+    {
+      "agency": "San Marino city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of San Marino"
       ]
     }
   ],
