@@ -1,5 +1,5 @@
 {
-  "commit": "a4d85b1fe6a6710cb6b8ee64477669295d562a45",
+  "commit": "2d5e3252afd02392e6a29566caa397bea20a3d06",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1114,7 +1114,8 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Yuba City"
@@ -1763,7 +1764,9 @@
       "group": "municipal",
       "processed": [
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Imperial County"
@@ -3524,7 +3527,8 @@
       "group": "municipal",
       "processed": [
         "2020-21",
-        "2022-23"
+        "2022-23",
+        "2024-25"
       ],
       "names": [
         "City of Clayton"
@@ -4105,6 +4109,29 @@
       ],
       "names": [
         "City of Yucaipa"
+      ]
+    },
+    {
+      "agency": "Mission Viejo city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Mission Viejo"
+      ]
+    },
+    {
+      "agency": "Rancho Mirage city",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Rancho Mirage"
       ]
     }
   ],
