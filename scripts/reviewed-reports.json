@@ -1,5 +1,5 @@
 {
-  "commit": "21deb70c2d59c7f26d8471b0b259348285912cd0",
+  "commit": "1ff2ed625b1085cd69753547160e503c22bfaf19",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3674,6 +3674,7 @@
       "group": "municipal",
       "processed": [
         "2019-20",
+        "2020-21",
         "2023-24",
         "2024-25"
       ],
@@ -4042,7 +4043,9 @@
       "agency": "Brisbane city",
       "group": "municipal",
       "processed": [
-        "2023-24"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Brisbane"
