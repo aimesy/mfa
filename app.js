@@ -2347,7 +2347,7 @@ function loadCoverage() {
       for (const r of d.nonposting || []) {
         const a = municipal.get(r.agency);
         const i = d.years.indexOf(r.year);
-        if (!a || i < 0 || a.nofee || Boolean(a.h & (1 << i)) !== r.pra) continue;
+        if (!a || i < 0 || a.nofee || typeof r.pra !== "boolean" || (r.pra && !(a.h & (1 << i)))) continue;
         const key = r.pra ? "yellow" : "red";
         a[key] = (a[key] || 0) | (1 << i);
         (a.checked ??= {})[i] = r.checked;
@@ -2699,7 +2699,9 @@ function coverageYearCells(d, a, m) {
     const b = 1 << i;
     if (!(m & b)) return [];
     const kind = a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.nofee ? "n" : "m";
-    const said = { r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: "processed", h: "harvested, not yet processed", n: "charges no such fees", m: "not harvested" }[kind];
+    const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
+    const fromState = { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
+    const said = { r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: "charges no such fees", m: "not harvested" }[kind];
     return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
 }
@@ -2752,6 +2754,50 @@ async function showFeeActivity(box, agency, years) {
   }
 }
 
+// Filed revenue lines can overlap an agency's annual reports and each other.
+let controllerData;
+async function showController(box, agency, years) {
+  const trigger = document.activeElement;
+  const section = el("section", { class: "dossier-permits", tabIndex: -1 });
+  const content = el("div", { role: "status", text: "Loading state filings…" });
+  section.append(el("h3", { class: "section-label", text: agency + " • State filings" }),
+    el("button", { class: "btn", type: "button", text: "Close filings",
+      onclick: () => { box.replaceChildren(); trigger?.focus(); } }), content);
+  box.replaceChildren(section);
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ block: "start" });
+  try {
+    controllerData ??= fetchJson("data/controller-fees.json").catch(err => { controllerData = null; throw err; });
+    const { sources, agencies } = await controllerData;
+    if (!section.isConnected) return;
+    const selected = agencies[agency].filter(row => years.includes(row[0]));
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    const files = new Set();
+    const body = selected.map(([fy, label, amount, id, sheet, cell, entity, name, field]) => {
+      const source = sources[id];
+      if (!/^[a-z0-9]{4}-[a-z0-9]{4}$/.test(id) || source.url !== "https://bythenumbers.sco.ca.gov/d/" + id) throw Error("Unknown workbook");
+      files.add(id);
+      const only = coverageData.controllerOnly?.[agency]?.[fy];
+      return el("tr", {}, el("th", { scope: "row" }, fmtFy(fy),
+        only ? [el("br"), el("small", { text: only === "utility" ? "Connection fees only" : "State filing only" })] : null),
+        el("td", {}, label, el("details", {}, el("summary", { text: "Source field" }),
+          el("div", { style: { overflowWrap: "anywhere", whiteSpace: "normal" }, text: field + " • " + name + " (ID " + entity + ")" }))),
+        el("td", { class: "num", text: money.format(amount) }),
+        el("td", {}, el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: sheet + "!" + cell, title: source.title })));
+    });
+    content.replaceChildren(el("p", { text: "California State Controller • Financial Transactions Reports. Each link opens the workbook page. Use the sheet name and cell shown. The fiscal year ends in the second year listed." }),
+      el("p", { class: "note", text: "Only nonzero fee entries are shown. A total can include individual lines. These figures may also appear in municipal reports, so do not add them together. Utility connection charges can fall outside §66006. State filings do not establish online posting." }),
+      el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
+        el("thead", {}, el("tr", {}, ["Fiscal year", "Reported item", "Amount", "Workbook and cell"].map(text => el("th", { scope: "col", text })))),
+        el("tbody", {}, body))),
+      el("details", {}, el("summary", { text: "Workbook editions and SHA-256 hashes" }),
+        el("ul", {}, [...files].map(id => el("li", {}, sources[id].title, el("br"),
+          el("code", { style: { overflowWrap: "anywhere" }, text: sources[id].sha256 }))))));
+  } catch (err) {
+    content.textContent = "Could not load state filings. " + err.message;
+  }
+}
+
 function coverageList(d, m) {
   const ledgerBox = el("div", { id: "coverage-ledger" });
   const f = TABS.coverage.filter();
@@ -2769,7 +2815,10 @@ function coverageList(d, m) {
       : a.name,
       a.cls === "municipal" && d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy))
         ? [el("br"), el("button", { type: "button", class: "btn", text: "PRA ledger",
-            "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted) })] : null),
+            "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted) })] : null,
+      a.cls === "municipal" && d.controllerYears?.[a.name]?.some(fy => counted.includes(fy))
+        ? [el("br"), el("button", { type: "button", class: "btn", text: "State filings",
+            "aria-label": "State filings for " + a.name, onclick: () => showController(ledgerBox, a.name, counted) })] : null),
     el("td", { text: humanize(a.type) }),
     el("td", { text: a.county || "" }),
     el("td", { class: "cov-yrs-cell" }, coverageYearCells(d, a, m)),
@@ -2859,6 +2908,7 @@ function fillCoverage(view, d) {
       " means its annual fee report for that year (Gov. Code § 66006) is in hand, or the release already publishes figures for it. ",
       el("strong", { text: "Processed" }),
       " means the release publishes figures for it. ",
+      "The State filings button shows the Controller’s reported fee amounts and exact workbook cells. A year can be supported by a water or sewer connection fee alone. State filings do not establish §66006 posting. ",
       "A PRA ledger button opens the payment records for the selected years. Ledger entries alone do not establish annual disclosure posting. ",
       "Purple counts agencies that charge no such fees toward the filled percentage. Gray means we have no matching report."),
     el("p", {},
@@ -4038,6 +4088,8 @@ async function tabExport(view, { page = true } = {}) {
         { key: "years_counted", value: () => span },
         { key: "years_harvested", value: (a) => bitCount(a.h & m) },
         { key: "years_processed", value: (a) => bitCount(a.p & m) },
+        { key: "state_filing_years", value: (a) => a.cls === "municipal" ? d.years.filter((fy, i) => (m & (1 << i)) && d.controllerYears?.[a.name]?.includes(fy)).join("; ") : "" },
+        { key: "state_filing_only", value: (a) => a.cls === "municipal" ? Object.entries(d.controllerOnly?.[a.name] || {}).filter(([fy]) => m & (1 << d.years.indexOf(fy))).map(([fy, kind]) => fy + " " + kind).join("; ") : "" },
         ...coverageYearWords(d, m),
       ],
     };

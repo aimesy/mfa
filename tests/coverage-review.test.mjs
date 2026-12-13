@@ -19,3 +19,13 @@ assert.deepEqual(paid.ledgerYears, ledgerYears);
 for (const years of [["2010-11"], ["2023-24","2023-24"], []]) {
   assert.throws(() => applyReviewed(data(), {reports,ledgerYears:{"Example city":years},nonposting:[]}));
 }
+const controllerYears = {"Example city":{"2023-24":"impact","2024-25":"utility"}};
+const state = applyReviewed(data(),{reports,controllerYears,nonposting:[red,yellow]});
+assert.deepEqual(state.agencies[0].slice(4),[3,3,0]);
+assert.deepEqual(state.nonposting,d.nonposting);
+assert.deepEqual(state.controllerOnly,controllerYears);
+assert.deepEqual(applyReviewed(data(),{reports,ledgerYears,controllerYears,nonposting:[]}).controllerOnly,{});
+assert.throws(()=>applyReviewed(data(),{reports,controllerYears:{"Example city":{"2023-24":"service"}},nonposting:[]}));
+const exempt = data();
+exempt.agencies[0][6] = 1;
+assert.deepEqual(applyReviewed(exempt,{reports:[],controllerSupplement:ledgerYears,nonposting:[]}).agencies[0].slice(4),[0,0,1]);

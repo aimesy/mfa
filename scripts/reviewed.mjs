@@ -45,5 +45,26 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       throw Error("Inconsistent nonposting review for " + r.agency);
     d.nonposting.push({agency:r.agency, year:r.year, checked:r.checked, pra:held});
   }
+  d.controllerYears = {};
+  d.controllerOnly = {};
+  for (const [name, years] of Object.entries(review.controllerYears || {})) {
+    const a = find(name, "municipal");
+    if (a[6] || !Object.keys(years).length) throw Error("Invalid state filing for " + name);
+    const only = {};
+    for (const [fy, kind] of Object.entries(years)) {
+      if (!["impact", "capital", "utility"].includes(kind)) throw Error("Unknown fee category");
+      const mask = bit(fy);
+      if (!(a[5] & mask)) only[fy] = kind;
+      a[4] |= mask;
+      a[5] |= mask;
+    }
+    d.controllerYears[name] = Object.keys(years);
+    if (Object.keys(only).length) d.controllerOnly[name] = only;
+  }
+  for (const [name, years] of Object.entries(review.controllerSupplement || {})) {
+    if (!find(name, "municipal")[6] || !years.length) throw Error("Unexpected supplementary filing");
+    years.forEach(bit);
+    d.controllerYears[name] = years;
+  }
   return d;
 }
