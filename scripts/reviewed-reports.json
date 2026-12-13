@@ -1,5 +1,5 @@
 {
-  "commit": "70fc99dc8717267182908ebe9867c558da732abe",
+  "commit": "fa35b65400179f93f57cf38f409e4392ba78c7b1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -176,7 +176,11 @@
       "group": "special",
       "processed": [
         "2015-16",
-        "2016-17"
+        "2016-17",
+        "2021-22"
+      ],
+      "names": [
+        "Imperial County Air Pollution Control District"
       ]
     },
     {
@@ -6719,7 +6723,10 @@
         "2014-15",
         "2015-16",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2023-24"
       ],
       "names": [
         "Carpinteria - Summerland Fire Protection District"
@@ -6912,6 +6919,7 @@
       "county": "Contra Costa",
       "processed": [
         "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -8911,9 +8919,11 @@
       "group": "special",
       "county": "Sacramento",
       "processed": [
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -9963,6 +9973,7 @@
       "group": "special",
       "processed": [
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -9978,6 +9989,7 @@
       "county": "Placer",
       "group": "special",
       "processed": [
+        "2018-19",
         "2022-23",
         "2023-24"
       ],
@@ -10007,7 +10019,10 @@
       "processed": [
         "2014-15",
         "2015-16",
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2024-25"
       ],
       "names": [
         "Mokelumne Rural Fire Protection District"
@@ -10047,6 +10062,7 @@
       "group": "special",
       "processed": [
         "2016-17",
+        "2017-18",
         "2018-19",
         "2020-21",
         "2021-22",
@@ -10214,10 +10230,12 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2016-17",
         "2017-18",
         "2018-19",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Mosquito Fire Protection District"
@@ -10228,6 +10246,7 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2016-17",
         "2017-18",
         "2018-19",
         "2020-21",
@@ -10461,7 +10480,10 @@
       "processed": [
         "2017-18",
         "2018-19",
-        "2021-22"
+        "2019-20",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Truckee Fire Protection District"
@@ -10731,6 +10753,7 @@
       "county": "",
       "group": "special",
       "processed": [
+        "2015-16",
         "2017-18",
         "2018-19",
         "2020-21",
@@ -10739,6 +10762,78 @@
       ],
       "names": [
         "Amador County Transportation Commission"
+      ]
+    },
+    {
+      "agency": "San Joaquin Valley Unified Air Pollution Control District",
+      "county": "Fresno",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2020-21"
+      ],
+      "names": [
+        "San Joaquin Valley Unified Air Pollution Control District"
+      ]
+    },
+    {
+      "agency": "South Placer Regional Transportation Authority",
+      "county": "Placer",
+      "group": "special",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "South Placer Regional Transportation Authority"
+      ]
+    },
+    {
+      "agency": "Santa Clara Valley Habitat Agency",
+      "county": "Santa Clara",
+      "group": "special",
+      "processed": [
+        "2021-22",
+        "2023-24"
+      ],
+      "names": [
+        "Santa Clara Valley Habitat Agency"
+      ]
+    },
+    {
+      "agency": "East Contra Costa Regional Fee and Financing Authority",
+      "county": "Contra Costa",
+      "group": "special",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "East Contra Costa Regional Fee and Financing Authority"
+      ]
+    },
+    {
+      "agency": "Solano Transportation Authority",
+      "county": "",
+      "group": "special",
+      "processed": [
+        "2018-19",
+        "2024-25"
+      ],
+      "names": [
+        "Solano Transportation Authority"
+      ]
+    },
+    {
+      "agency": "Fresno Metropolitan Flood Control District",
+      "county": "Fresno",
+      "group": "special",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Fresno Metropolitan Flood Control District"
       ]
     }
   ],
