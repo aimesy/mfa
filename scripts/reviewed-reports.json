@@ -1,5 +1,5 @@
 {
-  "commit": "9f9ec8c60df86ff5ddd9490bc595fa4df685304b",
+  "commit": "cf9cda9d529aee0c4b9ce10f959c03bbc172d050",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -182,7 +182,11 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "City of Morgan Hill"
       ]
     },
     {
@@ -5123,7 +5127,8 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Aliso Viejo"
@@ -5529,6 +5534,16 @@
       ],
       "names": [
         "City of Hercules"
+      ]
+    },
+    {
+      "agency": "Auburn city",
+      "group": "municipal",
+      "processed": [
+        "2021-22"
+      ],
+      "names": [
+        "City of Auburn"
       ]
     }
   ],
