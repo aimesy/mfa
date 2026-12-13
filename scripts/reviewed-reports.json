@@ -1,5 +1,5 @@
 {
-  "commit": "1ce5bcdb784d509616e1775a8dec881a889ee26f",
+  "commit": "64665de14b288296102daf3c7b9ad28e46206386",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4292,7 +4292,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of South Pasadena"
@@ -4522,8 +4523,13 @@
       "agency": "Dana Point city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
-        "2018-19"
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "City of Dana Point"
@@ -4598,6 +4604,7 @@
       "agency": "Angels city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2022-23"
       ],
       "names": [
@@ -4673,6 +4680,7 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -4702,6 +4710,36 @@
       ],
       "names": [
         "City of Sand City"
+      ]
+    },
+    {
+      "agency": "Calabasas city",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "City of Calabasas"
+      ]
+    },
+    {
+      "agency": "Gridley city",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Gridley"
+      ]
+    },
+    {
+      "agency": "Ridgecrest city",
+      "group": "municipal",
+      "processed": [
+        "2020-21"
+      ],
+      "names": [
+        "City of Ridgecrest"
       ]
     }
   ],
