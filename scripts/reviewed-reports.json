@@ -1,5 +1,5 @@
 {
-  "commit": "df2f4361d288aca3b8eb9f963e4d0c35b4642d38",
+  "commit": "a97ae787c91ec40237c8af10e1d46552a0be47e4",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6625,6 +6625,12 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
         "2023-24"
       ],
       "names": [
@@ -6661,6 +6667,7 @@
       "group": "special",
       "county": "Yolo",
       "processed": [
+        "2021-22",
         "2022-23",
         "2024-25"
       ],
@@ -8303,12 +8310,14 @@
       "group": "special",
       "county": "Kern",
       "processed": [
+        "2020-21",
         "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
-        "North of the River Recreation and Park District"
+        "North of the River Recreation and Park District",
+        "North of the River Recreation and Parks"
       ]
     },
     {
@@ -10011,6 +10020,10 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2016-17",
+        "2018-19",
+        "2020-21",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -10022,6 +10035,10 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2016-17",
+        "2018-19",
+        "2020-21",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -10063,6 +10080,259 @@
       ],
       "names": [
         "County Service Area No. 135 (San Diego)"
+      ]
+    },
+    {
+      "agency": "Garden Valley Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Garden Valley Fire Protection District"
+      ]
+    },
+    {
+      "agency": "El Dorado County Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "El Dorado County Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Diamond Springs/El Dorado Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Diamond Springs/El Dorado Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Georgetown Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Georgetown Fire Protection District"
+      ]
+    },
+    {
+      "agency": "El Dorado Hills County Water District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "El Dorado Hills County Water District",
+        "El Dorado Hills County Water District (El Dorado Hills Fire)"
+      ]
+    },
+    {
+      "agency": "Rescue Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Rescue Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Lake Valley Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Lake Valley Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Mosquito Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Mosquito Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Pioneer Fire Protection District",
+      "county": "El Dorado",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Pioneer Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Consolidated Fire Protection District",
+      "county": "Los Angeles",
+      "group": "special",
+      "processed": [
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Consolidated Fire Protection District",
+        "Consolidated Fire Protection District of Los Angeles County"
+      ]
+    },
+    {
+      "agency": "Lathrop-Manteca Fire Protection District",
+      "county": "San Joaquin",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Lathrop-Manteca Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Vacaville Fire Protection District",
+      "county": "Solano",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Vacaville Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Suisun Fire Protection District",
+      "county": "Solano",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "Suisun Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Orangevale Recreation and Park District",
+      "county": "Sacramento",
+      "group": "special",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Orangevale Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Foothill/Eastern Transportation Corridor Agency",
+      "county": "Orange",
+      "group": "special",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "Foothill/Eastern Transportation Corridor Agency"
+      ]
+    },
+    {
+      "agency": "Bear Valley-Indian Valley Fire Protection District",
+      "county": "Colusa",
+      "group": "special",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Bear Valley-Indian Valley Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Rio Linda-Elverta Parks and Recreation Area (Sacramento)",
+      "county": "Sacramento",
+      "group": "special",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Rio Linda Elverta Recreation and Park District"
       ]
     }
   ],
