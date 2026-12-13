@@ -1,5 +1,5 @@
 {
-  "commit": "f15a19d93892f75dbc69c0ac9cd7a63fd03150f4",
+  "commit": "87cccd5cd63914935fcd23a9ed144c0212625d2f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6220,6 +6220,25 @@
     "Monterey city": [
       "2015-16",
       "2020-21"
+    ],
+    "Lakeport city": [
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Colma town": [
+      "2016-17",
+      "2018-19"
+    ],
+    "Artesia city": [
+      "2017-18"
     ]
   },
   "controllerYears": {
