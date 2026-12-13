@@ -275,3 +275,56 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   }
   return d;
 }
+
+// The collection inventory matched these release rows by name across county lines.
+// Change only records whose published county, name, year and ID all agree.
+export function reconcilePublishedCounties(inventory) {
+  const matches = [
+    ["21653260000000", "15634610000000", "Fairfax Elementary", "Marin", "Kern", {
+      "2024-25":"annual-0a91f156be57332d85-c8e1f51ef9935c"
+    }],
+    ["lane:lafco:56d0d630c414022857fc", "ca:sco_ftr:name:2251c88b0913193a8d47f386", "West Bay Sanitary District", "Santa Clara", "San Mateo", {
+      "2020-21":"s4r268c-e8601d3837e7557f-connection-fees-2020-21",
+      "2021-22":"s4r268c-e8601d3837e7557f-connection-fees",
+      "2022-23":"s4r268c-d26ab23c1b595494-connection-fees",
+      "2023-24":"s4r268c-c0c7ed4de1a56af3-connection-fees"
+    }]
+  ];
+  for (const [from, to, name, origin, county, years] of matches) {
+    const src = inventory[from], dest = inventory[to];
+    for (const [fy,id] of Object.entries(years)) {
+      const entries = src?.published_records?.[fy];
+      const item = entries?.find(r => r.record_id === id);
+      if (!item) continue;
+      if (src.county !== origin || dest?.county !== county || src.agency_name !== name ||
+          ![name, name + " (" + county + ")"].includes(dest.agency_name) ||
+          item.file !== "reported-fee-collections.csv" || item.row?.record_id !== id ||
+          item.row.receiving_entity !== name || item.row.county !== county ||
+          item.row.fiscal_year !== fy) throw Error("Conflicting filing " + id);
+      const target = (dest.published_records[fy] ??= []);
+      if (!target.some(r => r.record_id === id)) target.push(item);
+      if (!dest.published_years.includes(fy)) dest.published_years.push(fy);
+      src.published_records[fy] = entries.filter(r => r.record_id !== id);
+      if (!src.published_records[fy].length) {
+        delete src.published_records[fy];
+        src.published_years = src.published_years.filter(y => y !== fy);
+        if (!src.held_annual[fy] && !src.annual_candidates.length)
+          src.annual_years_held_provisional = src.annual_years_held_provisional.filter(y => y !== fy);
+      }
+    }
+  }
+}
+
+// Keep a new report even when an older one for the same year was misfiled.
+export function excludeMisfiledHoldings(inventory, review) {
+  for (const r of [...review.misfiledSchoolReports, ...review.misfiledReports]) {
+    const entry = inventory[r.agencyID];
+    if (!entry || entry.agency_name !== r.agency || (entry.county || "") !== r.county) continue;
+    for (const fy of r.years) {
+      const docs = entry.held_annual[fy];
+      if (docs?.length && docs.every(doc => r.excludedHashes.includes(doc.sha256)) &&
+          !entry.published_years.includes(fy) && !entry.annual_candidates.length)
+        entry.annual_years_held_provisional = entry.annual_years_held_provisional.filter(y => y !== fy);
+    }
+  }
+}

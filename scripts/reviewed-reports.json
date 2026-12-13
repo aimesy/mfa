@@ -47966,6 +47966,15 @@
         "2022-23",
         "2023-24",
         "2024-25"
+      ],
+      "agencyID": "gcc:8627",
+      "excludedHashes": [
+        "1253f0130716abdf8fc383635b337eb62fd462d4d7b57d860652def15bd18f61",
+        "4712091c33923be61bda7a6e14868cd8bac04ec243c3676dbb27f3595dd0ca52",
+        "647299e5890537e398e213799595aebd212bd0d4c4a1a1cbad8a63c2bd016b33",
+        "ad6fc3837876761fb9d8cf2c5453ead3db0e4ac5cfe4122716458ee2d5da3efc",
+        "c807ed7650b98e9c5a7237a26a016f7b051a29865d21c2b16786807b65e7f4d2",
+        "d8b7df019ab23303c8aff2173d5d7b0bdad9954fc3a4130f1761f4315ad3107a"
       ]
     }
   ],
@@ -47988,6 +47997,19 @@
         "2021-22",
         "2022-23",
         "2023-24"
+      ],
+      "agencyID": "lane:sco_tpa:c833a13c227df81e8667",
+      "excludedHashes": [
+        "04f99f10011422246a6aafdd9422775add026ad06f6f64f0b8b998c60cdbb6e0",
+        "20dd298e1d9d50688aad7a718f5054f62eac5db13c55bcc8b72f832b0b7e7410",
+        "7c8560f91ba356931bceeb9dd7a457dde610bbcf8ad3c03bff05e65b6ed25b3f",
+        "7f26ce4eab2274329d558843e167a983afab81a3d1a7075bbecb5752d5efdd00",
+        "9893bc3537340e424db6979a777a8e686b12b1146275712d0b3a6532c806900a",
+        "a3cbdc83abeeec5dbd015e1a75e667392d107083225d0b025b0f016f443f028f",
+        "a55586a16c29cc88695441ecd4258b5c15bc6ff43dad0757d9188758d889c425",
+        "b015047b2a3aceb4ae77cc0d195555fff0868c039e866791da6944b0b8821cdf",
+        "cc95d34567035f6ede4c88acd234eec530f097c3919d348067a9fd68cd7c2205",
+        "de9a1da08eeb1f3a330826c785a087b47aa09e9ee19ba1aab63b6cf196b8e9c2"
       ]
     }
   ],

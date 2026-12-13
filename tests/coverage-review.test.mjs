@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { applyReviewed, mergeSchoolDuplicates } from "../scripts/reviewed.mjs";
+import { applyReviewed, mergeSchoolDuplicates, reconcilePublishedCounties, excludeMisfiledHoldings } from "../scripts/reviewed.mjs";
 const data = () => ({years:["2023-24","2024-25"], classes:[{key:"municipal"}], agencies:[["Example city",0,0,0,0,0,0]]});
 const reports = [{agency:"Example city",group:"municipal",held:["2023-24"]}];
 const evidence = {agency:"Example city",checked:"2026-12-11",online:false,custodianConfirmation:"letter",archiveReview:"minutes",websiteReview:"finance"};
@@ -208,4 +208,31 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.deepEqual(Object.values(result.districtFilings).map(x => x.code), ["2810-2015","5850-2015"]);
   assert.throws(() => applyReviewed(roster(), {...inputs, sewer2810:sewer2810.slice(1)}));
   assert.throws(() => applyReviewed(roster(), {...inputs, districtFilings:{...districtFilings,"5850-2023":{}}}));
+}
+
+{
+  const fy = "2024-25", id = "annual-0a91f156be57332d85-c8e1f51ef9935c";
+  const row = {record_id:id,receiving_entity:"Fairfax Elementary",county:"Kern",fiscal_year:fy};
+  const filing = {file:"reported-fee-collections.csv",record_id:id,row};
+  const marin = {county:"Marin", agency_name:row.receiving_entity, published_records:{[fy]:[filing]}, published_years:[fy],
+    held_annual:{}, annual_candidates:[], annual_years_held_provisional:[fy]};
+  const kern = {county:"Kern", agency_name:row.receiving_entity, published_records:{}, published_years:[]};
+  const inventory = {"21653260000000":marin,"15634610000000":kern};
+  row.county = "Marin";
+  assert.throws(() => reconcilePublishedCounties(inventory));
+  row.county = "Kern";
+  reconcilePublishedCounties(inventory);
+  reconcilePublishedCounties(inventory);
+  assert.deepEqual(kern.published_records[fy],[filing]);
+  assert.deepEqual(marin.published_years,[]);
+  assert.deepEqual(marin.annual_years_held_provisional,[]);
+  const rule = {agencyID:"21653260000000",agency:marin.agency_name,county:marin.county,years:[fy],excludedHashes:["bad"]};
+  const review = {misfiledSchoolReports:[rule],misfiledReports:[]};
+  marin.annual_years_held_provisional = [fy];
+  marin.held_annual[fy] = [{sha256:"bad"},{sha256:"new"}];
+  excludeMisfiledHoldings(inventory,review);
+  assert.deepEqual(marin.annual_years_held_provisional,[fy]);
+  marin.held_annual[fy].pop();
+  excludeMisfiledHoldings(inventory,review);
+  assert.deepEqual(marin.annual_years_held_provisional,[]);
 }

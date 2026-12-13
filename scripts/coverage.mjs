@@ -28,7 +28,7 @@
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { parseCsvObjects } from "../lib/csv.js";
-import { applyReviewed } from "./reviewed.mjs";
+import { applyReviewed, reconcilePublishedCounties, excludeMisfiledHoldings } from "./reviewed.mjs";
 
 const opt = {};
 const positional = [];
@@ -57,6 +57,9 @@ const RELEASE_FILE = "reported-fee-collections.csv";
 
 const summary = JSON.parse(readFileSync(join(dir, "inventory-summary.json"), "utf8"));
 const inventory = JSON.parse(readFileSync(join(dir, "agency-inventory.json"), "utf8"));
+reconcilePublishedCounties(inventory);
+const review = JSON.parse(readFileSync(new URL("reviewed-reports.json", import.meta.url)));
+excludeMisfiledHoldings(inventory, review);
 
 const startYear = (fy) => Number(fy.slice(0, 4));
 const years = [...new Set(Object.values(inventory).flatMap((a) => [
@@ -170,7 +173,7 @@ for (const c of data.classes) {
   if (c.roster !== null && kept + dropped !== c.roster) throw new Error(`${c.key}: ${kept} kept + ${dropped} left out != roster ${c.roster}`);
 }
 
-applyReviewed(data);
+applyReviewed(data, review);
 const tmp = `${out}.tmp`;
 writeFileSync(tmp, `${JSON.stringify(data)}\n`);
 renameSync(tmp, out);
