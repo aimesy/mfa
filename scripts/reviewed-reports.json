@@ -1,5 +1,5 @@
 {
-  "commit": "3d3bfa6b71486623242553ea0866157c1f832c76",
+  "commit": "70fc99dc8717267182908ebe9867c558da732abe",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -7635,6 +7635,7 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -9989,6 +9990,9 @@
       "county": "Yolo",
       "group": "special",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -10027,6 +10031,7 @@
       "group": "special",
       "processed": [
         "2016-17",
+        "2017-18",
         "2018-19",
         "2020-21",
         "2021-22",
@@ -10278,7 +10283,11 @@
         "2015-16",
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Vacaville Fire Protection District"
@@ -10290,7 +10299,12 @@
       "group": "special",
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Suisun Fire Protection District"
@@ -10584,6 +10598,147 @@
       ],
       "names": [
         "Arbuckle Park and Recreation District"
+      ]
+    },
+    {
+      "agency": "Chico Area Recreation and Park District",
+      "county": "Butte",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Chico Area Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Durham Recreation and Park District",
+      "county": "Butte",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Durham Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Feather River Recreation and Park District",
+      "county": "Butte",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Feather River Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Paradise Recreation and Park District",
+      "county": "Butte",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Paradise Recreation and Park District"
+      ]
+    },
+    {
+      "agency": "Alameda County Water District",
+      "county": "Alameda",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22"
+      ],
+      "names": [
+        "Alameda County Water District"
+      ]
+    },
+    {
+      "agency": "Tehama County Air Pollution Control District",
+      "county": "Tehama",
+      "group": "special",
+      "processed": [
+        "2016-17",
+        "2020-21",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Tehama County Air Pollution Control District"
+      ]
+    },
+    {
+      "agency": "Penryn Fire Protection District",
+      "county": "Placer",
+      "group": "special",
+      "processed": [
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "Penryn Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Capay Fire Protection District",
+      "county": "Tehama",
+      "group": "special",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "Capay Fire Protection District"
+      ]
+    },
+    {
+      "agency": "Amador County Transportation Commission",
+      "county": "",
+      "group": "special",
+      "processed": [
+        "2017-18",
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2024-25"
+      ],
+      "names": [
+        "Amador County Transportation Commission"
       ]
     }
   ],
