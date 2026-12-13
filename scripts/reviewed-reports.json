@@ -1,5 +1,5 @@
 {
-  "commit": "668088e713c300a759398d918d54add3fce256b1",
+  "commit": "7222793be95f0414e7c02d0729239cd00a27aa93",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -535,10 +535,21 @@
         "City of Rancho Cucamonga"
       ],
       "processed": [
+        "2014-15",
         "2017-18",
         "2018-19",
         "2019-20"
-      ]
+      ],
+      "county": "San Bernardino",
+      "accountReports": {
+        "label": "SANBAG transportation fees",
+        "pages": {
+          "2014-15": [
+            "annual-f0fcc80576f80b842d",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Roseville city",
@@ -1419,6 +1430,7 @@
       "agency": "Hesperia city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -1430,7 +1442,17 @@
       ],
       "names": [
         "City of Hesperia"
-      ]
+      ],
+      "county": "San Bernardino",
+      "accountReports": {
+        "label": "SANBAG transportation fees",
+        "pages": {
+          "2014-15": [
+            "annual-f0fcc80576f80b842d",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Menlo Park city",
@@ -4391,6 +4413,7 @@
       "agency": "Yucaipa city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -4401,7 +4424,17 @@
       ],
       "names": [
         "City of Yucaipa"
-      ]
+      ],
+      "county": "San Bernardino",
+      "accountReports": {
+        "label": "SANBAG transportation fees",
+        "pages": {
+          "2014-15": [
+            "annual-f0fcc80576f80b842d",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Mission Viejo city",
@@ -10268,6 +10301,7 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -10278,7 +10312,16 @@
       ],
       "names": [
         "Garden Valley Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire fee account balances",
+        "pages": {
+          "2015-16": [
+            "annual-015777b4dbe77b6a4a",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "El Dorado County Fire Protection District",
@@ -10353,6 +10396,7 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -10363,7 +10407,16 @@
       ],
       "names": [
         "Rescue Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire fee account balances",
+        "pages": {
+          "2015-16": [
+            "annual-4baea04b11e3787107",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Lake Valley Fire Protection District",
@@ -10386,6 +10439,7 @@
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -10395,13 +10449,23 @@
       ],
       "names": [
         "Mosquito Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire fee account balances",
+        "pages": {
+          "2015-16": [
+            "annual-368327334c6e35d342",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Pioneer Fire Protection District",
       "county": "El Dorado",
       "group": "special",
       "processed": [
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -10411,7 +10475,16 @@
       ],
       "names": [
         "Pioneer Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire fee account balances",
+        "pages": {
+          "2015-16": [
+            "annual-31b64b12791e98049f",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Consolidated Fire Protection District",
@@ -10459,14 +10532,29 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Vacaville Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire fee account balances",
+        "pages": {
+          "2019-20": [
+            "annual-a64c13a7572163f337",
+            5
+          ],
+          "2021-22": [
+            "annual-d5d2b6736cbeb2f776",
+            5
+          ]
+        }
+      }
     },
     {
       "agency": "Suisun Fire Protection District",
@@ -10477,13 +10565,38 @@
         "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
+        "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Suisun Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Fire fee account balances",
+        "pages": {
+          "2018-19": [
+            "annual-97a79bdf0297ebd25f",
+            5
+          ],
+          "2019-20": [
+            "annual-503bb469b9fd50eff6",
+            3
+          ],
+          "2021-22": [
+            "annual-f132cb0a8dca5b670a",
+            2
+          ],
+          "2022-23": [
+            "annual-18c70235eb8eec8f97",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Orangevale Recreation and Park District",
@@ -10876,14 +10989,70 @@
       "county": "Alameda",
       "group": "special",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
-        "2021-22"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Alameda County Water District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Facilities connection charges",
+        "pages": {
+          "2014-15": [
+            "annual-fcf9517ea68ceed186",
+            2
+          ],
+          "2015-16": [
+            "annual-cec17457ff1b4873f3",
+            2
+          ],
+          "2016-17": [
+            "annual-584fb7910580debdc8",
+            2
+          ],
+          "2020-21": [
+            "review-s5-f0101e58f685ba2a",
+            2
+          ],
+          "2023-24": [
+            "acwd-17960f52e1d6ad1a",
+            2
+          ],
+          "2022-23": [
+            "acwd-da4dd5d118d7b899",
+            2
+          ],
+          "2024-25": [
+            "acwd-8e3a82334f34e6f7",
+            2
+          ],
+          "2017-18": [
+            "annual-f6845bbed3b85717ed",
+            2
+          ],
+          "2018-19": [
+            "annual-478de01b2171ca3e4e",
+            2
+          ],
+          "2019-20": [
+            "annual-e6e2d7995552552ac7",
+            2
+          ],
+          "2021-22": [
+            "annual-173543b6c9f73227e8",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Tehama County Air Pollution Control District",
@@ -10999,12 +11168,42 @@
       "county": "Santa Clara",
       "group": "special",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2019-20",
         "2021-22",
-        "2023-24"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Santa Clara Valley Habitat Agency"
-      ]
+      ],
+      "accountReports": {
+        "label": "Habitat mitigation fees",
+        "pages": {
+          "2015-16": [
+            "annual-a3a02268f72e2f8b01",
+            3
+          ],
+          "2016-17": [
+            "annual-ab3444b536a8be3241",
+            3
+          ],
+          "2019-20": [
+            "annual-03ea62a5c89580d220",
+            3
+          ],
+          "2022-23": [
+            "annual-406cedf270450bcb56",
+            3
+          ],
+          "2024-25": [
+            "annual-5f606cabee2b9a8641",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "East Contra Costa Regional Fee and Financing Authority",
@@ -11849,6 +12048,66 @@
           "2015-16": [
             "annual-0b6b05993acdc668d7",
             2
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Fresno County Transportation Authority",
+      "county": "Fresno",
+      "group": "special",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
+      ],
+      "names": [
+        "Fresno County Transportation Authority"
+      ],
+      "accountReports": {
+        "label": "Measure C regional mitigation fees",
+        "pages": {
+          "2014-15": [
+            "annual-de2840cf54406eabd2",
+            1
+          ],
+          "2015-16": [
+            "annual-1850c0157522fe04fb",
+            1
+          ],
+          "2016-17": [
+            "annual-a6280f46d963e3d432",
+            1
+          ],
+          "2017-18": [
+            "annual-156dcade3c969f2894",
+            1
+          ],
+          "2018-19": [
+            "annual-03f95f1ff8d7e92911",
+            1
+          ],
+          "2019-20": [
+            "annual-c2d100a087ec3329f3",
+            1
+          ],
+          "2021-22": [
+            "annual-95f97e8890bef8dd79",
+            1
+          ],
+          "2022-23": [
+            "annual-470eb8144ab91c004d",
+            1
+          ],
+          "2020-21": [
+            "source-e9055ac4c1e584b9",
+            1
           ]
         }
       }
