@@ -165,3 +165,16 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.deepEqual(apply({...fix,inventory:"old"}),[[1,0],[1,1]]);
   assert.throws(()=>apply({...fix,recipientCounty:""}));
 }
+
+{
+  const report = {agency:"Example city", group:"municipal", county:"Lake", processed:["2023-24"]};
+  const apply = (year, id, page) => applyReviewed({...data(), counties:["Lake"]}, {
+    reports:[{...report, accountReports:{label:"Sewer fees", pages:{[year]:[id, page]}}}], nonposting:[]
+  });
+  const result = apply("2023-24", "source-1", 2);
+  assert.deepEqual(result.agencies[0].slice(4), [1, 1, 0]);
+  assert.deepEqual(result.accountReports[0].pages["2023-24"], ["source-1", 2]);
+  assert.throws(() => apply("2024-25", "source-1", 2));
+  assert.throws(() => apply("2023-24", "source-1", 0));
+  assert.throws(() => apply("2023-24", "x&pg=5", 2));
+}

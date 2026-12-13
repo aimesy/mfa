@@ -24,11 +24,21 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       if (!(held[5] & mask)) held[4] &= ~mask;
     }
   }
+  d.accountReports = [];
   for (const r of review.reports) {
     const a = find(r.agency, r.group, r.county);
     for (const fy of r.processed || []) a[5] |= bit(fy);
     for (const fy of r.held || []) a[4] |= bit(fy);
     a[4] |= a[5];
+    if (r.accountReports) {
+      const {label, pages} = r.accountReports;
+      const entries = Object.entries(pages);
+      if (!label || a[6] || !entries.length || entries.some(([fy, [id, page]]) =>
+        !r.processed?.includes(fy) || !/^[a-zA-Z0-9_-]+$/.test(id) || !Number.isSafeInteger(page) || page < 1)) {
+        throw Error("Invalid account report for " + r.agency);
+      }
+      d.accountReports.push({agency:r.agency, group:r.group, county:r.county, label, pages});
+    }
     if (r.names) a[7] = [...new Set([...(a[7] || []), ...r.names])];
   }
   for (const r of review.noApplicableFees || []) {

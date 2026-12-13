@@ -2875,6 +2875,20 @@ async function showController(box, agency, years) {
   }
 }
 
+function accountReportLinks(d, agency, years) {
+  const reports = d.accountReports?.find(r => r.agency === agency.name &&
+    r.group === agency.cls && r.county === agency.county);
+  if (!reports) return null;
+  const matches = years.filter(fy => reports.pages[fy]);
+  if (!matches.length) return null;
+  return el("details", {}, el("summary", {text:reports.label}),
+    el("ul", {}, matches.map(fy => {
+      const [id, page] = reports.pages[fy];
+      const query = new URLSearchParams({view:"sources", doc:id, pg:page});
+      return el("li", {}, el("a", {href:"?" + query, text:fy + " • page " + page}));
+    })));
+}
+
 function coverageList(d, m) {
   const ledgerBox = el("div", { id: "coverage-ledger" });
   const f = TABS.coverage.filter();
@@ -2890,6 +2904,7 @@ function coverageList(d, m) {
     el("td", { class: "col-entity" }, a.names.length
       ? el("a", { href: entityHref(a.names[0]), title: `Open ${a.names.join(", ")} in the release`, onclick: (ev) => { ev.preventDefault(); openEntity(a.names[0]); }, text: a.name })
       : a.name,
+      accountReportLinks(d, a, counted),
       a.cls === "municipal" && d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy))
         ? [el("br"), el("button", { type: "button", class: "btn", text: "PRA ledger",
             "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted) })] : null,
