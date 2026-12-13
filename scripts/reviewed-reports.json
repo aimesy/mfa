@@ -1,5 +1,5 @@
 {
-  "commit": "db8d18abd31a491953c87fff85448d5d6ef75a51",
+  "commit": "75fd8b627fd43416bdf7e257dd502c5eb2de3500",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3289,13 +3289,44 @@
       "agency": "Sonora city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22"
       ],
       "names": [
         "City of Sonora"
-      ]
+      ],
+      "county": "Tuolumne",
+      "accountReports": {
+        "label": "Traffic fee receipts and balances",
+        "pages": {
+          "2014-15": [
+            "annual-f14af08bfff2094aae",
+            1
+          ],
+          "2015-16": [
+            "annual-1f8b26e4fb1ec1cbeb",
+            1
+          ],
+          "2016-17": [
+            "annual-2ed16ad065474cf4a4",
+            3
+          ],
+          "2018-19": [
+            "annual-85f6c27ed45e015cd6",
+            3
+          ],
+          "2019-20": [
+            "annual-68a535c4503b546257",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Chico city",
