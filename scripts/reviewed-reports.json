@@ -1,5 +1,5 @@
 {
-  "commit": "937987d79b3265f641c77a19db6dfdf1532afb68",
+  "commit": "4dba2d8bafbd0b407d5121df4e3842b9ac7636bd",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5752,10 +5752,16 @@
       "agency": "Portola Valley town",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2016-17",
         "2017-18",
+        "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Town of Portola Valley"
