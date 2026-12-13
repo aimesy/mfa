@@ -1,5 +1,5 @@
 {
-  "commit": "fc3ac76d0eb69d3a6eedee80f506e4d17ea3c3c6",
+  "commit": "a29bddf463b6b8be2e6d42fb76c703452d913ad5",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1769,10 +1769,16 @@
       "agency": "Imperial County",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21",
+        "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Imperial County"
@@ -4301,6 +4307,7 @@
       "agency": "South Gate city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -4389,6 +4396,7 @@
       "agency": "Carmel-by-the-Sea city",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2018-19",
         "2019-20",
         "2021-22"
@@ -4473,7 +4481,9 @@
       "agency": "La Puente city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2022-23",
         "2023-24"
@@ -4500,6 +4510,19 @@
       ],
       "names": [
         "City of Solana Beach"
+      ]
+    },
+    {
+      "agency": "McFarland city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "City of McFarland"
       ]
     }
   ],
