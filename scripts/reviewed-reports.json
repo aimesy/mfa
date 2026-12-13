@@ -1,5 +1,5 @@
 {
-  "commit": "9bad403ae5b2d690cf74f79d81749f131c60d7d3",
+  "commit": "b802da96b7c5a6d3f750adabfb669dfecb345cd1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1277,6 +1277,10 @@
       "agency": "Coachella city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2020-21",
         "2021-22",
@@ -2467,6 +2471,8 @@
       "agency": "Temecula city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2018-19",
         "2020-21"
       ],
@@ -2777,7 +2783,8 @@
       "group": "municipal",
       "processed": [
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2024-25"
       ],
       "names": [
         "City of Grand Terrace"
@@ -2958,6 +2965,8 @@
       "agency": "Menifee city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -2987,7 +2996,8 @@
         "2019-20",
         "2020-21",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Palmdale"
@@ -3239,6 +3249,8 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -5092,6 +5104,45 @@
       ],
       "names": [
         "City of Rancho Palos Verdes"
+      ]
+    },
+    {
+      "agency": "Lake County",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2024-25"
+      ],
+      "names": [
+        "Lake County"
+      ]
+    },
+    {
+      "agency": "Oceanside city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Oceanside"
+      ]
+    },
+    {
+      "agency": "Richmond city",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "names": [
+        "City of Richmond"
       ]
     }
   ],
