@@ -91,3 +91,21 @@ assert.deepEqual(consolidated.classes[0].left_out,[{label:"Merged duplicates",co
 for (const bad of [{controllerID:""},{agency:"Former"},{aliasCounty:"Elsewhere"}]) {
   assert.throws(()=>applyReviewed(roster(),{...reviewAliases,districtAliases:[{...alias,...bad}]}));
 }
+
+const formerSchool = () => ({years:["2014-15"], counties:["Marin"], types:["elementary_school_district"],
+  classes:[{key:"school",left_out:[]}], agencies:[["Former School",0,0,0,0,0,0],["Active School",0,0,0,0,0,0]]});
+const former = {agency:"Former School",county:"Marin",type:"elementary_school_district",code:"2100001",
+  status:"Merged",updated:"2006-01-01",campuses:1,lastCampus:"2005-06-30"};
+const archiveReview = (change={}) => ({reports:[],nonposting:[],historicalSchools:{years:["2014-15"],
+  source:"https://www.cde.ca.gov/",sha256:"a".repeat(64),districts:[{...former,...change}]},
+  schoolFilings:{"2100002":{agency:"Active School",county:"Marin",type:former.type,years:["2014-15"]}}});
+const archiveResult=applyReviewed(formerSchool(),archiveReview());
+assert.equal(archiveResult.agencies.length,1);
+assert.equal(archiveResult.agencies[0][0],"Active School");
+assert.equal(archiveResult.schoolFilings[0].code,"2100002");
+assert.equal(archiveResult.classes[0].left_out[0].count,1);
+for(const change of [{updated:"2014-07-01"},{lastCampus:"2014-07-01"},{status:"Active"},{campuses:0},{code:"2100002"}])
+  assert.throws(()=>applyReviewed(formerSchool(),archiveReview(change)));
+const withHeldReport=formerSchool();
+withHeldReport.agencies[0][4]=1;
+assert.throws(()=>applyReviewed(withHeldReport,archiveReview()));

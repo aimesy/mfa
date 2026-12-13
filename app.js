@@ -2949,6 +2949,28 @@ function renderCoverage(content) {
   });
 }
 
+function historicalSchools(archive) {
+  const rows = archive.districts;
+  const columns = [
+    ["agency", "District"], ["county", "County"], ["code", "CDE code"],
+    ["status", "Directory status"], ["updated", "Record updated"],
+    ["campuses", "Campuses"], ["lastCampus", "Last campus closure"]
+  ].map(([key, label]) => ({key, label}));
+  const csv = el("button", {type: "button", class: "btn", text: "Download district list",
+    onclick: () => downloadText(csvText([...columns, {key:"source", label:"CDE directory", value: () => archive.source},
+      {key:"sha256", label:"Directory SHA-256", value: () => archive.sha256}], rows),
+      "historical-school-districts.csv", "text/csv")});
+  return el("details", {class: "cov-more", id: "historical-schools"},
+    el("summary", {class: "section-label", text: "Historical school districts (" + fmtInt(rows.length) + ")"}),
+    el("p", {}, "The ", el("a", {href: archive.source, text: "California Department of Education directory"}),
+      " lists these districts as closed or merged. The district records were last updated before July 2014, and every listed campus had closed by then. No matching district code or in-county name appeared in the state’s annual school finance registers from 2014–15 through 2024–25. These districts are excluded from all coverage percentages. The last campus closure may differ from the district merger or closure date."),
+    csv,
+    el("div", {class: "table-scroll"}, el("table", {class: "grid"},
+      el("thead", {}, el("tr", {}, columns.map(c => el("th", {text:c.label})))),
+      el("tbody", {}, rows.map(r => el("tr", {}, columns.map(c => el("td", {},
+        c.key === "agency" ? el("a", {text:r.agency, href:"https://www.cde.ca.gov/schooldirectory/details?cdscode=" + r.code + "0000000"}) : String(r[c.key])))))))));
+}
+
 function fillCoverage(view, d) {
   const m = coverageMask(d);
   const span = d.years.filter((fy, i) => m & (1 << i));
@@ -2998,6 +3020,7 @@ function fillCoverage(view, d) {
       coverageTile("Jurisdiction-years harvested", t.yH, t.ynfH, t.years),
       coverageTile("Jurisdiction-years processed", t.yP, t.ynfP, t.years)),
     statsBlock("By class", coverageTable("Class", byClass, m)),
+    d.historicalSchools && classes.some(c => c.key === "school") ? historicalSchools(d.historicalSchools) : null,
     statsBlock("By fiscal year", coverageYearTable(d, scope, m)),
     statsBlock("By agency type", coverageTable("Type", coverageGroups(scope, (a) => a.type, (k) => (k ? humanize(k) : "(not recorded)"), (k, items) => coveragePairsOf(items)), m)),
     el("details", { class: "cov-more", open: Boolean(state.ccounty) },

@@ -73,6 +73,29 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     if (id <= 0 || (row[3] && row[3] !== id)) throw Error("District county conflict for " + name);
     row[3] = id;
   }
+  // These historical district identities predate the whole coverage window.
+  // Resolve them before any filing or alias receives an array index.
+  const archive = review.historicalSchools;
+  if (archive) {
+    const cutoff = d.years[0].slice(0, 4) + "-07-01";
+    const earlier = date => /^\d{4}-\d{2}-\d{2}$/.test(date) && date < cutoff;
+    if (!archive.source || !/^[a-f0-9]{64}$/.test(archive.sha256) ||
+        JSON.stringify(archive.years) !== JSON.stringify(d.years)) throw Error("School directory scope changed");
+    const seen = new Set();
+    for (const r of archive.districts) {
+      const row = find(r.agency, "school", r.county);
+      if (row[4] || row[5] || row[6] || row[7]?.length || d.types[row[2]] !== r.type ||
+          !["Merged","Closed"].includes(r.status) || !earlier(r.updated) || !earlier(r.lastCampus) ||
+          !Number.isInteger(r.campuses) || r.campuses < 1 || !/^\d{7}$/.test(r.code) ||
+          seen.has(r.code) || review.schoolFilings?.[r.code]) throw Error("Conflicting historical school " + r.agency);
+      seen.add(r.code);
+      d.agencies.splice(d.agencies.indexOf(row), 1);
+    }
+    d.classes.find(c => c.key === "school").left_out.push({
+      label: "Closed or merged before the coverage period", count: seen.size
+    });
+    d.historicalSchools = archive;
+  }
   // Resolve confirmed duplicate names before assigning numeric filing indexes.
   const aliases = new Map();
   for (const {alias, agency, county, aliasCounty, controllerID, program, report, website} of review.districtAliases || []) {
