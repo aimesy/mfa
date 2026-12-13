@@ -1,5 +1,5 @@
 {
-  "commit": "cef8cf5bfe2d4c59e82a204e84535738a6118218",
+  "commit": "f7854e2b7a8d3652aa961c194bcd3b14743994ef",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1378,6 +1378,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -1726,6 +1727,9 @@
       "agency": "Pico Rivera city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -1779,6 +1783,9 @@
       "agency": "Indio city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2020-21"
       ],
       "names": [
@@ -2084,11 +2091,16 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2020-21",
         "2021-22",
         "2023-24"
       ],
       "names": [
-        "County of Yolo"
+        "County of Yolo",
+        "Yolo County"
       ]
     },
     {
@@ -2264,7 +2276,11 @@
       "agency": "Truckee town",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21"
       ],
@@ -3047,6 +3063,8 @@
       "agency": "Palmdale city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2019-20",
         "2020-21",
         "2022-23",
@@ -5751,7 +5769,9 @@
         "2014-15",
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "City of Willits"
@@ -5767,6 +5787,26 @@
       ],
       "names": [
         "Tehama County"
+      ]
+    },
+    {
+      "agency": "Atherton town",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "Town of Atherton"
+      ]
+    },
+    {
+      "agency": "Los Angeles County",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "Los Angeles County"
       ]
     }
   ],
