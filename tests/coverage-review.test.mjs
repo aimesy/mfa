@@ -143,3 +143,15 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   screened.agencies[1][6]=1;
   assert.throws(()=>applyReviewed(screened,rules(match)));
 }
+
+{
+  const twoSchools = () => ({inventory_utc:"snapshot",years:["2022-23","2023-24"],
+    classes:[{key:"school"}], counties:["Example"], agencies:[
+      ["Authority",0,0,0,3,2,0],["District",0,0,0,0,0,0]
+    ]});
+  const fix = {agency:"Authority",recipient:"District",county:"Example",inventory:"snapshot",years:["2022-23","2023-24"]};
+  const correct = r => applyReviewed(twoSchools(), {reports:[],nonposting:[],misfiledSchoolReports:[r]});
+  assert.deepEqual(correct(fix).agencies[0].slice(4),[2,2,0]);
+  assert.deepEqual(correct({...fix,inventory:"prior"}).agencies,twoSchools().agencies);
+  assert.throws(()=>correct({...fix,recipient:"Authority"}));
+}

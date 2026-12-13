@@ -12,6 +12,17 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     if (i < 0) throw Error("Unknown fiscal year " + fy);
     return 1 << i;
   };
+  // Correct misattributed provisional documents only in the reviewed inventory snapshot.
+  for (const r of review.misfiledSchoolReports || []) {
+    if (r.inventory !== d.inventory_utc) continue;
+    const held = find(r.agency, "school", r.county);
+    const recipient = find(r.recipient, "school", r.county);
+    if (recipient === held) throw Error("Conflicting school report recipient");
+    for (const year of r.years) {
+      const mask = bit(year);
+      if (!(held[5] & mask)) held[4] &= ~mask;
+    }
+  }
   for (const r of review.reports) {
     const a = find(r.agency, r.group, r.county);
     for (const fy of r.processed || []) a[5] |= bit(fy);

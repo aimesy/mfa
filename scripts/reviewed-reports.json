@@ -1,5 +1,5 @@
 {
-  "commit": "049325cc4de429cc73a95f906e92cc1e8fd671e0",
+  "commit": "e853e186facbb9f1c9b779bfb4d373e37cb7ccab",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -11424,6 +11424,17 @@
       ],
       "names": [
         "Fallbrook Public Utility District"
+      ]
+    },
+    {
+      "agency": "Sweetwater Union High",
+      "group": "school",
+      "county": "San Diego",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ]
     }
   ],
@@ -46763,5 +46774,20 @@
         "row": 5085
       }
     ]
-  }
+  },
+  "misfiledSchoolReports": [
+    {
+      "agency": "Y/S School Facilities Finance Authority",
+      "county": "San Diego",
+      "recipient": "Sweetwater Union High",
+      "inventory": "2026-11-26T16:02:13.015267+00:00",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    }
+  ]
 }
