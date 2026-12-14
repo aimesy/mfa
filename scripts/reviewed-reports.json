@@ -1,5 +1,5 @@
 {
-  "commit": "44eca0bce5097890d2863c842ea4f3846d3298aa",
+  "commit": "3cccac46769449672bfdd83c55ae2a6db247cc40",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6258,6 +6258,15 @@
       "agency": "South Lake Tahoe city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -6266,7 +6275,7 @@
       ],
       "county": "El Dorado",
       "accountReports": {
-        "label": "Inclusionary housing fee balances",
+        "label": "General Plan / Community Plan and inclusionary housing accounts",
         "pages": {
           "2023-24": [
             "annual-b42d064c718304d94c",
@@ -6275,6 +6284,42 @@
           "2024-25": [
             "annual-3967b973f37f6cca69",
             2
+          ],
+          "2014-15": [
+            "annual-466660cdfeb87d148f",
+            136
+          ],
+          "2015-16": [
+            "annual-0dc542d4ad96efaa1d",
+            142
+          ],
+          "2016-17": [
+            "annual-8eebeb8dd4363daee0",
+            142
+          ],
+          "2017-18": [
+            "annual-19ad1580bdde640b1e",
+            126
+          ],
+          "2018-19": [
+            "annual-f8fee8c46e38f858d0",
+            128
+          ],
+          "2019-20": [
+            "annual-b565d2fb32aec38b73",
+            148
+          ],
+          "2020-21": [
+            "annual-9f8228eb9a17217441",
+            148
+          ],
+          "2021-22": [
+            "annual-4d9a6784fd6354c1ce",
+            146
+          ],
+          "2022-23": [
+            "annual-6733c33963d96761f9",
+            146
           ]
         }
       }
@@ -14840,6 +14885,26 @@
           "2023-24": [
             "annual-19c6d8ff74c299c685",
             11
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Mono County",
+      "county": "Mono",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Mono County"
+      ],
+      "accountReports": {
+        "label": "Housing mitigation fees • Schedule 9",
+        "pages": {
+          "2018-19": [
+            "annual-df0ac25cdd4281db00",
+            153
           ]
         }
       }
