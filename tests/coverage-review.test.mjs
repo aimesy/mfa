@@ -284,6 +284,36 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.deepEqual(former.published_years, []);
 }
 
+{
+  const school = {
+    agency:"Example", county:"Kern", type:"elementary_school_district", code:"1563347",
+    rosterID:"15633470000000", lapsed:"2021-07-01", finalRegister:"2021-22",
+    lastLEAName:"Example (lapsed 7/1/2021)", directoryStatus:"Closed",
+    years:["2022-23","2023-24"], archiveSHA256:"a".repeat(64), databaseSHA256:"b".repeat(64),
+    archiveURL:"https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2021-22/sacs2122.exe"
+  };
+  const apply = (reviews, mask = 2, filing) => applyReviewed({
+    years:["2020-21","2021-22","2022-23","2023-24"], counties:["Kern"], types:[school.type],
+    classes:[{key:"school"}], agencies:[["Example",0,0,0,mask,mask,0]]
+  }, {reports:[], nonposting:[], schoolLapses:reviews, schoolFilings:filing});
+  const result = apply([school]);
+  assert.equal(result.schoolLapses[0].after, 12);
+  assert.deepEqual(result.agencies[0].slice(4), [2,2,0]);
+  assert.equal(apply([{...school, lastLEAName:"Example (Lapsed 7/1/21)"}]).schoolLapses[0].after, 12);
+  for (const bad of [{code:"1563348"}, {lapsed:"2021-07-02"}, {lapsed:"2021-02-30"},
+    {lapsed:"2022-07-01", lastLEAName:"Example (lapsed 7/1/22)"},
+    {finalRegister:"2022-23"}, {years:["2023-24"]}, {years:["2021-22",...school.years]},
+    {archiveURL:"https://example.org/file.exe"}, {county:"Other"}, {directoryStatus:"Active"},
+    {type:"unified_school_district"}, {rosterID:school.code}, {lastLEAName:"Example"}])
+    assert.throws(() => apply([{...school,...bad}]), /school lapse/);
+  assert.throws(() => apply([school,school]), /school lapse/);
+  assert.throws(() => apply([school], 4), /Conflicting school lapse/);
+  const filing = {agency:school.agency, county:school.county, type:school.type, years:["2021-22"]};
+  assert.throws(() => apply([school], 0, {"1563348":filing}), /school lapse/);
+  assert.throws(() => apply([school], 0, {[school.code]:{...filing, years:["2022-23"]}}), /Conflicting school lapse/);
+  assert.equal(apply([school], 0, {[school.code]:filing}).schoolFilings[0].mask, 2);
+}
+
 const newlyIncorporated = () => ({...data(), types:["city"], counties:["Example"]});
 const incorporation = {agency:"Example city", county:"Example", date:"2024-07-01", source:"City clerk"};
 const incorporated = (r, other = {}) => applyReviewed(newlyIncorporated(), {
@@ -368,4 +398,19 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   for (const change of [{registersChecked:0}, {rosterID:"21000020000000"}, {lastCampus:"2016-01-01"}]) {
     assert.throws(() => applyReviewed(formerSchool(), archiveReview({...noCampus, ...change})));
   }
+}
+
+{
+  const event = {agency:"Active School", county:"Marin", reportedName:"Active School",
+    type:"elementary_school_district", code:"2100002", effective:"2015-07-01", status:"New",
+    source:"https://www.cde.ca.gov/ds/si/ds/reorg1516.asp", years:["2014-15"]};
+  const run = (r, mask = 0) => {
+    const d = formerSchool();
+    d.agencies[1][4] = mask;
+    return applyReviewed(d, {reports:[], nonposting:[], schoolReorganizations:[r]});
+  };
+  assert.equal(run(event).schoolReorganizations[1].excluded, 1);
+  assert.throws(() => run(event, 1));
+  for (const bad of [{status:"Closed"}, {years:[]}, {effective:"2015-06-30"}, {source:""}])
+    assert.throws(() => run({...event, ...bad}));
 }

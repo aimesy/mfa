@@ -1,5 +1,5 @@
 {
-  "commit": "f32b0a5a70a3a50242a84090be00e002950cc139",
+  "commit": "5838936064adf994025434f042a54f9b167122c0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15357,6 +15357,166 @@
           ]
         }
       }
+    },
+    {
+      "agency": "Sunrise Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Sunrise Recreation and Park District"
+      ],
+      "accountReports": {
+        "label": "Antelope Parks and Recreation Development Fee",
+        "pages": {
+          "2015-16": [
+            "annual-7ef160604d309c6d9c",
+            1
+          ],
+          "2016-17": [
+            "annual-5ec67a7b64ad912909",
+            1
+          ],
+          "2019-20": [
+            "annual-633fffb806827e1113",
+            1
+          ],
+          "2018-19": [
+            "annual-02ddf13e1af59725f0",
+            1
+          ],
+          "2017-18": [
+            "annual-b7d72f7c9f632721be",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Cosumnes Community Services District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "Cosumnes Community Services District"
+      ],
+      "accountReports": {
+        "label": "Fire Development Impact Fee Program / Zone 1",
+        "pages": {
+          "2015-16": [
+            "annual-438df0029e1228da92",
+            2
+          ],
+          "2016-17": [
+            "annual-f123ad71e3a8d5c898",
+            2
+          ],
+          "2017-18": [
+            "annual-071a7fbbecf811893d",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Cosumnes Community Services District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "names": [
+        "Cosumnes Community Services District"
+      ],
+      "accountReports": {
+        "label": "Fire Development Impact Fee Program / Zone 6",
+        "pages": {
+          "2015-16": [
+            "annual-438df0029e1228da92",
+            3
+          ],
+          "2016-17": [
+            "annual-f123ad71e3a8d5c898",
+            3
+          ],
+          "2017-18": [
+            "annual-071a7fbbecf811893d",
+            3
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Sacramento Regional Transit System",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "Sacramento Regional Transit District"
+      ],
+      "accountReports": {
+        "label": "Vineyard Transit Development Impact Fee",
+        "pages": {
+          "2019-20": [
+            "annual-3e8171b40fc7eb09f8",
+            1
+          ],
+          "2015-16": [
+            "annual-f6155b3460b380ca63",
+            1
+          ],
+          "2016-17": [
+            "annual-50cdbaa45b994c7e47",
+            1
+          ],
+          "2017-18": [
+            "annual-816b190ae3f8482d3c",
+            1
+          ],
+          "2018-19": [
+            "annual-d086272787087d0b68",
+            1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Sacramento Regional Transit System",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "Sacramento Regional Transit District"
+      ],
+      "accountReports": {
+        "label": "Florin Vineyard Transit Development Impact Fee",
+        "pages": {
+          "2019-20": [
+            "annual-92e22f0acc53391943",
+            1
+          ]
+        }
+      }
     }
   ],
   "nonposting": [
@@ -16429,7 +16589,11 @@
       "2024-25": "impact"
     },
     "Banning city": {
-      "2024-25": "capital"
+      "2024-25": "capital",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact"
     },
     "Barstow city": {
       "2014-15": "utility",
@@ -17404,7 +17568,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "El Paso de Robles (Paso Robles) city": {
       "2014-15": "capital",
@@ -18290,7 +18455,8 @@
       "2023-24": "impact",
       "2022-23": "impact",
       "2019-20": "impact",
-      "2018-19": "impact"
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "La Verne city": {
       "2014-15": "utility",
@@ -20288,7 +20454,8 @@
       "2023-24": "impact",
       "2024-25": "impact",
       "2018-19": "impact",
-      "2017-18": "impact"
+      "2017-18": "impact",
+      "2019-20": "impact"
     },
     "Sausalito city": {
       "2023-24": "impact",
@@ -21163,7 +21330,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2019-20": "impact"
     },
     "Yucca Valley town": {
       "2016-17": "impact",
@@ -21280,7 +21448,9 @@
       "2020-21": "impact",
       "2019-20": "impact",
       "2018-19": "impact",
-      "2017-18": "impact"
+      "2017-18": "impact",
+      "2022-23": "impact",
+      "2024-25": "impact"
     },
     "Rancho Palos Verdes city": {
       "2019-20": "impact"
@@ -54696,6 +54866,628 @@
       "source": "The Water Fund shows a dash for new water hookups in account 57300 through March 27, 2025. The fiscal year continued through June, so the entry cannot establish an annual amount.",
       "label": "City budget, PDF p. 15",
       "url": "https://www.trinidad.ca.gov/DocumentCenter/View/275/2025-2026-FY26-Budget#page=15"
+    }
+  ],
+  "schoolLapses": [
+    {
+      "agency": "Feather Falls Union Elementary",
+      "county": "Butte",
+      "type": "elementary_school_district",
+      "code": "0461440",
+      "rosterID": "04614400000000",
+      "lapsed": "2019-07-01",
+      "finalRegister": "2019-20",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Feather Falls Union Elementary (Lapsed 7/1/19)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2019-20/sacs1920.exe",
+      "archiveSHA256": "cac9579098da5cd854772bd4dbe11f496b76a0ff462b0f73d2e153e80cb790b2",
+      "databaseSHA256": "e0dcff6d61078b1177cf602a0899951baeba8487b7721213309aff439797d330",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "North Kern Vocational Training Ctr JPA (Lapsed 6/30/20)",
+      "county": "",
+      "type": "regional_occupational_program_jpa",
+      "code": "1540113",
+      "rosterID": "1540113",
+      "lapsed": "2020-06-30",
+      "finalRegister": "2021-22",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "North Kern Vocational Training Ctr JPA (Lapsed 6/30/20)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2021-22/sacs2122.exe",
+      "archiveSHA256": "bf691a69d462fd85381239f37d4f77f8c4fecf69f5aaa17cb1911a89fd40398a",
+      "databaseSHA256": "8625d1a7cbd9faad90c7ab112b47e1fad6496c51e875bf43b8f346e0d60e04a4",
+      "directoryStatus": ""
+    },
+    {
+      "agency": "West Side Rop JPA (Lapsed 7/1/2016)",
+      "county": "",
+      "type": "regional_occupational_program_jpa",
+      "code": "1540121",
+      "rosterID": "1540121",
+      "lapsed": "2016-07-01",
+      "finalRegister": "2016-17",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "West Side Rop JPA (Lapsed 7/1/2016)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2016-17/sacs1617.exe",
+      "archiveSHA256": "225622f51f9edf24273928be35ff7e3326d479d32694e2205d95a8e7257af5f2",
+      "databaseSHA256": "9367b3ba57a0920586be99b8a826eaaef04433b2e3dfc746812ef5e37ae1c095",
+      "directoryStatus": ""
+    },
+    {
+      "agency": "Belridge Elementary",
+      "county": "Kern",
+      "type": "elementary_school_district",
+      "code": "1563347",
+      "rosterID": "15633470000000",
+      "lapsed": "2021-07-01",
+      "finalRegister": "2021-22",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Belridge Elementary (lapsed 7/1/2021)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2021-22/sacs2122.exe",
+      "archiveSHA256": "bf691a69d462fd85381239f37d4f77f8c4fecf69f5aaa17cb1911a89fd40398a",
+      "databaseSHA256": "8625d1a7cbd9faad90c7ab112b47e1fad6496c51e875bf43b8f346e0d60e04a4",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Upper Lake Union Elementary",
+      "county": "Lake",
+      "type": "elementary_school_district",
+      "code": "1764063",
+      "rosterID": "17640630000000",
+      "lapsed": "2016-07-01",
+      "finalRegister": "2016-17",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Upper Lake Union Elementary (Lapsed 7/1/16)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2016-17/sacs1617.exe",
+      "archiveSHA256": "225622f51f9edf24273928be35ff7e3326d479d32694e2205d95a8e7257af5f2",
+      "databaseSHA256": "9367b3ba57a0920586be99b8a826eaaef04433b2e3dfc746812ef5e37ae1c095",
+      "directoryStatus": "Merged"
+    },
+    {
+      "agency": "Upper Lake Union High",
+      "county": "Lake",
+      "type": "high_school_district",
+      "code": "1764071",
+      "rosterID": "17640710000000",
+      "lapsed": "2016-07-01",
+      "finalRegister": "2016-17",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Upper Lake Union High (Lapsed 7/1/16)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2016-17/sacs1617.exe",
+      "archiveSHA256": "225622f51f9edf24273928be35ff7e3326d479d32694e2205d95a8e7257af5f2",
+      "databaseSHA256": "9367b3ba57a0920586be99b8a826eaaef04433b2e3dfc746812ef5e37ae1c095",
+      "directoryStatus": "Merged"
+    },
+    {
+      "agency": "Southeast ROP (Lapsed 7/1/17)",
+      "county": "",
+      "type": "regional_occupational_program_jpa",
+      "code": "1940170",
+      "rosterID": "1940170",
+      "lapsed": "2017-07-01",
+      "finalRegister": "2017-18",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Southeast ROP (Lapsed 7/1/17)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2017-18/sacs1718.exe",
+      "archiveSHA256": "858ed892ac6dea6be3eefe5dabe5cb1c59b95bf85657c19e64ec11b07f53f529",
+      "databaseSHA256": "af758533ad0109fb965528f9a65396fe34348a58d5ef9c6a512d1e833efb317b",
+      "directoryStatus": ""
+    },
+    {
+      "agency": "La Puente Valley ROP (Lapsed 6/30/19)",
+      "county": "",
+      "type": "regional_occupational_program_jpa",
+      "code": "1940188",
+      "rosterID": "1940188",
+      "lapsed": "2019-06-30",
+      "finalRegister": "2019-20",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "La Puente Valley ROP (Lapsed 6/30/19)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2019-20/sacs1920.exe",
+      "archiveSHA256": "cac9579098da5cd854772bd4dbe11f496b76a0ff462b0f73d2e153e80cb790b2",
+      "databaseSHA256": "e0dcff6d61078b1177cf602a0899951baeba8487b7721213309aff439797d330",
+      "directoryStatus": ""
+    },
+    {
+      "agency": "Wiseburn Elementary",
+      "county": "Los Angeles",
+      "type": "elementary_school_district",
+      "code": "1965169",
+      "rosterID": "19651690000000",
+      "lapsed": "2014-07-01",
+      "finalRegister": "2014-15",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Wiseburn Elementary (Lapsed 7/1/14)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2014-15/sacs1415.exe",
+      "archiveSHA256": "62b32d789334eca1b37d9e9d30c1fcda2afa2e9e23cd298ea418492c801b6922",
+      "databaseSHA256": "eec847179e69ddc1938041de5e48438797776171c341c1e0777502e37a628dbf",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Lincoln Elementary",
+      "county": "Marin",
+      "type": "elementary_school_district",
+      "code": "2165375",
+      "rosterID": "21653750000000",
+      "lapsed": "2021-07-01",
+      "finalRegister": "2021-22",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Lincoln Union (lapsed 7/1/2021)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2021-22/sacs2122.exe",
+      "archiveSHA256": "bf691a69d462fd85381239f37d4f77f8c4fecf69f5aaa17cb1911a89fd40398a",
+      "databaseSHA256": "8625d1a7cbd9faad90c7ab112b47e1fad6496c51e875bf43b8f346e0d60e04a4",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Pleasant Valley Elementary",
+      "county": "Nevada",
+      "type": "elementary_school_district",
+      "code": "2966381",
+      "rosterID": "29663810000000",
+      "lapsed": "2014-07-01",
+      "finalRegister": "2014-15",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Pleasant Valley Elementary (Lapsed 7/1/14)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2014-15/sacs1415.exe",
+      "archiveSHA256": "62b32d789334eca1b37d9e9d30c1fcda2afa2e9e23cd298ea418492c801b6922",
+      "databaseSHA256": "eec847179e69ddc1938041de5e48438797776171c341c1e0777502e37a628dbf",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Ready Springs Union Elementary",
+      "county": "Nevada",
+      "type": "elementary_school_district",
+      "code": "2966399",
+      "rosterID": "29663990000000",
+      "lapsed": "2014-07-01",
+      "finalRegister": "2014-15",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Ready Springs Union Elementary (Lapsed 7/1/14)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2014-15/sacs1415.exe",
+      "archiveSHA256": "62b32d789334eca1b37d9e9d30c1fcda2afa2e9e23cd298ea418492c801b6922",
+      "databaseSHA256": "eec847179e69ddc1938041de5e48438797776171c341c1e0777502e37a628dbf",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Bonsall Union Elementary",
+      "county": "San Diego",
+      "type": "elementary_school_district",
+      "code": "3767975",
+      "rosterID": "37679750000000",
+      "lapsed": "2014-07-01",
+      "finalRegister": "2014-15",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Bonsall Union Elementary (Lapsed 7/1/14)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2014-15/sacs1415.exe",
+      "archiveSHA256": "62b32d789334eca1b37d9e9d30c1fcda2afa2e9e23cd298ea418492c801b6922",
+      "databaseSHA256": "eec847179e69ddc1938041de5e48438797776171c341c1e0777502e37a628dbf",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Banta Elementary",
+      "county": "San Joaquin",
+      "type": "elementary_school_district",
+      "code": "3968486",
+      "rosterID": "39684860000000",
+      "lapsed": "2021-07-01",
+      "finalRegister": "2021-22",
+      "years": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Banta Elementary (lapsed 7/1/2021)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2021-22/sacs2122.exe",
+      "archiveSHA256": "bf691a69d462fd85381239f37d4f77f8c4fecf69f5aaa17cb1911a89fd40398a",
+      "databaseSHA256": "8625d1a7cbd9faad90c7ab112b47e1fad6496c51e875bf43b8f346e0d60e04a4",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Indian Springs Elementary",
+      "county": "Shasta",
+      "type": "elementary_school_district",
+      "code": "4570037",
+      "rosterID": "45700370000000",
+      "lapsed": "2022-07-01",
+      "finalRegister": "2022-23",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Indian Springs Elementary (Lapsed 7/1/2022)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2022-23/sacs2223.exe",
+      "archiveSHA256": "e14d8969350a6a3d16c641d723bf50eb9571222dac8c28cf7dd78f363719085f",
+      "databaseSHA256": "c542c5fe4cefb02feaf01c1586b76fc70f5865c2bed90e8d0779320f5e4d6f61",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Forks of Salmon Elementary",
+      "county": "Siskiyou",
+      "type": "elementary_school_district",
+      "code": "4770292",
+      "rosterID": "47702920000000",
+      "lapsed": "2023-07-01",
+      "finalRegister": "2023-24",
+      "years": [
+        "2024-25"
+      ],
+      "lastLEAName": "Forks of Salmon Elementary (Lapsed 7/1/2023)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2023-24/sacs2324.exe",
+      "archiveSHA256": "fd5532e5038865e0a579a5a93d9386ecbe83db3dcfc3f3ea71a492613ec04e06",
+      "databaseSHA256": "fb883cbc4797e428d8a2f09e70466493eea996897a221dd1fd43010590301bd0",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Elkins Elementary",
+      "county": "Tehama",
+      "type": "elementary_school_district",
+      "code": "5271514",
+      "rosterID": "52715140000000",
+      "lapsed": "2020-07-01",
+      "finalRegister": "2020-21",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Elkins Elementary (Lapsed 7/1/2020)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2020-21/sacs2021.exe",
+      "archiveSHA256": "d99b9ff02fb2ee7f69aff8d11ceca311f368c2f0df9635c63059836d7ef7235e",
+      "databaseSHA256": "586aa4fd8a9ca86dab7f8c11fdc2280f086b176ea5b46078cb0d144f1d113680",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Cox Bar Elementary",
+      "county": "Trinity",
+      "type": "elementary_school_district",
+      "code": "5371688",
+      "rosterID": "53716880000000",
+      "lapsed": "2014-07-01",
+      "finalRegister": "2014-15",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Cox Bar Elementary (Lapsed 7/1/14)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2014-15/sacs1415.exe",
+      "archiveSHA256": "62b32d789334eca1b37d9e9d30c1fcda2afa2e9e23cd298ea418492c801b6922",
+      "databaseSHA256": "eec847179e69ddc1938041de5e48438797776171c341c1e0777502e37a628dbf",
+      "directoryStatus": "Closed"
+    },
+    {
+      "agency": "Citrus South Tule Elementary",
+      "county": "Tulare",
+      "type": "elementary_school_district",
+      "code": "5471845",
+      "rosterID": "54718450000000",
+      "lapsed": "2015-07-01",
+      "finalRegister": "2015-16",
+      "years": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "lastLEAName": "Citrus South Tule Elementary (Lapsed 7/1/15)",
+      "archiveURL": "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/2015-16/sacs1516.exe",
+      "archiveSHA256": "e8324a591280ef4544fe45469aa2264138799be3b63bec55172ebec5949e3be9",
+      "databaseSHA256": "c5f285a29307d81e9158b07a966dabe0c85572b67d063f611a2bf3c5c3b16acd",
+      "directoryStatus": "Closed"
+    }
+  ],
+  "schoolReorganizations": [
+    {
+      "status": "New",
+      "code": "3977388",
+      "reportedName": "Banta Unified",
+      "agency": "Banta Unified",
+      "county": "San Joaquin",
+      "type": "unified_school_district",
+      "effective": "2021-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "New",
+      "code": "2977404",
+      "reportedName": "Nevada County School Food Services Agency JPA",
+      "agency": "Community Roots School Food Services Agency",
+      "county": "",
+      "type": "education_jpa_sacs_filer",
+      "effective": "2021-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "New",
+      "code": "1977362",
+      "reportedName": "SBE - Eagle Collegiate Academy",
+      "agency": "SBE - Eagle Collegiate Academy",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2021-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3777032",
+      "reportedName": "SBE - Audeo Charter II",
+      "agency": "SBE - Audeo Charter II",
+      "county": "San Diego",
+      "type": "state_board_charter_entity",
+      "effective": "2021-07-01",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1977081",
+      "reportedName": "SBE - Celerity Himalia",
+      "agency": "SBE - Celerity Himalia",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2021-07-01",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1976992",
+      "reportedName": "SBE - Prepa Tec Los Angeles High",
+      "agency": "SBE - Prepa Tec Los Angeles High",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2021-07-01",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "0777024",
+      "reportedName": "SBE - Rocketship Futuro Academy",
+      "agency": "SBE - Rocketship Futuro Academy",
+      "county": "Contra Costa",
+      "type": "state_board_charter_entity",
+      "effective": "2021-07-01",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "2177065",
+      "reportedName": "SBE – Ross Valley Elementary",
+      "agency": "SBE - Ross Valley Elementary",
+      "county": "Marin",
+      "type": "state_board_charter_entity",
+      "effective": "2021-07-01",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1975697",
+      "reportedName": "SBE – The School of Arts and Enterprise",
+      "agency": "SBE - The School of Arts and Enterprise",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2021-07-01",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2122.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "4377115",
+      "reportedName": "SBE - Perseverance Preparatory",
+      "agency": "SBE - Perseverance Preparatory",
+      "county": "Santa Clara",
+      "type": "state_board_charter_entity",
+      "effective": "2023-07-01",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2324.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3432276",
+      "reportedName": "California Education Authority (CEA) Headquarters",
+      "agency": "California Education Authority (CEA) Headquarters",
+      "county": "Sacramento",
+      "type": "non_school_location",
+      "effective": "2023-07-01",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2324.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "2674898",
+      "reportedName": "Mono County ROC/P",
+      "agency": "Mono County ROC/P",
+      "county": "Mono",
+      "type": "regional_occupational_center_program",
+      "effective": "2023-07-01",
+      "years": [
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2324.asp"
     }
   ]
 }

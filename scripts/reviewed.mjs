@@ -275,6 +275,8 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       row[5] |= mask;
     }
   }
+  applySchoolLapses(d, review.schoolLapses);
+  applySchoolReorganizations(d, review.schoolReorganizations);
   applyIncorporations(d, review.incorporations);
   applyNoFeeYears(d, review.noFeeYears);
   // A partial record explains a gap. It never sets a coverage bit.
@@ -298,6 +300,65 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     return {agency, county, year, source, label, url, ...(group === "special" ? {group} : {})};
   });
   return d;
+}
+
+function applySchoolReorganizations(d, reviews = []) {
+  d.schoolReorganizations = {};
+  const seen = new Set();
+  for (const r of reviews) {
+    const {code, county, agency, type, effective, status, source, years} = r;
+    const matches = d.agencies.filter(a => a[0] === agency && d.classes[a[1]].key === "school" &&
+      d.types[a[2]] === type && d.counties[a[3]] === county);
+    const index = d.agencies.indexOf(matches[0]);
+    const start = Number(effective.slice(0, 4));
+    const expected = d.years.filter(y => status === "New" ? Number(y.slice(0,4)) < start : Number(y.slice(0,4)) >= start);
+    const suffix = String(start).slice(2) + String(start + 1).slice(2);
+    if (matches.length !== 1 || !/^\d{7}$/.test(code) || !r.reportedName || seen.has(code) ||
+        d.schoolReorganizations[index] || d.schoolLapses[index] || !["New","Closed"].includes(status) ||
+        effective !== start + "-07-01" || source !== "https://www.cde.ca.gov/ds/si/ds/reorg" + suffix + ".asp" ||
+        (d.schoolFilings[index] && d.schoolFilings[index].code !== code) ||
+        !expected.length || JSON.stringify(years) !== JSON.stringify(expected))
+      throw Error("Invalid school reorganization for " + agency);
+    const excluded = years.reduce((m, y) => m | (1 << d.years.indexOf(y)), 0);
+    const [row] = matches;
+    if (row[6] || ((row[4] | row[5]) & excluded)) throw Error("Conflicting school reorganization for " + agency);
+    seen.add(code);
+    d.schoolReorganizations[index] = {...r, excluded};
+  }
+}
+
+// A lapsed LEA can still file closing balances. Keep its final register
+// year and exclude only later fiscal years covered by the directory review.
+function applySchoolLapses(d, reviews = []) {
+  d.schoolLapses = {};
+  const seen = new Set();
+  for (const r of reviews) {
+    const {agency, county, type, code, lapsed, finalRegister, years} = r;
+    const matches = d.agencies.filter(a => a[0] === agency && d.classes[a[1]].key === "school" &&
+      d.counties[a[3]] === county && d.types[a[2]] === type);
+    const index = d.agencies.indexOf(matches[0]);
+    const filing = d.schoolFilings[index];
+    const date = new Date(lapsed);
+    const stamp = /\(lapsed (\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\)$/i.exec(r.lastLEAName);
+    const registerDate = stamp && [stamp[3].padStart(4, "20"), stamp[1].padStart(2, "0"), stamp[2].padStart(2, "0")].join("-");
+    const suffix = finalRegister?.slice(2).replace("-", "");
+    const expected = d.years.filter(fy => fy > finalRegister && fy.slice(0, 4) + "-07-01" >= lapsed);
+    if (matches.length !== 1 || !/^\d{7}$/.test(code) || seen.has(code) || d.schoolLapses[index] ||
+        (filing && (filing.shared || filing.code !== code)) ||
+        (r.rosterID === code ? type !== "regional_occupational_program_jpa" || agency !== r.lastLEAName :
+          r.rosterID !== code + "0000000" || !["Closed", "Merged"].includes(r.directoryStatus)) ||
+        !Number.isFinite(+date) || date.toISOString().slice(0,10) !== lapsed || registerDate !== lapsed ||
+        lapsed > (Number(finalRegister?.slice(0, 4)) + 1) + "-06-30" ||
+        !d.years.includes(finalRegister) || !expected.length || JSON.stringify(years) !== JSON.stringify(expected) ||
+        r.archiveURL !== "https://www3.cde.ca.gov/fiscal-downloads/sacs_data/" + finalRegister + "/sacs" + suffix + ".exe" ||
+        ![r.archiveSHA256, r.databaseSHA256].every(hash => /^[a-f0-9]{64}$/.test(hash)))
+      throw Error("Invalid school lapse for " + agency);
+    const after = years.reduce((bits, fy) => bits | (1 << d.years.indexOf(fy)), 0);
+    const [row] = matches;
+    if (row[6] || ((row[4] | row[5]) & after)) throw Error("Conflicting school lapse for " + agency);
+    seen.add(code);
+    d.schoolLapses[index] = {...r, after};
+  }
 }
 
 // Exclude only complete fiscal years before a city existed. Never move its

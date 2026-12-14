@@ -2320,7 +2320,7 @@ const COVERAGE_STATUS_TEST = {
   none: (a, h, p, m) => !h && Boolean(m & ~a.noFeeMask),
   gaps: (a, h, p, m) => Boolean(m & ~(h | a.noFeeMask)),
   waiting: (a, h, p) => (h & ~p) !== 0,
-  done: (a, h, p, m) => p === m,
+  done: (a, h, p, m) => m !== 0 && p === m,
   nofee: (a, h, p, m) => Boolean(m & a.noFeeMask),
   unposted: (a, h, p, m) => Boolean(a.red & m),
   praonly: (a, h, p, m) => Boolean(a.yellow & m),
@@ -2340,6 +2340,9 @@ function loadCoverage() {
         ...d,
         agencies: d.agencies.map((a, index) => ({
           aliases: d.districtAliases?.[index] || [],
+          lapse: d.schoolLapses?.[index],
+          reorg: d.schoolReorganizations?.[index],
+          excluded: d.schoolLapses?.[index]?.after || d.schoolReorganizations?.[index]?.excluded || 0,
           filing: d.schoolFilings?.[index] || d.districtFilings?.[index],
           name: a[col.name], cls: d.classes[a[col.class]].key, type: d.types[a[col.type]], county: d.counties[a[col.county]],
           h: a[col.harvested], p: a[col.processed], noFeeMask: a[col.no_fees] ? (1 << d.years.length) - 1 : 0, names: a[col.release_names] || [],
@@ -2348,7 +2351,7 @@ function loadCoverage() {
       const municipal = new Map(coverageData.agencies.filter(a => a.cls === "municipal").map(a => [a.name, a]));
       for (const r of d.incorporations || []) {
         const a = municipal.get(r.agency);
-        if (a && a.county === r.county) a.before = r.before;
+        if (a && a.county === r.county) a.excluded = r.before;
       }
       for (const r of d.openEvidence || []) {
         const a = r.group === "special"
@@ -2366,7 +2369,7 @@ function loadCoverage() {
       for (const r of d.nonposting || []) {
         const a = municipal.get(r.agency);
         const i = d.years.indexOf(r.year);
-        if (!a || i < 0 || ((a.noFeeMask | a.before) & (1 << i)) || typeof r.pra !== "boolean" || (r.pra && !(a.h & (1 << i)))) continue;
+        if (!a || i < 0 || ((a.noFeeMask | a.excluded) & (1 << i)) || typeof r.pra !== "boolean" || (r.pra && !(a.h & (1 << i)))) continue;
         const key = r.pra ? "yellow" : "red";
         a[key] = (a[key] || 0) | (1 << i);
         (a.checked ??= {})[i] = r.checked;
@@ -2489,7 +2492,8 @@ function coverageTypeOptions(rows) {
 function coverageScope(d, f = TABS.coverage.filter()) {
   const typeOk = coverageTypeTest(f);
   const inDistricts = districtTest(f);
-  return d.agencies.filter((a) => (!typeOk || typeOk(a)) && (!f.ccounty || matchesChoice(f.ccounty, a.county)) &&
+  const m = coverageMask(d);
+  return d.agencies.filter((a) => (m & ~a.excluded) && (!typeOk || typeOk(a)) && (!f.ccounty || matchesChoice(f.ccounty, a.county)) &&
     (!inDistricts || inDistricts(a.name, { type: a.type, county: a.county })));
 }
 
@@ -2507,14 +2511,14 @@ function coverageClasses(d, f = TABS.coverage.filter()) {
 function coverageTally(list, m) {
   const t = { n: list.length, anyH: 0, anyP: 0, years: 0, yH: 0, yP: 0, nfH: 0, nfP: 0, ynfH: 0, ynfP: 0 };
   for (const a of list) {
-    t.years += bitCount(m & ~a.before);
+    const eligible = m & ~a.excluded;
+    t.years += bitCount(eligible);
     const h = a.h & m;
     const p = a.p & m;
     if (h) t.anyH += 1;
     if (p) t.anyP += 1;
     t.yH += bitCount(h);
     t.yP += bitCount(p);
-    const eligible = m & ~a.before;
     const nf = eligible & a.noFeeMask;
     if (nf && nf === eligible) {
       if (!h) t.nfH += 1;
@@ -2539,11 +2543,13 @@ function fmtPct(n, d) {
 function postingParts(list, m, processed, any = false) {
   let red = 0, yellow = 0, included = 0;
   for (const a of list) {
-    const r = a.red & m, y = a.yellow & m;
+    const eligible = m & ~a.excluded;
+    if (!eligible) continue;
+    const r = a.red & eligible, y = a.yellow & eligible;
     const covered = (processed ? a.p : a.h) & m;
     if (any) {
-      if (r === (m & ~a.before)) red++;
-      if (y === (m & ~a.before)) {
+      if (r === eligible) red++;
+      if (y === eligible) {
         yellow++;
         if (covered) included++;
       }
@@ -2622,7 +2628,7 @@ function coverageYearTable(d, list, m) {
     let nfP = 0;
     let eligible = 0;
     for (const a of list) {
-      if (a.before & b) continue;
+      if (a.excluded & b) continue;
       eligible++;
       if (a.h & b) h += 1;
       else if (a.noFeeMask & b) nfH += 1;
@@ -2682,7 +2688,7 @@ function coverageStatus(a, m, f) {
   if (!want.length) return true;
   const h = a.h & m;
   const p = a.p & m;
-  return want.some((k) => COVERAGE_STATUS_TEST[k]?.(a, h, p, m & ~a.before));
+  return want.some((k) => COVERAGE_STATUS_TEST[k]?.(a, h, p, m & ~a.excluded));
 }
 
 // The list's rows: the scope under the status and the search.
@@ -2697,7 +2703,7 @@ function coverageStatusOptions(rows) {
   const m = coverageData ? coverageMask(coverageData) : 0;
   return COVERAGE_STATUSES.filter(([k]) => k).map(([value, label]) => ({
     value, label, children: [],
-    count: rows.filter((a) => COVERAGE_STATUS_TEST[value](a, a.h & m, a.p & m, m & ~a.before)).length,
+    count: rows.filter((a) => COVERAGE_STATUS_TEST[value](a, a.h & m, a.p & m, m & ~a.excluded)).length,
   }));
 }
 
@@ -2739,10 +2745,10 @@ function coverageYearCells(d, a, m) {
   return el("span", { class: "cov-yrs" }, d.years.flatMap((fy, i) => {
     const b = 1 << i;
     if (!(m & b)) return [];
-    const kind = a.before & b ? "before" : a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.noFeeMask & b ? "n" : "m";
+    const kind = a.excluded & b ? "before" : a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.noFeeMask & b ? "n" : "m";
     const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
     const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, " + schoolMeasure(a.filing, b)) : { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
-    const said = { before: "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource || "charges no such fees", m: "not harvested" }[kind];
+    const said = { before: a.reorg ? (a.reorg.status === "New" ? "before formation, excluded" : "after closure, excluded") : a.lapse ? "after school agency lapse, excluded" : "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource || "charges no such fees", m: "not harvested" }[kind];
     return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
 }
@@ -2915,7 +2921,7 @@ async function showController(box, agency, years) {
         el("td", {}, el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: sheet + "!" + cell, title: source.title })));
     });
     content.replaceChildren(el("p", { text: "California State Controller • Financial Transactions Reports. Each link opens the workbook page. Use the sheet name and cell shown. The fiscal year ends in the second year listed." }),
-      el("p", { class: "note", text: "Only nonzero fee entries are shown. A total can include individual lines. These figures may also appear in municipal reports, so do not add them together. Utility connection charges can fall outside §66006. State filings do not establish online posting." }),
+      el("p", { class: "note", text: "Only nonzero fee entries are shown. Street and road funding can include transfers from other agencies. A total can include individual lines. These figures may also appear in municipal reports, so do not add them together. Utility connection charges can fall outside §66006. State filings do not establish online posting." }),
       el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
         el("thead", {}, el("tr", {}, ["Fiscal year", "Reported item", "Amount", "Workbook and cell"].map(text => el("th", { scope: "col", text })))),
         el("tbody", {}, body))),
@@ -2928,17 +2934,18 @@ async function showController(box, agency, years) {
 }
 
 function accountReportLinks(d, agency, years) {
-  const reports = d.accountReports?.find(r => r.agency === agency.name &&
+  const reports = (d.accountReports || []).filter(r => r.agency === agency.name &&
     r.group === agency.cls && r.county === agency.county);
-  if (!reports) return null;
-  const matches = years.filter(fy => reports.pages[fy]);
-  if (!matches.length) return null;
-  return el("details", {}, el("summary", {text:reports.label}),
-    el("ul", {}, matches.map(fy => {
-      const [id, page] = reports.pages[fy];
-      const query = new URLSearchParams({view:"sources", doc:id, pg:page});
-      return el("li", {}, el("a", {href:"?" + query, text:fy + " • page " + page}));
-    })));
+  return reports.flatMap(({label, pages}) => {
+    const matches = years.filter(fy => pages[fy]);
+    if (!matches.length) return [];
+    return [el("details", {}, el("summary", {text:label}),
+      el("ul", {}, matches.map(fy => {
+        const [id, page] = pages[fy];
+        const query = new URLSearchParams({view:"sources", doc:id, pg:page});
+        return el("li", {}, el("a", {href:"?" + query, text:fy + " • page " + page}));
+      })))];
+  });
 }
 
 function openEvidenceLinks(a, years) {
@@ -2970,6 +2977,16 @@ function coverageList(d, m) {
       : a.name,
       accountReportLinks(d, a, counted),
       openEvidenceLinks(a, counted),
+      a.reorg ? el("details", {},
+        el("summary", { text: "School reorganization" }),
+        el("p", { text: a.reorg.reportedName + " • " + a.reorg.code + " • " + a.reorg.status + " effective " + a.reorg.effective }),
+        el("a", {href: officialUrl(a.reorg.source), target: "_blank", rel: "noopener noreferrer", text: "CDE reorganization notice"})) : null,
+      a.lapse ? el("details", {},
+        el("summary", { text: "School agency lapse" }),
+        el("p", { text: `The state lists a lapse date of ${a.lapse.lapsed} for code ${a.lapse.code}. We count through FY ${fmtFy(a.lapse.finalRegister)}, its last year in the state register, to retain closing filings.` }),
+        el("p", { text: `LEAs table, Dname field — ${a.lapse.lastLEAName}` }),
+        el("a", { href: officialUrl(a.lapse.archiveURL), target: "_blank", rel: "noopener noreferrer",
+          text: `FY ${fmtFy(a.lapse.finalRegister)} CDE archive (.exe)` })) : null,
       a.noFeeSource && (a.noFeeMask & m)
         ? el("details", {}, el("summary", { text: "No applicable fees" }), el("p", { text: a.noFeeSource }),
             a.noFeeLinks.map(({label, url}) => {
@@ -2988,18 +3005,18 @@ function coverageList(d, m) {
     el("td", { text: humanize(a.type) }),
     el("td", { text: a.county || "" }),
     el("td", { class: "cov-yrs-cell" }, coverageYearCells(d, a, m)),
-    barCell(bitCount(a.h & m), bitCount(m & ~a.before), "harvested", "years", bitCount(a.noFeeMask & m & ~a.h), postingParts([a], m, false)),
-    barCell(bitCount(a.p & m), bitCount(m & ~a.before), "processed", "years", bitCount(a.noFeeMask & m & ~a.p), postingParts([a], m, true)))));
+    barCell(bitCount(a.h & m), bitCount(m & ~a.excluded), "harvested", "years", bitCount(a.noFeeMask & m & ~a.h), postingParts([a], m, false)),
+    barCell(bitCount(a.p & m), bitCount(m & ~a.excluded), "processed", "years", bitCount(a.noFeeMask & m & ~a.p), postingParts([a], m, true)))));
   if (!list.length) body.append(el("tr", { class: "empty-row" }, el("td", { colspan: 6, text: "No jurisdiction matches." })));
   const page = (n) => () => { state.cpage = n; update(); $("cov-list")?.scrollIntoView({ block: "start" }); };
   const swatch = (kind, text) => el("span", { class: "cov-key" }, el("span", { class: `cov-yr ${kind}` }), text);
   return [
     el("h3", { class: "section-label", id: "cov-list", text: "Jurisdictions" }),
     el("div", { class: "result-bar" },
-      el("span", { class: "count" }, ...countOf(list.length, d.agencies.length, "jurisdiction", filtersActive(f))),
+      el("span", { class: "count" }, ...countOf(list.length, d.agencies.filter(a => m & ~a.excluded).length, "jurisdiction", filtersActive(f))),
       el("span", { class: "active-filters" }, searchTag(f.cq, () => setFilter("coverage", "cq", "")), ...boxTags("coverage")),
       districtNote(),
-      el("span", { class: "cov-legend" }, swatch("p", "Processed"), swatch("h", "Harvested, not yet processed"), swatch("r", "Confirmed unposted, no copy"), swatch("y", "Unposted, obtained by PRA"), swatch("n", "Charges no such fees"), swatch("m", "Not harvested"), swatch("before", "Before incorporation"))),
+      el("span", { class: "cov-legend" }, swatch("p", "Processed"), swatch("h", "Harvested, not yet processed"), swatch("r", "Confirmed unposted, no copy"), swatch("y", "Unposted, obtained by PRA"), swatch("n", "Charges no such fees"), swatch("m", "Not harvested"), swatch("before", "Outside agency lifespan"))),
     ledgerBox,
     el("div", { class: "table-scroll" }, el("table", { class: "grid cov-list" },
       el("thead", {}, el("tr", {},
@@ -3135,6 +3152,7 @@ function fillCoverage(view, d) {
       " means the release publishes figures for it. ",
       "The State filings button shows the Controller’s reported fee amounts and exact workbook cells. A year can be supported by a water or sewer connection fee alone. State filings do not establish §66006 posting. ",
       "For schools, State filings shows the California Department of Education’s mitigation and developer fee entries and related Fund 25 balances. A year can be supported by a beginning balance alone. State-only years are identified in the table and year tooltips. A shared school filing covers both member districts. Each member counts for coverage, and the financial data record each amount once. ",
+      "CDE reorganization notices exclude years before formation or after closure. For lapsed school agencies, we count through the last fiscal year in the state finance register. Select All years to see agencies that lapsed before the recent period. ",
       "A PRA ledger button opens the payment records for the selected years. Ledger entries alone do not establish annual disclosure posting. ",
       "We exclude full fiscal years before a verified incorporation date. Mountain House incorporated July 1, 2024, according to city PRA response #26-10. ",
       "Purple counts the years when an agency charged no such fees toward the filled percentage. Gray means we have no matching report."),
@@ -4173,7 +4191,7 @@ const FIGURE_REPORT_COLUMNS = [
 function noFeeSummary(a, d, m) {
   const years = a.noFeeMask & m;
   if (!years) return "";
-  if (years === (m & ~a.before)) return "yes";
+  if (years === (m & ~a.excluded)) return "yes";
   return d.years.filter((fy, i) => years & (1 << i)).join(", ");
 }
 
@@ -4183,7 +4201,7 @@ function coverageYearWords(d, m) {
     if (!(m & b)) return [];
     return [{
       key: `fy_${fy.replace("-", "_")}`,
-      value: (a) => (a.before & b ? "before incorporation" : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no such fees" : "not harvested"),
+      value: (a) => (a.excluded & b ? (a.reorg ? (a.reorg.status === "New" ? "before formation" : "after closure") : a.lapse ? "after school agency lapse" : "before incorporation") : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no such fees" : "not harvested"),
     }];
   });
 }
@@ -4310,7 +4328,7 @@ async function tabExport(view, { page = true } = {}) {
         { key: "class", label: "Class", value: (a) => coverageClassLabel(a.cls) },
         { key: "type", label: "Type", value: (a) => coverageTypeName(a.type) },
         { key: "county", label: "County", value: (a) => a.county },
-        { key: "counted", label: "Years counted", kind: "int", value: (a) => bitCount(m & ~a.before) },
+        { key: "counted", label: "Years counted", kind: "int", value: (a) => bitCount(m & ~a.excluded) },
         { key: "harvested", label: "Years harvested", kind: "int", value: (a) => bitCount(a.h & m) },
         { key: "processed", label: "Years processed", kind: "int", value: (a) => bitCount(a.p & m) },
         { key: "nofee", label: "Charges no such fees", value: (a) => noFeeSummary(a, d, m) },
@@ -4322,10 +4340,14 @@ async function tabExport(view, { page = true } = {}) {
         { key: "county", value: (a) => a.county },
         { key: "release_names", value: (a) => a.names.join("; ") },
         { key: "charges_no_such_fees", value: (a) => noFeeSummary(a, d, m) },
-        { key: "years_counted", value: (a) => bitCount(m & ~a.before) },
+        { key: "years_counted", value: (a) => bitCount(m & ~a.excluded) },
         { key: "years_harvested", value: (a) => bitCount(a.h & m) },
         { key: "years_processed", value: (a) => bitCount(a.p & m) },
-        { key: "cde_district_code", value: (a) => a.cls === "school" ? a.filing?.code || "" : "" },
+        { key: "cde_district_code", value: (a) => a.cls === "school" ? a.filing?.code || a.lapse?.code || a.reorg?.code || "" : "" },
+        { key: "school_lapse_date", value: (a) => a.lapse?.lapsed || "" },
+        { key: "school_reorganization", value: (a) => a.reorg ? a.reorg.status + " " + a.reorg.effective : "" },
+        { key: "school_reorganization_source", value: (a) => a.reorg?.source || "" },
+        { key: "school_lapse_source", value: (a) => a.lapse?.archiveURL || "" },
         { key: "state_filing_years", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.mask & (1 << i)).join("; ") : a.cls === "municipal" ? d.years.filter((fy, i) => (m & (1 << i)) && d.controllerYears?.[a.name]?.includes(fy)).join("; ") : "" },
         { key: "state_filing_only", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.only & (1 << i)).map(fy => fy + " " + (a.filing.utility & (1 << d.years.indexOf(fy)) ? "utility" : a.cls === "school" ? schoolMeasure(a.filing, 1 << d.years.indexOf(fy)) : a.cls)).join("; ") : a.cls === "municipal" ? Object.entries(d.controllerOnly?.[a.name] || {}).filter(([fy]) => m & (1 << d.years.indexOf(fy))).map(([fy, kind]) => fy + " " + kind).join("; ") : "" },
         ...coverageYearWords(d, m),
@@ -4777,7 +4799,10 @@ async function reportStats(xs) {
   const cov = covTab || whole ? await loadCoverage().catch((err) => { console.warn(err); return null; }) : null;
   let roster = null;
   if (covTab) roster = covTab.rows;
-  else if (whole && cov) roster = test ? cov.agencies.filter((a) => test(a.name, { type: a.type, county: a.county })) : cov.agencies;
+  else if (whole && cov) {
+    const mask = coverageMask(cov);
+    roster = cov.agencies.filter(a => (mask & ~a.excluded) && (!test || test(a.name, { type: a.type, county: a.county })));
+  }
   // Under a district filter without "(not mapped)", only agencies with a
   // mapped boundary can pass, which leaves most special districts out.
   const mappedOnly = districtMappedOnly(df);
@@ -4810,7 +4835,7 @@ async function reportStats(xs) {
     for (const a of muni) {
       for (const i of want) {
         const b = 1 << i;
-        if (a.before & b) continue;
+        if (a.excluded & b) continue;
         slots++;
         if (a.p & b || (a.noFeeMask & b)) processed += 1;
         if (a.h & b || (a.noFeeMask & b)) harvested += 1;
