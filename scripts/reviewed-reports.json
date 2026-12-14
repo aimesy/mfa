@@ -1,5 +1,5 @@
 {
-  "commit": "5710a99da16527f9b20e9786e2a42079cbfc78e2",
+  "commit": "fe66337b8a484c4445c8282664ff96003d4cebea",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1779,6 +1779,8 @@
       "agency": "Clearlake city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
         "2018-19",
         "2019-20",
         "2023-24",
@@ -1786,7 +1788,21 @@
       ],
       "names": [
         "City of Clearlake"
-      ]
+      ],
+      "county": "Lake",
+      "accountReports": {
+        "label": "Traffic Impact Fees fund revenue",
+        "pages": {
+          "2015-16": [
+            "annual-3d0c474650e86cacf1",
+            1
+          ],
+          "2016-17": [
+            "annual-3d0c474650e86cacf1",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Lincoln city",
