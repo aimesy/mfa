@@ -401,6 +401,12 @@ if (existsSync(releaseCsv)) {
   const primary = fees.rows.filter((r) => r.is_primary_in_figure_group === "true");
   assert.equal(used.size, primary.filter((r) => FUND_MEASURES.some((m) => m.key === r.measure)).length, "every primary fund row lands in one cell");
   assert.ok(fees.rows.every((r) => r.is_primary_in_figure_group === "true" || !used.has(r.record_id)), "no corroborating row is used");
+  const parks = fundYear(funds, "Saratoga city", "Park In-Lieu Development Fees", "2022-23");
+  assert.equal(parks.cells.expenditures.lines.length, 9);
+  assert.equal(parks.cells.expenditures.used.length, 5);
+  assert.equal(parks.cells.expenditures.value, 25222700);
+  assert.equal(parks.cells.total_fees_collected.value, 12837200);
+  assert.equal(parks.check.status, "closes");
   const pomona = fundYear(funds, "Pomona city", "Art in Public Places Fee (133-1712-40119-00000)", "2019-20");
   assert.deepEqual([pomona.cells.beginning_balance.value, pomona.cells.ending_balance.value], [166032200, 238583600], "Pomona's p8 and p13 tables count once");
   assert.equal(fundYear(funds, "San Marino Unified", "Capital Facilities Fund", "2020-21").cells.total_fees_collected.value, 8133907);
