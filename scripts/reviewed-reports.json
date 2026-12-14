@@ -1,5 +1,5 @@
 {
-  "commit": "d34cd374bcdb823696788cd5b9685df3973c0e46",
+  "commit": "1535b0f2911f1fc6a864787d5acda73eba909d54",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -14643,6 +14643,7 @@
       "county": "Mendocino",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2019-20"
       ],
       "names": [
@@ -14654,6 +14655,10 @@
           "2019-20": [
             "annual-ba784ffc3d1a5cfda9",
             24
+          ],
+          "2017-18": [
+            "annual-ac28ad6b24e6b12531",
+            19
           ]
         }
       }
@@ -14664,13 +14669,18 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2016-17"
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
       ],
       "names": [
         "Mariposa County"
       ],
       "accountReports": {
-        "label": "EDU additional capacity revenue and transfer to Yosemite West",
+        "label": "EDU capacity revenue and Yosemite West utility capital",
         "pages": {
           "2014-15": [
             "annual-55237250d4ffe7c41a",
@@ -14679,6 +14689,26 @@
           "2016-17": [
             "annual-3b5b13bb13e2fd7813",
             34
+          ],
+          "2017-18": [
+            "annual-9297bafd4146ef27ad",
+            170
+          ],
+          "2018-19": [
+            "annual-eb26736ea6c11b7b12",
+            168
+          ],
+          "2019-20": [
+            "annual-0d6aaad91357f2395d",
+            176
+          ],
+          "2020-21": [
+            "annual-dfbda4733d4e0cfc9a",
+            180
+          ],
+          "2021-22": [
+            "annual-ab53bbc6f483aed4df",
+            182
           ]
         }
       }
@@ -14774,6 +14804,31 @@
           "2024-25": [
             "annual-e167056cbcf9949433",
             51
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Etna city",
+      "county": "Siskiyou",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2023-24"
+      ],
+      "names": [
+        "City of Etna"
+      ],
+      "accountReports": {
+        "label": "Water Improvement Fund and connection fees",
+        "pages": {
+          "2020-21": [
+            "annual-7a2b952e764f4fc022",
+            13
+          ],
+          "2023-24": [
+            "annual-19c6d8ff74c299c685",
+            11
           ]
         }
       }
