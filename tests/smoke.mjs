@@ -288,6 +288,19 @@ try {
     await page.waitForFunction(() => /[?&]doc=/.test(location.search) && !/[?&]f=/.test(location.search));
     await page.waitForSelector("#panel .details table.rows");
     await page.waitForFunction((p) => document.querySelector(".pv-page")?.innerText === p, onPage);
+    const [, current, count] = onPage.match(/^Page (\d+) of (\d+)$/).map(Number);
+    if (count > 1) {
+      const other = current === 1 ? 2 : 1;
+      await page.evaluate((pg) => {
+        const url = new URL(location.href);
+        url.searchParams.set("pg", pg);
+        history.pushState({}, "", url);
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      }, other);
+      await page.waitForFunction((p) => document.querySelector(".pv-page")?.innerText === p, `Page ${other} of ${count}`);
+      await page.goBack();
+      await page.waitForFunction((p) => document.querySelector(".pv-page")?.innerText === p, onPage);
+    }
     assert.equal(await page.locator(".pv-toolbar button", { hasText: "Go to document" }).isVisible(), false, "no document button on the document itself");
     await page.keyboard.press("Escape");
     await page.waitForSelector("#panel", { state: "hidden" });

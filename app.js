@@ -4880,7 +4880,10 @@ function wire() {
   window.addEventListener("popstate", () => {
     closeFilterBox({ focus: false });
     closeDownloadMenu(false);
+    const previousPage = state.pg;
     readState();
+    // History can point to another page without changing the document or figure.
+    if (state.pg !== previousPage) panelKey = "";
     renderAll();
   });
   initTips();
