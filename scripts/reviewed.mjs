@@ -299,7 +299,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     seen.add(key);
     return {agency, county, year, source, label, url, ...(group === "special" ? {group} : {})};
   });
-  return d;
+  return extendMunicipalYears(d, review);
 }
 
 // Exclude complete fiscal years only. The same CDE code can have both
@@ -500,4 +500,45 @@ export function applyNoFeeYears(d, reviews = []) {
       throw Error("Invalid no-fee evidence link for " + agency);
     d.noFeeYears.push({agency, county, years, source, ...(links && {links})});
   }
+}
+
+// The annual inventory still ends in 2024–25 for districts. Keep the
+// additional municipal evidence separate until all historical masks are built.
+export function extendMunicipalYears(d, review) {
+  const extension = review.municipalExtension;
+  if (!extension) return d;
+  const {year, records} = extension;
+  const prev = Number(d.years.at(-1).slice(0, 4));
+  if (year !== (prev + 1) + "-" + String(prev + 2).slice(-2) || d.years.length >= 30)
+    throw Error("Unexpected municipal fiscal year");
+  const bit = 1 << d.years.length;
+  const rows = d.agencies.filter(a => d.classes[a[1]].key === "municipal");
+  const byName = new Map(rows.map(a => [a[0], a]));
+  if (byName.size !== rows.length) throw Error("Ambiguous municipal names");
+  // A response covering the original request cannot answer a later year.
+  for (const a of rows.filter(a => a[6])) {
+    const finding = review.noApplicableFees?.find(x => x.agency === a[0]);
+    if (!finding?.source || a[4] || a[5]) throw Error("Missing historical evidence for " + a[0]);
+    d.noFeeYears.push({agency:a[0], county:d.counties[a[3]], years:[...d.years], source:finding.source});
+    a[6] = 0;
+  }
+  const seen = new Set();
+  for (const r of records) {
+    const a = byName.get(r.agency);
+    if (!a || d.counties[a[3]] !== r.county || seen.has(r.agency) || !r.detail?.trim() ||
+        !["collections","fund collections","ledger","open"].includes(r.status) ||
+        (r.status === "ledger" && !r.ledger) ||
+        (r.status.endsWith("collections") !== Boolean(r.names?.length)))
+      throw Error("Invalid annual evidence for " + r.agency);
+    seen.add(r.agency);
+    if (r.status !== "open") {
+      a[4] |= bit;
+      a[5] |= bit;
+    }
+    if (r.status === "collections") a[7] = [...new Set([...(a[7] || []), ...r.names])];
+    if (r.ledger) (d.ledgerYears[r.agency] ??= []).push(year);
+  }
+  d.years.push(year);
+  d.municipalExtension = extension;
+  return d;
 }

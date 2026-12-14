@@ -2479,6 +2479,17 @@ function loadCoverage() {
         })),
       };
       const municipal = new Map(coverageData.agencies.filter(a => a.cls === "municipal").map(a => [a.name, a]));
+      if (d.municipalExtension) {
+        const {year, records} = d.municipalExtension;
+        const bit = 1 << d.years.indexOf(year);
+        for (const a of coverageData.agencies) {
+          if (a.cls === "municipal") continue;
+          a.outsideInventory = bit;
+          a.excluded |= bit;
+          a.noFeeMask &= ~bit;
+        }
+        for (const r of records) municipal.get(r.agency).latestEvidence = r;
+      }
       for (const r of d.incorporations || []) {
         const a = municipal.get(r.agency);
         if (a && a.county === r.county) a.excluded = r.before;
@@ -2765,6 +2776,7 @@ function coverageYearTable(d, list, m) {
       if (a.p & b) p += 1;
       else if (a.noFeeMask & b) nfP += 1;
     }
+    if (!eligible) return [];
     return el("tr", {},
       el("th", { scope: "row", text: `FY ${fmtFy(fy)}` }),
       el("td", { class: "num", text: fmtInt(eligible) }),
@@ -2874,12 +2886,12 @@ function schoolAccount(account) {
 function coverageYearCells(d, a, m) {
   return el("span", { class: "cov-yrs" }, d.years.flatMap((fy, i) => {
     const b = 1 << i;
-    if (!(m & b)) return [];
+    if (!(m & b) || a.outsideInventory & b) return [];
     const kind = a.excluded & b ? "before" : a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.noFeeMask & b ? "n" : "m";
     const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
     const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, " + schoolMeasure(a.filing, b)) : { impact: "local filing with Controller, impact or related fee", capital: "local filing with Controller, capital connection fee", utility: "local filing with Controller, operating or service connection fee" }[source];
     const said = { before: a.reorg ? ((a.reorg.before & b) ? "before formation, excluded" : "after closure, excluded") : a.lapse ? "after school agency lapse, excluded" : "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource || "charges no such fees", m: "not harvested" }[kind];
-    return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
+    return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${d.municipalExtension?.year === fy && a.latestEvidence ? " • " + a.latestEvidence.detail : ""}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
 }
 
@@ -3118,6 +3130,13 @@ function coverageList(d, m) {
     el("td", { class: "col-entity" }, a.names.length
       ? el("a", { href: entityHref(a.names[0]), title: `Open ${a.names.join(", ")} in the release`, onclick: (ev) => { ev.preventDefault(); openEntity(a.names[0]); }, text: a.name })
       : a.name,
+      a.latestEvidence && counted.includes(d.municipalExtension.year)
+        ? el("div", {class:"note latest-evidence"},
+            "FY " + fmtFy(d.municipalExtension.year) + " • " + a.latestEvidence.detail,
+            a.latestEvidence.names.map(name => el("div", {}, el("a", {
+              href: a.latestEvidence.status === "fund collections" ? hrefWith({view:"funds",fa:name}) : entityHref(name),
+              text: a.latestEvidence.status === "fund collections" ? "View fund figures" : "View collections",
+            })))) : null,
       accountReportLinks(d, a, counted),
       openEvidenceLinks(a, counted),
       a.reorg ? el("details", {},
@@ -3291,6 +3310,7 @@ function fillCoverage(view, d) {
   view.append(
     el("p", {},
       `Each agency counts once per applicable fiscal year from FY ${fmtFy(span[0])} to ${fmtFy(span[span.length - 1])}${state.cyr === "all" ? "" : ` (All years, at the top right, goes back to FY ${fmtFy(d.years[0])})`}. `,
+      d.municipalExtension ? "FY " + fmtFy(d.municipalExtension.year) + " covers cities and counties only. District coverage ends in FY " + fmtFy(d.years.at(-2)) + ". A processed year can contain a single program or a partial ledger. " : null,
       el("strong", { text: "Harvested" }),
       " means its annual fee report for that year (Gov. Code § 66006) is in hand, or the release already publishes figures for it. ",
       el("strong", { text: "Processed" }),
@@ -4346,7 +4366,7 @@ function coverageYearWords(d, m) {
     if (!(m & b)) return [];
     return [{
       key: `fy_${fy.replace("-", "_")}`,
-      value: (a) => (a.excluded & b ? (a.reorg ? ((a.reorg.before & b) ? "before formation" : "after closure") : a.lapse ? "after school agency lapse" : "before incorporation") : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no such fees" : "not harvested"),
+      value: (a) => (a.outsideInventory & b ? "outside inventory" : a.excluded & b ? (a.reorg ? ((a.reorg.before & b) ? "before formation" : "after closure") : a.lapse ? "after school agency lapse" : "before incorporation") : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no such fees" : "not harvested"),
     }];
   });
 }
@@ -4487,6 +4507,7 @@ async function tabExport(view, { page = true } = {}) {
         { key: "county", value: (a) => a.county },
         { key: "release_names", value: (a) => a.names.join("; ") },
         { key: "charges_no_such_fees", value: (a) => noFeeSummary(a, d, m) },
+        ...(d.municipalExtension ? [{ key: "municipal_evidence_" + d.municipalExtension.year, value: a => a.latestEvidence?.detail || "" }] : []),
         { key: "years_counted", value: (a) => bitCount(m & ~a.excluded) },
         { key: "years_harvested", value: (a) => bitCount(a.h & m) },
         { key: "years_processed", value: (a) => bitCount(a.p & m) },

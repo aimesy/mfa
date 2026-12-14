@@ -439,3 +439,23 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
     [{...opening, archiveURL:opening.archiveURL.replace("web.archive.org","example.org")}],
   ]) assert.throws(() => schoolHistory(bad), /Invalid school reorganization/);
 }
+
+{
+  const sample = () => ({...data(), counties:["Lake"], classes:[{key:"municipal"},{key:"school"}],
+    agencies:[["Example city",0,0,0,0,0,0],["Older city",0,0,0,0,0,0],["School",1,1,0,0,0,0]]});
+  const record = {agency:"Example city",county:"Lake",status:"ledger",detail:"Account activity",ledger:true,names:[]};
+  const run = (records, year="2025-26") => applyReviewed(sample(), {
+    reports:[], nonposting:[], noApplicableFees:[{agency:"Older city",source:"Historical statement"}],
+    municipalExtension:{year,records}
+  });
+  const d=run([record]);
+  assert.deepEqual(d.years,["2023-24","2024-25","2025-26"]);
+  assert.deepEqual(d.agencies.map(a=>a.slice(4,7)),[[4,4,0],[0,0,0],[0,0,0]]);
+  assert.deepEqual(d.noFeeYears[0].years,["2023-24","2024-25"]);
+  assert.deepEqual(d.ledgerYears["Example city"],["2025-26"]);
+  assert.equal(run([{...record,status:"open"}]).agencies[0][5],0);
+  assert.throws(()=>run([record,record]));
+  assert.throws(()=>run([{...record,county:"Orange"}]));
+  assert.throws(()=>run([{...record,agency:"School"}]));
+  assert.throws(()=>run([record],"2026-27"));
+}

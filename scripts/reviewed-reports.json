@@ -1,5 +1,5 @@
 {
-  "commit": "61259f99554aef8a65bf546192a43402563846c1",
+  "commit": "9009f72f4aa56cf6d878acbb49dc3c081706125f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56765,5 +56765,370 @@
       ],
       "source": "https://www.cde.ca.gov/ds/si/ds/reorg2425.asp"
     }
-  ]
+  ],
+  "municipalExtension": {
+    "year": "2025-26",
+    "records": [
+      {
+        "agency": "Agoura Hills city",
+        "county": "Los Angeles",
+        "status": "fund collections",
+        "detail": "Fund table collections",
+        "names": [
+          "Agoura Hills city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Alhambra city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Berkeley city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Berkeley"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Brentwood city",
+        "county": "Contra Costa",
+        "status": "fund collections",
+        "detail": "Fund table collections",
+        "names": [
+          "Brentwood city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Burlingame city",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Carlsbad city",
+        "county": "San Diego",
+        "status": "collections",
+        "detail": "Reported collections • draft report",
+        "names": [
+          "City of Carlsbad"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Chino Hills city",
+        "county": "San Bernardino",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Colusa County",
+        "county": "Colusa",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Cupertino city",
+        "county": "Santa Clara",
+        "status": "fund collections",
+        "detail": "Fund table collections",
+        "names": [
+          "Cupertino city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Daly City city",
+        "county": "San Mateo",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Daly City"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Gilroy city",
+        "county": "Santa Clara",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Gilroy"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Irwindale city",
+        "county": "Los Angeles",
+        "status": "fund collections",
+        "detail": "Fund table collections",
+        "names": [
+          "Irwindale city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Kern County",
+        "county": "Kern",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "County of Kern"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "La Palma city",
+        "county": "Orange",
+        "status": "open",
+        "detail": "Only annual display sign entries were supplied for this year. Their status as impact fees is unconfirmed.",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Lathrop city",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Regional transportation fees collected locally",
+        "names": [
+          "City of Lathrop"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Live Oak city",
+        "county": "Sutter",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Live Oak"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Livingston city",
+        "county": "Merced",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Lodi city",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Regional transportation fees collected locally",
+        "names": [
+          "City of Lodi"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Manteca city",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Regional transportation fees collected locally",
+        "names": [
+          "City of Manteca"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Marina city",
+        "county": "Monterey",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Modesto city",
+        "county": "Stanislaus",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Moreno Valley city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Moreno Valley"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Morgan Hill city",
+        "county": "Santa Clara",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Mountain House city",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Regional transportation fees collected locally",
+        "names": [
+          "City of Mountain House"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Newman city",
+        "county": "Stanislaus",
+        "status": "fund collections",
+        "detail": "Fund table collections",
+        "names": [
+          "Newman city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Palo Alto city",
+        "county": "Santa Clara",
+        "status": "fund collections",
+        "detail": "Fund table collections",
+        "names": [
+          "Palo Alto city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Port Hueneme city",
+        "county": "Ventura",
+        "status": "open",
+        "detail": "The four ledger entries are meter payments. They do not establish impact or capacity fees.",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Ripon city",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Regional transportation fees collected locally",
+        "names": [
+          "City of Ripon"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Ross town",
+        "county": "Marin",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "Town of Ross"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "San Clemente city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "San Joaquin County",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Regional transportation fees collected locally",
+        "names": [
+          "County of San Joaquin"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "San Luis Obispo city",
+        "county": "San Luis Obispo",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Santa Cruz County",
+        "county": "Santa Cruz",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "County of Santa Cruz"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Sierra County",
+        "county": "Sierra",
+        "status": "ledger",
+        "detail": "PRA ledger • water hookup account credit",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Stockton city",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Regional transportation fees collected locally",
+        "names": [
+          "City of Stockton"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Tracy city",
+        "county": "San Joaquin",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Tracy"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Twentynine Palms city",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "Twentynine Palms city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Visalia city",
+        "county": "Tulare",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Yucaipa city",
+        "county": "San Bernardino",
+        "status": "ledger",
+        "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      }
+    ]
+  }
 }
