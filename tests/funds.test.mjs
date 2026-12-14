@@ -366,6 +366,26 @@ assert.deepEqual(FUND_MEASURES.map((m) => m.key), [
   "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "cumulative_fees_paid", "encumbrances",
 ]);
 
+// Corroborating copies can prove two primary lines belong to one table.
+{
+  const capital = row({ measure: "expenditures", measure_as_printed: "Capital", value_usd: "-30" });
+  const admin = row({ measure: "expenditures", measure_as_printed: "Allocation", value_usd: "-10", source_id: "source-b" });
+  const copy = { ...admin, record_id: "copy", is_primary_in_figure_group: "false", source_id: "source-a" };
+  function expense(extra, end = "60") {
+    return buildFunds([row({ measure: "beginning_balance", value_usd: "100" }),
+      row({ measure: "ending_balance", value_usd: end }), capital, admin, ...extra])
+      .agencies[0].funds[0].years[0].cells.expenditures;
+  }
+  assert.equal(expense([]).value, null);
+  assert.equal(expense([copy]).value, -4000);
+  assert.equal(expense([copy]).used.length, 2);
+  assert.equal(expense([copy], "61").value, null);
+  for (const change of [{ physical_pdf_page: "5" }, { value_usd: "-11" }, { fiscal_year: "2021-22" },
+      { measure_as_printed: "Capital" }, { receiving_entity: "Another city" }, { fee_program: "Other" }]) {
+    assert.equal(expense([{ ...copy, ...change }]).value, null);
+  }
+}
+
 const releaseRoot = path.resolve(process.env.MFA_DATA_ROOT || fileURLToPath(new URL("../../mfa-data", import.meta.url)));
 const releaseCsv = path.join(releaseRoot, "data/fee-account-figures.csv");
 if (existsSync(releaseCsv)) {
