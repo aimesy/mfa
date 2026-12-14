@@ -1,5 +1,5 @@
 {
-  "commit": "7342e0acd92177dfe8f59ab8ebb35e0e06ee6870",
+  "commit": "59d87fe5a902f05889aaeacb1628010eef45dbc7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15029,6 +15029,41 @@
           "2017-18": [
             "annual-dd26b820c8b2e46cd3",
             50
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "City of Alturas"
+      ],
+      "accountReports": {
+        "label": "Water and sewer connection fees",
+        "pages": {
+          "2015-16": [
+            "annual-693be5d618d5a98858",
+            11
+          ],
+          "2016-17": [
+            "annual-693be5d618d5a98858",
+            11
+          ],
+          "2017-18": [
+            "annual-94d5dc3bfc3f9d8d78",
+            38
+          ],
+          "2018-19": [
+            "annual-5121442a4eb6ee5952",
+            40
           ]
         }
       }
@@ -51139,6 +51174,17 @@
         "2014-15"
       ],
       "source": "Rosemead’s Resolution 2015-07 added four development impact fees to the fee schedule. Section 4 deferred the effective date by 60 days. The city’s December 13, 2016 council packet (PDF pages 4 and 7) confirms implementation in FY 2015–16 and a zero opening balance. FY 2014–15 predates the program."
+    },
+    {
+      "agency": "La Habra Heights city",
+      "county": "Los Angeles",
+      "years": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "La Habra Heights states “No impact fees are charged by the City” and identifies the school, water and sanitation charges as other agencies’ fees. The August 2022 and July 2025 housing elements (p. III-13 in both) identify 2021 as the last fee schedule update. Resolution 2021-07 took effect June 11, 2021. The next reviewed schedule took effect July 1, 2025. This finding covers the city’s scheduled development impact fees only. It does not address individual subdivision conditions or permit processing charges."
     }
   ],
   "nonAnnualHoldings": [
