@@ -51225,17 +51225,6 @@
       "agency": "La Habra Heights city",
       "county": "Los Angeles",
       "years": [
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "source": "La Habra Heights states “No impact fees are charged by the City” and identifies the school, water and sanitation charges as other agencies’ fees. The August 2022 and July 2025 housing elements (p. III-13 in both) identify 2021 as the last fee schedule update. Resolution 2021-07 took effect June 11, 2021. The next reviewed schedule took effect July 1, 2025. This finding covers the city’s scheduled development impact fees only. It does not address individual subdivision conditions or permit processing charges."
-    },
-    {
-      "agency": "Modoc County",
-      "county": "Modoc",
-      "years": [
         "2018-19",
         "2019-20",
         "2020-21",
@@ -51244,8 +51233,88 @@
         "2023-24",
         "2024-25"
       ],
-      "source": "FY 2018–19 through 2024–25. Modoc County reports no development impact fees in its January 2021 and May 2025 adopted plans. For the first three years we infer the same policy from the county’s 2017 public draft, the March 2018 plan adoption and the 2021 plan. The draft and 2021 plan cite the same 2016 fee schedule. We could verify adoption but could not check the final 2018 fee page. The subdivision ordinance leaves the park fee amount to a separate resolution. We found none in the minutes reviewed, and the 2021 and 2025 plans still say the amount is to be set. For FY 2024–25, the board minutes through June 30 show no subsequent change to the May plan’s fee policy. The September budget packet includes FY 2024–25 actuals. Neither its fund list nor the six earlier audits identifies a county sewer enterprise. The plans list a $1,000 hookup price without identifying a county receipt. This finding covers scheduled county impact fees only. It excludes district charges and project-specific conditions.",
+      "source": "FY 2018–19 through 2024–25. The city’s 2020 public draft identifies water and sewer connection charges imposed by other agencies. It cites the 2019 fee schedule. We infer the same policy from July 1, 2018 because the 2019 amendment corrected omitted building permit charges and the 2020 change covered sewer lien administration. The 2022 and 2025 plans say the city charges no impact fees. They identify the 2021 schedule update. The next reviewed schedule took effect July 1, 2025. This finding covers scheduled city impact fees only. Individual subdivision conditions and permit processing charges are outside its scope.",
       "links": [
+        {
+          "label": "April 2018 draft minutes, item 20",
+          "url": "https://la-habra-heights.granicus.com/MetaViewer.php?view_id=4&clip_id=535&meta_id=38988#page=3"
+        },
+        {
+          "label": "2018 fee schedule packet",
+          "url": "https://la-habra-heights.granicus.com/MetaViewer.php?view_id=4&clip_id=529&meta_id=38570#page=1"
+        },
+        {
+          "label": "September 2019 staff report",
+          "url": "https://la-habra-heights.granicus.com/MetaViewer.php?view_id=4&clip_id=595&meta_id=44560#page=1"
+        },
+        {
+          "label": "September 2019 draft minutes, item 20",
+          "url": "https://la-habra-heights.granicus.com/MetaViewer.php?view_id=4&clip_id=599&meta_id=45031#page=3"
+        },
+        {
+          "label": "July 2020 public draft, pp. 34–35",
+          "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/la-habra-heights-5th-draft080520.pdf#page=34"
+        },
+        {
+          "label": "November 2020 minutes, p. 4",
+          "url": "https://la-habra-heights.granicus.com/MetaViewer.php?view_id=4&clip_id=692&meta_id=49973#page=4"
+        },
+        {
+          "label": "August 2022 housing element, p. 44",
+          "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/la-habra-heights-6th-adopted081022.pdf#page=44"
+        },
+        {
+          "label": "July 2025 adopted plan, p. 42",
+          "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/La-Habra-Heights-Adopted-073125-068cs000012yqjlAAA.pdf#page=42"
+        }
+      ]
+    },
+    {
+      "agency": "Modoc County",
+      "county": "Modoc",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "FY 2014–15 through 2024–25. Modoc County says it imposes no development impact fees in four successive housing plans. The state archive includes the 2009–14 plan and the final plan adopted March 13, 2018. The 2017 subdivision ordinance allows a park fee by separate resolution. The 2018, 2021 and 2025 plans still describe the amount as pending. The plans list a $1,000 sewer hookup price without establishing who received it. Separate districts provide sewer service. County financial statements and the FY 2024–25 fund schedule identify no county sewer enterprise. This finding covers scheduled county development impact fees only. It excludes district charges and individual project conditions.",
+      "links": [
+        {
+          "label": "2009–14 housing element, pp. 34–35",
+          "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/ModocCounty-4th-adopted-030514.pdf#page=34"
+        },
+        {
+          "label": "Sewer providers, p. 37",
+          "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/ModocCounty-4th-adopted-030514.pdf#page=37"
+        },
+        {
+          "label": "March 2018 adopted plan, pp. 67–70",
+          "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/modoc-county-5th-adopted032018.pdf#page=68"
+        },
+        {
+          "label": "FY 2014-15 audit, pp. 10 and 14",
+          "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=64#page=10"
+        },
+        {
+          "label": "FY 2015-16 audit, pp. 10 and 14",
+          "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=65#page=10"
+        },
+        {
+          "label": "FY 2016-17 audit, pp. 10 and 14",
+          "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=66#page=10"
+        },
+        {
+          "label": "FY 2017-18 audit, pp. 10 and 14",
+          "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=68#page=10"
+        },
         {
           "label": "2016 fee schedule approval",
           "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=187,plainText=false)#page=5"
@@ -51345,6 +51414,36 @@
         {
           "label": "Watermaster actuals, p. 454",
           "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=66,plainText=false)#page=454"
+        }
+      ]
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "years": [
+        "2024-25"
+      ],
+      "source": "FY 2024–25 only. The county’s response to the June 7, 2024 state housing review records that the county charged no impact fees. The housing element adopted December 10, 2024 and certified in September 2025 confirms this and identifies school and fire districts as separate authorities. The county also says it is not a sewer provider. The July 2024 ordinance addresses permit processing and related services. The subsequent county budget lists actual planning revenue without identifying impact fees. Earlier plans allow project-specific traffic payments, so this finding does not extend to earlier years.",
+      "links": [
+        {
+          "label": "June 2024 state review, item B4.1",
+          "url": "https://legistar2.granicus.com/lassen/attachments/ef28d39a-8193-49e2-8d6e-c43d04710a0c.pdf#page=9"
+        },
+        {
+          "label": "July 2024 planning ordinance, p. 2",
+          "url": "https://legistar2.granicus.com/lassen/attachments/1a24aa3d-ded4-49fa-a6e8-7560130c194e.pdf#page=2"
+        },
+        {
+          "label": "Adopted and certified plan, pp. 41–42",
+          "url": "https://www.lassencounty.gov/DocumentCenter/View/2683/Final-Adopted-Revised-Lassen-County-Adopted-Housing-Element-Sections-4-5-and-Appendices-2025-09-30#page=41"
+        },
+        {
+          "label": "Sewer service, p. 37",
+          "url": "https://www.lassencounty.gov/DocumentCenter/View/2683/Final-Adopted-Revised-Lassen-County-Adopted-Housing-Element-Sections-4-5-and-Appendices-2025-09-30#page=37"
+        },
+        {
+          "label": "FY 2024–25 actual revenue, p. 21",
+          "url": "https://www.lassencounty.gov/Archive.aspx?ADID=51#page=21"
         }
       ]
     }
@@ -51695,14 +51794,6 @@
       "url": "https://www.lassencounty.gov/Archive.aspx?ADID=54#page=182"
     },
     {
-      "agency": "Lassen County",
-      "county": "Lassen",
-      "year": "2024-25",
-      "source": "The county says it charges no impact fees. The statement gives no effective date for cessation of earlier traffic conditions.",
-      "label": "Revised 2024 adopted plan",
-      "url": "https://www.lassencounty.gov/DocumentCenter/View/2683/Final-Adopted-Revised-Lassen-County-Adopted-Housing-Element-Sections-4-5-and-Appendices-2025-09-30#page=41"
-    },
-    {
       "agency": "Loyalton city",
       "county": "Sierra",
       "year": "2015-16",
@@ -51773,22 +51864,6 @@
       "source": "The plan says there were no traffic impact fees at the time. It does not rule out other charges.",
       "label": "2022 Local Road Safety Plan",
       "url": "https://maywoodca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=890,plainText=false)#page=203"
-    },
-    {
-      "agency": "Modoc County",
-      "county": "Modoc",
-      "year": "2014-15",
-      "source": "Sewer and Water, account 7263, is an expense. The $5,655 is not a connection fee receipt.",
-      "label": "2014–15 adopted budget",
-      "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=71#page=89"
-    },
-    {
-      "agency": "Modoc County",
-      "county": "Modoc",
-      "year": "2017-18",
-      "source": "The draft says the county imposes no impact fees. A proposed parkland amount awaits a resolution.",
-      "label": "2017 housing element draft",
-      "url": "https://www.hcd.ca.gov/housing-elements/docs/modoc-county-5th-draft110617.pdf#page=65"
     },
     {
       "agency": "Oakland city",
@@ -51885,6 +51960,38 @@
       "source": "The later fire budget distinguishes impact fees from the two mitigation accounts. It cannot establish the earlier amounts.",
       "label": "FY 2024–25 budget, PDF p. 27",
       "url": "https://www.tehama.gov/wp-content/uploads/2024/11/2024-2025-Adopted-Budget.pdf#page=27"
+    },
+    {
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2018-19",
+      "label": "FY 2018–19 budget, pp. 45 and 169",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202018-19/2018-19_Budget.pdf#page=45",
+      "source": "Residents deposited money for street improvements before 2007. The balance does not identify current development fees."
+    },
+    {
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2018-19",
+      "label": "Growth Management Element, pp. 4–5",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Planning/General%20Plan/Growth%20Management%20Element/VIII.%20Growth%20Management.pdf#page=5",
+      "source": "Policy GM 6 calls for a traffic mitigation fee. It does not identify an amount collected during this fiscal year."
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "label": "November 2023 plan, p. 55",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/bradbury-6th-adopted-110823.pdf#page=55",
+      "source": "The city says it collects no development impact fees. State filings for earlier years identify sewer connection fees separately, so the current utility accounts remain unresolved."
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2019-20",
+      "label": "2019 housing packet, pp. 147–148",
+      "url": "https://legistar2.granicus.com/lassen/attachments/c8729511-091e-4176-a8b3-91394c36ebed.pdf#page=147",
+      "source": "Traffic payments can depend on the project. The table gives no annual amount. Water and sewer hookups are charged by other agencies."
     }
   ]
 }
