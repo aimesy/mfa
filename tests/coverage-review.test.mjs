@@ -260,6 +260,30 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.deepEqual(entry.annual_years_held_provisional,[]);
 }
 
+{
+  const fy = "2022-23", id = "s5r157-b851259b6951669c-2022-23-fees";
+  const row = {record_id:id, receiving_entity:"McFarland Unified School District", county:"Kern", fiscal_year:fy};
+  const report = {file:"reported-fee-collections.csv", record_id:id, row};
+  const district = {agency_name:"McFarland Unified", county:"Kern"};
+  const former = {...district, agency_type:"elementary_school_district", status:"Merged",
+    held_annual:{}, annual_candidates:[], annual_years_held_provisional:[],
+    published_records:{[fy]:[report]}, published_years:[fy]};
+  const active = {...district, agency_type:"unified_school_district", published_records:{}, published_years:[]};
+  const inventory = {"15636360000000":former, "15739080000000":active};
+  assert.throws(() => reconcilePublishedCounties({...inventory, "15739080000000":former}), /Conflicting/);
+  const extra = structuredClone(inventory);
+  extra["15636360000000"].published_records[fy].push({record_id:"unreviewed"});
+  reconcilePublishedCounties(extra);
+  assert.deepEqual(extra["15636360000000"].published_years, [fy]);
+  assert.deepEqual(extra["15636360000000"].published_records[fy], [{record_id:"unreviewed"}]);
+  reconcilePublishedCounties(inventory);
+  reconcilePublishedCounties(inventory);
+  assert.deepEqual(active.published_records, {[fy]:[report]});
+  assert.deepEqual(active.published_years, [fy]);
+  assert.deepEqual(former.published_records, {});
+  assert.deepEqual(former.published_years, []);
+}
+
 const newlyIncorporated = () => ({...data(), types:["city"], counties:["Example"]});
 const incorporation = {agency:"Example city", county:"Example", date:"2024-07-01", source:"City clerk"};
 const incorporated = (r, other = {}) => applyReviewed(newlyIncorporated(), {
@@ -336,4 +360,12 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   assert.deepEqual(run([note]).agencies, run([]).agencies);
   assert.throws(() => run([note], {"2132-2023":specialFiler}));
   assert.throws(() => run([{...note, group:"municipal"}]));
+}
+
+{
+  const noCampus = {campuses:0, lastCampus:"", rosterID:"21000010000000", registersChecked:1};
+  assert.equal(applyReviewed(formerSchool(), archiveReview(noCampus)).agencies.length, 1);
+  for (const change of [{registersChecked:0}, {rosterID:"21000020000000"}, {lastCampus:"2016-01-01"}]) {
+    assert.throws(() => applyReviewed(formerSchool(), archiveReview({...noCampus, ...change})));
+  }
 }

@@ -2840,10 +2840,11 @@ async function showDistrictFilings(box, agency, years) {
     if (!filingData.has(path)) {
       filingData.set(path, fetchJson(path).catch(err => { filingData.delete(path); throw err; }));
     }
-    const { sources, districts } = await filingData.get(path);
+    const { sources, districts, transportationSources } = await filingData.get(path);
     if (!section.isConnected) return;
     const { code, only } = agency.filing;
     const district = districts[code];
+    const sourceFor = fy => district.transportationIDs?.[fy] ? transportationSources[fy] : sources[fy];
     const shared = !special && agency.filing.shared;
     const recipient = shared ? district?.members?.find(m => m.directoryCode === shared) : district;
     if (recipient?.agency !== agency.name || recipient.county !== agency.county || recipient.type !== agency.type) {
@@ -2860,14 +2861,14 @@ async function showDistrictFilings(box, agency, years) {
         el("td", {}, fmtFy(fy), stateOnly ? [el("br"), el("small", { text: filingLabel })] : null),
         el("td", {}, name, el("br"), special ? null : [el("small", {text: "Filing code " + (district.priorCodes?.[fy] || code)}), el("br"), schoolAccount(account), el("br")], el("code", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, text: account })),
         el("td", { class: "num", text: money.format(Number(value)) }),
-        el("td", { text: special ? cell : sources[fy].database + " • UserGL" })));
+        el("td", { text: special ? "Entity " + (district.transportationIDs?.[fy] || code.split("-")[0]) + " • " + cell : sources[fy].database + " • UserGL" })));
     });
     content.replaceChildren(
       shared ? el("p", {class: "note"}, el("strong", {text:"Shared filing. "}),
         "The state reports one total for " + district.members.map(m => m.agency).join(" and ") +
         ". No individual district share is reported. Both coverage rows open this same filing. Count it once.") : "",
       district.priorCodes ? el("p", {class:"note", text:"Lowell Joint filed under Los Angeles County code 1964766 through FY 2020–21 and Orange County code 3064766 beginning in FY 2021–22."}) : "",
-      el("p", { text: special ? "California State Controller • Entity " + code.split("-")[0] + " • Utility connection fees and transportation developer fees" : "California Department of Education • " + (shared ? "Common administration " : "District ") + code + " • Fund 25, Capital Facilities Fund, and Fund 01, General Fund." }),
+      el("p", { text: special ? "California State Controller • Utility connection fees and transportation developer fees" : "California Department of Education • " + (shared ? "Common administration " : "District ") + code + " • Fund 25, Capital Facilities Fund, and Fund 01, General Fund." }),
       el("p", { class: "note", text: special ? "The source column distinguishes capital contributions from operating revenue. The older waste disposal worksheet lists connection fees separately from service charges. An operating fee alone does not establish that §66006 applies. These figures may overlap annual reports. Do not add the two series. A filing alone does not establish online posting." : "These are unaudited actuals from the district’s state accounting filing. Object 8681 records mitigation and developer fees. Objects 9791 and 9740 show beginning and restricted balances. Object 979Z shows the calculated ending balance. Each Fund 25 resource has a developer fee entry in at least one filing from FY 2005–06 through FY 2024–25. Balances can include other money and do not measure annual receipts. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
       el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
         el("thead", {}, el("tr", {}, ["Fiscal year", special ? "District and measure" : "District and account", shared ? "Shared amount" : "Reported amount", special ? "Worksheet and cell" : "Database and table"].map(text => el("th", { scope: "col", text })))),
@@ -2875,8 +2876,8 @@ async function showDistrictFilings(box, agency, years) {
       el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
         el("p", { text: special ? "Select the fiscal year to open the Controller’s workbook listing. The hash identifies the original workbook." : "The state distributes these Access databases in self-extracting archives (.exe). The district code is the two-digit county code followed by the five-digit district code. SchoolCode 0000000, period A, column BA." }),
         el("ul", {}, selected.map(fy => el("li", {},
-          el("a", { href: sources[fy].url, target: "_blank", rel: "noopener noreferrer", text: fmtFy(fy) + (special ? " • Controller workbook" : " • CDE archive (.exe)") }),
-          el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[fy].sha256 }))))));
+          el("a", { href: sourceFor(fy).url, target: "_blank", rel: "noopener noreferrer", text: fmtFy(fy) + (special ? " • Controller workbook" : " • CDE archive (.exe)") }),
+          el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sourceFor(fy).sha256 }))))));
   } catch (err) {
     content.textContent = "Could not load district filings. " + err.message;
   }
@@ -3092,7 +3093,7 @@ function historicalSchools(archive) {
   return el("details", {class: "cov-more", id: "historical-schools"},
     el("summary", {class: "section-label", text: "Historical school districts (" + fmtInt(rows.length) + ")"}),
     el("p", {}, "The ", el("a", {href: archive.source, text: "California Department of Education directory"}),
-      " lists these districts as closed or merged. The district records were last updated before July 2014, and every listed campus had closed by then. No matching district code or in-county name appeared in the state’s annual school finance registers from 2014–15 through 2024–25. These districts are excluded from all coverage percentages. The last campus closure may differ from the district merger or closure date."),
+      " lists these districts as closed or merged. The district records were last updated before July 2014. Every listed campus had closed by then. Where the directory lists no campuses, the last closure date is blank. None of these district codes appeared in the state’s annual school finance registers from 2014–15 through 2024–25. These districts are excluded from all coverage percentages. The last campus closure may differ from the district merger or closure date."),
     csv,
     el("div", {class: "table-scroll"}, el("table", {class: "grid"},
       el("thead", {}, el("tr", {}, columns.map(c => el("th", {text:c.label})))),

@@ -1,5 +1,5 @@
 {
-  "commit": "b86371ec501fc01b75b42aed05eae5d21769a7fa",
+  "commit": "f32b0a5a70a3a50242a84090be00e002950cc139",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -41377,6 +41377,9 @@
       "county": "Orange",
       "type": "joint_powers_authority",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -45552,6 +45555,9 @@
       "county": "Sacramento",
       "type": "special_district",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -45717,6 +45723,9 @@
       "county": "Orange",
       "type": "special_district",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -48032,6 +48041,9 @@
       "county": "Riverside",
       "type": "joint_powers_authority",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -48416,6 +48428,114 @@
         "2021-22",
         "2022-23"
       ]
+    },
+    "242-2015": {
+      "agency": "Coachella Valley Association of Governments",
+      "county": "Riverside",
+      "type": "joint_powers_authority",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "utility": []
+    },
+    "250-2015": {
+      "agency": "Fresno County Council of Governments",
+      "county": "",
+      "type": "transportation_planning_agency",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "utility": []
+    },
+    "251-2015": {
+      "agency": "Fresno County Transportation Authority",
+      "county": "Fresno",
+      "type": "special_district",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "utility": []
+    },
+    "268-2015": {
+      "agency": "Merced County Association of Governments",
+      "county": "",
+      "type": "transportation_planning_agency",
+      "years": [
+        "2014-15",
+        "2015-16"
+      ],
+      "utility": []
+    },
+    "277-2015": {
+      "agency": "Riverside County Transportation Commission",
+      "county": "",
+      "type": "transportation_planning_agency",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "utility": []
+    },
+    "287-2015": {
+      "agency": "San Joaquin Council of Governments",
+      "county": "",
+      "type": "transportation_planning_agency",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "utility": []
+    },
+    "300-2015": {
+      "agency": "Tahoe Regional Planning Agency",
+      "county": "",
+      "type": "transportation_planning_agency",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "utility": []
     }
   },
   "districtCounties": {
@@ -48510,7 +48630,7 @@
   ],
   "historicalSchools": {
     "source": "https://www.cde.ca.gov/schooldirectory/report?rid=dl1&tp=txt",
-    "sha256": "b17ca5ff5c6627764bbb338f63f9e140ce1c999fdceb98ebe6cd4a8fbb5c2a9a",
+    "sha256": "c5ac0b41ef682797c0f420444501df15d6a7bb82c4618b64fe96b68698b5e5de",
     "years": [
       "2014-15",
       "2015-16",
@@ -48536,6 +48656,132 @@
         "lastCampus": "1989-06-30"
       },
       {
+        "code": "0161226",
+        "agency": "Murray Elementary",
+        "county": "Alameda",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 9,
+        "lastCampus": "1988-06-30"
+      },
+      {
+        "code": "0161283",
+        "agency": "Pleasanton Joint Elementary",
+        "county": "Alameda",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 7,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "0161325",
+        "agency": "Sunol Glen Elementary",
+        "county": "Alameda",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1988-06-30"
+      },
+      {
+        "code": "0174187",
+        "agency": "Hayward-Newhaven",
+        "county": "Alameda",
+        "type": "regional_occupational_center_program",
+        "status": "Closed",
+        "updated": "2003-05-07",
+        "campuses": 1,
+        "lastCampus": "1995-02-22"
+      },
+      {
+        "agency": "State Board of Education Charter",
+        "county": "Alameda",
+        "code": "0175622",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "2004-07-19",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "01756220000000"
+      },
+      {
+        "code": "0361341",
+        "agency": "Ione Unified",
+        "county": "Amador",
+        "type": "unified_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1984-06-30"
+      },
+      {
+        "code": "0361358",
+        "agency": "Jackson Unified",
+        "county": "Amador",
+        "type": "unified_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "0361366",
+        "agency": "Oro Madre Unified",
+        "county": "Amador",
+        "type": "unified_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 7,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "code": "0461465",
+        "agency": "Gridley Union Elementary",
+        "county": "Butte",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "0461473",
+        "agency": "Gridley Union High",
+        "county": "Butte",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "agency": "Georgetown Divide Union Elemen",
+        "county": "El Dorado",
+        "code": "0961861",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "09618610000000"
+      },
+      {
+        "agency": "Northside Union Elementary",
+        "county": "El Dorado",
+        "code": "0961937",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "09619370000000"
+      },
+      {
         "code": "1062000",
         "agency": "American Union Elementary",
         "county": "Fresno",
@@ -48544,16 +48790,6 @@
         "updated": "2013-07-02",
         "campuses": 1,
         "lastCampus": "2006-07-01"
-      },
-      {
-        "code": "3667603",
-        "agency": "Apple Valley Elementary",
-        "county": "San Bernardino",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1987-06-30"
       },
       {
         "code": "1062018",
@@ -48566,26 +48802,6 @@
         "lastCampus": "1989-06-30"
       },
       {
-        "code": "4569864",
-        "agency": "Bass Elementary",
-        "county": "Shasta",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1992-06-30"
-      },
-      {
-        "code": "5572314",
-        "agency": "Big Oak Flat-Groveland Union Elementary",
-        "county": "Tuolumne",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1990-06-30"
-      },
-      {
         "code": "1062034",
         "agency": "Biola-Pershing Union Elementar",
         "county": "Fresno",
@@ -48596,56 +48812,6 @@
         "lastCampus": "1989-06-30"
       },
       {
-        "code": "1463255",
-        "agency": "Bishop Union Elementary",
-        "county": "Inyo",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 2,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "1262711",
-        "agency": "Bluff Prairie Elementary",
-        "county": "Humboldt",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4569898",
-        "agency": "Buckeye Elementary",
-        "county": "Shasta",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1992-06-30"
-      },
-      {
-        "code": "4770219",
-        "agency": "Callahan-East Fork Union Eleme",
-        "county": "Siskiyou",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4068718",
-        "agency": "Cambria Union Elementary",
-        "county": "San Luis Obispo",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1997-06-30"
-      },
-      {
         "code": "1062059",
         "agency": "Cantua Elementary",
         "county": "Fresno",
@@ -48654,16 +48820,6 @@
         "updated": "1999-06-24",
         "campuses": 1,
         "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4569906",
-        "agency": "Canyon Union Elementary",
-        "county": "Shasta",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1992-06-30"
       },
       {
         "code": "1062067",
@@ -48686,16 +48842,6 @@
         "lastCampus": "1999-06-30"
       },
       {
-        "code": "3467298",
-        "agency": "Center Joint Elementary",
-        "county": "Sacramento",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
         "code": "1062083",
         "agency": "Central Union High",
         "county": "Fresno",
@@ -48716,19 +48862,285 @@
         "lastCampus": "1988-06-30"
       },
       {
-        "code": "2075135",
-        "agency": "Chawanakee Jt. Elementary",
-        "county": "Madera",
+        "agency": "Firebaugh Joint Elementary",
+        "county": "Fresno",
+        "code": "1062141",
         "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2003-04-25",
-        "campuses": 5,
-        "lastCampus": "1993-07-01"
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "10621410000000"
       },
       {
-        "code": "4068734",
-        "agency": "Coast Union High",
-        "county": "San Luis Obispo",
+        "code": "1062174",
+        "agency": "West Fresno Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 6,
+        "lastCampus": "2006-06-30"
+      },
+      {
+        "code": "1062182",
+        "agency": "Friant Union Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1988-06-30"
+      },
+      {
+        "code": "1062190",
+        "agency": "Helm Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1991-06-30"
+      },
+      {
+        "code": "1062208",
+        "agency": "Herndon Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062216",
+        "agency": "Houghton-Kearney Union Element",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062224",
+        "agency": "Kerman-Floyd Union Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062232",
+        "agency": "Kerman Union High",
+        "county": "Fresno",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062273",
+        "agency": "Las Deltas Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062299",
+        "agency": "Madison Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062307",
+        "agency": "McKinley-Roosevelt Union Eleme",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062315",
+        "agency": "Mendota Union Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062349",
+        "agency": "Oro Loma Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "code": "1062398",
+        "agency": "Riverdale Joint Union Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1995-06-30"
+      },
+      {
+        "code": "1062406",
+        "agency": "Riverdale Joint Union High",
+        "county": "Fresno",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1995-06-30"
+      },
+      {
+        "code": "1062422",
+        "agency": "San Joaquin Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062448",
+        "agency": "Sierra Union Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062455",
+        "agency": "Sierra Joint Union High",
+        "county": "Fresno",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 5,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "code": "1062471",
+        "agency": "Sun Empire Union Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062489",
+        "agency": "Teague Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "1062497",
+        "agency": "Tranquillity Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1991-06-30"
+      },
+      {
+        "code": "1062505",
+        "agency": "Tranquillity Union High",
+        "county": "Fresno",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 5,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "agency": "Washington Union High",
+        "county": "Fresno",
+        "code": "1062521",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "10625210000000"
+      },
+      {
+        "code": "1075226",
+        "agency": "Golden Hills Elementary",
+        "county": "Fresno",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1990-06-30"
+      },
+      {
+        "agency": "Hamilton Union Elementary",
+        "county": "Glenn",
+        "code": "1162570",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2009-07-01",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "11625700000000"
+      },
+      {
+        "code": "1162588",
+        "agency": "Hamilton Union High",
+        "county": "Glenn",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2009-07-01",
+        "campuses": 2,
+        "lastCampus": "1991-06-30"
+      },
+      {
+        "code": "1162612",
+        "agency": "Orland Joint Union Elementary",
+        "county": "Glenn",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "1162620",
+        "agency": "Orland Joint Union High",
+        "county": "Glenn",
         "type": "high_school_district",
         "status": "Merged",
         "updated": "1999-06-24",
@@ -48736,133 +49148,13 @@
         "lastCampus": "1997-06-30"
       },
       {
-        "code": "4269187",
-        "agency": "Cuyama Joint Union Elementary",
-        "county": "Santa Barbara",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1985-06-30"
-      },
-      {
-        "code": "3467306",
-        "agency": "Del Paso Heights Elementary",
-        "county": "Sacramento",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2008-07-01",
-        "campuses": 1,
-        "lastCampus": "2002-07-01"
-      },
-      {
-        "code": "2465656",
-        "agency": "Delhi Elementary",
-        "county": "Merced",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2005-02-24",
-        "campuses": 2,
-        "lastCampus": "1994-06-30"
-      },
-      {
-        "code": "3973478",
-        "agency": "Delta Island Union Elementary",
-        "county": "San Joaquin",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2000-05-11",
-        "campuses": 5,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "1663909",
-        "agency": "Delta View Joint Union Elementary",
-        "county": "Kings",
+        "code": "1262711",
+        "agency": "Bluff Prairie Elementary",
+        "county": "Humboldt",
         "type": "elementary_school_district",
         "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 1,
-        "lastCampus": "2009-07-01"
-      },
-      {
-        "code": "5471878",
-        "agency": "Dinuba Elementary",
-        "county": "Tulare",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 6,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "5471886",
-        "agency": "Dinuba Joint Union High",
-        "county": "Tulare",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "2465664",
-        "agency": "Dos Palos Joint Union Elementa",
-        "county": "Merced",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1993-06-30"
-      },
-      {
-        "code": "2465672",
-        "agency": "Dos Palos Joint Union High",
-        "county": "Merced",
-        "type": "high_school_district",
-        "status": "Merged",
         "updated": "1999-06-24",
         "campuses": 2,
-        "lastCampus": "1993-06-30"
-      },
-      {
-        "code": "1563453",
-        "agency": "El Tejon Union",
-        "county": "Kern",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3367074",
-        "agency": "Elsinore Union High",
-        "county": "Riverside",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 8,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3166811",
-        "agency": "Emigrant Gap Elementary",
-        "county": "Placer",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2001-08-28",
-        "campuses": 1,
-        "lastCampus": "2001-07-01"
-      },
-      {
-        "code": "4770276",
-        "agency": "Etna Union High",
-        "county": "Siskiyou",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "2007-07-02",
-        "campuses": 1,
         "lastCampus": "1989-06-30"
       },
       {
@@ -48886,56 +49178,6 @@
         "lastCampus": "1998-06-30"
       },
       {
-        "code": "5471910",
-        "agency": "Exeter Union Elementary",
-        "county": "Tulare",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 2,
-        "lastCampus": "2004-10-20"
-      },
-      {
-        "code": "2165326",
-        "agency": "Fairfax Elementary",
-        "county": "Marin",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1985-06-30"
-      },
-      {
-        "code": "4068742",
-        "agency": "Fairview Elementary",
-        "county": "San Luis Obispo",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4770284",
-        "agency": "Fall Creek Elementary",
-        "county": "Siskiyou",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1988-06-30"
-      },
-      {
-        "code": "5471936",
-        "agency": "Farmersville Elementary",
-        "county": "Tulare",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1993-06-30"
-      },
-      {
         "code": "1262778",
         "agency": "Ferndale Elementary",
         "county": "Humboldt",
@@ -48956,74 +49198,16 @@
         "lastCampus": "1994-06-30"
       },
       {
-        "code": "1062182",
-        "agency": "Friant Union Elementary",
-        "county": "Fresno",
+        "agency": "Fortuna Union Elementary",
+        "county": "Humboldt",
+        "code": "1262802",
         "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1988-06-30"
-      },
-      {
-        "code": "1075226",
-        "agency": "Golden Hills Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1990-06-30"
-      },
-      {
-        "code": "2766001",
-        "agency": "Gonzales Union Elementary",
-        "county": "Monterey",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "2766019",
-        "agency": "Gonzales Union High",
-        "county": "Monterey",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1997-06-30"
-      },
-      {
-        "code": "3467363",
-        "agency": "Grant Joint Union High",
-        "county": "Sacramento",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "2008-07-01",
-        "campuses": 13,
-        "lastCampus": "2007-06-02"
-      },
-      {
-        "code": "0461465",
-        "agency": "Gridley Union Elementary",
-        "county": "Butte",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "0461473",
-        "agency": "Gridley Union High",
-        "county": "Butte",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1998-06-30"
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "12628020000000"
       },
       {
         "code": "1262869",
@@ -49036,64 +49220,148 @@
         "lastCampus": "1989-06-30"
       },
       {
-        "code": "1162588",
-        "agency": "Hamilton Union High",
-        "county": "Glenn",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "2009-07-01",
-        "campuses": 2,
-        "lastCampus": "1991-06-30"
-      },
-      {
-        "code": "5371704",
-        "agency": "Hayfork Valley Union Elementary",
-        "county": "Trinity",
+        "code": "1262943",
+        "agency": "Mattole Union Elementary",
+        "county": "Humboldt",
         "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "0174187",
-        "agency": "Hayward-Newhaven",
-        "county": "Alameda",
-        "type": "regional_occupational_center_program",
-        "status": "Closed",
-        "updated": "2003-05-07",
-        "campuses": 1,
-        "lastCampus": "1995-02-22"
-      },
-      {
-        "code": "4970748",
-        "agency": "Healdsburg Union Elementary",
-        "county": "Sonoma",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1995-06-30"
-      },
-      {
-        "code": "4970755",
-        "agency": "Healdsburg Union High",
-        "county": "Sonoma",
-        "type": "high_school_district",
         "status": "Merged",
         "updated": "1999-06-24",
         "campuses": 4,
-        "lastCampus": "1995-06-30"
+        "lastCampus": "1999-06-30"
       },
       {
-        "code": "1062190",
-        "agency": "Helm Elementary",
-        "county": "Fresno",
+        "agency": "Rohnerville Elementary",
+        "county": "Humboldt",
+        "code": "1263016",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "12630160000000"
+      },
+      {
+        "code": "1463255",
+        "agency": "Bishop Union Elementary",
+        "county": "Inyo",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 2,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "agency": "Bishop Joint Union High",
+        "county": "Inyo",
+        "code": "1463263",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "14632630000000"
+      },
+      {
+        "agency": "China Lake Joint Elementary",
+        "county": "Kern",
+        "code": "1563396",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "15633960000000"
+      },
+      {
+        "code": "1563453",
+        "agency": "El Tejon Union",
+        "county": "Kern",
         "type": "elementary_school_district",
         "status": "Merged",
         "updated": "1999-06-24",
         "campuses": 3,
-        "lastCampus": "1991-06-30"
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Greeley Elementary",
+        "county": "Kern",
+        "code": "1563495",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "15634950000000"
+      },
+      {
+        "agency": "McFarland Unified",
+        "county": "Kern",
+        "code": "1563636",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "15636360000000"
+      },
+      {
+        "code": "1563701",
+        "agency": "Panama Union Elementary",
+        "county": "Kern",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 11,
+        "lastCampus": "1988-06-30"
+      },
+      {
+        "agency": "Rand Joint Elementary",
+        "county": "Kern",
+        "code": "1563727",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "15637270000000"
+      },
+      {
+        "code": "1563735",
+        "agency": "Richland Elementary",
+        "county": "Kern",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Rio Bravo Union Elementary",
+        "county": "Kern",
+        "code": "1563743",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "15637430000000"
+      },
+      {
+        "code": "1663909",
+        "agency": "Delta View Joint Union Elementary",
+        "county": "Kings",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 1,
+        "lastCampus": "2009-07-01"
       },
       {
         "code": "1864097",
@@ -49106,179 +49374,9 @@
         "lastCampus": "1987-06-30"
       },
       {
-        "code": "1062208",
-        "agency": "Herndon Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3667744",
-        "agency": "Hesperia Elementary",
-        "county": "San Bernardino",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 9,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4770342",
-        "agency": "Hilt Elementary",
-        "county": "Siskiyou",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3968536",
-        "agency": "Holt Union Elementary",
-        "county": "San Joaquin",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2007-07-02",
-        "campuses": 1,
-        "lastCampus": "2007-07-01"
-      },
-      {
-        "code": "1062216",
-        "agency": "Houghton-Kearney Union Element",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "5071118",
-        "agency": "Hughson Union Elementary",
-        "county": "Stanislaus",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "5071126",
-        "agency": "Hughson Union High",
-        "county": "Stanislaus",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "5371720",
-        "agency": "Hyampom Elementary",
-        "county": "Trinity",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1987-06-30"
-      },
-      {
-        "code": "0361341",
-        "agency": "Ione Unified",
-        "county": "Amador",
-        "type": "unified_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1984-06-30"
-      },
-      {
-        "code": "0361358",
-        "agency": "Jackson Unified",
-        "county": "Amador",
-        "type": "unified_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "1062232",
-        "agency": "Kerman Union High",
-        "county": "Fresno",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "1062224",
-        "agency": "Kerman-Floyd Union Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "5071159",
-        "agency": "La Grange Elementary",
-        "county": "Stanislaus",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 1,
-        "lastCampus": "2008-07-22"
-      },
-      {
         "code": "1864121",
         "agency": "Lake Elementary",
         "county": "Lassen",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3367066",
-        "agency": "Lake Elsinore Union",
-        "county": "Riverside",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 7,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3968551",
-        "agency": "Lammersville Elementary",
-        "county": "San Joaquin",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 1,
-        "lastCampus": "2007-08-08"
-      },
-      {
-        "code": "1062273",
-        "agency": "Las Deltas Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "2665938",
-        "agency": "Lee Vining Union Elementary",
-        "county": "Mono",
         "type": "elementary_school_district",
         "status": "Closed",
         "updated": "1999-06-24",
@@ -49306,34 +49404,88 @@
         "lastCampus": "1999-11-24"
       },
       {
-        "code": "3667769",
-        "agency": "Lucerne Valley Union Elementary",
-        "county": "San Bernardino",
+        "agency": "Alhambra City Elementary",
+        "county": "Los Angeles",
+        "code": "1964220",
         "type": "elementary_school_district",
         "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1987-06-30"
+        "updated": "2004-07-08",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19642200000000"
       },
       {
-        "code": "5371753",
-        "agency": "Mad River Joint Elementary",
-        "county": "Trinity",
+        "agency": "Alhambra City High",
+        "county": "Los Angeles",
+        "code": "1964238",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2004-07-08",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19642380000000"
+      },
+      {
+        "agency": "Compton City Elementary",
+        "county": "Los Angeles",
+        "code": "1964402",
         "type": "elementary_school_district",
         "status": "Closed",
         "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19644020000000"
       },
       {
-        "code": "1062299",
-        "agency": "Madison Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
+        "agency": "Compton Union High",
+        "county": "Los Angeles",
+        "code": "1964410",
+        "type": "high_school_district",
+        "status": "Closed",
         "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19644100000000"
+      },
+      {
+        "agency": "Enterprise City Elementary",
+        "county": "Los Angeles",
+        "code": "1964543",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19645430000000"
+      },
+      {
+        "agency": "Hudson Elementary",
+        "county": "Los Angeles",
+        "code": "1964618",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19646180000000"
+      },
+      {
+        "agency": "Lapuente Union High",
+        "county": "Los Angeles",
+        "code": "1964675",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19646750000000"
       },
       {
         "code": "1964782",
@@ -49346,336 +49498,6 @@
         "lastCampus": "1996-07-24"
       },
       {
-        "code": "3474823",
-        "agency": "Marconi Technical Center (ROP/C)",
-        "county": "Sacramento",
-        "type": "regional_occupational_center_program",
-        "status": "Closed",
-        "updated": "2003-05-06",
-        "campuses": 1,
-        "lastCampus": "1987-05-19"
-      },
-      {
-        "code": "1262943",
-        "agency": "Mattole Union Elementary",
-        "county": "Humboldt",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "1062307",
-        "agency": "McKinley-Roosevelt Union Eleme",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "1062315",
-        "agency": "Mendota Union Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "2075424",
-        "agency": "Minarets Jt. Union High",
-        "county": "Madera",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "2003-04-25",
-        "campuses": 1,
-        "lastCampus": "2002-06-30"
-      },
-      {
-        "code": "5271605",
-        "agency": "Mineral Elementary",
-        "county": "Tehama",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 1,
-        "lastCampus": "2002-03-28"
-      },
-      {
-        "code": "4369567",
-        "agency": "Montebello Elementary",
-        "county": "Santa Clara",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2009-07-14",
-        "campuses": 1,
-        "lastCampus": "2009-07-13"
-      },
-      {
-        "code": "5672496",
-        "agency": "Moorpark Memorial Union High",
-        "county": "Ventura",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "5672488",
-        "agency": "Moorpark Union Elementary",
-        "county": "Ventura",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "0161226",
-        "agency": "Murray Elementary",
-        "county": "Alameda",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 9,
-        "lastCampus": "1988-06-30"
-      },
-      {
-        "code": "3367140",
-        "agency": "Murrieta Elementary",
-        "county": "Riverside",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3467389",
-        "agency": "Natomas Union Elementary",
-        "county": "Sacramento",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1992-06-30"
-      },
-      {
-        "code": "3567496",
-        "agency": "New Idria Elementary",
-        "county": "San Benito",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "2065250",
-        "agency": "North Fork Union Elementary",
-        "county": "Madera",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1988-06-30"
-      },
-      {
-        "code": "3467397",
-        "agency": "North Sacramento Elementary",
-        "county": "Sacramento",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2008-07-01",
-        "campuses": 5,
-        "lastCampus": "2007-07-01"
-      },
-      {
-        "code": "5071191",
-        "agency": "Oakdale Joint Union High",
-        "county": "Stanislaus",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 7,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "5071183",
-        "agency": "Oakdale Union Elementary",
-        "county": "Stanislaus",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 5,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "2065268",
-        "agency": "Oakhurst Union Elementary",
-        "county": "Madera",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1988-06-30"
-      },
-      {
-        "code": "3567512",
-        "agency": "Olympia Elementary",
-        "county": "San Benito",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "1162612",
-        "agency": "Orland Joint Union Elementary",
-        "county": "Glenn",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1997-06-30"
-      },
-      {
-        "code": "1162620",
-        "agency": "Orland Joint Union High",
-        "county": "Glenn",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1997-06-30"
-      },
-      {
-        "code": "1062349",
-        "agency": "Oro Loma Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "0361366",
-        "agency": "Oro Madre Unified",
-        "county": "Amador",
-        "type": "unified_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 7,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "2766126",
-        "agency": "Pacific Elementary",
-        "county": "Monterey",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "1563701",
-        "agency": "Panama Union Elementary",
-        "county": "Kern",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 11,
-        "lastCampus": "1988-06-30"
-      },
-      {
-        "code": "4068775",
-        "agency": "Paso Robles Joint Union High",
-        "county": "San Luis Obispo",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1997-06-30"
-      },
-      {
-        "code": "4068767",
-        "agency": "Paso Robles Union Elementary",
-        "county": "San Luis Obispo",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 11,
-        "lastCampus": "1997-06-30"
-      },
-      {
-        "code": "3768288",
-        "agency": "Pauma Elementary",
-        "county": "San Diego",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2000-07-10",
-        "campuses": 2,
-        "lastCampus": "2000-06-30"
-      },
-      {
-        "code": "3667835",
-        "agency": "Phelan Elementary",
-        "county": "San Bernardino",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4068783",
-        "agency": "Phillips Elementary",
-        "county": "San Luis Obispo",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1993-07-01"
-      },
-      {
-        "code": "0161283",
-        "agency": "Pleasanton Joint Elementary",
-        "county": "Alameda",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 7,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "5472066",
-        "agency": "Porterville Elementary",
-        "county": "Tulare",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 11,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "5472074",
-        "agency": "Porterville Union High",
-        "county": "Tulare",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 6,
-        "lastCampus": "1998-06-30"
-      },
-      {
         "code": "1964915",
         "agency": "Redondo Beach City Elementary",
         "county": "Los Angeles",
@@ -49686,134 +49508,16 @@
         "lastCampus": "1993-06-30"
       },
       {
-        "code": "1563735",
-        "agency": "Richland Elementary",
-        "county": "Kern",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3968643",
-        "agency": "Rindge Elementary",
-        "county": "San Joaquin",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3467405",
-        "agency": "Rio Linda Union Elementary",
-        "county": "Sacramento",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2008-07-01",
-        "campuses": 3,
-        "lastCampus": "2007-06-20"
-      },
-      {
-        "code": "5071225",
-        "agency": "Riverbank Elementary",
-        "county": "Stanislaus",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "1062398",
-        "agency": "Riverdale Joint Union Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1995-06-30"
-      },
-      {
-        "code": "1062406",
-        "agency": "Riverdale Joint Union High",
-        "county": "Fresno",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1995-06-30"
-      },
-      {
-        "code": "3166902",
-        "agency": "Rocklin Elementary",
-        "county": "Placer",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1987-06-30"
-      },
-      {
-        "code": "1976331",
-        "agency": "SBE - Academy of Culture and Technology (ACT)",
+        "agency": "Rowland Elementary",
         "county": "Los Angeles",
-        "type": "state_board_charter_entity",
-        "status": "Closed",
-        "updated": "2010-04-30",
-        "campuses": 1,
-        "lastCampus": "2006-07-12"
-      },
-      {
-        "code": "5776695",
-        "agency": "SBE - California College, Career & Technical Education Center",
-        "county": "Yolo",
-        "type": "state_board_charter_entity",
-        "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 1,
-        "lastCampus": "2011-09-02"
-      },
-      {
-        "code": "1976521",
-        "agency": "SBE - Doris Topsy-Elvord Academy",
-        "county": "Los Angeles",
-        "type": "state_board_charter_entity",
-        "status": "Closed",
-        "updated": "2013-08-02",
-        "campuses": 1,
-        "lastCampus": "2013-06-30"
-      },
-      {
-        "code": "4176430",
-        "agency": "SBE - High Tech High Bayshore",
-        "county": "San Mateo",
-        "type": "state_board_charter_entity",
-        "status": "Closed",
-        "updated": "2010-04-30",
-        "campuses": 1,
-        "lastCampus": "2007-06-30"
-      },
-      {
-        "code": "3676711",
-        "agency": "SBE - Nova Meridian Academy",
-        "county": "San Bernardino",
-        "type": "state_board_charter_entity",
-        "status": "Closed",
-        "updated": "2010-09-29",
-        "campuses": 1,
-        "lastCampus": "2010-09-29"
-      },
-      {
-        "code": "2165441",
-        "agency": "San Anselmo Elementary",
-        "county": "Marin",
+        "code": "1964949",
         "type": "elementary_school_district",
-        "status": "Merged",
+        "status": "Closed",
         "updated": "1999-06-24",
-        "campuses": 7,
-        "lastCampus": "1989-06-30"
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19649490000000"
       },
       {
         "code": "1964956",
@@ -49826,9 +49530,367 @@
         "lastCampus": "1992-06-30"
       },
       {
-        "code": "1062422",
-        "agency": "San Joaquin Elementary",
-        "county": "Fresno",
+        "code": "1965003",
+        "agency": "Soledad-Agua Dulce Union Eleme",
+        "county": "Los Angeles",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1993-06-30"
+      },
+      {
+        "code": "1965011",
+        "agency": "South Bay Union High",
+        "county": "Los Angeles",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1993-06-30"
+      },
+      {
+        "agency": "Walnut Elem",
+        "county": "Los Angeles",
+        "code": "1965086",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19650860000000"
+      },
+      {
+        "agency": "Willowbrook Elem",
+        "county": "Los Angeles",
+        "code": "1965144",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "19651440000000"
+      },
+      {
+        "code": "1976331",
+        "agency": "SBE - Academy of Culture and Technology (ACT)",
+        "county": "Los Angeles",
+        "type": "state_board_charter_entity",
+        "status": "Closed",
+        "updated": "2010-04-30",
+        "campuses": 1,
+        "lastCampus": "2006-07-12"
+      },
+      {
+        "code": "1976521",
+        "agency": "SBE - Doris Topsy-Elvord Academy",
+        "county": "Los Angeles",
+        "type": "state_board_charter_entity",
+        "status": "Closed",
+        "updated": "2013-08-02",
+        "campuses": 1,
+        "lastCampus": "2013-06-30"
+      },
+      {
+        "agency": "Sierra Jt. Union High",
+        "county": "Madera",
+        "code": "2062455",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "20624550000000"
+      },
+      {
+        "agency": "Coarsegold Union Elementary",
+        "county": "Madera",
+        "code": "2065219",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2006-07-05",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "20652190000000"
+      },
+      {
+        "agency": "Dairyland Union Elementary",
+        "county": "Madera",
+        "code": "2065227",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "20652270000000"
+      },
+      {
+        "code": "2065250",
+        "agency": "North Fork Union Elementary",
+        "county": "Madera",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1988-06-30"
+      },
+      {
+        "code": "2065268",
+        "agency": "Oakhurst Union Elementary",
+        "county": "Madera",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1988-06-30"
+      },
+      {
+        "code": "2065284",
+        "agency": "Spring Valley Elementary",
+        "county": "Madera",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "2065292",
+        "agency": "Wasuma Union Elementary",
+        "county": "Madera",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "code": "2073734",
+        "agency": "Yosemite Joint Union High",
+        "county": "Madera",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2006-07-05",
+        "campuses": 1,
+        "lastCampus": "1986-09-03"
+      },
+      {
+        "code": "2075135",
+        "agency": "Chawanakee Jt. Elementary",
+        "county": "Madera",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2003-04-25",
+        "campuses": 5,
+        "lastCampus": "1993-07-01"
+      },
+      {
+        "code": "2075424",
+        "agency": "Minarets Jt. Union High",
+        "county": "Madera",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2003-04-25",
+        "campuses": 1,
+        "lastCampus": "2002-06-30"
+      },
+      {
+        "code": "2165326",
+        "agency": "Fairfax Elementary",
+        "county": "Marin",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1985-06-30"
+      },
+      {
+        "code": "2165441",
+        "agency": "San Anselmo Elementary",
+        "county": "Marin",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 7,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "2465656",
+        "agency": "Delhi Elementary",
+        "county": "Merced",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2005-02-24",
+        "campuses": 2,
+        "lastCampus": "1994-06-30"
+      },
+      {
+        "code": "2465664",
+        "agency": "Dos Palos Joint Union Elementa",
+        "county": "Merced",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1993-06-30"
+      },
+      {
+        "code": "2465672",
+        "agency": "Dos Palos Joint Union High",
+        "county": "Merced",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1993-06-30"
+      },
+      {
+        "agency": "Hopeton Elementary",
+        "county": "Merced",
+        "code": "2465706",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "24657060000000"
+      },
+      {
+        "agency": "Newman-Gustine Jt. Unified",
+        "county": "Merced",
+        "code": "2465805",
+        "type": "unified_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "24658050000000"
+      },
+      {
+        "agency": "Washington Elementary",
+        "county": "Merced",
+        "code": "2465854",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "24658540000000"
+      },
+      {
+        "agency": "Modoc-Tulelake Jt. Unified",
+        "county": "Modoc",
+        "code": "2565888",
+        "type": "unified_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "25658880000000"
+      },
+      {
+        "agency": "Antelope Union Elementary",
+        "county": "Mono",
+        "code": "2665904",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "26659040000000"
+      },
+      {
+        "agency": "Benton Elementary",
+        "county": "Mono",
+        "code": "2665912",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "26659120000000"
+      },
+      {
+        "agency": "Bridgeport Elementary",
+        "county": "Mono",
+        "code": "2665920",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "26659200000000"
+      },
+      {
+        "code": "2665938",
+        "agency": "Lee Vining Union Elementary",
+        "county": "Mono",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Mammoth Elementary",
+        "county": "Mono",
+        "code": "2665946",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "26659460000000"
+      },
+      {
+        "agency": "Mono County High",
+        "county": "Mono",
+        "code": "2665953",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "26659530000000"
+      },
+      {
+        "code": "2766001",
+        "agency": "Gonzales Union Elementary",
+        "county": "Monterey",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "code": "2766019",
+        "agency": "Gonzales Union High",
+        "county": "Monterey",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "2766126",
+        "agency": "Pacific Elementary",
+        "county": "Monterey",
         "type": "elementary_school_district",
         "status": "Merged",
         "updated": "1999-06-24",
@@ -49836,14 +49898,38 @@
         "lastCampus": "1989-06-30"
       },
       {
-        "code": "3066662",
-        "agency": "San Joaquin Elementary",
-        "county": "Orange",
+        "code": "2766209",
+        "agency": "Soledad Union Elementary",
+        "county": "Monterey",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1996-06-30"
+      },
+      {
+        "agency": "Cherokee Elementary",
+        "county": "Nevada",
+        "code": "2966308",
         "type": "elementary_school_district",
         "status": "Closed",
         "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "29663080000000"
+      },
+      {
+        "agency": "North San Juan Elementary",
+        "county": "Nevada",
+        "code": "2966365",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "29663650000000"
       },
       {
         "code": "2973627",
@@ -49856,6 +49942,304 @@
         "lastCampus": "1999-06-30"
       },
       {
+        "code": "3066662",
+        "agency": "San Joaquin Elementary",
+        "county": "Orange",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3066704",
+        "agency": "Seal Beach Elementary",
+        "county": "Orange",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Trabuco Elementary",
+        "county": "Orange",
+        "code": "3066712",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "30667120000000"
+      },
+      {
+        "agency": "Tustin Union High",
+        "county": "Orange",
+        "code": "3066738",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "30667380000000"
+      },
+      {
+        "code": "3066753",
+        "agency": "Yorba Linda",
+        "county": "Orange",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 5,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3166811",
+        "agency": "Emigrant Gap Elementary",
+        "county": "Placer",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2001-08-28",
+        "campuses": 1,
+        "lastCampus": "2001-07-01"
+      },
+      {
+        "agency": "Ophir Elementary",
+        "county": "Placer",
+        "code": "3166860",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2008-07-01",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "31668600000000"
+      },
+      {
+        "agency": "Penryn Elementary",
+        "county": "Placer",
+        "code": "3166878",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2005-07-06",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "31668780000000"
+      },
+      {
+        "code": "3166902",
+        "agency": "Rocklin Elementary",
+        "county": "Placer",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1987-06-30"
+      },
+      {
+        "agency": "Coachella Elementary",
+        "county": "Riverside",
+        "code": "3367009",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "33670090000000"
+      },
+      {
+        "agency": "Coachella Valley Jt. Union Hig",
+        "county": "Riverside",
+        "code": "3367017",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "33670170000000"
+      },
+      {
+        "code": "3367066",
+        "agency": "Lake Elsinore Union",
+        "county": "Riverside",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 7,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3367074",
+        "agency": "Elsinore Union High",
+        "county": "Riverside",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 8,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Mecca Elementary",
+        "county": "Riverside",
+        "code": "3367108",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "33671080000000"
+      },
+      {
+        "code": "3367140",
+        "agency": "Murrieta Elementary",
+        "county": "Riverside",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Oasis Joint Elementary",
+        "county": "Riverside",
+        "code": "3367165",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "33671650000000"
+      },
+      {
+        "code": "3367256",
+        "agency": "Temecula Union Elementary",
+        "county": "Riverside",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 5,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Thermal Union Elementary",
+        "county": "Riverside",
+        "code": "3367264",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "33672640000000"
+      },
+      {
+        "code": "3367272",
+        "agency": "Val Verde Elementary",
+        "county": "Riverside",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 7,
+        "lastCampus": "1991-06-30"
+      },
+      {
+        "code": "3467298",
+        "agency": "Center Joint Elementary",
+        "county": "Sacramento",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3467306",
+        "agency": "Del Paso Heights Elementary",
+        "county": "Sacramento",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2008-07-01",
+        "campuses": 1,
+        "lastCampus": "2002-07-01"
+      },
+      {
+        "code": "3467363",
+        "agency": "Grant Joint Union High",
+        "county": "Sacramento",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2008-07-01",
+        "campuses": 13,
+        "lastCampus": "2007-06-02"
+      },
+      {
+        "code": "3467389",
+        "agency": "Natomas Union Elementary",
+        "county": "Sacramento",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1992-06-30"
+      },
+      {
+        "code": "3467397",
+        "agency": "North Sacramento Elementary",
+        "county": "Sacramento",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2008-07-01",
+        "campuses": 5,
+        "lastCampus": "2007-07-01"
+      },
+      {
+        "code": "3467405",
+        "agency": "Rio Linda Union Elementary",
+        "county": "Sacramento",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2008-07-01",
+        "campuses": 3,
+        "lastCampus": "2007-06-20"
+      },
+      {
+        "code": "3474823",
+        "agency": "Marconi Technical Center (ROP/C)",
+        "county": "Sacramento",
+        "type": "regional_occupational_center_program",
+        "status": "Closed",
+        "updated": "2003-05-06",
+        "campuses": 1,
+        "lastCampus": "1987-05-19"
+      },
+      {
+        "code": "3567496",
+        "agency": "New Idria Elementary",
+        "county": "San Benito",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3567512",
+        "agency": "Olympia Elementary",
+        "county": "San Benito",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
         "code": "3567546",
         "agency": "San Juan Union Elementary",
         "county": "San Benito",
@@ -49864,6 +50248,306 @@
         "updated": "1999-06-24",
         "campuses": 2,
         "lastCampus": "1991-06-30"
+      },
+      {
+        "code": "3667603",
+        "agency": "Apple Valley Elementary",
+        "county": "San Bernardino",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1987-06-30"
+      },
+      {
+        "agency": "Guasti Elementary",
+        "county": "San Bernardino",
+        "code": "3667728",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "36677280000000"
+      },
+      {
+        "code": "3667744",
+        "agency": "Hesperia Elementary",
+        "county": "San Bernardino",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 9,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Los Flores Elementary",
+        "county": "San Bernardino",
+        "code": "3667751",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "36677510000000"
+      },
+      {
+        "code": "3667769",
+        "agency": "Lucerne Valley Union Elementary",
+        "county": "San Bernardino",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1987-06-30"
+      },
+      {
+        "code": "3667835",
+        "agency": "Phelan Elementary",
+        "county": "San Bernardino",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3667900",
+        "agency": "Upland Elementary",
+        "county": "San Bernardino",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 11,
+        "lastCampus": "1987-06-30"
+      },
+      {
+        "code": "3667942",
+        "agency": "Wrightwood Joint Elementary",
+        "county": "San Bernardino",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3676711",
+        "agency": "SBE - Nova Meridian Academy",
+        "county": "San Bernardino",
+        "type": "state_board_charter_entity",
+        "status": "Closed",
+        "updated": "2010-09-29",
+        "campuses": 1,
+        "lastCampus": "2010-09-29"
+      },
+      {
+        "code": "3768288",
+        "agency": "Pauma Elementary",
+        "county": "San Diego",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2000-07-10",
+        "campuses": 2,
+        "lastCampus": "2000-06-30"
+      },
+      {
+        "agency": "Rich-Mar Union Elementary",
+        "county": "San Diego",
+        "code": "3768320",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "37683200000000"
+      },
+      {
+        "code": "3768445",
+        "agency": "Valley Center Union Elementary",
+        "county": "San Diego",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2000-07-10",
+        "campuses": 4,
+        "lastCampus": "2000-06-30"
+      },
+      {
+        "code": "3768460",
+        "agency": "Warner Union Elementary",
+        "county": "San Diego",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1995-06-30"
+      },
+      {
+        "code": "3968536",
+        "agency": "Holt Union Elementary",
+        "county": "San Joaquin",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2007-07-02",
+        "campuses": 1,
+        "lastCampus": "2007-07-01"
+      },
+      {
+        "code": "3968551",
+        "agency": "Lammersville Elementary",
+        "county": "San Joaquin",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 1,
+        "lastCampus": "2007-08-08"
+      },
+      {
+        "code": "3968643",
+        "agency": "Rindge Elementary",
+        "county": "San Joaquin",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "3968684",
+        "agency": "Tracy Elementary",
+        "county": "San Joaquin",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 14,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "3968692",
+        "agency": "Tracy Joint Union High",
+        "county": "San Joaquin",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 6,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "3973478",
+        "agency": "Delta Island Union Elementary",
+        "county": "San Joaquin",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2000-05-11",
+        "campuses": 5,
+        "lastCampus": "1999-06-30"
+      },
+      {
+        "code": "4068718",
+        "agency": "Cambria Union Elementary",
+        "county": "San Luis Obispo",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "4068734",
+        "agency": "Coast Union High",
+        "county": "San Luis Obispo",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "4068742",
+        "agency": "Fairview Elementary",
+        "county": "San Luis Obispo",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "4068767",
+        "agency": "Paso Robles Union Elementary",
+        "county": "San Luis Obispo",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 11,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "4068775",
+        "agency": "Paso Robles Joint Union High",
+        "county": "San Luis Obispo",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1997-06-30"
+      },
+      {
+        "code": "4068783",
+        "agency": "Phillips Elementary",
+        "county": "San Luis Obispo",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1993-07-01"
+      },
+      {
+        "code": "4176430",
+        "agency": "SBE - High Tech High Bayshore",
+        "county": "San Mateo",
+        "type": "state_board_charter_entity",
+        "status": "Closed",
+        "updated": "2010-04-30",
+        "campuses": 1,
+        "lastCampus": "2007-06-30"
+      },
+      {
+        "agency": "Casmalia Elementary",
+        "county": "Santa Barbara",
+        "code": "4269153",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2008-07-01",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "42691530000000"
+      },
+      {
+        "code": "4269187",
+        "agency": "Cuyama Joint Union Elementary",
+        "county": "Santa Barbara",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1985-06-30"
+      },
+      {
+        "agency": "Los Alamos Elementary",
+        "county": "Santa Barbara",
+        "code": "4269237",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "42692370000000"
       },
       {
         "code": "4269278",
@@ -49896,284 +50580,14 @@
         "lastCampus": "1989-06-30"
       },
       {
-        "code": "5672587",
-        "agency": "Santa Paula Elementary",
-        "county": "Ventura",
+        "code": "4369567",
+        "agency": "Montebello Elementary",
+        "county": "Santa Clara",
         "type": "elementary_school_district",
         "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 3,
-        "lastCampus": "2002-06-13"
-      },
-      {
-        "code": "4770441",
-        "agency": "Sawyers Bar Elementary",
-        "county": "Siskiyou",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2000-09-14",
-        "campuses": 2,
-        "lastCampus": "2000-09-07"
-      },
-      {
-        "code": "4469831",
-        "agency": "Scotts Valley Union Elementary",
-        "county": "Santa Cruz",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1995-06-30"
-      },
-      {
-        "code": "3066704",
-        "agency": "Seal Beach Elementary",
-        "county": "Orange",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4570151",
-        "agency": "Shasta Lake Union Elementary",
-        "county": "Shasta",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1992-06-30"
-      },
-      {
-        "code": "1062455",
-        "agency": "Sierra Joint Union High",
-        "county": "Fresno",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 5,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "1062448",
-        "agency": "Sierra Union Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "4774690",
-        "agency": "Siskiyou County ROP",
-        "county": "Siskiyou",
-        "type": "regional_occupational_center_program",
-        "status": "Closed",
-        "updated": "2005-12-16",
+        "updated": "2009-07-14",
         "campuses": 1,
-        "lastCampus": "1980-07-01"
-      },
-      {
-        "code": "2766209",
-        "agency": "Soledad Union Elementary",
-        "county": "Monterey",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1996-06-30"
-      },
-      {
-        "code": "1965003",
-        "agency": "Soledad-Agua Dulce Union Eleme",
-        "county": "Los Angeles",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 3,
-        "lastCampus": "1993-06-30"
-      },
-      {
-        "code": "1965011",
-        "agency": "South Bay Union High",
-        "county": "Los Angeles",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 4,
-        "lastCampus": "1993-06-30"
-      },
-      {
-        "code": "2065284",
-        "agency": "Spring Valley Elementary",
-        "county": "Madera",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 2,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "1062471",
-        "agency": "Sun Empire Union Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "0161325",
-        "agency": "Sunol Glen Elementary",
-        "county": "Alameda",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1988-06-30"
-      },
-      {
-        "code": "1062489",
-        "agency": "Teague Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3367256",
-        "agency": "Temecula Union Elementary",
-        "county": "Riverside",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 5,
-        "lastCampus": "1989-06-30"
-      },
-      {
-        "code": "3968684",
-        "agency": "Tracy Elementary",
-        "county": "San Joaquin",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 14,
-        "lastCampus": "1997-06-30"
-      },
-      {
-        "code": "3968692",
-        "agency": "Tracy Joint Union High",
-        "county": "San Joaquin",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 6,
-        "lastCampus": "1997-06-30"
-      },
-      {
-        "code": "1062497",
-        "agency": "Tranquillity Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1991-06-30"
-      },
-      {
-        "code": "1062505",
-        "agency": "Tranquillity Union High",
-        "county": "Fresno",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 5,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "5371779",
-        "agency": "Trinity Union High",
-        "county": "Trinity",
-        "type": "high_school_district",
-        "status": "Merged",
-        "updated": "2008-07-01",
-        "campuses": 1,
-        "lastCampus": "1987-06-30"
-      },
-      {
-        "code": "3667900",
-        "agency": "Upland Elementary",
-        "county": "San Bernardino",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 11,
-        "lastCampus": "1987-06-30"
-      },
-      {
-        "code": "3367272",
-        "agency": "Val Verde Elementary",
-        "county": "Riverside",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 7,
-        "lastCampus": "1991-06-30"
-      },
-      {
-        "code": "3768445",
-        "agency": "Valley Center Union Elementary",
-        "county": "San Diego",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2000-07-10",
-        "campuses": 4,
-        "lastCampus": "2000-06-30"
-      },
-      {
-        "code": "3768460",
-        "agency": "Warner Union Elementary",
-        "county": "San Diego",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1995-06-30"
-      },
-      {
-        "code": "2065292",
-        "agency": "Wasuma Union Elementary",
-        "county": "Madera",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "1999-06-24",
-        "campuses": 1,
-        "lastCampus": "1999-06-30"
-      },
-      {
-        "code": "5071332",
-        "agency": "Waterford Elementary",
-        "county": "Stanislaus",
-        "type": "elementary_school_district",
-        "status": "Merged",
-        "updated": "2000-02-14",
-        "campuses": 2,
-        "lastCampus": "1998-06-30"
-      },
-      {
-        "code": "1062174",
-        "agency": "West Fresno Elementary",
-        "county": "Fresno",
-        "type": "elementary_school_district",
-        "status": "Closed",
-        "updated": "2013-07-02",
-        "campuses": 6,
-        "lastCampus": "2006-06-30"
+        "lastCampus": "2009-07-13"
       },
       {
         "code": "4369724",
@@ -50186,6 +50600,196 @@
         "lastCampus": "2001-07-01"
       },
       {
+        "code": "4469831",
+        "agency": "Scotts Valley Union Elementary",
+        "county": "Santa Cruz",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1995-06-30"
+      },
+      {
+        "code": "4569864",
+        "agency": "Bass Elementary",
+        "county": "Shasta",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1992-06-30"
+      },
+      {
+        "code": "4569898",
+        "agency": "Buckeye Elementary",
+        "county": "Shasta",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1992-06-30"
+      },
+      {
+        "code": "4569906",
+        "agency": "Canyon Union Elementary",
+        "county": "Shasta",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1992-06-30"
+      },
+      {
+        "code": "4570151",
+        "agency": "Shasta Lake Union Elementary",
+        "county": "Shasta",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1992-06-30"
+      },
+      {
+        "code": "4770219",
+        "agency": "Callahan-East Fork Union Eleme",
+        "county": "Siskiyou",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Dorris Elementary",
+        "county": "Siskiyou",
+        "code": "4770235",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "47702350000000"
+      },
+      {
+        "agency": "Etna Union Elementary",
+        "county": "Siskiyou",
+        "code": "4770268",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2007-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "47702680000000"
+      },
+      {
+        "code": "4770276",
+        "agency": "Etna Union High",
+        "county": "Siskiyou",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2007-07-02",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "4770284",
+        "agency": "Fall Creek Elementary",
+        "county": "Siskiyou",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1988-06-30"
+      },
+      {
+        "agency": "Fort Jones Union Elementary",
+        "county": "Siskiyou",
+        "code": "4770300",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2007-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "47703000000000"
+      },
+      {
+        "code": "4770342",
+        "agency": "Hilt Elementary",
+        "county": "Siskiyou",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Quartz Valley Elementary",
+        "county": "Siskiyou",
+        "code": "4770433",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2007-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "47704330000000"
+      },
+      {
+        "code": "4770441",
+        "agency": "Sawyers Bar Elementary",
+        "county": "Siskiyou",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2000-09-14",
+        "campuses": 2,
+        "lastCampus": "2000-09-07"
+      },
+      {
+        "code": "4774690",
+        "agency": "Siskiyou County ROP",
+        "county": "Siskiyou",
+        "type": "regional_occupational_center_program",
+        "status": "Closed",
+        "updated": "2005-12-16",
+        "campuses": 1,
+        "lastCampus": "1980-07-01"
+      },
+      {
+        "agency": "Cotati-Rohnert Park Elementary",
+        "county": "Sonoma",
+        "code": "4970664",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "49706640000000"
+      },
+      {
+        "code": "4970748",
+        "agency": "Healdsburg Union Elementary",
+        "county": "Sonoma",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1995-06-30"
+      },
+      {
+        "code": "4970755",
+        "agency": "Healdsburg Union High",
+        "county": "Sonoma",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1995-06-30"
+      },
+      {
         "code": "4971027",
         "agency": "Windsor Union Elementary",
         "county": "Sonoma",
@@ -50196,9 +50800,181 @@
         "lastCampus": "1993-06-30"
       },
       {
-        "code": "3667942",
-        "agency": "Wrightwood Joint Elementary",
-        "county": "San Bernardino",
+        "code": "5071118",
+        "agency": "Hughson Union Elementary",
+        "county": "Stanislaus",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "5071126",
+        "agency": "Hughson Union High",
+        "county": "Stanislaus",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "5071159",
+        "agency": "La Grange Elementary",
+        "county": "Stanislaus",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 1,
+        "lastCampus": "2008-07-22"
+      },
+      {
+        "code": "5071183",
+        "agency": "Oakdale Union Elementary",
+        "county": "Stanislaus",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 5,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "5071191",
+        "agency": "Oakdale Joint Union High",
+        "county": "Stanislaus",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 7,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "5071225",
+        "agency": "Riverbank Elementary",
+        "county": "Stanislaus",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 4,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "agency": "Turlock Joint Elementary",
+        "county": "Stanislaus",
+        "code": "5071308",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2004-07-08",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "50713080000000"
+      },
+      {
+        "agency": "Turlock Joint Union High",
+        "county": "Stanislaus",
+        "code": "5071316",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2005-02-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "50713160000000"
+      },
+      {
+        "code": "5071332",
+        "agency": "Waterford Elementary",
+        "county": "Stanislaus",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2000-02-14",
+        "campuses": 2,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "agency": "Bend Elementary",
+        "county": "Tehama",
+        "code": "5271480",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "52714800000000"
+      },
+      {
+        "agency": "Manton Joint Union Elementary",
+        "county": "Tehama",
+        "code": "5271589",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "52715890000000"
+      },
+      {
+        "code": "5271605",
+        "agency": "Mineral Elementary",
+        "county": "Tehama",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 1,
+        "lastCampus": "2002-03-28"
+      },
+      {
+        "agency": "Plum Valley Elementary",
+        "county": "Tehama",
+        "code": "5271613",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "52716130000000"
+      },
+      {
+        "code": "5371704",
+        "agency": "Hayfork Valley Union Elementary",
+        "county": "Trinity",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "agency": "Hoaglin-Zenia Union Elementary",
+        "county": "Trinity",
+        "code": "5371712",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "53717120000000"
+      },
+      {
+        "code": "5371720",
+        "agency": "Hyampom Elementary",
+        "county": "Trinity",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 1,
+        "lastCampus": "1987-06-30"
+      },
+      {
+        "code": "5371753",
+        "agency": "Mad River Joint Elementary",
+        "county": "Trinity",
         "type": "elementary_school_district",
         "status": "Closed",
         "updated": "1999-06-24",
@@ -50206,24 +50982,220 @@
         "lastCampus": "1989-06-30"
       },
       {
-        "code": "3066753",
-        "agency": "Yorba Linda",
-        "county": "Orange",
+        "code": "5371779",
+        "agency": "Trinity Union High",
+        "county": "Trinity",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2008-07-01",
+        "campuses": 1,
+        "lastCampus": "1987-06-30"
+      },
+      {
+        "agency": "Weaverville Elementary",
+        "county": "Trinity",
+        "code": "5371787",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "2008-07-01",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "53717870000000"
+      },
+      {
+        "code": "5471878",
+        "agency": "Dinuba Elementary",
+        "county": "Tulare",
         "type": "elementary_school_district",
         "status": "Merged",
         "updated": "1999-06-24",
-        "campuses": 5,
+        "campuses": 6,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "5471886",
+        "agency": "Dinuba Joint Union High",
+        "county": "Tulare",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "5471910",
+        "agency": "Exeter Union Elementary",
+        "county": "Tulare",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 2,
+        "lastCampus": "2004-10-20"
+      },
+      {
+        "agency": "Exeter Union High",
+        "county": "Tulare",
+        "code": "5471928",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "54719280000000"
+      },
+      {
+        "code": "5471936",
+        "agency": "Farmersville Elementary",
+        "county": "Tulare",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 3,
+        "lastCampus": "1993-06-30"
+      },
+      {
+        "code": "5472066",
+        "agency": "Porterville Elementary",
+        "county": "Tulare",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 11,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "code": "5472074",
+        "agency": "Porterville Union High",
+        "county": "Tulare",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 6,
+        "lastCampus": "1998-06-30"
+      },
+      {
+        "agency": "Strathmore Union High",
+        "county": "Tulare",
+        "code": "5472165",
+        "type": "high_school_district",
+        "status": "Merged",
+        "updated": "2004-07-12",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "54721650000000"
+      },
+      {
+        "agency": "Woodlake Union Elementary",
+        "county": "Tulare",
+        "code": "5472272",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "54722720000000"
+      },
+      {
+        "agency": "Woodlake Union High",
+        "county": "Tulare",
+        "code": "5472280",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "54722800000000"
+      },
+      {
+        "code": "5572314",
+        "agency": "Big Oak Flat-Groveland Union Elementary",
+        "county": "Tuolumne",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
+        "lastCampus": "1990-06-30"
+      },
+      {
+        "agency": "Chinese Camp Elementary",
+        "county": "Tuolumne",
+        "code": "5572330",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2009-07-15",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "55723300000000"
+      },
+      {
+        "code": "5672488",
+        "agency": "Moorpark Union Elementary",
+        "county": "Ventura",
+        "type": "elementary_school_district",
+        "status": "Merged",
+        "updated": "1999-06-24",
+        "campuses": 2,
         "lastCampus": "1989-06-30"
       },
       {
-        "code": "2073734",
-        "agency": "Yosemite Joint Union High",
-        "county": "Madera",
+        "code": "5672496",
+        "agency": "Moorpark Memorial Union High",
+        "county": "Ventura",
         "type": "high_school_district",
         "status": "Merged",
-        "updated": "2006-07-05",
+        "updated": "1999-06-24",
         "campuses": 1,
-        "lastCampus": "1986-09-03"
+        "lastCampus": "1989-06-30"
+      },
+      {
+        "code": "5672587",
+        "agency": "Santa Paula Elementary",
+        "county": "Ventura",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 3,
+        "lastCampus": "2002-06-13"
+      },
+      {
+        "agency": "Santa Paula Union High",
+        "county": "Ventura",
+        "code": "5672595",
+        "type": "high_school_district",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "56725950000000"
+      },
+      {
+        "agency": "Valley Oaks Union Elementary",
+        "county": "Ventura",
+        "code": "5672645",
+        "type": "elementary_school_district",
+        "status": "Closed",
+        "updated": "1999-06-24",
+        "campuses": 0,
+        "lastCampus": "",
+        "registersChecked": 11,
+        "rosterID": "56726450000000"
+      },
+      {
+        "code": "5776695",
+        "agency": "SBE - California College, Career & Technical Education Center",
+        "county": "Yolo",
+        "type": "state_board_charter_entity",
+        "status": "Closed",
+        "updated": "2013-07-02",
+        "campuses": 1,
+        "lastCampus": "2011-09-02"
       }
     ]
   },
@@ -53708,6 +54680,22 @@
       "label": "Murrieta annual financial report, p. 25",
       "url": "https://www.murrietaca.gov/DocumentCenter/View/16323#page=61",
       "group": "special"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2022-23",
+      "source": "The Water Fund shows a dash for new water hookups in account 57300 through April 30, 2023. The fiscal year continued through June, so the entry cannot establish an annual amount.",
+      "label": "City budget, PDF p. 9",
+      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/271/2023-2024-FY24-Budget#page=9"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2024-25",
+      "source": "The Water Fund shows a dash for new water hookups in account 57300 through March 27, 2025. The fiscal year continued through June, so the entry cannot establish an annual amount.",
+      "label": "City budget, PDF p. 15",
+      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/275/2025-2026-FY26-Budget#page=15"
     }
   ]
 }

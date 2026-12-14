@@ -27,9 +27,9 @@ export function mergeSchoolDuplicates(d, review) {
 
 export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("reviewed-reports.json", import.meta.url)))) {
   mergeSchoolDuplicates(d, review);
-  const find = (name, group, county) => {
+  const find = (name, group, county, type) => {
     const rows = d.agencies.filter(a => a[0] === name && d.classes[a[1]].key === group &&
-      (county === undefined || d.counties[a[3]] === county));
+      (county === undefined || d.counties[a[3]] === county) && (type === undefined || d.types[a[2]] === type));
     if (rows.length !== 1) throw Error("Ambiguous or unknown agency " + name);
     return rows[0];
   };
@@ -152,10 +152,12 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
         JSON.stringify(archive.years) !== JSON.stringify(d.years)) throw Error("School directory scope changed");
     const seen = new Set();
     for (const r of archive.districts) {
-      const row = find(r.agency, "school", r.county);
+      const row = find(r.agency, "school", r.county, r.type);
+      const noCampuses = r.campuses === 0 && r.lastCampus === "" &&
+        r.rosterID === r.code + "0000000" && r.registersChecked === d.years.length;
       if (row[4] || row[5] || row[6] || row[7]?.length || d.types[row[2]] !== r.type ||
-          !["Merged","Closed"].includes(r.status) || !earlier(r.updated) || !earlier(r.lastCampus) ||
-          !Number.isInteger(r.campuses) || r.campuses < 1 || !/^\d{7}$/.test(r.code) ||
+          !["Merged","Closed"].includes(r.status) || !earlier(r.updated) || (!noCampuses &&
+          (!earlier(r.lastCampus) || !Number.isInteger(r.campuses) || r.campuses < 1)) || !/^\d{7}$/.test(r.code) ||
           seen.has(r.code) || review.schoolFilings?.[r.code]) throw Error("Conflicting historical school " + r.agency);
       seen.add(r.code);
       d.agencies.splice(d.agencies.indexOf(row), 1);
@@ -320,10 +322,16 @@ export function applyIncorporations(d, reviews = []) {
   }
 }
 
-// The collection inventory matched these release rows by name across county lines.
+// The inventory matched these release rows to namesakes in another county or school district.
 // Change only records whose published county, name, year and ID all agree.
 export function reconcilePublishedCounties(inventory) {
   const matches = [
+    // CDE lists two identically named Kern districts. The elementary record
+    // was marked Merged by 1999-06-24. Both filings are for the unified district.
+    ["15636360000000", "15739080000000", "McFarland Unified", "Kern", "Kern", {
+      "2022-23":"s5r157-b851259b6951669c-2022-23-fees",
+      "2023-24":"s5r157-5593e17c3c069f02-2023-24-fees"
+    }, "McFarland Unified School District"],
     ["21653260000000", "15634610000000", "Fairfax Elementary", "Marin", "Kern", {
       "2024-25":"annual-0a91f156be57332d85-c8e1f51ef9935c"
     }],
@@ -334,7 +342,7 @@ export function reconcilePublishedCounties(inventory) {
       "2023-24":"s4r268c-c0c7ed4de1a56af3-connection-fees"
     }]
   ];
-  for (const [from, to, name, origin, county, years] of matches) {
+  for (const [from, to, name, origin, county, years, publishedName = name] of matches) {
     const src = inventory[from], dest = inventory[to];
     for (const [fy,id] of Object.entries(years)) {
       const entries = src?.published_records?.[fy];
@@ -343,7 +351,9 @@ export function reconcilePublishedCounties(inventory) {
       if (src.county !== origin || dest?.county !== county || src.agency_name !== name ||
           ![name, name + " (" + county + ")"].includes(dest.agency_name) ||
           item.file !== "reported-fee-collections.csv" || item.row?.record_id !== id ||
-          item.row.receiving_entity !== name || item.row.county !== county ||
+          (origin === county && (src.status !== "Merged" || src.agency_type !== "elementary_school_district" ||
+            dest.agency_type !== "unified_school_district")) ||
+          item.row.receiving_entity !== publishedName || item.row.county !== county ||
           item.row.fiscal_year !== fy) throw Error("Conflicting filing " + id);
       const target = (dest.published_records[fy] ??= []);
       if (!target.some(r => r.record_id === id)) target.push(item);
