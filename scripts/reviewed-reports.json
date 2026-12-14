@@ -1,5 +1,5 @@
 {
-  "commit": "ba569cfe06dec7870559578c8cf5349284eba283",
+  "commit": "d51eda690091de2d7e00566d93e05434878ca8f7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5585,11 +5585,26 @@
       "agency": "South Lake Tahoe city",
       "group": "municipal",
       "processed": [
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of South Lake Tahoe"
-      ]
+      ],
+      "county": "El Dorado",
+      "accountReports": {
+        "label": "Inclusionary housing fee balances",
+        "pages": {
+          "2023-24": [
+            "annual-b42d064c718304d94c",
+            2
+          ],
+          "2024-25": [
+            "annual-3967b973f37f6cca69",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "Rancho Palos Verdes city",
