@@ -51241,9 +51241,10 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
-      "source": "FY 2018–19 through 2023–24. Modoc County reports no development impact fees in its January 2021 and May 2025 adopted plans. For the first three years we infer the same policy from the county’s 2017 public draft, the March 2018 plan adoption and the 2021 plan. The draft and 2021 plan cite the same 2016 fee schedule. We could verify adoption but could not check the final 2018 fee page. The subdivision ordinance leaves the park fee amount to a separate resolution. We found none in the minutes reviewed, and the 2021 and 2025 plans still say the amount is to be set. County audits list no sewer enterprise. The plans list a $1,000 hookup price without identifying a county receipt. This finding covers scheduled county impact fees only. It excludes district charges and project-specific conditions.",
+      "source": "FY 2018–19 through 2024–25. Modoc County reports no development impact fees in its January 2021 and May 2025 adopted plans. For the first three years we infer the same policy from the county’s 2017 public draft, the March 2018 plan adoption and the 2021 plan. The draft and 2021 plan cite the same 2016 fee schedule. We could verify adoption but could not check the final 2018 fee page. The subdivision ordinance leaves the park fee amount to a separate resolution. We found none in the minutes reviewed, and the 2021 and 2025 plans still say the amount is to be set. For FY 2024–25, the board minutes through June 30 show no subsequent change to the May plan’s fee policy. The September budget packet includes FY 2024–25 actuals. Neither its fund list nor the six earlier audits identifies a county sewer enterprise. The plans list a $1,000 hookup price without identifying a county receipt. This finding covers scheduled county impact fees only. It excludes district charges and project-specific conditions.",
       "links": [
         {
           "label": "2016 fee schedule approval",
@@ -51312,6 +51313,38 @@
         {
           "label": "FY 2023–24 audit, pp. 10 and 14",
           "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=126#page=10"
+        },
+        {
+          "label": "May 13, 2025 minutes, p. 3",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=390,plainText=false)#page=3"
+        },
+        {
+          "label": "May 19 special meeting",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=844,plainText=false)#page=1"
+        },
+        {
+          "label": "May 27 meeting",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=422,plainText=false)#page=1"
+        },
+        {
+          "label": "June 10 meeting",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1247,plainText=false)#page=1"
+        },
+        {
+          "label": "June 24 meeting",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=470,plainText=false)#page=1"
+        },
+        {
+          "label": "FY 2024–25 planning actuals, p. 253",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=66,plainText=false)#page=253"
+        },
+        {
+          "label": "County fund schedule, p. 315",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=66,plainText=false)#page=315"
+        },
+        {
+          "label": "Watermaster actuals, p. 454",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=66,plainText=false)#page=454"
         }
       ]
     }
