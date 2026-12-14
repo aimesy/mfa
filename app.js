@@ -2924,7 +2924,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
         : ["Date", "Fee or account", "Status", "Amount", "Refund", "Source"];
       details.addEventListener("toggle", () => {
         if (!details.open || details.querySelector("table")) return;
-        const valueCell = cents => el("td", { class: "num", text: money.format(cents / 100) });
+        const valueCell = cents => el("td", { class: "num", text: cents == null ? "—" : money.format(cents / 100) });
         const body = rows.map(([, fee, file, ref, date, status, amount, refund, debit, credit]) => {
           const label = "[" + (files.indexOf(file) + 1) + "] " + ref;
           const href = officialUrl(urls?.[file], /^PDF page (\d+)$/.exec(ref)?.[1]);
