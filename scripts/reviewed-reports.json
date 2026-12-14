@@ -1,5 +1,5 @@
 {
-  "commit": "aa088b2c0741482c53a8273228e7b1c6c5aa0411",
+  "commit": "6f8257f5c37fc154e295107092c0119e9c226da0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56916,6 +56916,14 @@
         "ledger": false
       },
       {
+        "agency": "Buena Park city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Park, water and sewer impact receipts • repeated rows excluded",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Burlingame city",
         "county": "San Mateo",
         "status": "ledger",
@@ -57050,6 +57058,14 @@
           "County of El Dorado"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Encinitas city",
+        "county": "San Diego",
+        "status": "ledger",
+        "detail": "Traffic, fire and flood mitigation accounts",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Escondido city",
@@ -57364,6 +57380,14 @@
         "ledger": true
       },
       {
+        "agency": "Redwood City city",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "Park and transportation payments including transfers",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Ripon city",
         "county": "San Joaquin",
         "status": "collections",
@@ -57550,6 +57574,14 @@
           "City of Woodland"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Yorba Linda city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Park in-lieu developer account",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Yucaipa city",
