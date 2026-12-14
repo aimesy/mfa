@@ -1,5 +1,5 @@
 {
-  "commit": "36df86223a6cb7142f1716ac1f213f0601a68449",
+  "commit": "793228729ac05a0dfecfeb7bc17a5fdd9c14fedf",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -14340,6 +14340,16 @@
       "2018-19",
       "2019-20",
       "2020-21"
+    ],
+    "Avalon city": [
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24"
+    ],
+    "Bell Gardens city": [
+      "2023-24",
+      "2024-25"
     ]
   },
   "controllerYears": {
@@ -49234,6 +49244,33 @@
         "2015-16"
       ],
       "source": "In a November 19, 2026 public records response, the Town of Colma clerk confirmed that the town recorded no development impact fees requiring a report in FY 2014–15 or FY 2015–16. The FY 2017–18 staff report identifies the housing impact fee as the town’s only applicable fee and dates its adoption to September 2016."
+    },
+    {
+      "agency": "Avalon city",
+      "county": "Los Angeles",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "source": "Avalon adopted development impact fees on February 18, 2020 (Resolution 20-05, cited in Ordinance 1183-20, p. 1). The FY 2017–18 budget describes the program as proposed (PDF p. 8). The FY 2020–21 financial statements date the first collections to that year (PDF p. 26). These five years predate the program. This finding concerns the development impact fees only. FY 2019–20 spans adoption and remains open."
+    },
+    {
+      "agency": "Bell Gardens city",
+      "county": "Los Angeles",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ],
+      "source": "On October 10, 2022, Bell Gardens staff told the City Council the city had yet to adopt development impact fee legislation. Item 1 proposed adding Chapter 3.27. The eight full fiscal years through June 2022 predate this program. See PRA 26-470, Agenda Packet_2022-10-10_CC.pdf, PDF page 1 (printed page 8). This finding concerns the development impact fees only.\n"
     }
   ]
 }
