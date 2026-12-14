@@ -51992,6 +51992,174 @@
       "label": "2019 housing packet, pp. 147–148",
       "url": "https://legistar2.granicus.com/lassen/attachments/c8729511-091e-4176-a8b3-91394c36ebed.pdf#page=147",
       "source": "Traffic payments can depend on the project. The table gives no annual amount. Water and sewer hookups are charged by other agencies."
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2014-15",
+      "source": "Schedule 9 lists $0 in sewer mitigation and $83 in collection system oversizing charges for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 355",
+      "url": "https://drive.google.com/file/d/129UGUqIt1JKdts1aVJa6LdOgopWVK4Ws/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2015-16",
+      "source": "Schedule 9 lists $1,188 in sewer mitigation and $0 in collection system oversizing charges for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 355",
+      "url": "https://drive.google.com/file/d/129UGUqIt1JKdts1aVJa6LdOgopWVK4Ws/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2016-17",
+      "source": "Schedule 9 lists $180 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 345",
+      "url": "https://drive.google.com/file/d/1nFix3Q1Vshidz3gycrnqKIbQFM4vcfhG/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2017-18",
+      "source": "Schedule 9 lists $540 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 345",
+      "url": "https://drive.google.com/file/d/1nFix3Q1Vshidz3gycrnqKIbQFM4vcfhG/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2018-19",
+      "source": "Schedule 9 lists $0 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 342",
+      "url": "https://drive.google.com/file/d/1QNhaWgYnKGTjB5S3cWhEVi1fHZQuHcEG/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2020-21",
+      "source": "The rate schedule assigns connection and Pebble Beach lift station charges to County Service Area No. 1. The district is separate from the county. Rates do not establish annual receipts.",
+      "label": "LAFCO service review, PDF p. 15",
+      "url": "https://www.delnortelafco.org/wp-content/uploads/2021/06/CSA1-MSR-SOI_Update-Approved-April-26-2021.pdf#page=15"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The council revised charges for development services. Section 3 preserves other fees outside this schedule, so it cannot rule out impact fees.",
+      "label": "Resolution 877, PDF p. 1",
+      "url": "https://hiddenhills.gov/wp-content/uploads/resolution-877.pdf#page=1"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "This exemption covers accessory dwelling units and allows certain school district fees. It does not establish the rules for other development.",
+      "label": "Ordinance 381, §5-2O-7(B), PDF p. 7",
+      "url": "https://hiddenhillscity.granicus.com/services/legistar/download/pdf/1553210/7H_-_9-12-22.pdf#page=7"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2020-21",
+      "source": "The regional sewer connection fee is payable to the sanitation district. This provision does not resolve separate city charges.",
+      "label": "District 1 ordinance, §4.01, PDF p. 14",
+      "url": "https://www.lacsd.org/home/showpublisheddocument/3240/638560258126900000#page=14"
+    },
+    {
+      "agency": "Clearlake city",
+      "county": "Lake",
+      "year": "2014-15",
+      "source": "The April 2015 plan says the city did not then charge development impact fees. It does not reconcile the traffic impact fund or show its activity over the fiscal year.",
+      "label": "Housing element, PDF p. 72",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/clearlake-5th-adopted040615.pdf#page=72"
+    },
+    {
+      "agency": "Ferndale city",
+      "county": "Humboldt",
+      "year": "2015-16",
+      "source": "The city expressly excepts a drainage fee from its statement about impact fees. The plan does not show annual drainage receipts.",
+      "label": "Housing element, PDF p. 52",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/ferndale_5th_adopted091614.pdf#page=52"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The city reports no city impact fee in its housing cost analysis. It does not reconcile the Growth Capital Fees account used in earlier budgets.",
+      "label": "Housing element, PDF p. 171",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/hawaiian-gardens-6th-adopted-121324-068cs00000R65yTAAR.pdf#page=171"
+    },
+    {
+      "agency": "Industry city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The statement about impact fees covers residential development. It does not address industrial or commercial projects.",
+      "label": "Housing element, PDF p. 31",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/industry-5th-adopted021214.pdf#page=31"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The city excludes new residential development from impact fees. This does not answer whether the city collected fees on other projects.",
+      "label": "Housing element, PDF p. 41",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/la-mirada-5th-adopted022514.pdf#page=41"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2022-23",
+      "source": "The city reports no impact fees of its own. Regional transportation charges remain unresolved.",
+      "label": "Housing element, PDF p. 106",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/laguna-woods-6th-adopted081222.pdf#page=106"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "source": "The city distinguishes its own fees from those set by other agencies. The plan gives no annual figure for regional transportation charges.",
+      "label": "Housing element, PDF p. 113",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/laguna-woods-6th-adopted-081723.pdf#page=113"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "Table 16 lists a sewer or septic permit at $60 per connection plus a $45 connection fee. It does not establish a capital charge or annual receipts.",
+      "label": "Housing element, PDF p. 52",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-6th-adopted-122023.pdf#page=52"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2021-22",
+      "source": "The plan states that the city has no development impact fees. Separate water hookup receipts still need a full fiscal year figure.",
+      "label": "Housing element, PDF p. 51",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/trinidad-6th-adopted042220.pdf#page=51"
+    },
+    {
+      "agency": "Tulare County",
+      "county": "Tulare",
+      "year": "2015-16",
+      "source": "The county reports no development impact fees on new development. The housing analysis does not reconcile agricultural conservation easement payments.",
+      "label": "Housing element, PDF p. 128",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/tulare-county-5th-adopted120715.pdf#page=128"
+    },
+    {
+      "agency": "Carmel-by-the-Sea city",
+      "county": "Monterey",
+      "year": "2014-15",
+      "source": "The December 2015 plan reports no development impact fees. It does not show the preceding year’s activity in the parking and road funds.",
+      "label": "Housing element, PDF p. 82",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/carmel-5th-adopted120915.pdf#page=82"
+    },
+    {
+      "agency": "Oakland city",
+      "county": "Alameda",
+      "year": "2015-16",
+      "source": "The statement on impact fees addresses residential development. It does not resolve nonresidential fees or later changes during this fiscal year.",
+      "label": "Housing element, PDF p. 28",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/oakland_5th_adopted013015.pdf#page=28"
     }
   ]
 }
