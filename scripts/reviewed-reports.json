@@ -1,5 +1,5 @@
 {
-  "commit": "afcb93956492d014f4d15847970a1da3db117745",
+  "commit": "3123fc59935e0f42ba8cd2607ba03012130ed747",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1023,10 +1023,10 @@
       "agency": "Colfax city",
       "group": "municipal",
       "held": [
-        "2016-17",
         "2017-18"
       ],
       "processed": [
+        "2016-17",
         "2017-18",
         "2021-22",
         "2022-23",
@@ -1034,7 +1034,17 @@
       ],
       "names": [
         "City of Colfax"
-      ]
+      ],
+      "county": "Placer",
+      "accountReports": {
+        "label": "Closing balance with date qualification",
+        "pages": {
+          "2016-17": [
+            "annual-8e1c573fde62714f8d",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Escondido city",
