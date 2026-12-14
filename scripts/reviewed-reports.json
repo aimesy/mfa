@@ -1,5 +1,5 @@
 {
-  "commit": "ba8171cff5ecde195556ea6cb0bd42182f60d84b",
+  "commit": "ca9f251226314de74efaa0f2f3df557ccbdf0cd7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -7083,6 +7083,7 @@
       "agency": "Portola Valley town",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -7096,7 +7097,17 @@
       ],
       "names": [
         "Town of Portola Valley"
-      ]
+      ],
+      "county": "San Mateo",
+      "accountReports": {
+        "label": "Housing, park and road fee accounts",
+        "pages": {
+          "2014-15": [
+            "annual-613b1681b7e2dcfe70",
+            26
+          ]
+        }
+      }
     },
     {
       "agency": "South El Monte city",
@@ -15177,6 +15188,31 @@
           "2015-16": [
             "annual-d6ea1d6decde6862f6",
             14
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Bell city",
+      "county": "Los Angeles",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16"
+      ],
+      "names": [
+        "City of Bell"
+      ],
+      "accountReports": {
+        "label": "Traffic mitigation receipts",
+        "pages": {
+          "2014-15": [
+            "annual-d1bb66ab4cf770b62e",
+            8
+          ],
+          "2015-16": [
+            "annual-d1bb66ab4cf770b62e",
+            8
           ]
         }
       }
@@ -51573,14 +51609,6 @@
       "url": "https://webgen1files1.revize.com/alturasca/City%20of%20Alturas%20Audit%20Rpt%206.30.24.pdf?t=202610221930220#page=15"
     },
     {
-      "agency": "Bell city",
-      "county": "Los Angeles",
-      "year": "2014-15",
-      "source": "The audit attributes part of a revenue increase to development traffic mitigation fees without giving the separate amount. The $27,000 bikeway revenue is intergovernmental.",
-      "label": "Source, PDF p. 20",
-      "url": "https://www.cityofbell.gov/files/assets/city/v/1/finance/documents/2015-financial-report-annual-audit.pdf#page=20"
-    },
-    {
       "agency": "Carmel-by-the-Sea city",
       "county": "Monterey",
       "year": "2014-15",
@@ -51933,22 +51961,6 @@
       "url": "https://drive.google.com/file/d/1bgCvdUOCDL2D-Dn36y_Son-B-opq9lC8/view#page=3"
     },
     {
-      "agency": "Portola Valley town",
-      "county": "San Mateo",
-      "year": "2014-15",
-      "source": "The record shows $2,888,799. The FY 2015–16 opening balance for Inclusionary In-Lieu does not establish the prior year’s collections.",
-      "label": "Source, PDF p. 26",
-      "url": "https://www.portolavalley.net/home/showpublisheddocument/10318/636281871377130000#page=26"
-    },
-    {
-      "agency": "Portola Valley town",
-      "county": "San Mateo",
-      "year": "2014-15",
-      "source": "The record shows $6,277. The Park In-Lieu fund opens FY 2015–16 with this balance on pages 66–67. The fund closed the following year at $6,304, an increase of $27.",
-      "label": "Source, PDF p. 66",
-      "url": "https://www.portolavalley.net/home/showpublisheddocument/10318/636281871377130000#page=66"
-    },
-    {
       "agency": "Trinidad city",
       "county": "Humboldt",
       "year": "2021-22",
@@ -52197,12 +52209,20 @@
       "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/carmel-5th-adopted120915.pdf#page=82"
     },
     {
-      "agency": "Portola Valley town",
-      "county": "San Mateo",
+      "agency": "Clearlake city",
+      "county": "Lake",
       "year": "2014-15",
-      "source": "The January 2015 plan reports $2,873,992 in the inclusionary housing fund. It includes land sale proceeds and gives no precise balance date or annual fee receipts.",
-      "label": "Housing element, pp. 6–7",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/portola_valley_5th_adopted012615.pdf#page=7"
+      "source": "Fund 232 shows dashes for traffic impact fees, total revenue and net activity in the FY 2014–15 actuals column. The report does not print a numeric zero. The $18,521 on the preceding page describes a Yuba College agreement without dating the deposit to this year.",
+      "label": "FYE 2017 operating budget, PDF pp. 81–82",
+      "url": "https://www.clearlake.ca.us/DocumentCenter/View/540#page=82"
+    },
+    {
+      "agency": "Port Hueneme city",
+      "county": "Ventura",
+      "year": "2018-19",
+      "source": "The revised budget shows a dash in the FY 2018–19 actuals column for housing in-lieu fees in Fund 129. The $200,000 is a later budget amount. The separate Neighborhood Preservation Fund reports $37,028 in revenue without a fee breakdown.",
+      "label": "FY 2020–21 revised budget, PDF pp. 3 and 25",
+      "url": "https://www.ci.port-hueneme.ca.us/DocumentCenter/View/3440#page=25"
     }
   ]
 }
