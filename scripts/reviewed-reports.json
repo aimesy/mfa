@@ -1,5 +1,5 @@
 {
-  "commit": "93ec2dbc6a81882077ef8183e49060e8f51e2ca9",
+  "commit": "a46ff374dc24168141be8750899bbf555eb598c6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3851,6 +3851,7 @@
       "agency": "Calaveras County",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2018-19",
         "2019-20",
         "2020-21"
@@ -3858,7 +3859,17 @@
       "names": [
         "Calaveras County",
         "County of Calaveras"
-      ]
+      ],
+      "county": "Calaveras",
+      "accountReports": {
+        "label": "Road impact and benefit basin fees",
+        "pages": {
+          "2016-17": [
+            "annual-9d76ac363352b19fca",
+            2
+          ]
+        }
+      }
     },
     {
       "agency": "California City city",
@@ -14127,17 +14138,32 @@
       "county": "Siskiyou",
       "group": "municipal",
       "processed": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2024-25"
       ],
       "names": [
         "City of Weed"
       ],
       "accountReports": {
-        "label": "Fund revenues (29, 64, 68)",
+        "label": "Traffic Study Fund balances and revenues for funds 29, 64 and 68",
         "pages": {
           "2024-25": [
             "annual-895585b2b9d5006eb7",
             3
+          ],
+          "2018-19": [
+            "annual-08e1a9b7b300a955ef",
+            47
+          ],
+          "2019-20": [
+            "annual-f240b600e452e577f9",
+            47
+          ],
+          "2020-21": [
+            "annual-582c695f2e1bb519a0",
+            49
           ]
         }
       }
@@ -14473,6 +14499,46 @@
           "2019-20": [
             "annual-5eba01aaa73052ac24",
             11
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Ferndale city",
+      "county": "Humboldt",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Ferndale"
+      ],
+      "accountReports": {
+        "label": "Drainage Fund balances and activity",
+        "pages": {
+          "2024-25": [
+            "annual-9f24289476fbd1f93b",
+            38
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Point Arena"
+      ],
+      "accountReports": {
+        "label": "Sewer connection fees, account 4720",
+        "pages": {
+          "2019-20": [
+            "annual-ba784ffc3d1a5cfda9",
+            24
           ]
         }
       }
