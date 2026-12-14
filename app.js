@@ -2897,7 +2897,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, monthly, urls, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, monthly, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -2948,9 +2948,19 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       else if (extra.includes(fy)) later.append(details);
       else panels.push(details);
     }
+    const invoices = invoiceEvidence?.length ? el("details", { class: "invoice-evidence" },
+      el("summary", { text: "Park in-lieu invoices • PRA 26-671" }),
+      el("p", { class: "note", text: "Five invoices match the FY 2024–25 ledger. The January reclassification is documented on page 3. The other three invoices show amounts due. The June remittance does not establish the city’s deposit. No invoice is added to receipts." }),
+      el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list" },
+        el("thead", {}, el("tr", {}, ["Invoice", "Billed", "Source file", "FY 2024–25 ledger match"].map(text => el("th", { scope: "col", text })))),
+        el("tbody", {}, invoiceEvidence.map(row => el("tr", {},
+          el("th", { scope: "row", text: row.invoice }),
+          el("td", { class: "num", text: money.format(row.cents / 100) }),
+          el("td", { text: row.file + ", p. " + row.page }),
+          el("td", { text: row.ledgerReference || "Later invoice • receipt unconfirmed" }))))))) : null;
     content.replaceChildren(el("p", { text: note }),
       el("p", { class: "note", text: fmtInt(list.length) + " entries in the selected years. These entries are separate from annual report totals. Payer details are omitted." }),
-      ...panels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
+      ...panels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), ...(invoices ? [invoices] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
         el("ol", {}, files.map(file => el("li", {}, file, el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[file] }))))));
     if (panels.length) panels[0].open = true;
   } catch (err) {

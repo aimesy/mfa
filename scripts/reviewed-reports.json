@@ -1,5 +1,5 @@
 {
-  "commit": "fbb07b298654c079d26033f6744b1482be7c6875",
+  "commit": "61259f99554aef8a65bf546192a43402563846c1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -53454,10 +53454,20 @@
       "agency": "Mariposa County",
       "county": "Mariposa",
       "years": [
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
-      "source": "In June 2025 the county reported that it imposed no public facility improvement or other impact fees of its own. It distinguished a state-imposed charge, school district fees and the Mariposa Public Utility District’s capacity charges. The March 2026 board packet repeats the county finding. Yosemite West fund 3535 records water and sewer standby charges, without a separate development fee. This finding covers county-imposed impact fees only.",
+      "source": "The adopted 2019–24 housing element says Mariposa County imposed no impact fees of its own. The 2023 implementation report identifies that plan as active. The June 2025 report and the next adopted housing element confirm the same policy. The state charge, school fees and public utility district capacity charges belong to other agencies. This finding describes county policy and does not assign a dollar amount to receipts.",
       "links": [
+        {
+          "label": "Adopted 2019–24 housing element, p. 35",
+          "url": "https://www.mariposacounty.gov/DocumentCenter/View/79993/Mariposa-County-Final-HE-2019-2024_HCD-Adopted-101119?bidId=#page=35"
+        },
+        {
+          "label": "2023 implementation report, pp. 10 and 12",
+          "url": "https://www.mariposacounty.gov/DocumentCenter/View/101152#page=10"
+        },
         {
           "label": "June 2025 housing element, pp. 171–172",
           "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7655,plainText=false)#page=171"
@@ -55193,28 +55203,68 @@
       "url": "https://www.cityofwestmorland.net/wp-content/uploads/2026/06/1.-Adopt-FY-26-27-Budget-via-Resolution-2026-11.pdf#page=2"
     },
     {
-      "agency": "Mariposa County",
-      "county": "Mariposa",
-      "year": "2022-23",
-      "source": "Yosemite West utility capital reserve fund 3535 shows zero in water and sewer standby fees. The account does not isolate development charges or establish a countywide zero.",
-      "label": "June 11, 2026 committee packet, PDF p. 32",
-      "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8664,plainText=false)#page=32"
-    },
-    {
-      "agency": "Mariposa County",
-      "county": "Mariposa",
-      "year": "2023-24",
-      "source": "Yosemite West utility capital reserve fund 3535 shows $120 in standby fee credits and $3,183 in miscellaneous revenue credits. The ledger does not identify either amount as a new development payment.",
-      "label": "June 11, 2026 committee packet, PDF p. 31",
-      "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8664,plainText=false)#page=31"
-    },
-    {
       "agency": "Del Norte County",
       "county": "Del Norte",
       "year": "2024-25",
       "source": "The 2024 Master Fee Ordinance lists the Pebble Beach lift station development fee under County Service Area. County Service Area No. 1 reports separately. The schedule does not establish county receipts.",
       "label": "Ordinance 2024-001, PDF p. 14",
       "url": "https://drive.google.com/file/d/1tdACLWestBVJEKQVCtmnrXh2gq2I-hmD/view#page=14"
+    },
+    {
+      "agency": "Port Hueneme city",
+      "county": "Ventura",
+      "year": "2022-23",
+      "label": "City ACFR, PDF p. 112",
+      "source": "The Neighborhood Preservation Fund reports $12,798 from use of money and property and $31,000 in miscellaneous revenue. Neither line identifies housing in-lieu fee receipts. The $43,798 total cannot be counted as developer fees.",
+      "url": "https://www.ci.port-hueneme.ca.us/DocumentCenter/View/7803#page=112"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2022-23",
+      "label": "2025–27 city budget, PDF pp. 68–69",
+      "source": "The city closed its Coastal Area Road Improvement and Traffic Signals fund in FY 2021–22. Fund closure does not establish whether the city collected regional charges for another agency in this year.",
+      "url": "https://www.lagunawoods.gov/wp-content/uploads/2025/07/0-2025-06-25-Fiscal-Years-2025-27-Budget-Work-Plan-final-adopted.pdf#page=68"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "label": "2025–27 city budget, PDF pp. 68–69",
+      "source": "The city closed its Coastal Area Road Improvement and Traffic Signals fund in FY 2021–22. Fund closure does not establish whether the city collected regional charges for another agency in this year.",
+      "url": "https://www.lagunawoods.gov/wp-content/uploads/2025/07/0-2025-06-25-Fiscal-Years-2025-27-Budget-Work-Plan-final-adopted.pdf#page=68"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2014-15",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2015-16",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2020-21",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2021-22",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
     }
   ],
   "schoolLapses": [
