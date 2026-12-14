@@ -335,6 +335,11 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
     source:"Partial year", label:"Budget", url:"https://example.org/b.pdf"};
   const withNotes = (openEvidence, noFee = []) => run(noFee, {openEvidence});
   const partial = withNotes([note]);
+  const nextNote = {...note, year:"2025-26"};
+  const extended = records => run([], {openEvidence:[nextNote], municipalExtension:{year:nextNote.year, records}});
+  assert.deepEqual(extended([]).openEvidence, [nextNote]);
+  assert.deepEqual(extended([]).agencies, run([]).agencies);
+  assert.throws(() => extended([{agency:note.agency, county:note.county, status:"ledger", ledger:true, detail:"Payments"}]), /Resolved year/);
   assert.deepEqual(partial.openEvidence, [note]);
   assert.deepEqual(partial.agencies, run([]).agencies);
   for (const patch of [{county:"Other"}, {source:" "}, {label:""}, {year:"2023-24"},

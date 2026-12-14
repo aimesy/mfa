@@ -1,5 +1,5 @@
 {
-  "commit": "c20714f1cce105486e26266ee580a36abf70fcb8",
+  "commit": "5ea7a3ac05c502fe0ac7a40bafabbbde618a3b08",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -53537,6 +53537,14 @@
     {
       "agency": "Alturas city",
       "county": "Modoc",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.16% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 23, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv"
+    },
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
       "year": "2019-20",
       "source": "The city distinguishes impact fees from direct connection costs. Page 102 gives prices. No annual total is inferred.",
       "label": "Housing element amended February 2020",
@@ -53575,604 +53583,22 @@
       "url": "https://webgen1files1.revize.com/alturasca/City%20of%20Alturas%20Audit%20Rpt%206.30.24.pdf?t=202610221930220#page=15"
     },
     {
-      "agency": "Carmel-by-the-Sea city",
-      "county": "Monterey",
-      "year": "2014-15",
-      "source": "The $700,760 parking and $29,527 road fund amounts are estimated July 1, 2015 balances. They do not establish actual FY 2014–15 receipts.",
-      "label": "FY 2016–17 adopted budget",
-      "url": "https://ci.carmel.ca.us/sites/main/files/file-attachments/final_fy1617_budget_book.pdf?1526313513#page=16"
-    },
-    {
-      "agency": "Commerce city",
-      "county": "Los Angeles",
-      "year": "2015-16",
-      "source": "No separate Art in Public Places fund appears in the nonmajor special revenue list.",
-      "label": "FY 2015–16 audit",
-      "url": "https://www.commerceca.gov/Archive.aspx?ADID=73#page=98"
-    },
-    {
-      "agency": "Commerce city",
-      "county": "Los Angeles",
-      "year": "2015-16",
-      "source": "The council requested the art program ordinance in April 2016. The second reading was scheduled for September 20. Other fee programs during earlier years remain unresolved.",
-      "label": "September 2016 council report (DOCX)",
-      "url": "https://cityofcommerce.legistar1.com/cityofcommerce/attachments/f1f0a5d0-27c1-45f9-a70d-8f0721235ae5.docx"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2014-15",
-      "source": "The record shows $3,006. CO_OTHR_FIELDS row 2941 labels the Elk Valley Rancheria amount “Impact Fees” under other in-lieu taxes. It does not identify a charge imposed on development.",
-      "label": "Controller dataset",
-      "url": "https://bythenumbers.sco.ca.gov/d/esdm-5xr2"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2015-16",
-      "source": "The record shows $3,006. CO_OTHR_FIELDS row 2926 labels the Elk Valley Rancheria amount “Impact Fees” under other in-lieu taxes. It does not identify a charge imposed on development.",
-      "label": "Controller dataset",
-      "url": "https://bythenumbers.sco.ca.gov/d/esdm-5xr2"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
+      "agency": "Baker Community Services District",
+      "county": "San Bernardino",
       "year": "2016-17",
-      "source": "The Stimson account receives interest on mitigation fees. The note does not establish a connection with development charges.",
-      "label": "Source, PDF p. 36",
-      "url": "https://app.fac.gov/dissemination/report/pdf/2017-06-CENSUS-0000131823#page=36"
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 76, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
     },
     {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2020-21",
-      "source": "The record shows $3,006. Schedule 9, account 101-100-90772 identifies Elk Valley Rancheria impact fees. The county lists Stimson transfers separately. The purpose of the payment and its connection to development remain unverified.",
-      "label": "Source, PDF p. 77",
-      "url": "https://drive.google.com/file/d/1We0ztYvdWLFUOt30jbq1yeHpOmLXkROr/view?usp=drivesdk#page=77"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2021-22",
-      "source": "The record shows $28,006. Schedule 9, account 101-100-90772 identifies Elk Valley Rancheria impact fees. The county lists Stimson transfers separately. The purpose of the payment and its connection to development remain unverified.",
-      "label": "Source, PDF p. 77",
-      "url": "https://drive.google.com/file/d/1We0ztYvdWLFUOt30jbq1yeHpOmLXkROr/view?usp=drivesdk#page=77"
-    },
-    {
-      "agency": "Dos Palos city",
-      "county": "Merced",
-      "year": "2024-25",
-      "source": "The record shows $1,000. A monthly report shows sidewalk mitigation. The source of the payment and full year total are unresolved.",
-      "label": "Source, PDF p. 17",
-      "url": "https://dospalos.gov/government/documents/meeting-documents/mayor-council-meeting/2025-city-council-meeting-documents/2025-agendas-city-council/352-agenda-packet-november-18-2025/file#page=17"
-    },
-    {
-      "agency": "Etna city",
-      "county": "Siskiyou",
-      "year": "2019-20",
-      "source": "The record shows $1,409. The balance is restricted to water improvements. The funding sources include grants.",
-      "label": "Source, PDF p. 4",
-      "url": "https://storage.googleapis.com/juniper-media-library/60/2024/01/Audit%2019%2020.pdf#page=4"
-    },
-    {
-      "agency": "Ferndale city",
-      "county": "Humboldt",
-      "year": "2015-16",
-      "source": "The record shows $79,551. The drainage fund figure is the following year’s opening balance.",
-      "label": "Source, PDF p. 33",
-      "url": "https://humboldtlafco.org/wp-content/uploads/City-of-Ferndale-MSR-SOI_Adopted-11-14-18.pdf#page=33"
-    },
-    {
-      "agency": "Fort Jones city",
-      "county": "Siskiyou",
-      "year": "2014-15",
-      "source": "The audit reports no formal budget for this year. This does not establish the amount received.",
-      "label": "Source, PDF p. 10",
-      "url": "https://cdn.townweb.com/fortjonesca.org/wp-content/uploads/2022/06/Fort-Jones-2018-2015-Final-FS.pdf#page=10"
-    },
-    {
-      "agency": "Fort Jones city",
-      "county": "Siskiyou",
-      "year": "2019-20",
-      "source": "Account 4213 is blank. Other sewer income sums to the $91,655 subtotal. Page 131 leaves water connections blank and the other items sum to $159,557. Neither line prints a zero.",
-      "label": "Source, PDF p. 130",
-      "url": "https://cdn.townweb.com/fortjonesca.org/wp-content/uploads/2021/09/July-Council-Packet-2021-1.pdf#page=130"
-    },
-    {
-      "agency": "Hawaiian Gardens city",
-      "county": "Los Angeles",
-      "year": "2019-20",
-      "source": "The record shows $418,478. Growth Capital Fees, General Fund 3319 partial actual as of May 31, 2020 only. Exclude from annual totals.",
-      "label": "Source, PDF p. 3",
-      "url": "https://www.hgcity.org/home/showpublisheddocument/2793/637347322590370000#page=3"
-    },
-    {
-      "agency": "Hawaiian Gardens city",
-      "county": "Los Angeles",
-      "year": "2021-22",
-      "source": "Management attributes a $0.3 million increase in other revenue to growth capital fees on a hotel. This rounded change is not a separate annual receipt.",
-      "label": "Source, PDF p. 35",
-      "url": "https://app.fac.gov/dissemination/report/pdf/2022-06-CENSUS-0000132103#page=35"
-    },
-    {
-      "agency": "Hawaiian Gardens city",
-      "county": "Los Angeles",
-      "year": "2022-23",
-      "source": "The record shows $85,000. Growth Capital Fees, General Fund 3319 partial actual as of December 31, 2022 only. Exclude from annual totals.",
-      "label": "Source, PDF p. 4",
-      "url": "https://www.hgcity.org/home/showpublisheddocument/4000/638460475469770000#page=4"
-    },
-    {
-      "agency": "Hidden Hills city",
-      "county": "Los Angeles",
-      "year": "2022-23",
-      "source": "Pages 41 and 43 address traffic fees and describe recreational in-lieu charges as unlikely. Other categories remain unresolved.",
-      "label": "Housing element",
-      "url": "https://hiddenhills.gov/wp-content/uploads/Hidden-Hills-Final-6th-Cycle-Housing-Element-opt.pdf#page=41"
-    },
-    {
-      "agency": "Industry city",
-      "county": "Los Angeles",
-      "year": "2022-23",
-      "source": "Table 3-1 lists no residential city impact fee. The sewer example is for a separate sanitation district. Industrial and commercial projects remain unresolved.",
-      "label": "June 2023 housing element",
-      "url": "https://www.cityofindustry.org/documentcenter/view/182#page=28"
-    },
-    {
-      "agency": "Industry city",
-      "county": "Los Angeles",
-      "year": "2023-24",
-      "source": "The city allows additional charges based on the individual project.",
-      "label": "2023 fee schedule",
-      "url": "https://www.cityofindustry.org/DocumentCenter/View/160/Schedule-of-Fees-2023-PDF#page=2"
-    },
-    {
-      "agency": "Inyo County",
-      "county": "Inyo",
-      "year": "2018-19",
-      "source": "The record shows $58,823. Line 4753 in CSA 2 combines sewer service with connection fees. The connection amount cannot be separated.",
-      "label": "Source, PDF p. 271",
-      "url": "https://www.inyocounty.us/sites/default/files/2024-08/FY2020-2021%20Searchable%20Budget.pdf#page=271"
-    },
-    {
-      "agency": "Isleton city",
-      "county": "Sacramento",
-      "year": "2014-15",
-      "source": "The record shows $74,087. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
-      "label": "Source, PDF p. 16",
-      "url": "https://www.cityofisleton.com/files/9d7ed264b/CITY_OF_ISLETON_Report_2015_FINAL.pdf#page=16"
-    },
-    {
-      "agency": "Isleton city",
-      "county": "Sacramento",
-      "year": "2015-16",
-      "source": "The record shows $11,002. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
-      "label": "Source, PDF p. 49",
-      "url": "https://www.cityofisleton.com/files/021263ca6/CITY_OF_ISLETON_Audit_2016_32083.pdf#page=49"
-    },
-    {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2018-19",
-      "source": "The record shows $23,026. Fund 301 groups this amount under miscellaneous revenue. The schedule does not identify developer fees.",
-      "label": "Source, PDF p. 25",
-      "url": "https://www.lamirada.gov/Documents/Departments/Administrative%20Services/Budget%20and%20Financial%20Reports/City%20Budget%20including%20Capital%20Improvement%20Budget/city%20budget%20202021%20final.pdf?t=202602170502260#page=25"
-    },
-    {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2023-24",
-      "source": "Note 14 discusses restricted developer fees without giving a separate amount. The ten-year schedule groups them with other revenue.",
-      "label": "Source, PDF p. 91",
-      "url": "https://www.lamirada.gov/202324%20ANNUAL%20FINANCIAL%20REPORT%20COMPLETE.pdf?t=202605231845560#page=91"
-    },
-    {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2023-24",
-      "source": "The statement excludes impact fees on new residential development. It does not address every development agreement or nonresidential project.",
-      "label": "March 2024 housing element",
-      "url": "https://www.lamirada.gov/Documents/Departments/Community%20Development/Housing%20for%20all/Housing%20Plan/La%20Mirada%20Housing%20Element%206th%20Cycle%202021%202029.pdf?t=202602090711030#page=44"
-    },
-    {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2024-25",
-      "source": "Agreement 19 §2.1 sets a $150,000 first installment due on the effective date. A contractual amount alone does not establish a receipt.",
-      "label": "Source, PDF p. 7",
-      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=642&meta_id=33875#page=7"
-    },
-    {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2024-25",
-      "source": "April 2026 staff report confirms the January 10, 2025 effective date and describes the developer as current. No dated receipt establishes the payment year.",
-      "label": "Source, PDF p. 1",
-      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=740&meta_id=38870#page=1"
-    },
-    {
-      "agency": "Laguna Woods city",
-      "county": "Orange",
-      "year": "2022-23",
-      "source": "The San Joaquin Hills Transportation Corridor Agency lists Laguna Woods as a member but omits it from the fee table in Note 3. The regional total is reported in thousands and cannot establish an exact city amount.",
-      "label": "Source, PDF p. 18",
-      "url": "https://ocauditor.gov/wp-content/uploads/2023/11/SJH-Transportation-Corridor-Agency-6.30.2023-FS-Final.pdf#page=18"
-    },
-    {
-      "agency": "Laguna Woods city",
-      "county": "Orange",
-      "year": "2023-24",
-      "source": "The San Joaquin Hills Transportation Corridor Agency lists Laguna Woods as a member but omits it from the fee table in Note 3. The regional total is reported in thousands and cannot establish an exact city amount. A later comparative table shows a dash in thousands, which does not establish an exact zero.",
-      "label": "Source, PDF p. 18",
-      "url": "https://ocauditor.gov/wp-content/uploads/2025/06/San-Joaquin-Hills-Transportation-Corridor-Agency-1.pdf#page=18"
-    },
-    {
-      "agency": "Lassen County",
-      "county": "Lassen",
-      "year": "2014-15",
-      "source": "Traffic mitigation can depend on the project.",
-      "label": "2014 adopted housing element",
-      "url": "https://www.hcd.ca.gov/housing-elements/docs/lassen_5th_adopted063014.pdf#page=80"
-    },
-    {
-      "agency": "Lassen County",
-      "county": "Lassen",
-      "year": "2014-15",
-      "source": "CCC Mitigation, unit 1521, shows a $299,663 FY 2014–15 transfer out. It does not report developer fee collections.",
-      "label": "2016–17 final budget",
-      "url": "https://www.lassencounty.gov/Archive.aspx?ADID=54#page=182"
-    },
-    {
-      "agency": "Loyalton city",
-      "county": "Sierra",
-      "year": "2015-16",
-      "source": "Table 19 distinguishes no city AB 1600 fees from separate water and sewer connection charges.",
-      "label": "2015 housing element",
-      "url": "https://www.hcd.ca.gov/housing-elements/docs/loyalton-5th-adopted062915.pdf#page=29"
-    },
-    {
-      "agency": "Loyalton city",
-      "county": "Sierra",
-      "year": "2019-20",
-      "source": "Water service connection fee through September 11, 2019 only. Page 12 repeats the $50. The report does not establish full-year receipts or the nature of the connection.",
-      "label": "Source, PDF p. 3",
-      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/9_17_2019_reg_meet_packet1.pdf#page=3"
-    },
-    {
-      "agency": "Loyalton city",
-      "county": "Sierra",
-      "year": "2021-22",
-      "source": "The city reports no new development impact fees in the fifth planning cycle. This does not establish annual connection receipts.",
-      "label": "2021 housing element",
-      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/loyalton_housing_element_2019-24.pdf#page=153"
-    },
-    {
-      "agency": "Loyalton city",
-      "county": "Sierra",
-      "year": "2022-23",
-      "source": "Pages 38–39 show multiple rate components. These prices do not establish annual amounts paid.",
-      "label": "April 2023 rate comparison",
-      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/23-04-18_agenda.pdf#page=38"
-    },
-    {
-      "agency": "Loyalton city",
-      "county": "Sierra",
-      "year": "2024-25",
-      "source": "Pages 123–124 distinguish hookup charges from impact fees. No permit count was converted to fee revenue.",
-      "label": "2025 housing element",
-      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/loyalton_2024-2029_housing_element_final.pdf#page=123"
-    },
-    {
-      "agency": "Mariposa County",
-      "county": "Mariposa",
-      "year": "2015-16",
-      "source": "The record shows $11,400. Fund 535 shows miscellaneous revenue before the county transferred earlier equivalent dwelling unit proceeds into it. The label does not identify fee receipts.",
-      "label": "Source, PDF p. 925",
-      "url": "https://www.mariposacounty.gov/DocumentCenter/View/59439#page=925"
-    },
-    {
-      "agency": "Marysville city",
-      "county": "Yuba",
-      "year": "2024-25",
-      "source": "The record shows $10,200. Fund 50 line 4195 is marked [E], unlike prior actuals [A]. The estimate plus $4,197,328 of recurring charges equals $4,207,528.",
-      "label": "Source, PDF p. 20",
-      "url": "https://go.boarddocs.com/ca/com/Board.nsf/pfiles/DVHUMQ7CC241/$file/FY%202027%20-%20Marysville%20-%20Final%20Budget.pdf#page=20"
-    },
-    {
-      "agency": "Maywood city",
-      "county": "Los Angeles",
-      "year": "2018-19",
-      "source": "The agency fund holds developer deposits in a custodial capacity. These are not reported as fee revenue.",
-      "label": "Source, PDF p. 18",
-      "url": "https://app.fac.gov/dissemination/report/pdf/2019-06-CENSUS-0000132051#page=18"
-    },
-    {
-      "agency": "Maywood city",
-      "county": "Los Angeles",
-      "year": "2021-22",
-      "source": "The plan says there were no traffic impact fees at the time. It does not rule out other charges.",
-      "label": "2022 Local Road Safety Plan",
-      "url": "https://maywoodca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=890,plainText=false)#page=203"
-    },
-    {
-      "agency": "Palos Verdes Estates city",
-      "county": "Los Angeles",
+      "agency": "Bayshore Sanitary District (San Mateo)",
+      "county": "San Mateo",
       "year": "2016-17",
-      "source": "Parklands received a $100,000 transfer and $459 in investment income. Neither is a fee receipt.",
-      "label": "Source, PDF p. 108",
-      "url": "https://www.pvestates.org/home/showpublisheddocument/8166/636550009309470000#page=108"
-    },
-    {
-      "agency": "Point Arena city",
-      "county": "Mendocino",
-      "year": "2021-22",
-      "source": "The sewer connection line shows a dash and an $8,800 unfavorable variance. The budget letter says the actuals omit the last two weeks of the year.",
-      "label": "Source, PDF p. 3",
-      "url": "https://drive.google.com/file/d/1bgCvdUOCDL2D-Dn36y_Son-B-opq9lC8/view#page=3"
-    },
-    {
-      "agency": "Trinidad city",
-      "county": "Humboldt",
-      "year": "2021-22",
-      "source": "The record shows $10,340. Account 57300 shows new water hookups through April 30 only. The fiscal year continued through June.",
-      "label": "Source, PDF p. 15",
-      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/274/2022-2023-FY23-Budget#page=15"
-    },
-    {
-      "agency": "Tulare County",
-      "county": "Tulare",
-      "year": "2015-16",
-      "source": "The budget describes discontinued work on the county impact fee program and separate agricultural easement activity. It does not establish a countywide absence of fees.",
-      "label": "Source, PDF p. 181",
-      "url": "https://tc-web.widen.net/content/084oxkhdsc/original/5B35F86C-01B6-D0EF-D8E3C74E1A512072.pdf?t.download=true#page=181"
-    },
-    {
-      "agency": "Villa Park city",
-      "county": "Orange",
-      "year": "2019-20",
-      "source": "The city identifies deposits from residents made before 2007 for future curb, gutter and right-of-way work.",
-      "label": "FY 2019–20 budget",
-      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202019-20/2019-20%20Budget.pdf#page=41"
-    },
-    {
-      "agency": "Tehama County",
-      "county": "Tehama",
-      "year": "2014-15",
-      "source": "Fire Fund 2042 reports commercial and noncommercial mitigation revenue in accounts 461057 and 461058. The county lists impact fees separately in its later budget. These entries alone do not show what developers paid.",
-      "label": "FY 2016–17 budget, PDF p. 145",
-      "url": "https://www.tehama.gov/wp-content/uploads/2021/06/16-17-BUDGET_.pdf#page=145"
-    },
-    {
-      "agency": "Tehama County",
-      "county": "Tehama",
-      "year": "2014-15",
-      "source": "The later fire budget distinguishes impact fees from the two mitigation accounts. It cannot establish the earlier amounts.",
-      "label": "FY 2024–25 budget, PDF p. 27",
-      "url": "https://www.tehama.gov/wp-content/uploads/2024/11/2024-2025-Adopted-Budget.pdf#page=27"
-    },
-    {
-      "agency": "Tehama County",
-      "county": "Tehama",
-      "year": "2015-16",
-      "source": "Fire Fund 2042 reports commercial and noncommercial mitigation revenue in accounts 461057 and 461058. The county lists impact fees separately in its later budget. These entries alone do not show what developers paid.",
-      "label": "FY 2016–17 budget, PDF p. 145",
-      "url": "https://www.tehama.gov/wp-content/uploads/2021/06/16-17-BUDGET_.pdf#page=145"
-    },
-    {
-      "agency": "Tehama County",
-      "county": "Tehama",
-      "year": "2015-16",
-      "source": "The later fire budget distinguishes impact fees from the two mitigation accounts. It cannot establish the earlier amounts.",
-      "label": "FY 2024–25 budget, PDF p. 27",
-      "url": "https://www.tehama.gov/wp-content/uploads/2024/11/2024-2025-Adopted-Budget.pdf#page=27"
-    },
-    {
-      "agency": "Villa Park city",
-      "county": "Orange",
-      "year": "2018-19",
-      "label": "FY 2018–19 budget, pp. 45 and 169",
-      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202018-19/2018-19_Budget.pdf#page=45",
-      "source": "Residents deposited money for street improvements before 2007. The balance does not identify current development fees."
-    },
-    {
-      "agency": "Villa Park city",
-      "county": "Orange",
-      "year": "2018-19",
-      "label": "Growth Management Element, pp. 4–5",
-      "url": "https://villapark.org/Portals/0/Documents/Departments/Planning/General%20Plan/Growth%20Management%20Element/VIII.%20Growth%20Management.pdf#page=5",
-      "source": "Policy GM 6 calls for a traffic mitigation fee. It does not identify an amount collected during this fiscal year."
-    },
-    {
-      "agency": "Bradbury city",
-      "county": "Los Angeles",
-      "year": "2023-24",
-      "label": "November 2023 plan, p. 55",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/bradbury-6th-adopted-110823.pdf#page=55",
-      "source": "The city says it collects no development impact fees. State filings for earlier years identify sewer connection fees separately, so the current utility accounts remain unresolved."
-    },
-    {
-      "agency": "Lassen County",
-      "county": "Lassen",
-      "year": "2019-20",
-      "label": "2019 housing packet, pp. 147–148",
-      "url": "https://legistar2.granicus.com/lassen/attachments/c8729511-091e-4176-a8b3-91394c36ebed.pdf#page=147",
-      "source": "Traffic payments can depend on the project. The table gives no annual amount. Water and sewer hookups are charged by other agencies."
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2014-15",
-      "source": "Schedule 9 lists $0 in sewer mitigation and $83 in collection system oversizing charges for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
-      "label": "County budget, PDF p. 355",
-      "url": "https://drive.google.com/file/d/129UGUqIt1JKdts1aVJa6LdOgopWVK4Ws/view"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2015-16",
-      "source": "Schedule 9 lists $1,188 in sewer mitigation and $0 in collection system oversizing charges for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
-      "label": "County budget, PDF p. 355",
-      "url": "https://drive.google.com/file/d/129UGUqIt1JKdts1aVJa6LdOgopWVK4Ws/view"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2016-17",
-      "source": "Schedule 9 lists $180 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
-      "label": "County budget, PDF p. 345",
-      "url": "https://drive.google.com/file/d/1nFix3Q1Vshidz3gycrnqKIbQFM4vcfhG/view"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2017-18",
-      "source": "Schedule 9 lists $540 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
-      "label": "County budget, PDF p. 345",
-      "url": "https://drive.google.com/file/d/1nFix3Q1Vshidz3gycrnqKIbQFM4vcfhG/view"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2018-19",
-      "source": "Schedule 9 lists $0 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
-      "label": "County budget, PDF p. 342",
-      "url": "https://drive.google.com/file/d/1QNhaWgYnKGTjB5S3cWhEVi1fHZQuHcEG/view"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2020-21",
-      "source": "The rate schedule assigns connection and Pebble Beach lift station charges to County Service Area No. 1. The district is separate from the county. Rates do not establish annual receipts.",
-      "label": "LAFCO service review, PDF p. 15",
-      "url": "https://www.delnortelafco.org/wp-content/uploads/2021/06/CSA1-MSR-SOI_Update-Approved-April-26-2021.pdf#page=15"
-    },
-    {
-      "agency": "Hidden Hills city",
-      "county": "Los Angeles",
-      "year": "2014-15",
-      "source": "The council revised charges for development services. Section 3 preserves other fees outside this schedule, so it cannot rule out impact fees.",
-      "label": "Resolution 877, PDF p. 1",
-      "url": "https://hiddenhills.gov/wp-content/uploads/resolution-877.pdf#page=1"
-    },
-    {
-      "agency": "Hidden Hills city",
-      "county": "Los Angeles",
-      "year": "2022-23",
-      "source": "This exemption covers accessory dwelling units and allows certain school district fees. It does not establish the rules for other development.",
-      "label": "Ordinance 381, §5-2O-7(B), PDF p. 7",
-      "url": "https://hiddenhillscity.granicus.com/services/legistar/download/pdf/1553210/7H_-_9-12-22.pdf#page=7"
-    },
-    {
-      "agency": "Maywood city",
-      "county": "Los Angeles",
-      "year": "2020-21",
-      "source": "The regional sewer connection fee is payable to the sanitation district. This provision does not resolve separate city charges.",
-      "label": "District 1 ordinance, §4.01, PDF p. 14",
-      "url": "https://www.lacsd.org/home/showpublisheddocument/3240/638560258126900000#page=14"
-    },
-    {
-      "agency": "Clearlake city",
-      "county": "Lake",
-      "year": "2014-15",
-      "source": "The April 2015 plan says the city did not then charge development impact fees. It does not reconcile the traffic impact fund or show its activity over the fiscal year.",
-      "label": "Housing element, PDF p. 72",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/clearlake-5th-adopted040615.pdf#page=72"
-    },
-    {
-      "agency": "Ferndale city",
-      "county": "Humboldt",
-      "year": "2015-16",
-      "source": "The city expressly excepts a drainage fee from its statement about impact fees. The plan does not show annual drainage receipts.",
-      "label": "Housing element, PDF p. 52",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/ferndale_5th_adopted091614.pdf#page=52"
-    },
-    {
-      "agency": "Hawaiian Gardens city",
-      "county": "Los Angeles",
-      "year": "2024-25",
-      "source": "The city reports no city impact fee in its housing cost analysis. It does not reconcile the Growth Capital Fees account used in earlier budgets.",
-      "label": "Housing element, PDF p. 171",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/hawaiian-gardens-6th-adopted-121324-068cs00000R65yTAAR.pdf#page=171"
-    },
-    {
-      "agency": "Industry city",
-      "county": "Los Angeles",
-      "year": "2014-15",
-      "source": "The statement about impact fees covers residential development. It does not address industrial or commercial projects.",
-      "label": "Housing element, PDF p. 31",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/industry-5th-adopted021214.pdf#page=31"
-    },
-    {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2014-15",
-      "source": "The city excludes new residential development from impact fees. This does not answer whether the city collected fees on other projects.",
-      "label": "Housing element, PDF p. 41",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/la-mirada-5th-adopted022514.pdf#page=41"
-    },
-    {
-      "agency": "Laguna Woods city",
-      "county": "Orange",
-      "year": "2022-23",
-      "source": "The city reports no impact fees of its own. Regional transportation charges remain unresolved.",
-      "label": "Housing element, PDF p. 106",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/laguna-woods-6th-adopted081222.pdf#page=106"
-    },
-    {
-      "agency": "Laguna Woods city",
-      "county": "Orange",
-      "year": "2023-24",
-      "source": "The city distinguishes its own fees from those set by other agencies. The plan gives no annual figure for regional transportation charges.",
-      "label": "Housing element, PDF p. 113",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/laguna-woods-6th-adopted-081723.pdf#page=113"
-    },
-    {
-      "agency": "Maywood city",
-      "county": "Los Angeles",
-      "year": "2023-24",
-      "source": "Table 16 lists a sewer or septic permit at $60 per connection plus a $45 connection fee. It does not establish a capital charge or annual receipts.",
-      "label": "Housing element, PDF p. 52",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-6th-adopted-122023.pdf#page=52"
-    },
-    {
-      "agency": "Trinidad city",
-      "county": "Humboldt",
-      "year": "2021-22",
-      "source": "The plan states that the city has no development impact fees. Separate water hookup receipts still need a full fiscal year figure.",
-      "label": "Housing element, PDF p. 51",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/trinidad-6th-adopted042220.pdf#page=51"
-    },
-    {
-      "agency": "Tulare County",
-      "county": "Tulare",
-      "year": "2015-16",
-      "source": "The county reports no development impact fees on new development. The housing analysis does not reconcile agricultural conservation easement payments.",
-      "label": "Housing element, PDF p. 128",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/tulare-county-5th-adopted120715.pdf#page=128"
-    },
-    {
-      "agency": "Carmel-by-the-Sea city",
-      "county": "Monterey",
-      "year": "2014-15",
-      "source": "The December 2015 plan reports no development impact fees. It does not show the preceding year’s activity in the parking and road funds.",
-      "label": "Housing element, PDF p. 82",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/carmel-5th-adopted120915.pdf#page=82"
-    },
-    {
-      "agency": "Clearlake city",
-      "county": "Lake",
-      "year": "2014-15",
-      "source": "Fund 232 shows dashes for traffic impact fees, total revenue and net activity in the FY 2014–15 actuals column. The report does not print a numeric zero. The $18,521 on the preceding page describes a Yuba College agreement without dating the deposit to this year.",
-      "label": "FYE 2017 operating budget, PDF pp. 81–82",
-      "url": "https://www.clearlake.ca.us/DocumentCenter/View/540#page=82"
-    },
-    {
-      "agency": "Port Hueneme city",
-      "county": "Ventura",
-      "year": "2018-19",
-      "source": "The revised budget shows a dash in the FY 2018–19 actuals column for housing in-lieu fees in Fund 129. The $200,000 is a later budget amount. The separate Neighborhood Preservation Fund reports $37,028 in revenue without a fee breakdown.",
-      "label": "FY 2020–21 revised budget, PDF pp. 3 and 25",
-      "url": "https://www.ci.port-hueneme.ca.us/DocumentCenter/View/3440#page=25"
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 90, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
     },
     {
       "agency": "Bradbury city",
@@ -54223,118 +53649,12 @@
       "url": "https://www.bradburyca.gov/2023_Bradbury_BFS_FINAL%20Report.pdf?t=202410031546400#page=77"
     },
     {
-      "agency": "Point Arena city",
-      "county": "Mendocino",
-      "year": "2022-23",
-      "source": "The June 30 actuals column leaves Connection Fees blank. The $205,461 for operations and $29,875 for capital are separate sewer charges. Neither supplies a connection fee amount.",
-      "label": "Exhibit A-2.2, PDF p. 8",
-      "url": "https://drive.google.com/file/d/1QCVZYdSQyCZ-QQTC_O2vXdBI0wCojOdT/view#page=8"
-    },
-    {
-      "agency": "Del Rey Oaks city",
-      "county": "Monterey",
-      "year": "2016-17",
-      "source": "Account 40290 shows $44,297.65 in sewer impact revenue from July through October 2016. The statement covers only the first four months of the fiscal year.",
-      "label": "November 15, 2016 council packet, PDF p. 17",
-      "url": "https://web.archive.org/web/20170108020803id_/http://www.delreyoaks.org/userfiles/file/City_Council/Agenda_Packet_Regular_Meeting/20161115.pdf#page=17"
-    },
-    {
-      "agency": "Loyalton city",
-      "county": "Sierra",
-      "year": "2019-20",
-      "source": "The annual water statement combines $950 in connection and disconnection fees. It does not isolate charges for new development.",
-      "label": "Year-end water statement, PDF p. 14",
-      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/reg_meetin_7_12_20_packet.pdf#page=14"
-    },
-    {
-      "agency": "Loyalton city",
-      "county": "Sierra",
-      "year": "2020-21",
-      "source": "The connection and disconnection line is blank. The water service total equals the Other line. Neither establishes a separate amount for new connections.",
-      "label": "Year-end water statement, PDF p. 29",
-      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/agenda_july_2021.pdf#page=29"
-    },
-    {
-      "agency": "Maywood city",
-      "county": "Los Angeles",
-      "year": "2019-20",
-      "source": "The housing element excludes new off-site infrastructure, park and Mello-Roos fees for a typical single-family project. It does not cover every development type.",
-      "label": "Housing element, PDF p. 41",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-5th-adopted020520.pdf#page=41"
-    },
-    {
-      "agency": "Maywood city",
+      "agency": "Bradbury city",
       "county": "Los Angeles",
       "year": "2023-24",
-      "source": "The housing element excludes new off-site infrastructure, park and Mello-Roos fees for a typical single-family project. It does not cover every development type.",
-      "label": "Housing element, PDF p. 47",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-6th-adopted-122023.pdf#page=47"
-    },
-    {
-      "agency": "Hidden Hills city",
-      "county": "Los Angeles",
-      "year": "2021-22",
-      "source": "The housing element reports no traffic impact fee and attributes water and sewer hookup charges to Las Virgenes Municipal Water District. It does not rule out other developer payments.",
-      "label": "2021–29 housing element, pp. 41–44",
-      "url": "https://hiddenhills.gov/wp-content/uploads/Hidden-Hills-Final-6th-Cycle-Housing-Element-opt.pdf#page=41"
-    },
-    {
-      "agency": "Villa Park city",
-      "county": "Orange",
-      "year": "2016-17",
-      "source": "The city dates the Street Improvement deposits to before 2007. These historical deposits do not establish current-year fees for the city.",
-      "label": "Budget, PDF p. 45",
-      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202016-17/FY%202016-17.pdf#page=45"
-    },
-    {
-      "agency": "Del Rey Oaks city",
-      "county": "Monterey",
-      "year": "2015-16",
-      "source": "The Controller reports $44,298 in construction development taxes. A separate city report places $44,297.65 of sewer impact revenue in July–October 2016, the next fiscal year. The dates do not establish a match.",
-      "label": "Controller city filing, CI_REV_TAXES",
-      "url": "https://bythenumbers.sco.ca.gov/d/qqwc-cejz"
-    },
-    {
-      "agency": "Del Rey Oaks city",
-      "county": "Monterey",
-      "year": "2017-18",
-      "source": "The Controller reports $14,229 in construction development taxes. The same line matches sewer impact distributions after rounding in the next seven years. The city ledger starts in June 2019, so it cannot confirm this payment.",
-      "label": "Controller city filing, CI_REV_TAXES",
-      "url": "https://bythenumbers.sco.ca.gov/d/885w-tc2s"
-    },
-    {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2024-25",
-      "source": "Staff reported that the developer was current on payments for SC-Firestone North. The agreement took effect in November 2022. The May 2025 report does not identify amounts received in this fiscal year.",
-      "label": "May 13, 2025 staff report, p. 1",
-      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=668&meta_id=35351#page=1"
-    },
-    {
-      "agency": "Alturas city",
-      "county": "Modoc",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 0.16% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 23, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv"
-    },
-    {
-      "agency": "Baker Community Services District",
-      "county": "San Bernardino",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
-      "label": "Water Board survey CSV, row 76, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Bayshore Sanitary District (San Mateo)",
-      "county": "San Mateo",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 90, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
+      "label": "November 2023 plan, p. 55",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/bradbury-6th-adopted-110823.pdf#page=55",
+      "source": "The city says it collects no development impact fees. State filings for earlier years identify sewer connection fees separately, so the current utility accounts remain unresolved."
     },
     {
       "agency": "Bridgeport Public Utility District",
@@ -54364,6 +53684,30 @@
       "group": "special"
     },
     {
+      "agency": "Calipatria city",
+      "county": "Imperial",
+      "year": "2024-25",
+      "source": "The miscellaneous revenue schedule has a zero in E59. D59 and F59 are blank, leaving no confirmed total for the year.",
+      "label": "Controller workbook 2024-25",
+      "url": "https://bythenumbers.sco.ca.gov/d/8pg7-23gy"
+    },
+    {
+      "agency": "Carmel-by-the-Sea city",
+      "county": "Monterey",
+      "year": "2014-15",
+      "source": "The $700,760 parking and $29,527 road fund amounts are estimated July 1, 2015 balances. They do not establish actual FY 2014–15 receipts.",
+      "label": "FY 2016–17 adopted budget",
+      "url": "https://ci.carmel.ca.us/sites/main/files/file-attachments/final_fy1617_budget_book.pdf?1526313513#page=16"
+    },
+    {
+      "agency": "Carmel-by-the-Sea city",
+      "county": "Monterey",
+      "year": "2014-15",
+      "source": "The December 2015 plan reports no development impact fees. It does not show the preceding year’s activity in the parking and road funds.",
+      "label": "Housing element, PDF p. 82",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/carmel-5th-adopted120915.pdf#page=82"
+    },
+    {
       "agency": "Channel Islands Beach Community Services District",
       "county": "Ventura",
       "year": "2016-17",
@@ -54373,11 +53717,52 @@
       "group": "special"
     },
     {
+      "agency": "Clearlake city",
+      "county": "Lake",
+      "year": "2014-15",
+      "source": "The April 2015 plan says the city did not then charge development impact fees. It does not reconcile the traffic impact fund or show its activity over the fiscal year.",
+      "label": "Housing element, PDF p. 72",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/clearlake-5th-adopted040615.pdf#page=72"
+    },
+    {
+      "agency": "Clearlake city",
+      "county": "Lake",
+      "year": "2014-15",
+      "source": "Fund 232 shows dashes for traffic impact fees, total revenue and net activity in the FY 2014–15 actuals column. The report does not print a numeric zero. The $18,521 on the preceding page describes a Yuba College agreement without dating the deposit to this year.",
+      "label": "FYE 2017 operating budget, PDF pp. 81–82",
+      "url": "https://www.clearlake.ca.us/DocumentCenter/View/540#page=82"
+    },
+    {
+      "agency": "Commerce city",
+      "county": "Los Angeles",
+      "year": "2015-16",
+      "source": "No separate Art in Public Places fund appears in the nonmajor special revenue list.",
+      "label": "FY 2015–16 audit",
+      "url": "https://www.commerceca.gov/Archive.aspx?ADID=73#page=98"
+    },
+    {
+      "agency": "Commerce city",
+      "county": "Los Angeles",
+      "year": "2015-16",
+      "source": "The council requested the art program ordinance in April 2016. The second reading was scheduled for September 20. Other fee programs during earlier years remain unresolved.",
+      "label": "September 2016 council report (DOCX)",
+      "url": "https://cityofcommerce.legistar1.com/cityofcommerce/attachments/f1f0a5d0-27c1-45f9-a70d-8f0721235ae5.docx"
+    },
+    {
       "agency": "Costa Mesa Sanitary District (Orange)",
       "county": "Orange",
       "year": "2014-15",
       "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
       "label": "Water Board survey CSV, row 281, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Crockett Community Services District",
+      "county": "Contra Costa",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.39% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1892, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
     },
@@ -54409,6 +53794,214 @@
       "group": "special"
     },
     {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2014-15",
+      "source": "The record shows $3,006. CO_OTHR_FIELDS row 2941 labels the Elk Valley Rancheria amount “Impact Fees” under other in-lieu taxes. It does not identify a charge imposed on development.",
+      "label": "Controller dataset",
+      "url": "https://bythenumbers.sco.ca.gov/d/esdm-5xr2"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2014-15",
+      "source": "Schedule 9 lists $0 in sewer mitigation and $83 in collection system oversizing charges for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 355",
+      "url": "https://drive.google.com/file/d/129UGUqIt1JKdts1aVJa6LdOgopWVK4Ws/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2014-15",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2015-16",
+      "source": "The record shows $3,006. CO_OTHR_FIELDS row 2926 labels the Elk Valley Rancheria amount “Impact Fees” under other in-lieu taxes. It does not identify a charge imposed on development.",
+      "label": "Controller dataset",
+      "url": "https://bythenumbers.sco.ca.gov/d/esdm-5xr2"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2015-16",
+      "source": "Schedule 9 lists $1,188 in sewer mitigation and $0 in collection system oversizing charges for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 355",
+      "url": "https://drive.google.com/file/d/129UGUqIt1JKdts1aVJa6LdOgopWVK4Ws/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2015-16",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2016-17",
+      "source": "The Stimson account receives interest on mitigation fees. The note does not establish a connection with development charges.",
+      "label": "Source, PDF p. 36",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2017-06-CENSUS-0000131823#page=36"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2016-17",
+      "source": "Schedule 9 lists $180 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 345",
+      "url": "https://drive.google.com/file/d/1nFix3Q1Vshidz3gycrnqKIbQFM4vcfhG/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2017-18",
+      "source": "Schedule 9 lists $540 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 345",
+      "url": "https://drive.google.com/file/d/1nFix3Q1Vshidz3gycrnqKIbQFM4vcfhG/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2018-19",
+      "source": "Schedule 9 lists $0 in sewer mitigation for County Service Area No. 1 in fund 307-077. The district has its own coverage row. These figures do not establish county receipts.",
+      "label": "County budget, PDF p. 342",
+      "url": "https://drive.google.com/file/d/1QNhaWgYnKGTjB5S3cWhEVi1fHZQuHcEG/view"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2020-21",
+      "source": "The record shows $3,006. Schedule 9, account 101-100-90772 identifies Elk Valley Rancheria impact fees. The county lists Stimson transfers separately. The purpose of the payment and its connection to development remain unverified.",
+      "label": "Source, PDF p. 77",
+      "url": "https://drive.google.com/file/d/1We0ztYvdWLFUOt30jbq1yeHpOmLXkROr/view?usp=drivesdk#page=77"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2020-21",
+      "source": "The rate schedule assigns connection and Pebble Beach lift station charges to County Service Area No. 1. The district is separate from the county. Rates do not establish annual receipts.",
+      "label": "LAFCO service review, PDF p. 15",
+      "url": "https://www.delnortelafco.org/wp-content/uploads/2021/06/CSA1-MSR-SOI_Update-Approved-April-26-2021.pdf#page=15"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2020-21",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2021-22",
+      "source": "The record shows $28,006. Schedule 9, account 101-100-90772 identifies Elk Valley Rancheria impact fees. The county lists Stimson transfers separately. The purpose of the payment and its connection to development remain unverified.",
+      "label": "Source, PDF p. 77",
+      "url": "https://drive.google.com/file/d/1We0ztYvdWLFUOt30jbq1yeHpOmLXkROr/view?usp=drivesdk#page=77"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2021-22",
+      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
+      "label": "Elk Valley agreement, PDF pp. 53 and 58",
+      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2022-23",
+      "source": "Tables 51 and 52 show example water and sewer connection fees. The county identifies Crescent City as the collector on PDF page 213. Those amounts are not county receipts.",
+      "label": "2023 Housing Element, PDF pp. 118–119 and 213",
+      "url": "https://housingdelnorte.com/images/docs/DNCHEU_HE_BR_2023%2003%2007.pdf#page=213"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2024-25",
+      "source": "The 2024 Master Fee Ordinance lists the Pebble Beach lift station development fee under County Service Area. County Service Area No. 1 reports separately. The schedule does not establish county receipts.",
+      "label": "Ordinance 2024-001, PDF p. 14",
+      "url": "https://drive.google.com/file/d/1tdACLWestBVJEKQVCtmnrXh2gq2I-hmD/view#page=14"
+    },
+    {
+      "agency": "Del Rey Oaks city",
+      "county": "Monterey",
+      "year": "2015-16",
+      "source": "The Controller reports $44,298 in construction development taxes. A separate city report places $44,297.65 of sewer impact revenue in July–October 2016, the next fiscal year. The dates do not establish a match.",
+      "label": "Controller city filing, CI_REV_TAXES",
+      "url": "https://bythenumbers.sco.ca.gov/d/qqwc-cejz"
+    },
+    {
+      "agency": "Del Rey Oaks city",
+      "county": "Monterey",
+      "year": "2016-17",
+      "source": "Account 40290 shows $44,297.65 in sewer impact revenue from July through October 2016. The statement covers only the first four months of the fiscal year.",
+      "label": "November 15, 2016 council packet, PDF p. 17",
+      "url": "https://web.archive.org/web/20170108020803id_/http://www.delreyoaks.org/userfiles/file/City_Council/Agenda_Packet_Regular_Meeting/20161115.pdf#page=17"
+    },
+    {
+      "agency": "Del Rey Oaks city",
+      "county": "Monterey",
+      "year": "2017-18",
+      "source": "The Controller reports $14,229 in construction development taxes. The same line matches sewer impact distributions after rounding in the next seven years. The city ledger starts in June 2019, so it cannot confirm this payment.",
+      "label": "Controller city filing, CI_REV_TAXES",
+      "url": "https://bythenumbers.sco.ca.gov/d/885w-tc2s"
+    },
+    {
+      "agency": "Dos Palos city",
+      "county": "Merced",
+      "year": "2022-23",
+      "source": "Page 16 combines $226,941 in licenses, fees and permits. Page 19 groups water and sewer revenue. The storm drain fund shows only investment earnings on page 60. These figures do not isolate fees collected.",
+      "label": "June 2023 audit",
+      "url": "https://dospalos.gov/government/financial-documents/financial-statements/416-city-of-dos-palos-2022-2023-financial-statements-1/file#page=16"
+    },
+    {
+      "agency": "Dos Palos city",
+      "county": "Merced",
+      "year": "2024-25",
+      "source": "The record shows $1,000. A monthly report shows sidewalk mitigation. The source of the payment and full year total are unresolved.",
+      "label": "Source, PDF p. 17",
+      "url": "https://dospalos.gov/government/documents/meeting-documents/mayor-council-meeting/2025-city-council-meeting-documents/2025-agendas-city-council/352-agenda-packet-november-18-2025/file#page=17"
+    },
+    {
+      "agency": "Duarte city",
+      "county": "Los Angeles",
+      "year": "2025-26",
+      "source": "Duarte’s December 14, 2026 cashiering export lists 1,024 distributions in FY 2025–26. All concern permits or plan checks. The export does not establish impact fee collections for this year.",
+      "label": "Duarte cashiering export review",
+      "url": "https://github.com/aimesy/mfa-data/blob/main/docs/pra-fee-activity.md#duarte-cashiering-export"
+    },
+    {
+      "agency": "Etna city",
+      "county": "Siskiyou",
+      "year": "2019-20",
+      "source": "The record shows $1,409. The balance is restricted to water improvements. The funding sources include grants.",
+      "label": "Source, PDF p. 4",
+      "url": "https://storage.googleapis.com/juniper-media-library/60/2024/01/Audit%2019%2020.pdf#page=4"
+    },
+    {
+      "agency": "Ferndale city",
+      "county": "Humboldt",
+      "year": "2015-16",
+      "source": "The record shows $79,551. The drainage fund figure is the following year’s opening balance.",
+      "label": "Source, PDF p. 33",
+      "url": "https://humboldtlafco.org/wp-content/uploads/City-of-Ferndale-MSR-SOI_Adopted-11-14-18.pdf#page=33"
+    },
+    {
+      "agency": "Ferndale city",
+      "county": "Humboldt",
+      "year": "2015-16",
+      "source": "The city expressly excepts a drainage fee from its statement about impact fees. The plan does not show annual drainage receipts.",
+      "label": "Housing element, PDF p. 52",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/ferndale_5th_adopted091614.pdf#page=52"
+    },
+    {
       "agency": "Ford City-Taft Heights County Sanitation District (Kern)",
       "county": "Kern",
       "year": "2014-15",
@@ -54421,9 +54014,25 @@
       "agency": "Fort Jones city",
       "county": "Siskiyou",
       "year": "2014-15",
+      "source": "The audit reports no formal budget for this year. This does not establish the amount received.",
+      "label": "Source, PDF p. 10",
+      "url": "https://cdn.townweb.com/fortjonesca.org/wp-content/uploads/2022/06/Fort-Jones-2018-2015-Final-FS.pdf#page=10"
+    },
+    {
+      "agency": "Fort Jones city",
+      "county": "Siskiyou",
+      "year": "2014-15",
       "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line. The same response lists zero connection rates.",
       "label": "Water Board survey CSV, row 472, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv"
+    },
+    {
+      "agency": "Fort Jones city",
+      "county": "Siskiyou",
+      "year": "2019-20",
+      "source": "Account 4213 is blank. Other sewer income sums to the $91,655 subtotal. Page 131 leaves water connections blank and the other items sum to $159,557. Neither line prints a zero.",
+      "label": "Source, PDF p. 130",
+      "url": "https://cdn.townweb.com/fortjonesca.org/wp-content/uploads/2021/09/July-Council-Packet-2021-1.pdf#page=130"
     },
     {
       "agency": "Garberville Sanitary District (Humboldt)",
@@ -54446,18 +54055,18 @@
     {
       "agency": "Groveland Community Services District",
       "county": "Tuolumne",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 538, column AP",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 539, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
     },
     {
       "agency": "Groveland Community Services District",
       "county": "Tuolumne",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 539, column AP",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 538, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
     },
@@ -54471,13 +54080,68 @@
       "group": "special"
     },
     {
-      "agency": "Hidden Valley Lake Community Services District",
-      "county": "Lake",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
-      "label": "Water Board survey CSV, row 585, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2019-20",
+      "source": "The record shows $418,478. Growth Capital Fees, General Fund 3319 partial actual as of May 31, 2020 only. Exclude from annual totals.",
+      "label": "Source, PDF p. 3",
+      "url": "https://www.hgcity.org/home/showpublisheddocument/2793/637347322590370000#page=3"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2021-22",
+      "source": "Management attributes a $0.3 million increase in other revenue to growth capital fees on a hotel. This rounded change is not a separate annual receipt.",
+      "label": "Source, PDF p. 35",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2022-06-CENSUS-0000132103#page=35"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "The record shows $85,000. Growth Capital Fees, General Fund 3319 partial actual as of December 31, 2022 only. Exclude from annual totals.",
+      "label": "Source, PDF p. 4",
+      "url": "https://www.hgcity.org/home/showpublisheddocument/4000/638460475469770000#page=4"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The city reports no city impact fee in its housing cost analysis. It does not reconcile the Growth Capital Fees account used in earlier budgets.",
+      "label": "Housing element, PDF p. 171",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/hawaiian-gardens-6th-adopted-121324-068cs00000R65yTAAR.pdf#page=171"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The council revised charges for development services. Section 3 preserves other fees outside this schedule, so it cannot rule out impact fees.",
+      "label": "Resolution 877, PDF p. 1",
+      "url": "https://hiddenhills.gov/wp-content/uploads/resolution-877.pdf#page=1"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2021-22",
+      "source": "The housing element reports no traffic impact fee and attributes water and sewer hookup charges to Las Virgenes Municipal Water District. It does not rule out other developer payments.",
+      "label": "2021–29 housing element, pp. 41–44",
+      "url": "https://hiddenhills.gov/wp-content/uploads/Hidden-Hills-Final-6th-Cycle-Housing-Element-opt.pdf#page=41"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "Pages 41 and 43 address traffic fees and describe recreational in-lieu charges as unlikely. Other categories remain unresolved.",
+      "label": "Housing element",
+      "url": "https://hiddenhills.gov/wp-content/uploads/Hidden-Hills-Final-6th-Cycle-Housing-Element-opt.pdf#page=41"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "This exemption covers accessory dwelling units and allows certain school district fees. It does not establish the rules for other development.",
+      "label": "Ordinance 381, §5-2O-7(B), PDF p. 7",
+      "url": "https://hiddenhillscity.granicus.com/services/legistar/download/pdf/1553210/7H_-_9-12-22.pdf#page=7"
     },
     {
       "agency": "Hidden Valley Lake Community Services District",
@@ -54485,6 +54149,15 @@
       "year": "2014-15",
       "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line.",
       "label": "Water Board survey CSV, row 586, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Hidden Valley Lake Community Services District",
+      "county": "Lake",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 585, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
     },
@@ -54516,6 +54189,54 @@
       "group": "special"
     },
     {
+      "agency": "Industry city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The statement about impact fees covers residential development. It does not address industrial or commercial projects.",
+      "label": "Housing element, PDF p. 31",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/industry-5th-adopted021214.pdf#page=31"
+    },
+    {
+      "agency": "Industry city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "Table 3-1 lists no residential city impact fee. The sewer example is for a separate sanitation district. Industrial and commercial projects remain unresolved.",
+      "label": "June 2023 housing element",
+      "url": "https://www.cityofindustry.org/documentcenter/view/182#page=28"
+    },
+    {
+      "agency": "Industry city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The city allows additional charges based on the individual project.",
+      "label": "2023 fee schedule",
+      "url": "https://www.cityofindustry.org/DocumentCenter/View/160/Schedule-of-Fees-2023-PDF#page=2"
+    },
+    {
+      "agency": "Inyo County",
+      "county": "Inyo",
+      "year": "2018-19",
+      "source": "The record shows $58,823. Line 4753 in CSA 2 combines sewer service with connection fees. The connection amount cannot be separated.",
+      "label": "Source, PDF p. 271",
+      "url": "https://www.inyocounty.us/sites/default/files/2024-08/FY2020-2021%20Searchable%20Budget.pdf#page=271"
+    },
+    {
+      "agency": "Isleton city",
+      "county": "Sacramento",
+      "year": "2014-15",
+      "source": "The record shows $74,087. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
+      "label": "Source, PDF p. 16",
+      "url": "https://www.cityofisleton.com/files/9d7ed264b/CITY_OF_ISLETON_Report_2015_FINAL.pdf#page=16"
+    },
+    {
+      "agency": "Isleton city",
+      "county": "Sacramento",
+      "year": "2015-16",
+      "source": "The record shows $11,002. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
+      "label": "Source, PDF p. 49",
+      "url": "https://www.cityofisleton.com/files/021263ca6/CITY_OF_ISLETON_Audit_2016_32083.pdf#page=49"
+    },
+    {
       "agency": "Jurupa Community Services District",
       "county": "Riverside",
       "year": "2014-15",
@@ -54534,20 +54255,139 @@
       "group": "special"
     },
     {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The city excludes new residential development from impact fees. This does not answer whether the city collected fees on other projects.",
+      "label": "Housing element, PDF p. 41",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/la-mirada-5th-adopted022514.pdf#page=41"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2018-19",
+      "source": "The record shows $23,026. Fund 301 groups this amount under miscellaneous revenue. The schedule does not identify developer fees.",
+      "label": "Source, PDF p. 25",
+      "url": "https://www.lamirada.gov/Documents/Departments/Administrative%20Services/Budget%20and%20Financial%20Reports/City%20Budget%20including%20Capital%20Improvement%20Budget/city%20budget%20202021%20final.pdf?t=202602170502260#page=25"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "label": "2022–23 ACFR, notes 14–15, pp. 69–70",
+      "source": "The city lists developer fees for capital projects among its restricted funds. It combines construction and maintenance in one balance and gives no separate developer fee amount.",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=559&meta_id=30390#page=89"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "Note 14 discusses restricted developer fees without giving a separate amount. The ten-year schedule groups them with other revenue.",
+      "label": "Source, PDF p. 91",
+      "url": "https://www.lamirada.gov/202324%20ANNUAL%20FINANCIAL%20REPORT%20COMPLETE.pdf?t=202605231845560#page=91"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The statement excludes impact fees on new residential development. It does not address every development agreement or nonresidential project.",
+      "label": "March 2024 housing element",
+      "url": "https://www.lamirada.gov/Documents/Departments/Community%20Development/Housing%20for%20all/Housing%20Plan/La%20Mirada%20Housing%20Element%206th%20Cycle%202021%202029.pdf?t=202602090711030#page=44"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "Agreement 19 §2.1 sets a $150,000 first installment due on the effective date. A contractual amount alone does not establish a receipt.",
+      "label": "Source, PDF p. 7",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=642&meta_id=33875#page=7"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "April 2026 staff report confirms the January 10, 2025 effective date and describes the developer as current. No dated receipt establishes the payment year.",
+      "label": "Source, PDF p. 1",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=740&meta_id=38870#page=1"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "Staff reported that the developer was current on payments for SC-Firestone North. The agreement took effect in November 2022. The May 2025 report does not identify amounts received in this fiscal year.",
+      "label": "May 13, 2025 staff report, p. 1",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=668&meta_id=35351#page=1"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "label": "May 13, 2025 SC-Firestone South staff report, p. 1",
+      "source": "The city reported that SC-Firestone Retail was current on payments under the agreement for 14500 S. Firestone Boulevard. It gave no amount received during the year.",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=668&meta_id=35353#page=1"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2022-23",
+      "source": "The San Joaquin Hills Transportation Corridor Agency lists Laguna Woods as a member but omits it from the fee table in Note 3. The regional total is reported in thousands and cannot establish an exact city amount.",
+      "label": "Source, PDF p. 18",
+      "url": "https://ocauditor.gov/wp-content/uploads/2023/11/SJH-Transportation-Corridor-Agency-6.30.2023-FS-Final.pdf#page=18"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2022-23",
+      "source": "The city reports no impact fees of its own. Regional transportation charges remain unresolved.",
+      "label": "Housing element, PDF p. 106",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/laguna-woods-6th-adopted081222.pdf#page=106"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2022-23",
+      "label": "2025–27 city budget, PDF pp. 68–69",
+      "source": "The city closed its Coastal Area Road Improvement and Traffic Signals fund in FY 2021–22. Fund closure does not establish whether the city collected regional charges for another agency in this year.",
+      "url": "https://www.lagunawoods.gov/wp-content/uploads/2025/07/0-2025-06-25-Fiscal-Years-2025-27-Budget-Work-Plan-final-adopted.pdf#page=68"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "source": "The San Joaquin Hills Transportation Corridor Agency lists Laguna Woods as a member but omits it from the fee table in Note 3. The regional total is reported in thousands and cannot establish an exact city amount. A later comparative table shows a dash in thousands, which does not establish an exact zero.",
+      "label": "Source, PDF p. 18",
+      "url": "https://ocauditor.gov/wp-content/uploads/2025/06/San-Joaquin-Hills-Transportation-Corridor-Agency-1.pdf#page=18"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "source": "The city distinguishes its own fees from those set by other agencies. The plan gives no annual figure for regional transportation charges.",
+      "label": "Housing element, PDF p. 113",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/laguna-woods-6th-adopted-081723.pdf#page=113"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "source": "The 2025 regional report names Laguna Woods and prints a dash in the 2024 column. The table uses thousands of dollars. This establishes neither an exact amount nor a citywide zero.",
+      "label": "San Joaquin Hills Transportation Corridor Agency, Note 3, PDF p. 18",
+      "url": "https://ocauditor.gov/wp-content/uploads/2026/03/San-Joaquin-Hills-Transportation-Corridor-Agency.pdf#page=18"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "label": "2025–27 city budget, PDF pp. 68–69",
+      "source": "The city closed its Coastal Area Road Improvement and Traffic Signals fund in FY 2021–22. Fund closure does not establish whether the city collected regional charges for another agency in this year.",
+      "url": "https://www.lagunawoods.gov/wp-content/uploads/2025/07/0-2025-06-25-Fiscal-Years-2025-27-Budget-Work-Plan-final-adopted.pdf#page=68"
+    },
+    {
       "agency": "Lake Arrowhead Community Services District",
       "county": "San Bernardino",
       "year": "2014-15",
       "source": "The wastewater survey lists sewer connection fees at approximately 0.7% of revenue. The survey does not give an annual dollar amount for this line.",
       "label": "Water Board survey CSV, row 692, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Lake Berryessa Resort Improvement District",
-      "county": "Napa",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 694, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
     },
@@ -54561,6 +54401,15 @@
       "group": "special"
     },
     {
+      "agency": "Lake Berryessa Resort Improvement District",
+      "county": "Napa",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 694, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
       "agency": "Lamont Public Utility District",
       "county": "Kern",
       "year": "2014-15",
@@ -54568,6 +54417,54 @@
       "label": "Water Board survey CSV, row 716, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2014-15",
+      "source": "Traffic mitigation can depend on the project.",
+      "label": "2014 adopted housing element",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/lassen_5th_adopted063014.pdf#page=80"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2014-15",
+      "source": "CCC Mitigation, unit 1521, shows a $299,663 FY 2014–15 transfer out. It does not report developer fee collections.",
+      "label": "2016–17 final budget",
+      "url": "https://www.lassencounty.gov/Archive.aspx?ADID=54#page=182"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2019-20",
+      "label": "2019 housing packet, pp. 147–148",
+      "url": "https://legistar2.granicus.com/lassen/attachments/c8729511-091e-4176-a8b3-91394c36ebed.pdf#page=147",
+      "source": "Traffic payments can depend on the project. The table gives no annual amount. Water and sewer hookups are charged by other agencies."
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2022-23",
+      "source": "Table HE-40 attributes fire, water and sewer hookups to independent providers. Traffic charges vary and may depend on individual project conditions. The table does not establish payments to the county.",
+      "label": "2019–24 housing plan, PDF pp. 147–148",
+      "url": "https://legistar2.granicus.com/lassen/attachments/c8729511-091e-4176-a8b3-91394c36ebed.pdf#page=148"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2023-24",
+      "source": "The county submitted its draft on March 11, 2024. The June 7 state review records that the county charges no impact fees. The 2019–24 plan allowed project-specific traffic mitigation. Neither document establishes whether such payments occurred.",
+      "label": "Board packet, PDF pp. 3–4 and 9",
+      "url": "https://legistar2.granicus.com/lassen/attachments/ef28d39a-8193-49e2-8d6e-c43d04710a0c.pdf#page=9"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2023-24",
+      "source": "Schedule 6 lists $21,247 in actual planning fees in FY 2023–24. This is a processing account without a separately identified development impact fee.",
+      "label": "FY 2024–25 Final Budget, PDF p. 29",
+      "url": "https://www.lassencounty.gov/Archive.aspx?ADID=53#page=29"
     },
     {
       "agency": "Laton Community Services District",
@@ -54615,6 +54512,62 @@
       "group": "special"
     },
     {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2015-16",
+      "source": "Table 19 distinguishes no city AB 1600 fees from separate water and sewer connection charges.",
+      "label": "2015 housing element",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/loyalton-5th-adopted062915.pdf#page=29"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2019-20",
+      "source": "Water service connection fee through September 11, 2019 only. Page 12 repeats the $50. The report does not establish full-year receipts or the nature of the connection.",
+      "label": "Source, PDF p. 3",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/9_17_2019_reg_meet_packet1.pdf#page=3"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2019-20",
+      "source": "The annual water statement combines $950 in connection and disconnection fees. It does not isolate charges for new development.",
+      "label": "Year-end water statement, PDF p. 14",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/reg_meetin_7_12_20_packet.pdf#page=14"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2020-21",
+      "source": "The connection and disconnection line is blank. The water service total equals the Other line. Neither establishes a separate amount for new connections.",
+      "label": "Year-end water statement, PDF p. 29",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/agenda_july_2021.pdf#page=29"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2021-22",
+      "source": "The city reports no new development impact fees in the fifth planning cycle. This does not establish annual connection receipts.",
+      "label": "2021 housing element",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/loyalton_housing_element_2019-24.pdf#page=153"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2022-23",
+      "source": "Pages 38–39 show multiple rate components. These prices do not establish annual amounts paid.",
+      "label": "April 2023 rate comparison",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/23-04-18_agenda.pdf#page=38"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2024-25",
+      "source": "Pages 123–124 distinguish hookup charges from impact fees. No permit count was converted to fee revenue.",
+      "label": "2025 housing element",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/loyalton_2024-2029_housing_element_final.pdf#page=123"
+    },
+    {
       "agency": "Malaga County Water District",
       "county": "Fresno",
       "year": "2014-15",
@@ -54633,6 +54586,14 @@
       "group": "special"
     },
     {
+      "agency": "Mariposa County",
+      "county": "Mariposa",
+      "year": "2015-16",
+      "source": "The record shows $11,400. Fund 535 shows miscellaneous revenue before the county transferred earlier equivalent dwelling unit proceeds into it. The label does not identify fee receipts.",
+      "label": "Source, PDF p. 925",
+      "url": "https://www.mariposacounty.gov/DocumentCenter/View/59439#page=925"
+    },
+    {
       "agency": "Mariposa Public Utility District",
       "county": "Mariposa",
       "year": "2014-15",
@@ -54649,6 +54610,62 @@
       "label": "Water Board survey CSV, row 943, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
+    },
+    {
+      "agency": "Marysville city",
+      "county": "Yuba",
+      "year": "2024-25",
+      "source": "The record shows $10,200. Fund 50 line 4195 is marked [E], unlike prior actuals [A]. The estimate plus $4,197,328 of recurring charges equals $4,207,528.",
+      "label": "Source, PDF p. 20",
+      "url": "https://go.boarddocs.com/ca/com/Board.nsf/pfiles/DVHUMQ7CC241/$file/FY%202027%20-%20Marysville%20-%20Final%20Budget.pdf#page=20"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2018-19",
+      "source": "The agency fund holds developer deposits in a custodial capacity. These are not reported as fee revenue.",
+      "label": "Source, PDF p. 18",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2019-06-CENSUS-0000132051#page=18"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2019-20",
+      "source": "The housing element excludes new off-site infrastructure, park and Mello-Roos fees for a typical single-family project. It does not cover every development type.",
+      "label": "Housing element, PDF p. 41",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-5th-adopted020520.pdf#page=41"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2020-21",
+      "source": "The regional sewer connection fee is payable to the sanitation district. This provision does not resolve separate city charges.",
+      "label": "District 1 ordinance, §4.01, PDF p. 14",
+      "url": "https://www.lacsd.org/home/showpublisheddocument/3240/638560258126900000#page=14"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2021-22",
+      "source": "The plan says there were no traffic impact fees at the time. It does not rule out other charges.",
+      "label": "2022 Local Road Safety Plan",
+      "url": "https://maywoodca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=890,plainText=false)#page=203"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "Table 16 lists a sewer or septic permit at $60 per connection plus a $45 connection fee. It does not establish a capital charge or annual receipts.",
+      "label": "Housing element, PDF p. 52",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-6th-adopted-122023.pdf#page=52"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The housing element excludes new off-site infrastructure, park and Mello-Roos fees for a typical single-family project. It does not cover every development type.",
+      "label": "Housing element, PDF p. 47",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-6th-adopted-122023.pdf#page=47"
     },
     {
       "agency": "Miranda Community Services District",
@@ -54684,231 +54701,6 @@
       "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
       "label": "Water Board survey CSV, row 1004, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv"
-    },
-    {
-      "agency": "Niland Sanitary District (Imperial)",
-      "county": "Imperial",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1064, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Nipomo Community Services District",
-      "county": "San Luis Obispo",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1068, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Nipomo Community Services District",
-      "county": "San Luis Obispo",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1069, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "North Marin Water District",
-      "county": "Marin",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 6% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1076, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "North Tahoe Public Utility District",
-      "county": "Placer",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 0.5% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1086, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Otay Water District",
-      "county": "San Diego",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1140, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Padre Dam Municipal Water District",
-      "county": "San Diego",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1.2% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1150, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Rancho California Water District",
-      "county": "Riverside",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
-      "label": "Water Board survey CSV, row 1268, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Riverdale Public Utility District",
-      "county": "Fresno",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1320, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Rubidoux Community Services District",
-      "county": "Riverside",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1343, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Running Springs Water District",
-      "county": "San Bernardino",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1348, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Salida Sanitary District (Stanislaus)",
-      "county": "Stanislaus",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1365, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Salsipuedes Sanitary District (Santa Cruz)",
-      "county": "Santa Cruz",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
-      "label": "Water Board survey CSV, row 1370, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "San Simeon Community Services District",
-      "county": "San Luis Obispo",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The unusual allocation warrants confirmation with the district.",
-      "label": "Water Board survey CSV, row 1461, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Santa Cruz County Sanitation District (Santa Cruz)",
-      "county": "Santa Cruz",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
-      "label": "Water Board survey CSV, row 1486, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Snelling Community Services District",
-      "county": "Merced",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
-      "label": "Water Board survey CSV, row 1558, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Stallion Springs Community Services District",
-      "county": "Kern",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 4% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1605, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Sunset Beach Sanitary District (Orange)",
-      "county": "Orange",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 0.5% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1624, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Truckee Sanitary District (Nevada)",
-      "county": "Nevada",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1678, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Vallecitos Water District",
-      "county": "San Diego",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 12% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1723, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Vallecitos Water District",
-      "county": "San Diego",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 6% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1724, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Valley Springs Sanitary District",
-      "county": "Calaveras",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 10% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1738, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Valley Springs Sanitary District",
-      "county": "Calaveras",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 10% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1739, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Woodville Public Utility District",
-      "county": "Tulare",
-      "year": "2016-17",
-      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1839, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
-    },
-    {
-      "agency": "Crockett Community Services District",
-      "county": "Contra Costa",
-      "year": "2014-15",
-      "source": "The wastewater survey lists sewer connection fees at approximately 0.39% of revenue. The survey does not give an annual dollar amount for this line.",
-      "label": "Water Board survey CSV, row 1892, column AP",
-      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
-      "group": "special"
     },
     {
       "agency": "Murrieta Community Services District",
@@ -55109,6 +54901,280 @@
       "group": "special"
     },
     {
+      "agency": "Niland Sanitary District (Imperial)",
+      "county": "Imperial",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1064, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Nipomo Community Services District",
+      "county": "San Luis Obispo",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1069, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Nipomo Community Services District",
+      "county": "San Luis Obispo",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1068, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "North Marin Water District",
+      "county": "Marin",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 6% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1076, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "North Tahoe Public Utility District",
+      "county": "Placer",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1086, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Otay Water District",
+      "county": "San Diego",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1140, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Padre Dam Municipal Water District",
+      "county": "San Diego",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1.2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1150, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Palos Verdes Estates city",
+      "county": "Los Angeles",
+      "year": "2016-17",
+      "source": "Parklands received a $100,000 transfer and $459 in investment income. Neither is a fee receipt.",
+      "label": "Source, PDF p. 108",
+      "url": "https://www.pvestates.org/home/showpublisheddocument/8166/636550009309470000#page=108"
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "year": "2021-22",
+      "source": "The sewer connection line shows a dash and an $8,800 unfavorable variance. The budget letter says the actuals omit the last two weeks of the year.",
+      "label": "Source, PDF p. 3",
+      "url": "https://drive.google.com/file/d/1bgCvdUOCDL2D-Dn36y_Son-B-opq9lC8/view#page=3"
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "year": "2022-23",
+      "source": "The June 30 actuals column leaves Connection Fees blank. The $205,461 for operations and $29,875 for capital are separate sewer charges. Neither supplies a connection fee amount.",
+      "label": "Exhibit A-2.2, PDF p. 8",
+      "url": "https://drive.google.com/file/d/1QCVZYdSQyCZ-QQTC_O2vXdBI0wCojOdT/view#page=8"
+    },
+    {
+      "agency": "Port Hueneme city",
+      "county": "Ventura",
+      "year": "2018-19",
+      "source": "The revised budget shows a dash in the FY 2018–19 actuals column for housing in-lieu fees in Fund 129. The $200,000 is a later budget amount. The separate Neighborhood Preservation Fund reports $37,028 in revenue without a fee breakdown.",
+      "label": "FY 2020–21 revised budget, PDF pp. 3 and 25",
+      "url": "https://www.ci.port-hueneme.ca.us/DocumentCenter/View/3440#page=25"
+    },
+    {
+      "agency": "Port Hueneme city",
+      "county": "Ventura",
+      "year": "2022-23",
+      "label": "City ACFR, PDF p. 112",
+      "source": "The Neighborhood Preservation Fund reports $12,798 from use of money and property and $31,000 in miscellaneous revenue. Neither line identifies housing in-lieu fee receipts. The $43,798 total cannot be counted as developer fees.",
+      "url": "https://www.ci.port-hueneme.ca.us/DocumentCenter/View/7803#page=112"
+    },
+    {
+      "agency": "Rancho California Water District",
+      "county": "Riverside",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1268, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Riverdale Public Utility District",
+      "county": "Fresno",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1320, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Rubidoux Community Services District",
+      "county": "Riverside",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1343, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Running Springs Water District",
+      "county": "San Bernardino",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1348, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Salida Sanitary District (Stanislaus)",
+      "county": "Stanislaus",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1365, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Salsipuedes Sanitary District (Santa Cruz)",
+      "county": "Santa Cruz",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1370, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "San Joaquin city",
+      "county": "Fresno",
+      "year": "2023-24",
+      "source": "The June 2026 council packet labels connection fees for this year as projected. Actual receipts remain unverified.",
+      "label": "Council packet, PDF p. 144",
+      "url": "https://cityofsanjoaquin.org/wp-content/uploads/2026/06/6-9-26-CoSJ-Regular-Council-Agenda-Packet-Final.pdf#page=144"
+    },
+    {
+      "agency": "San Joaquin city",
+      "county": "Fresno",
+      "year": "2024-25",
+      "source": "The June 2026 council packet labels connection fees for this year as projected. Actual receipts remain unverified.",
+      "label": "Council packet, PDF p. 144",
+      "url": "https://cityofsanjoaquin.org/wp-content/uploads/2026/06/6-9-26-CoSJ-Regular-Council-Agenda-Packet-Final.pdf#page=144"
+    },
+    {
+      "agency": "San Simeon Community Services District",
+      "county": "San Luis Obispo",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The unusual allocation warrants confirmation with the district.",
+      "label": "Water Board survey CSV, row 1461, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Sand City city",
+      "county": "Monterey",
+      "year": "2014-15",
+      "source": "CI_OTHR_FUNC_REV lists $1,803 for TAMC/RDIF Impact in G18259 under federal intergovernmental revenue. CI_OTHR_FIELDS lists $1,257 for Mitigation in D5387 without specifying development fees. Neither entry establishes local development fee collections.",
+      "label": "Controller workbook 2014-15",
+      "url": "https://bythenumbers.sco.ca.gov/d/qqwc-cejz"
+    },
+    {
+      "agency": "Santa Cruz County Sanitation District (Santa Cruz)",
+      "county": "Santa Cruz",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1486, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Snelling Community Services District",
+      "county": "Merced",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1558, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Stallion Springs Community Services District",
+      "county": "Kern",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 4% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1605, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Sunset Beach Sanitary District (Orange)",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1624, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2014-15",
+      "source": "Fire Fund 2042 reports commercial and noncommercial mitigation revenue in accounts 461057 and 461058. The county lists impact fees separately in its later budget. These entries alone do not show what developers paid.",
+      "label": "FY 2016–17 budget, PDF p. 145",
+      "url": "https://www.tehama.gov/wp-content/uploads/2021/06/16-17-BUDGET_.pdf#page=145"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2014-15",
+      "source": "The later fire budget distinguishes impact fees from the two mitigation accounts. It cannot establish the earlier amounts.",
+      "label": "FY 2024–25 budget, PDF p. 27",
+      "url": "https://www.tehama.gov/wp-content/uploads/2024/11/2024-2025-Adopted-Budget.pdf#page=27"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2015-16",
+      "source": "Fire Fund 2042 reports commercial and noncommercial mitigation revenue in accounts 461057 and 461058. The county lists impact fees separately in its later budget. These entries alone do not show what developers paid.",
+      "label": "FY 2016–17 budget, PDF p. 145",
+      "url": "https://www.tehama.gov/wp-content/uploads/2021/06/16-17-BUDGET_.pdf#page=145"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2015-16",
+      "source": "The later fire budget distinguishes impact fees from the two mitigation accounts. It cannot establish the earlier amounts.",
+      "label": "FY 2024–25 budget, PDF p. 27",
+      "url": "https://www.tehama.gov/wp-content/uploads/2024/11/2024-2025-Adopted-Budget.pdf#page=27"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2021-22",
+      "source": "The record shows $10,340. Account 57300 shows new water hookups through April 30 only. The fiscal year continued through June.",
+      "label": "Source, PDF p. 15",
+      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/274/2022-2023-FY23-Budget#page=15"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2021-22",
+      "source": "The plan states that the city has no development impact fees. Separate water hookup receipts still need a full fiscal year figure.",
+      "label": "Housing element, PDF p. 51",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/trinidad-6th-adopted042220.pdf#page=51"
+    },
+    {
       "agency": "Trinidad city",
       "county": "Humboldt",
       "year": "2022-23",
@@ -55125,100 +55191,97 @@
       "url": "https://www.trinidad.ca.gov/DocumentCenter/View/275/2025-2026-FY26-Budget#page=15"
     },
     {
-      "agency": "Sand City city",
-      "county": "Monterey",
+      "agency": "Truckee Sanitary District (Nevada)",
+      "county": "Nevada",
       "year": "2014-15",
-      "source": "CI_OTHR_FUNC_REV lists $1,803 for TAMC/RDIF Impact in G18259 under federal intergovernmental revenue. CI_OTHR_FIELDS lists $1,257 for Mitigation in D5387 without specifying development fees. Neither entry establishes local development fee collections.",
-      "label": "Controller workbook 2014-15",
-      "url": "https://bythenumbers.sco.ca.gov/d/qqwc-cejz"
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1678, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
     },
     {
-      "agency": "Calipatria city",
-      "county": "Imperial",
-      "year": "2024-25",
-      "source": "The miscellaneous revenue schedule has a zero in E59. D59 and F59 are blank, leaving no confirmed total for the year.",
-      "label": "Controller workbook 2024-25",
-      "url": "https://bythenumbers.sco.ca.gov/d/8pg7-23gy"
+      "agency": "Tulare County",
+      "county": "Tulare",
+      "year": "2015-16",
+      "source": "The budget describes discontinued work on the county impact fee program and separate agricultural easement activity. It does not establish a countywide absence of fees.",
+      "label": "Source, PDF p. 181",
+      "url": "https://tc-web.widen.net/content/084oxkhdsc/original/5B35F86C-01B6-D0EF-D8E3C74E1A512072.pdf?t.download=true#page=181"
     },
     {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2022-23",
-      "label": "2022–23 ACFR, notes 14–15, pp. 69–70",
-      "source": "The city lists developer fees for capital projects among its restricted funds. It combines construction and maintenance in one balance and gives no separate developer fee amount.",
-      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=559&meta_id=30390#page=89"
+      "agency": "Tulare County",
+      "county": "Tulare",
+      "year": "2015-16",
+      "source": "The county reports no development impact fees on new development. The housing analysis does not reconcile agricultural conservation easement payments.",
+      "label": "Housing element, PDF p. 128",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/tulare-county-5th-adopted120715.pdf#page=128"
     },
     {
-      "agency": "La Mirada city",
-      "county": "Los Angeles",
-      "year": "2024-25",
-      "label": "May 13, 2025 SC-Firestone South staff report, p. 1",
-      "source": "The city reported that SC-Firestone Retail was current on payments under the agreement for 14500 S. Firestone Boulevard. It gave no amount received during the year.",
-      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=668&meta_id=35353#page=1"
+      "agency": "Vallecitos Water District",
+      "county": "San Diego",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 6% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1724, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
     },
     {
-      "agency": "Laguna Woods city",
+      "agency": "Vallecitos Water District",
+      "county": "San Diego",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 12% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1723, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Valley Springs Sanitary District",
+      "county": "Calaveras",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 10% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1739, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Valley Springs Sanitary District",
+      "county": "Calaveras",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 10% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1738, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Villa Park city",
       "county": "Orange",
-      "year": "2023-24",
-      "source": "The 2025 regional report names Laguna Woods and prints a dash in the 2024 column. The table uses thousands of dollars. This establishes neither an exact amount nor a citywide zero.",
-      "label": "San Joaquin Hills Transportation Corridor Agency, Note 3, PDF p. 18",
-      "url": "https://ocauditor.gov/wp-content/uploads/2026/03/San-Joaquin-Hills-Transportation-Corridor-Agency.pdf#page=18"
+      "year": "2016-17",
+      "source": "The city dates the Street Improvement deposits to before 2007. These historical deposits do not establish current-year fees for the city.",
+      "label": "Budget, PDF p. 45",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202016-17/FY%202016-17.pdf#page=45"
     },
     {
-      "agency": "San Joaquin city",
-      "county": "Fresno",
-      "year": "2023-24",
-      "source": "The June 2026 council packet labels connection fees for this year as projected. Actual receipts remain unverified.",
-      "label": "Council packet, PDF p. 144",
-      "url": "https://cityofsanjoaquin.org/wp-content/uploads/2026/06/6-9-26-CoSJ-Regular-Council-Agenda-Packet-Final.pdf#page=144"
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2018-19",
+      "label": "FY 2018–19 budget, pp. 45 and 169",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202018-19/2018-19_Budget.pdf#page=45",
+      "source": "Residents deposited money for street improvements before 2007. The balance does not identify current development fees."
     },
     {
-      "agency": "San Joaquin city",
-      "county": "Fresno",
-      "year": "2024-25",
-      "source": "The June 2026 council packet labels connection fees for this year as projected. Actual receipts remain unverified.",
-      "label": "Council packet, PDF p. 144",
-      "url": "https://cityofsanjoaquin.org/wp-content/uploads/2026/06/6-9-26-CoSJ-Regular-Council-Agenda-Packet-Final.pdf#page=144"
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2018-19",
+      "label": "Growth Management Element, pp. 4–5",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Planning/General%20Plan/Growth%20Management%20Element/VIII.%20Growth%20Management.pdf#page=5",
+      "source": "Policy GM 6 calls for a traffic mitigation fee. It does not identify an amount collected during this fiscal year."
     },
     {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2022-23",
-      "source": "Tables 51 and 52 show example water and sewer connection fees. The county identifies Crescent City as the collector on PDF page 213. Those amounts are not county receipts.",
-      "label": "2023 Housing Element, PDF pp. 118–119 and 213",
-      "url": "https://housingdelnorte.com/images/docs/DNCHEU_HE_BR_2023%2003%2007.pdf#page=213"
-    },
-    {
-      "agency": "Lassen County",
-      "county": "Lassen",
-      "year": "2022-23",
-      "source": "Table HE-40 attributes fire, water and sewer hookups to independent providers. Traffic charges vary and may depend on individual project conditions. The table does not establish payments to the county.",
-      "label": "2019–24 housing plan, PDF pp. 147–148",
-      "url": "https://legistar2.granicus.com/lassen/attachments/c8729511-091e-4176-a8b3-91394c36ebed.pdf#page=148"
-    },
-    {
-      "agency": "Lassen County",
-      "county": "Lassen",
-      "year": "2023-24",
-      "source": "The county submitted its draft on March 11, 2024. The June 7 state review records that the county charges no impact fees. The 2019–24 plan allowed project-specific traffic mitigation. Neither document establishes whether such payments occurred.",
-      "label": "Board packet, PDF pp. 3–4 and 9",
-      "url": "https://legistar2.granicus.com/lassen/attachments/ef28d39a-8193-49e2-8d6e-c43d04710a0c.pdf#page=9"
-    },
-    {
-      "agency": "Lassen County",
-      "county": "Lassen",
-      "year": "2023-24",
-      "source": "Schedule 6 lists $21,247 in actual planning fees in FY 2023–24. This is a processing account without a separately identified development impact fee.",
-      "label": "FY 2024–25 Final Budget, PDF p. 29",
-      "url": "https://www.lassencounty.gov/Archive.aspx?ADID=53#page=29"
-    },
-    {
-      "agency": "Dos Palos city",
-      "county": "Merced",
-      "year": "2022-23",
-      "source": "Page 16 combines $226,941 in licenses, fees and permits. Page 19 groups water and sewer revenue. The storm drain fund shows only investment earnings on page 60. These figures do not isolate fees collected.",
-      "label": "June 2023 audit",
-      "url": "https://dospalos.gov/government/financial-documents/financial-statements/416-city-of-dos-palos-2022-2023-financial-statements-1/file#page=16"
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2019-20",
+      "source": "The city identifies deposits from residents made before 2007 for future curb, gutter and right-of-way work.",
+      "label": "FY 2019–20 budget",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202019-20/2019-20%20Budget.pdf#page=41"
     },
     {
       "agency": "Westmorland city",
@@ -55229,68 +55292,13 @@
       "url": "https://www.cityofwestmorland.net/wp-content/uploads/2026/06/1.-Adopt-FY-26-27-Budget-via-Resolution-2026-11.pdf#page=2"
     },
     {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2024-25",
-      "source": "The 2024 Master Fee Ordinance lists the Pebble Beach lift station development fee under County Service Area. County Service Area No. 1 reports separately. The schedule does not establish county receipts.",
-      "label": "Ordinance 2024-001, PDF p. 14",
-      "url": "https://drive.google.com/file/d/1tdACLWestBVJEKQVCtmnrXh2gq2I-hmD/view#page=14"
-    },
-    {
-      "agency": "Port Hueneme city",
-      "county": "Ventura",
-      "year": "2022-23",
-      "label": "City ACFR, PDF p. 112",
-      "source": "The Neighborhood Preservation Fund reports $12,798 from use of money and property and $31,000 in miscellaneous revenue. Neither line identifies housing in-lieu fee receipts. The $43,798 total cannot be counted as developer fees.",
-      "url": "https://www.ci.port-hueneme.ca.us/DocumentCenter/View/7803#page=112"
-    },
-    {
-      "agency": "Laguna Woods city",
-      "county": "Orange",
-      "year": "2022-23",
-      "label": "2025–27 city budget, PDF pp. 68–69",
-      "source": "The city closed its Coastal Area Road Improvement and Traffic Signals fund in FY 2021–22. Fund closure does not establish whether the city collected regional charges for another agency in this year.",
-      "url": "https://www.lagunawoods.gov/wp-content/uploads/2025/07/0-2025-06-25-Fiscal-Years-2025-27-Budget-Work-Plan-final-adopted.pdf#page=68"
-    },
-    {
-      "agency": "Laguna Woods city",
-      "county": "Orange",
-      "year": "2023-24",
-      "label": "2025–27 city budget, PDF pp. 68–69",
-      "source": "The city closed its Coastal Area Road Improvement and Traffic Signals fund in FY 2021–22. Fund closure does not establish whether the city collected regional charges for another agency in this year.",
-      "url": "https://www.lagunawoods.gov/wp-content/uploads/2025/07/0-2025-06-25-Fiscal-Years-2025-27-Budget-Work-Plan-final-adopted.pdf#page=68"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2014-15",
-      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
-      "label": "Elk Valley agreement, PDF pp. 53 and 58",
-      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2015-16",
-      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
-      "label": "Elk Valley agreement, PDF pp. 53 and 58",
-      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2020-21",
-      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
-      "label": "Elk Valley agreement, PDF pp. 53 and 58",
-      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
-    },
-    {
-      "agency": "Del Norte County",
-      "county": "Del Norte",
-      "year": "2021-22",
-      "source": "Elk Valley Rancheria’s agreement with the county defines the annual payments as compensation for county services in section 2.7. Section 11.1 lists the $3,006 and $25,000 rates. These contractual payments are excluded from development fee collections.",
-      "label": "Elk Valley agreement, PDF pp. 53 and 58",
-      "url": "https://documents.coastal.ca.gov/reports/2005/9/W8a-9-2005.pdf#page=53"
+      "agency": "Woodville Public Utility District",
+      "county": "Tulare",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1839, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
     }
   ],
   "schoolLapses": [
@@ -56936,6 +56944,16 @@
         "ledger": false
       },
       {
+        "agency": "Dublin city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Gross local collections • excludes regional and pass-through fees",
+        "names": [
+          "City of Dublin"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "El Cerrito city",
         "county": "Contra Costa",
         "status": "collections",
@@ -57146,6 +57164,16 @@
         "ledger": false
       },
       {
+        "agency": "Mountain View city",
+        "county": "Santa Clara",
+        "status": "collections",
+        "detail": "Transportation, housing and zero park land fees • unaudited",
+        "names": [
+          "City of Mountain View"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Murrieta city",
         "county": "Riverside",
         "status": "collections",
@@ -57288,6 +57316,16 @@
         "detail": "PRA ledger entries",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Santa Barbara County",
+        "county": "Santa Barbara",
+        "status": "collections",
+        "detail": "County program fees • excludes fire accounts",
+        "names": [
+          "County of Santa Barbara"
+        ],
+        "ledger": false
       },
       {
         "agency": "Santa Cruz County",

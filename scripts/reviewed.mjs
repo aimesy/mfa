@@ -286,6 +286,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   applySchoolReorganizations(d, review.schoolReorganizations);
   applyIncorporations(d, review.incorporations);
   applyNoFeeYears(d, review.noFeeYears);
+  extendMunicipalYears(d, review);
   // A partial record explains a gap. It never sets a coverage bit.
   const seen = new Set();
   d.openEvidence = (review.openEvidence ?? []).map(({agency, county, year, source, label, url, group = "municipal"}) => {
@@ -294,6 +295,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     const key = JSON.stringify([group, agency, county, year, url]);
     const i = d.years.indexOf(year);
     if (!["municipal", "special"].includes(group) || matches.length !== 1 || i < 0 || seen.has(key) ||
+        (group === "special" && year === d.municipalExtension?.year) ||
         [agency, county, source, label, url].some(v => typeof v !== "string" || !v.trim()) ||
         new URL(url).protocol !== "https:")
       throw Error("Invalid open evidence for " + agency);
@@ -306,7 +308,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     seen.add(key);
     return {agency, county, year, source, label, url, ...(group === "special" ? {group} : {})};
   });
-  return extendMunicipalYears(d, review);
+  return d;
 }
 
 // Exclude complete fiscal years only. The same CDE code can have both
