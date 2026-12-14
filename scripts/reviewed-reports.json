@@ -1,5 +1,5 @@
 {
-  "commit": "0c504cd4ac41c626da9a9cb78b9ca370d402aa1e",
+  "commit": "2d504e7f1bc8c2032355c483a07c553581359c45",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6974,11 +6974,27 @@
         "2018-19",
         "2019-20",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Willits"
-      ]
+      ],
+      "county": "Mendocino",
+      "accountReports": {
+        "label": "Sewer and residential water hookup fees",
+        "pages": {
+          "2023-24": [
+            "annual-af34d048f269d14f26",
+            56
+          ],
+          "2024-25": [
+            "annual-af34d048f269d14f26",
+            56
+          ]
+        }
+      }
     },
     {
       "agency": "Tehama County",
@@ -14581,17 +14597,22 @@
       "county": "Humboldt",
       "group": "municipal",
       "processed": [
+        "2022-23",
         "2024-25"
       ],
       "names": [
         "City of Ferndale"
       ],
       "accountReports": {
-        "label": "Drainage Fund balances and activity",
+        "label": "Drainage Fund activity and sewer connection fees",
         "pages": {
           "2024-25": [
             "annual-9f24289476fbd1f93b",
             38
+          ],
+          "2022-23": [
+            "annual-f225dd2b5268716797",
+            35
           ]
         }
       }
