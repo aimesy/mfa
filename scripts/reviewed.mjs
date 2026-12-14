@@ -274,6 +274,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     }
   }
   applyIncorporations(d, review.incorporations);
+  applyNoFeeYears(d, review.noFeeYears);
   return d;
 }
 
@@ -349,5 +350,28 @@ export function excludeMisfiledHoldings(inventory, review) {
           !entry.published_years.includes(fy) && !entry.annual_candidates.length)
         entry.annual_years_held_provisional = entry.annual_years_held_provisional.filter(y => y !== fy);
     }
+  }
+}
+
+// A dated response may cover just part of an agency's history. Check against
+// all sources after merging the records, including state and ledger entries.
+export function applyNoFeeYears(d, reviews = []) {
+  d.noFeeYears = [];
+  for (const {agency, county, years, source} of reviews) {
+    const matches = d.agencies.filter(a => a[0] === agency &&
+      d.classes[a[1]].key === "municipal" && d.counties[a[3]] === county);
+    if (!county || matches.length !== 1 || !source?.trim() || !Array.isArray(years) ||
+        !years.length || new Set(years).size !== years.length ||
+        d.noFeeYears.some(r => r.agency === agency))
+      throw Error("Invalid no-fee review for " + agency);
+    const [a] = matches;
+    const before = d.incorporations.find(r => r.agency === agency)?.before || 0;
+    for (const year of years) {
+      const i = d.years.indexOf(year);
+      if (i < 0 || a[6] || ((before | a[4] | a[5]) & (1 << i)) ||
+          d.nonposting.some(r => r.agency === agency && r.year === year))
+        throw Error("Conflicting no-fee year for " + agency + " " + year);
+    }
+    d.noFeeYears.push({agency, county, years, source});
   }
 }

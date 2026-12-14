@@ -48725,5 +48725,18 @@
       "source": "City of Mountain House PRA response #26-10 confirms the incorporation date and identifies San Joaquin County as the prior administrator. California Department of Finance E-4, Table 2, first lists a city population in January 2025.",
       "url": "https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/e-4-population-estimates-for-cities-counties-and-the-state-2021-2026-with-2020-census-benchmark/E-4_2026_InternetVersion.xlsx"
     }
+  ],
+  "noFeeYears": [
+    {
+      "agency": "Mono County",
+      "county": "Mono",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "Mono County confirmed in PRA responses on November 3 and 13, 2026 that it levied no applicable fees from 2014 through 2018. Housing mitigation fees began in 2019. Only FY 2014–15 through FY 2017–18 fall entirely within the confirmed period."
+    }
   ]
 }

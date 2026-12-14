@@ -249,3 +249,19 @@ for (const invalid of [{date:"2024-02-31"},{date:"2025-07-01"},{source:" "},{cou
 assert.throws(() => incorporated(incorporation, {reports}));
 assert.throws(() => incorporated(incorporation, {nonposting:[{...red,year:"2023-24"}]}));
 assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,incorporation]}));
+
+{
+  const review = {agency:"Example city", county:"Lake", years:["2024-25"], source:"Finance response"};
+  const run = (noFeeYears, other = {}) => applyReviewed({...data(), counties:["Lake"]},
+    {reports, nonposting:[], noFeeYears, ...other});
+  const result = run([review]);
+  assert.deepEqual(result.noFeeYears, [review]);
+  assert.deepEqual(result.agencies[0].slice(4), [1,0,0]);
+  for (const patch of [{source:" "}, {county:"Other"}, {years:[]}, {years:["2010-11"]},
+      {years:["2024-25","2024-25"]}, {years:["2023-24"]}])
+    assert.throws(() => run([{...review, ...patch}]));
+  assert.throws(() => run([review,review]));
+  assert.throws(() => run([review], {nonposting:[red]}));
+  assert.throws(() => run([review], {ledgerYears}));
+  assert.throws(() => run([review], {controllerYears}));
+}
