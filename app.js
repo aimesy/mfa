@@ -2909,7 +2909,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, monthly, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, monthly, permitComparison, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -2939,6 +2939,8 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       }
       if (!rows.length) continue;
       const details = el("details", {}, el("summary", { text: "FY " + fmtFy(fy) + " • " + fmtInt(rows.length) + " entries" }));
+      const comparison = permitComparison?.[fy];
+      if (comparison) details.append(el("p", { class: "note", text: `Impact fee payments ${money.format(comparison.paid / 100)}. Permit export total ${money.format(comparison.printed / 100)}. Ledger cash receipts ${money.format(comparison.receipts / 100)}. Net ledger credits after debits ${money.format(comparison.posted / 100)}. These amounts overlap.` }));
       const columns = monthly
         ? ["Month", "Account", "Activity", "Debits", "Credits", "Credits less debits", "Source"]
         : ["Date", "Fee or account", "Status", "Amount", "Refund", "Source"];

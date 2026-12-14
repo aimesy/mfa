@@ -1,5 +1,5 @@
 {
-  "commit": "c36b598ac8af3147c60c66492bd09725699339ad",
+  "commit": "c20714f1cce105486e26266ee580a36abf70fcb8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16517,6 +16517,12 @@
     ],
     "Chino Hills city": [
       "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Corona city": [
       "2021-22",
       "2022-23",
       "2023-24",
@@ -56892,6 +56898,14 @@
         "ledger": false
       },
       {
+        "agency": "Corona city",
+        "county": "Riverside",
+        "status": "ledger",
+        "detail": "Fund 217 permit payments • PRA C001354-110326",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Costa Mesa city",
         "county": "Orange",
         "status": "collections",
@@ -56918,6 +56932,16 @@
         "detail": "Reported collections",
         "names": [
           "City of Daly City"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "El Cerrito city",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "Reported collections • council meeting packet",
+        "names": [
+          "City of El Cerrito"
         ],
         "ledger": false
       },
@@ -56968,6 +56992,16 @@
         "detail": "Reported collections",
         "names": [
           "City of Goleta"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Hanford city",
+        "county": "Kings",
+        "status": "collections",
+        "detail": "Reported collections • council meeting packet",
+        "names": [
+          "City of Hanford"
         ],
         "ledger": false
       },
@@ -57066,6 +57100,16 @@
         "ledger": true
       },
       {
+        "agency": "Milpitas city",
+        "county": "Santa Clara",
+        "status": "collections",
+        "detail": "Reported collections • council meeting packet",
+        "names": [
+          "City of Milpitas"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Modesto city",
         "county": "Stanislaus",
         "status": "ledger",
@@ -57152,12 +57196,32 @@
         "ledger": false
       },
       {
+        "agency": "Oxnard city",
+        "county": "Ventura",
+        "status": "collections",
+        "detail": "Reported collections • council meeting packet",
+        "names": [
+          "City of Oxnard"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Palo Alto city",
         "county": "Santa Clara",
         "status": "fund collections",
         "detail": "Fund table collections",
         "names": [
           "Palo Alto city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Pinole city",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "Reported collections • council meeting packet",
+        "names": [
+          "City of Pinole"
         ],
         "ledger": false
       },
@@ -57310,6 +57374,16 @@
         "detail": "PRA ledger entries",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Woodland city",
+        "county": "Yolo",
+        "status": "collections",
+        "detail": "Reported collections • council meeting packet",
+        "names": [
+          "City of Woodland"
+        ],
+        "ledger": false
       },
       {
         "agency": "Yucaipa city",
