@@ -2759,7 +2759,7 @@ async function showFeeActivity(box, agency, years, lastCoverageYear) {
     const files = Object.keys(sources);
     const list = entries.filter(row => years.includes(row[0]));
     const panels = [];
-    const extra = monthly ? [...new Set(entries.map(r => r[0]).filter(y => y > lastCoverageYear))].sort().reverse() : [];
+    const extra = [...new Set(entries.map(r => r[0]).filter(y => y > lastCoverageYear))].sort().reverse();
     const later = el("details", {}, el("summary", { text: "Later ledger entries outside the coverage period" }));
     for (const fy of [...years.slice().reverse(), ...extra]) {
       const rows = entries.filter(r => r[0] === fy).sort((a,b) => a[4].localeCompare(b[4]));
