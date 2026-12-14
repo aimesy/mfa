@@ -1719,6 +1719,11 @@ function renderEntityDossier(content) {
     payments.before(ledger);
     renderSantaCruzLedger(ledger, fetchText);
   }
+  if (e.name === "City of Live Oak") {
+    const ledger = el("section", { class:"dossier-permits", id:"live-oak-ledger" });
+    payments.before(ledger);
+    renderLiveOak(ledger);
+  }
   if (e.name === "City of Rio Dell") {
     const ledger = el("section", { class: "dossier-permits", id: "rio-dell-ledger" });
     payments.before(ledger);
@@ -1728,6 +1733,40 @@ function renderEntityDossier(content) {
 }
 
 // ------------------------------------------------------------ FEES
+
+async function renderLiveOak(section) {
+  try {
+    const d = await fetchJson("data/live-oak-fee-codes.json");
+    const totals = [0,0,0];
+    for (const row of d.entries) {
+      if (row[5] - row[6] !== row[7]) throw Error("fee line mismatch");
+      totals.forEach((_, i) => { totals[i] += row[i+5]; });
+    }
+    if (totals.some((v,i) => v !== d.totals[i] || v !== d.summary.reduce((sum,r) => sum+r[i+3], 0)))
+      throw Error("fee totals mismatch");
+    const usd = new Intl.NumberFormat("en-US", {style:"currency",currency:"USD"});
+    const amount = n => el("td", {class:"num", text:usd.format(n/100)});
+    const table = (head, body) => el("div", {class:"table-scroll"}, el("table", {class:"grid payments-list"},
+      el("thead", {}, el("tr", {}, head.map(text => el("th", {text,scope:"col"})))), el("tbody", {}, body)));
+    const columns = ["Charges","Payment credits","Balance"];
+    section.replaceChildren(
+      el("h3", {class:"section-label",text:"Live Oak • Impact fee code report"}),
+      el("p", {text:"The city selected projects issued from " + d.issuedFrom + " through the report date, " + d.generated +
+        ". Individual payment dates are absent. These figures are separate from annual sums and may overlap them."}),
+      el("p", {class:"note",text:"All project statuses are included, even void and suspended projects. The balance is the printed difference, not a determination of debt. Project numbers below are anonymous sequence numbers."}),
+      table(["Projects","Fee lines",...columns],[el("tr", {}, el("td",{text:d.projects}),el("td",{text:d.entries.length}),totals.map(amount))]),
+      el("details", {}, el("summary",{text:"By fee code (" + d.summary.length + ")"}),
+        table(["Code","Description as printed","Lines",...columns],d.summary.map(r=>el("tr",{},
+          r.slice(0,3).map(text=>el("td",{text})),r.slice(3).map(amount))))),
+      el("details", {}, el("summary",{text:"Project entries (" + d.entries.length + ")"}),
+        table(["Project","Status","Segment","Code","Units",...columns,"PDF page","Row"],d.entries.map(r=>el("tr",{},
+          r.slice(0,5).map(text=>el("td",{text})),r.slice(5,8).map(amount),r.slice(8).map(text=>el("td",{text})))))),
+      el("p",{class:"note",text:"City Clerk PRA response • " + d.report + " • Pages 1–9, reconciled against pages 10–11. Original SHA-256 " + d.sha256}));
+  } catch (err) {
+    section.textContent = "Live Oak fee code report unavailable for this release.";
+    console.warn(err);
+  }
+}
 
 function currentFee() {
   return state.fee ? model.feeByKey.get(feeKey(state.entity, state.fee)) || null : null;
