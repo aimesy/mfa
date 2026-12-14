@@ -1,5 +1,5 @@
 {
-  "commit": "173331df023cc6507a941fed1f5d4bde594ab3e0",
+  "commit": "aba3dcdaf05e9f8fa82006b0af089c02bd008fee",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3524,6 +3524,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2021-22"
       ],
       "names": [
@@ -3536,6 +3537,10 @@
           "2014-15": [
             "annual-533e46f95666f6804c",
             8
+          ],
+          "2015-16": [
+            "annual-f13e88f0aa0313fb61",
+            20
           ]
         }
       }
@@ -51866,14 +51871,6 @@
       "url": "https://maywoodca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=890,plainText=false)#page=203"
     },
     {
-      "agency": "Oakland city",
-      "county": "Alameda",
-      "year": "2015-16",
-      "source": "The city combines FY 2013–14 and FY 2015–16 in one $396,645.75 figure. It reports a separate zero for FY 2014–15.",
-      "label": "Source, PDF p. 8",
-      "url": "https://www.oaklandca.gov/files/assets/city/v/1/planning-amp-building/documents/sp/gp/housing-element/progress-reports/2015-housing-element-annual-progress-report.pdf#page=8"
-    },
-    {
       "agency": "Palos Verdes Estates city",
       "county": "Los Angeles",
       "year": "2016-17",
@@ -52152,14 +52149,6 @@
       "source": "The December 2015 plan reports no development impact fees. It does not show the preceding year’s activity in the parking and road funds.",
       "label": "Housing element, PDF p. 82",
       "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/carmel-5th-adopted120915.pdf#page=82"
-    },
-    {
-      "agency": "Oakland city",
-      "county": "Alameda",
-      "year": "2015-16",
-      "source": "The statement on impact fees addresses residential development. It does not resolve nonresidential fees or later changes during this fiscal year.",
-      "label": "Housing element, PDF p. 28",
-      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/oakland_5th_adopted013015.pdf#page=28"
     }
   ]
 }
