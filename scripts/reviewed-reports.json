@@ -1,5 +1,5 @@
 {
-  "commit": "961617e0f3605d035943606daee043cb68ee61e5",
+  "commit": "6fd11880fd04de92fbc02cfd8d15471c24db5816",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56790,6 +56790,16 @@
     "year": "2025-26",
     "records": [
       {
+        "agency": "Adelanto city",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "Unaudited review draft • parks, drainage, traffic and fire",
+        "names": [
+          "City of Adelanto"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Agoura Hills city",
         "county": "Los Angeles",
         "status": "fund collections",
@@ -56878,6 +56888,16 @@
         "detail": "Reported collections",
         "names": [
           "City of Daly City"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "El Dorado County",
+        "county": "El Dorado",
+        "status": "collections",
+        "detail": "County traffic impact fees before refunds",
+        "names": [
+          "County of El Dorado"
         ],
         "ledger": false
       },
