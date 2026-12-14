@@ -1,5 +1,5 @@
 {
-  "commit": "1afc89b16c52f87ca7939fd8fd1a9503b8f7c795",
+  "commit": "f77ae6de293d0d8b3261876f26ae429c3e4007fb",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -14189,6 +14189,31 @@
           "2016-17": [
             "annual-3a6aaaf666bebc90d6",
             129
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Vernon city",
+      "county": "Los Angeles",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Vernon"
+      ],
+      "accountReports": {
+        "label": "Water Fund installation charges",
+        "pages": {
+          "2023-24": [
+            "annual-5d3301594331cdde8b",
+            108
+          ],
+          "2024-25": [
+            "annual-5d3301594331cdde8b",
+            108
           ]
         }
       }
