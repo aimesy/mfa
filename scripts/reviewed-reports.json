@@ -1,5 +1,5 @@
 {
-  "commit": "6fd11880fd04de92fbc02cfd8d15471c24db5816",
+  "commit": "f8d08db7ece9920a62a4aa6c9814ec7b0539b269",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56810,6 +56810,16 @@
         "ledger": false
       },
       {
+        "agency": "Alameda city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Alameda"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Alhambra city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -56872,6 +56882,26 @@
         "ledger": true
       },
       {
+        "agency": "Contra Costa County",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "Parks and traffic areas of benefit",
+        "names": [
+          "County of Contra Costa"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Costa Mesa city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Unaudited fee report",
+        "names": [
+          "City of Costa Mesa"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Cupertino city",
         "county": "Santa Clara",
         "status": "fund collections",
@@ -56902,12 +56932,52 @@
         "ledger": false
       },
       {
+        "agency": "Fontana city",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "12 funds • printed total exceeds the fee rows by $1",
+        "names": [
+          "City of Fontana"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Fullerton city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Park and traffic fees • park balance excludes reported earnings",
+        "names": [
+          "City of Fullerton"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Gilroy city",
         "county": "Santa Clara",
         "status": "collections",
         "detail": "Reported collections",
         "names": [
           "City of Gilroy"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Goleta city",
+        "county": "Santa Barbara",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Goleta"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Huntington Beach city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Unaudited fee report",
+        "names": [
+          "City of Huntington Beach"
         ],
         "ledger": false
       },
@@ -57032,12 +57102,52 @@
         "ledger": false
       },
       {
+        "agency": "Murrieta city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Murrieta"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Napa County",
+        "county": "Napa",
+        "status": "collections",
+        "detail": "Napa Valley Business Park traffic fees",
+        "names": [
+          "County of Napa"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Nevada County",
+        "county": "Nevada",
+        "status": "collections",
+        "detail": "Local and regional transportation mitigation fees",
+        "names": [
+          "County of Nevada"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Newman city",
         "county": "Stanislaus",
         "status": "fund collections",
         "detail": "Fund table collections",
         "names": [
           "Newman city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Newport Beach city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Newport Beach"
         ],
         "ledger": false
       },
@@ -57098,6 +57208,16 @@
         "ledger": false
       },
       {
+        "agency": "San Leandro city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of San Leandro"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "San Luis Obispo city",
         "county": "San Luis Obispo",
         "status": "ledger",
@@ -57124,12 +57244,42 @@
         "ledger": true
       },
       {
+        "agency": "Solano County",
+        "county": "Solano",
+        "status": "collections",
+        "detail": "Public facilities subtotal and English Hills • excludes RTIF",
+        "names": [
+          "County of Solano"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Sonoma County",
+        "county": "Sonoma",
+        "status": "collections",
+        "detail": "County parks and roads • excludes fire districts",
+        "names": [
+          "County of Sonoma"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Stockton city",
         "county": "San Joaquin",
         "status": "collections",
         "detail": "Regional transportation fees collected locally",
         "names": [
           "City of Stockton"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Temecula city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Reported collections",
+        "names": [
+          "City of Temecula"
         ],
         "ledger": false
       },
