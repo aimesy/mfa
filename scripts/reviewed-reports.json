@@ -1,5 +1,5 @@
 {
-  "commit": "db1c4fce00d4d67cb5f5c073122cc4a5d627f92c",
+  "commit": "c1ff29c3a82b996e225d6bb0fbf0c2ea2502a786",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1720,6 +1720,7 @@
         "2014-15",
         "2015-16",
         "2016-17",
+        "2018-19",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -1727,7 +1728,17 @@
       ],
       "names": [
         "City of Artesia"
-      ]
+      ],
+      "county": "Los Angeles",
+      "accountReports": {
+        "label": "Billboard Fund • development agreement",
+        "pages": {
+          "2018-19": [
+            "annual-689406d3eba42fec19",
+            75
+          ]
+        }
+      }
     },
     {
       "agency": "Folsom city",
@@ -14610,17 +14621,47 @@
       "county": "Mariposa",
       "group": "municipal",
       "processed": [
-        "2014-15"
+        "2014-15",
+        "2016-17"
       ],
       "names": [
         "Mariposa County"
       ],
       "accountReports": {
-        "label": "EDU additional capacity • account 001-0000-307.10-10",
+        "label": "EDU additional capacity revenue and transfer to Yosemite West",
         "pages": {
           "2014-15": [
             "annual-55237250d4ffe7c41a",
             33
+          ],
+          "2016-17": [
+            "annual-3b5b13bb13e2fd7813",
+            34
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Port Hueneme city",
+      "county": "Ventura",
+      "group": "municipal",
+      "processed": [
+        "2017-18",
+        "2019-20"
+      ],
+      "names": [
+        "City of Port Hueneme"
+      ],
+      "accountReports": {
+        "label": "Neighborhood Preservation • housing in-lieu fees",
+        "pages": {
+          "2017-18": [
+            "annual-57ac910f92c4679fc6",
+            31
+          ],
+          "2019-20": [
+            "annual-1353c8abbd2d7364d0",
+            35
           ]
         }
       }
