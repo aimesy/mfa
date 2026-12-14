@@ -1,5 +1,5 @@
 {
-  "commit": "0de44e8390ff2cd913efb2e8a9699f3c1e12204d",
+  "commit": "6d369c64008770b09f959e1538400e9189360fb9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3465,13 +3465,30 @@
       "agency": "Placer County",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19"
       ],
       "names": [
-        "County of Placer"
-      ]
+        "County of Placer",
+        "Placer County"
+      ],
+      "county": "Placer",
+      "accountReports": {
+        "label": "Capital facilities project expenditures and fire fee annual report",
+        "pages": {
+          "2016-17": [
+            "annual-304f51e43b77c60bac",
+            45
+          ],
+          "2014-15": [
+            "annual-9303ef1593dec24fe1",
+            12
+          ]
+        }
+      }
     },
     {
       "agency": "San Jacinto city",
@@ -4465,11 +4482,22 @@
       "agency": "Arvin city",
       "group": "municipal",
       "processed": [
+        "2018-19",
         "2019-20"
       ],
       "names": [
         "City of Arvin"
-      ]
+      ],
+      "county": "Kern",
+      "accountReports": {
+        "label": "Park and traffic impact fee funds",
+        "pages": {
+          "2018-19": [
+            "annual-cc4a78a1a45f5eac15",
+            108
+          ]
+        }
+      }
     },
     {
       "agency": "Avenal city",
@@ -5504,6 +5532,7 @@
       "agency": "Mendota city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -5513,7 +5542,17 @@
       ],
       "names": [
         "City of Mendota"
-      ]
+      ],
+      "county": "Fresno",
+      "accountReports": {
+        "label": "Water developer fees and Development Fee fund",
+        "pages": {
+          "2014-15": [
+            "annual-1c9d1b6acbe41dd401",
+            30
+          ]
+        }
+      }
     },
     {
       "agency": "Angels city",
@@ -6338,11 +6377,22 @@
       "group": "municipal",
       "processed": [
         "2015-16",
-        "2016-17"
+        "2016-17",
+        "2020-21"
       ],
       "names": [
         "City of Agoura Hills"
-      ]
+      ],
+      "county": "Los Angeles",
+      "accountReports": {
+        "label": "Traffic Improvement Fund",
+        "pages": {
+          "2020-21": [
+            "annual-8db460a9ed0b11ac88",
+            101
+          ]
+        }
+      }
     },
     {
       "agency": "Atascadero city",
