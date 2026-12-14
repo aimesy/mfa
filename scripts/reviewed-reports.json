@@ -1,5 +1,5 @@
 {
-  "commit": "22abc87110050132b41e8a75576b04c21087f99c",
+  "commit": "ba569cfe06dec7870559578c8cf5349284eba283",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -13319,6 +13319,26 @@
           "2024-25": [
             "annual-b3914f249b0a6930c1",
             1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Weed city",
+      "county": "Siskiyou",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Weed"
+      ],
+      "accountReports": {
+        "label": "Fund revenues (29, 64, 68)",
+        "pages": {
+          "2024-25": [
+            "annual-895585b2b9d5006eb7",
+            3
           ]
         }
       }
