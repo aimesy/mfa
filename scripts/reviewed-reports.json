@@ -1,5 +1,5 @@
 {
-  "commit": "6158317ec200ed5e0bd3a61adaf5774724d3eecc",
+  "commit": "3a1d389242e384bb97b2f73346a38bbc3d3be16c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -579,16 +579,26 @@
       ],
       "processed": [
         "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20"
       ],
       "county": "San Bernardino",
       "accountReports": {
-        "label": "SANBAG transportation fees",
+        "label": "SANBAG and SBCTA transportation fees",
         "pages": {
           "2014-15": [
             "annual-f0fcc80576f80b842d",
+            3
+          ],
+          "2015-16": [
+            "annual-e538822e07fe396b24",
+            3
+          ],
+          "2016-17": [
+            "annual-04a49364f90b64b92d",
             3
           ]
         }
@@ -2033,14 +2043,15 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21"
       ],
       "names": [
         "Marin County"
       ],
       "county": "Marin",
       "accountReports": {
-        "label": "Development impact fee statement",
+        "label": "Development impact fees and roadway accounts",
         "pages": {
           "2016-17": [
             "annual-a737dcbc15e47cca3c",
@@ -2049,6 +2060,10 @@
           "2018-19": [
             "annual-defd6a477fe03b3259",
             2
+          ],
+          "2020-21": [
+            "annual-f5950d61846638fba0",
+            70
           ]
         }
       }
@@ -4889,6 +4904,8 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -4902,10 +4919,18 @@
       ],
       "county": "San Bernardino",
       "accountReports": {
-        "label": "SANBAG transportation fees",
+        "label": "SANBAG and SBCTA transportation fees",
         "pages": {
           "2014-15": [
             "annual-f0fcc80576f80b842d",
+            3
+          ],
+          "2015-16": [
+            "annual-e538822e07fe396b24",
+            3
+          ],
+          "2016-17": [
+            "annual-04a49364f90b64b92d",
             3
           ]
         }
@@ -6444,6 +6469,7 @@
       "agency": "Auburn city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -6451,7 +6477,17 @@
       ],
       "names": [
         "City of Auburn"
-      ]
+      ],
+      "county": "Placer",
+      "accountReports": {
+        "label": "Mitigation accounts and sewer connections",
+        "pages": {
+          "2016-17": [
+            "annual-0f42ffc7d5dcfebfe0",
+            41
+          ]
+        }
+      }
     },
     {
       "agency": "Duarte city",
@@ -6723,12 +6759,28 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2024-25"
       ],
       "names": [
         "City of Adelanto"
-      ]
+      ],
+      "county": "San Bernardino",
+      "accountReports": {
+        "label": "SANBAG and SBCTA transportation fees",
+        "pages": {
+          "2015-16": [
+            "annual-e538822e07fe396b24",
+            3
+          ],
+          "2016-17": [
+            "annual-04a49364f90b64b92d",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Diamond Bar city",
