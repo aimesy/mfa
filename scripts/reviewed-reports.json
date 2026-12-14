@@ -51284,5 +51284,495 @@
       "url": "https://rosemeadca.gov/Documents/Departments/Community%20Development/Planning/CC.pdf?t=202510211856400",
       "report": "https://cityofrosemead.granicus.com/MetaViewer.php?view_id=2&clip_id=1535&meta_id=115882#page=7"
     }
+  ],
+  "openEvidence": [
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
+      "year": "2019-20",
+      "source": "The city distinguishes impact fees from direct connection costs. Page 102 gives prices. No annual total is inferred.",
+      "label": "Housing element amended February 2020",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/alturas-6th-adopted030320.pdf#page=60"
+    },
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
+      "year": "2021-22",
+      "source": "Capital grants and contributions show dashes for water and sewer. Page 25 places tap fees in this combined category. The statement does not print a separate tap fee amount.",
+      "label": "June 2022 audit",
+      "url": "https://webgen1files1.revize.com/alturasca/City%20of%20Alturas%20Final%20Audit%20Report%206.30.22.pdf?t=202610221924350#page=15"
+    },
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
+      "year": "2022-23",
+      "source": "Capital grants and contributions show dashes for water and sewer. Page 25 places tap fees in this combined category. The statement does not print a separate tap fee amount.",
+      "label": "June 2023 audit",
+      "url": "https://webgen1files1.revize.com/alturasca/City%20of%20Alturas%20Audit%20Rpt%206.30.23.pdf?t=202610221928150#page=15"
+    },
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
+      "year": "2023-24",
+      "source": "The review reports no development impact fees and recommends establishing them on page 61. Separate charges for connections are discussed on pages 35 and 41.",
+      "label": "February 2024 municipal service review",
+      "url": "https://www.modoclafco.org/uploads/1/1/4/5/11454087/alturas_msr_and_soi_final_adopted_2-13-24.pdf#page=52"
+    },
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
+      "year": "2023-24",
+      "source": "Capital grants and contributions show dashes for water and sewer. Page 25 places tap fees in this combined category. The statement does not print a separate tap fee amount.",
+      "label": "June 2024 audit",
+      "url": "https://webgen1files1.revize.com/alturasca/City%20of%20Alturas%20Audit%20Rpt%206.30.24.pdf?t=202610221930220#page=15"
+    },
+    {
+      "agency": "Bell city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The audit attributes part of a revenue increase to development traffic mitigation fees without giving the separate amount. The $27,000 bikeway revenue is intergovernmental.",
+      "label": "Source, PDF p. 20",
+      "url": "https://www.cityofbell.gov/files/assets/city/v/1/finance/documents/2015-financial-report-annual-audit.pdf#page=20"
+    },
+    {
+      "agency": "Carmel-by-the-Sea city",
+      "county": "Monterey",
+      "year": "2014-15",
+      "source": "The $700,760 parking and $29,527 road fund amounts are estimated July 1, 2015 balances. They do not establish actual FY 2014–15 receipts.",
+      "label": "FY 2016–17 adopted budget",
+      "url": "https://ci.carmel.ca.us/sites/main/files/file-attachments/final_fy1617_budget_book.pdf?1526313513#page=16"
+    },
+    {
+      "agency": "Carson city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The record shows $1,254,162. The following audit reports this as the opening Park Development fund balance. It gives no separate FY 2014–15 fee receipts and does not identify the entire balance as development fees.",
+      "label": "Source, PDF p. 177",
+      "url": "https://carsonca.gov/Images/Documents/Department/Finance/Accounting/City%20of%20Carson%20Audited%20CAFR%202015-16.pdf?t=202610201109530#page=177"
+    },
+    {
+      "agency": "Commerce city",
+      "county": "Los Angeles",
+      "year": "2015-16",
+      "source": "No separate Art in Public Places fund appears in the nonmajor special revenue list.",
+      "label": "FY 2015–16 audit",
+      "url": "https://www.commerceca.gov/Archive.aspx?ADID=73#page=98"
+    },
+    {
+      "agency": "Commerce city",
+      "county": "Los Angeles",
+      "year": "2015-16",
+      "source": "The council requested the art program ordinance in April 2016. The second reading was scheduled for September 20. Other fee programs during earlier years remain unresolved.",
+      "label": "September 2016 council report (DOCX)",
+      "url": "https://cityofcommerce.legistar1.com/cityofcommerce/attachments/f1f0a5d0-27c1-45f9-a70d-8f0721235ae5.docx"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2014-15",
+      "source": "The record shows $3,006. CO_OTHR_FIELDS row 2941 labels the Elk Valley Rancheria amount “Impact Fees” under other in-lieu taxes. It does not identify a charge imposed on development.",
+      "label": "Controller dataset",
+      "url": "https://bythenumbers.sco.ca.gov/d/esdm-5xr2"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2015-16",
+      "source": "The record shows $3,006. CO_OTHR_FIELDS row 2926 labels the Elk Valley Rancheria amount “Impact Fees” under other in-lieu taxes. It does not identify a charge imposed on development.",
+      "label": "Controller dataset",
+      "url": "https://bythenumbers.sco.ca.gov/d/esdm-5xr2"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2016-17",
+      "source": "The Stimson account receives interest on mitigation fees. The note does not establish a connection with development charges.",
+      "label": "Source, PDF p. 36",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2017-06-CENSUS-0000131823#page=36"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2020-21",
+      "source": "The record shows $3,006. Schedule 9, account 101-100-90772 identifies Elk Valley Rancheria impact fees. The county lists Stimson transfers separately. The purpose of the payment and its connection to development remain unverified.",
+      "label": "Source, PDF p. 77",
+      "url": "https://drive.google.com/file/d/1We0ztYvdWLFUOt30jbq1yeHpOmLXkROr/view?usp=drivesdk#page=77"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2021-22",
+      "source": "The record shows $28,006. Schedule 9, account 101-100-90772 identifies Elk Valley Rancheria impact fees. The county lists Stimson transfers separately. The purpose of the payment and its connection to development remain unverified.",
+      "label": "Source, PDF p. 77",
+      "url": "https://drive.google.com/file/d/1We0ztYvdWLFUOt30jbq1yeHpOmLXkROr/view?usp=drivesdk#page=77"
+    },
+    {
+      "agency": "Diamond Bar city",
+      "county": "Los Angeles",
+      "year": "2019-20",
+      "source": "The record shows $40,000. The city reports construction development taxes in CI_FUNC_REV_EXP row 2591. The record does not distinguish a fee from a tax.",
+      "label": "Controller dataset",
+      "url": "https://bythenumbers.sco.ca.gov/d/885w-tc2s"
+    },
+    {
+      "agency": "Dos Palos city",
+      "county": "Merced",
+      "year": "2024-25",
+      "source": "The record shows $1,000. A monthly report shows sidewalk mitigation. The source of the payment and full year total are unresolved.",
+      "label": "Source, PDF p. 17",
+      "url": "https://dospalos.gov/government/documents/meeting-documents/mayor-council-meeting/2025-city-council-meeting-documents/2025-agendas-city-council/352-agenda-packet-november-18-2025/file#page=17"
+    },
+    {
+      "agency": "Etna city",
+      "county": "Siskiyou",
+      "year": "2019-20",
+      "source": "The record shows $1,409. The balance is restricted to water improvements. The funding sources include grants.",
+      "label": "Source, PDF p. 4",
+      "url": "https://storage.googleapis.com/juniper-media-library/60/2024/01/Audit%2019%2020.pdf#page=4"
+    },
+    {
+      "agency": "Ferndale city",
+      "county": "Humboldt",
+      "year": "2015-16",
+      "source": "The record shows $79,551. The drainage fund figure is the following year’s opening balance.",
+      "label": "Source, PDF p. 33",
+      "url": "https://humboldtlafco.org/wp-content/uploads/City-of-Ferndale-MSR-SOI_Adopted-11-14-18.pdf#page=33"
+    },
+    {
+      "agency": "Fort Jones city",
+      "county": "Siskiyou",
+      "year": "2014-15",
+      "source": "The audit reports no formal budget for this year. This does not establish the amount received.",
+      "label": "Source, PDF p. 10",
+      "url": "https://cdn.townweb.com/fortjonesca.org/wp-content/uploads/2022/06/Fort-Jones-2018-2015-Final-FS.pdf#page=10"
+    },
+    {
+      "agency": "Fort Jones city",
+      "county": "Siskiyou",
+      "year": "2019-20",
+      "source": "Account 4213 is blank. Other sewer income sums to the $91,655 subtotal. Page 131 leaves water connections blank and the other items sum to $159,557. Neither line prints a zero.",
+      "label": "Source, PDF p. 130",
+      "url": "https://cdn.townweb.com/fortjonesca.org/wp-content/uploads/2021/09/July-Council-Packet-2021-1.pdf#page=130"
+    },
+    {
+      "agency": "Gridley city",
+      "county": "Butte",
+      "year": "2014-15",
+      "source": "The record shows $620,794. The General Impact Fee opening balance on July 1, 2015 and separate $12,215 development agreement balance are dated in the following year.",
+      "label": "Source, PDF p. 76",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2016-06-CENSUS-0000131941#page=76"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2019-20",
+      "source": "The record shows $418,478. Growth Capital Fees, General Fund 3319 partial actual as of May 31, 2020 only. Exclude from annual totals.",
+      "label": "Source, PDF p. 3",
+      "url": "https://www.hgcity.org/home/showpublisheddocument/2793/637347322590370000#page=3"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2021-22",
+      "source": "Management attributes a $0.3 million increase in other revenue to growth capital fees on a hotel. This rounded change is not a separate annual receipt.",
+      "label": "Source, PDF p. 35",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2022-06-CENSUS-0000132103#page=35"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "The record shows $85,000. Growth Capital Fees, General Fund 3319 partial actual as of December 31, 2022 only. Exclude from annual totals.",
+      "label": "Source, PDF p. 4",
+      "url": "https://www.hgcity.org/home/showpublisheddocument/4000/638460475469770000#page=4"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "Pages 41 and 43 address traffic fees and describe recreational in-lieu charges as unlikely. Other categories remain unresolved.",
+      "label": "Housing element",
+      "url": "https://hiddenhills.gov/wp-content/uploads/Hidden-Hills-Final-6th-Cycle-Housing-Element-opt.pdf#page=41"
+    },
+    {
+      "agency": "Industry city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "Table 3-1 lists no residential city impact fee. The sewer example is for a separate sanitation district. Industrial and commercial projects remain unresolved.",
+      "label": "June 2023 housing element",
+      "url": "https://www.cityofindustry.org/documentcenter/view/182#page=28"
+    },
+    {
+      "agency": "Industry city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The city allows additional charges based on the individual project.",
+      "label": "2023 fee schedule",
+      "url": "https://www.cityofindustry.org/DocumentCenter/View/160/Schedule-of-Fees-2023-PDF#page=2"
+    },
+    {
+      "agency": "Inyo County",
+      "county": "Inyo",
+      "year": "2018-19",
+      "source": "The record shows $58,823. Line 4753 in CSA 2 combines sewer service with connection fees. The connection amount cannot be separated.",
+      "label": "Source, PDF p. 271",
+      "url": "https://www.inyocounty.us/sites/default/files/2024-08/FY2020-2021%20Searchable%20Budget.pdf#page=271"
+    },
+    {
+      "agency": "Isleton city",
+      "county": "Sacramento",
+      "year": "2014-15",
+      "source": "The record shows $74,087. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
+      "label": "Source, PDF p. 16",
+      "url": "https://www.cityofisleton.com/files/9d7ed264b/CITY_OF_ISLETON_Report_2015_FINAL.pdf#page=16"
+    },
+    {
+      "agency": "Isleton city",
+      "county": "Sacramento",
+      "year": "2015-16",
+      "source": "The record shows $11,002. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
+      "label": "Source, PDF p. 49",
+      "url": "https://www.cityofisleton.com/files/021263ca6/CITY_OF_ISLETON_Audit_2016_32083.pdf#page=49"
+    },
+    {
+      "agency": "Isleton city",
+      "county": "Sacramento",
+      "year": "2018-19",
+      "source": "The record shows $17,506. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
+      "label": "Source, PDF p. 41",
+      "url": "https://www.cityofisleton.com/files/a541e1022/Isleton-Audit-Report-2019.pdf#page=41"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2018-19",
+      "source": "The record shows $23,026. Fund 301 groups this amount under miscellaneous revenue. The schedule does not identify developer fees.",
+      "label": "Source, PDF p. 25",
+      "url": "https://www.lamirada.gov/Documents/Departments/Administrative%20Services/Budget%20and%20Financial%20Reports/City%20Budget%20including%20Capital%20Improvement%20Budget/city%20budget%20202021%20final.pdf?t=202602170502260#page=25"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "Note 14 discusses restricted developer fees without giving a separate amount. The ten-year schedule groups them with other revenue.",
+      "label": "Source, PDF p. 91",
+      "url": "https://www.lamirada.gov/202324%20ANNUAL%20FINANCIAL%20REPORT%20COMPLETE.pdf?t=202605231845560#page=91"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The statement excludes impact fees on new residential development. It does not address every development agreement or nonresidential project.",
+      "label": "March 2024 housing element",
+      "url": "https://www.lamirada.gov/Documents/Departments/Community%20Development/Housing%20for%20all/Housing%20Plan/La%20Mirada%20Housing%20Element%206th%20Cycle%202021%202029.pdf?t=202602090711030#page=44"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "Agreement 19 §2.1 sets a $150,000 first installment due on the effective date. A contractual amount alone does not establish a receipt.",
+      "label": "Source, PDF p. 7",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=642&meta_id=33875#page=7"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "April 2026 staff report confirms the January 10, 2025 effective date and describes the developer as current. No dated receipt establishes the payment year.",
+      "label": "Source, PDF p. 1",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=740&meta_id=38870#page=1"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2022-23",
+      "source": "The San Joaquin Hills Transportation Corridor Agency lists Laguna Woods as a member but omits it from the fee table in Note 3. The regional total is reported in thousands and cannot establish an exact city amount.",
+      "label": "Source, PDF p. 18",
+      "url": "https://ocauditor.gov/wp-content/uploads/2023/11/SJH-Transportation-Corridor-Agency-6.30.2023-FS-Final.pdf#page=18"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "source": "The San Joaquin Hills Transportation Corridor Agency lists Laguna Woods as a member but omits it from the fee table in Note 3. The regional total is reported in thousands and cannot establish an exact city amount. A later comparative table shows a dash in thousands, which does not establish an exact zero.",
+      "label": "Source, PDF p. 18",
+      "url": "https://ocauditor.gov/wp-content/uploads/2025/06/San-Joaquin-Hills-Transportation-Corridor-Agency-1.pdf#page=18"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2014-15",
+      "source": "Traffic mitigation can depend on the project.",
+      "label": "2014 adopted housing element",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/lassen_5th_adopted063014.pdf#page=80"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2014-15",
+      "source": "CCC Mitigation, unit 1521, shows a $299,663 FY 2014–15 transfer out. It does not report developer fee collections.",
+      "label": "2016–17 final budget",
+      "url": "https://www.lassencounty.gov/Archive.aspx?ADID=54#page=182"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2024-25",
+      "source": "The county says it charges no impact fees. The statement gives no effective date for cessation of earlier traffic conditions.",
+      "label": "Revised 2024 adopted plan",
+      "url": "https://www.lassencounty.gov/DocumentCenter/View/2683/Final-Adopted-Revised-Lassen-County-Adopted-Housing-Element-Sections-4-5-and-Appendices-2025-09-30#page=41"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2015-16",
+      "source": "Table 19 distinguishes no city AB 1600 fees from separate water and sewer connection charges.",
+      "label": "2015 housing element",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/loyalton-5th-adopted062915.pdf#page=29"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2019-20",
+      "source": "Water service connection fee through September 11, 2019 only. Page 12 repeats the $50. The report does not establish full-year receipts or the nature of the connection.",
+      "label": "Source, PDF p. 3",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/9_17_2019_reg_meet_packet1.pdf#page=3"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2021-22",
+      "source": "The city reports no new development impact fees in the fifth planning cycle. This does not establish annual connection receipts.",
+      "label": "2021 housing element",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/loyalton_housing_element_2019-24.pdf#page=153"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2022-23",
+      "source": "Pages 38–39 show multiple rate components. These prices do not establish annual amounts paid.",
+      "label": "April 2023 rate comparison",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/23-04-18_agenda.pdf#page=38"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2024-25",
+      "source": "Pages 123–124 distinguish hookup charges from impact fees. No permit count was converted to fee revenue.",
+      "label": "2025 housing element",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/loyalton_2024-2029_housing_element_final.pdf#page=123"
+    },
+    {
+      "agency": "Mariposa County",
+      "county": "Mariposa",
+      "year": "2015-16",
+      "source": "The record shows $11,400. Fund 535 shows miscellaneous revenue before the county transferred earlier equivalent dwelling unit proceeds into it. The label does not identify fee receipts.",
+      "label": "Source, PDF p. 925",
+      "url": "https://www.mariposacounty.gov/DocumentCenter/View/59439#page=925"
+    },
+    {
+      "agency": "Marysville city",
+      "county": "Yuba",
+      "year": "2024-25",
+      "source": "The record shows $10,200. Fund 50 line 4195 is marked [E], unlike prior actuals [A]. The estimate plus $4,197,328 of recurring charges equals $4,207,528.",
+      "label": "Source, PDF p. 20",
+      "url": "https://go.boarddocs.com/ca/com/Board.nsf/pfiles/DVHUMQ7CC241/$file/FY%202027%20-%20Marysville%20-%20Final%20Budget.pdf#page=20"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2018-19",
+      "source": "The agency fund holds developer deposits in a custodial capacity. These are not reported as fee revenue.",
+      "label": "Source, PDF p. 18",
+      "url": "https://app.fac.gov/dissemination/report/pdf/2019-06-CENSUS-0000132051#page=18"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2021-22",
+      "source": "The plan says there were no traffic impact fees at the time. It does not rule out other charges.",
+      "label": "2022 Local Road Safety Plan",
+      "url": "https://maywoodca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=890,plainText=false)#page=203"
+    },
+    {
+      "agency": "Modoc County",
+      "county": "Modoc",
+      "year": "2014-15",
+      "source": "Sewer and Water, account 7263, is an expense. The $5,655 is not a connection fee receipt.",
+      "label": "2014–15 adopted budget",
+      "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=71#page=89"
+    },
+    {
+      "agency": "Modoc County",
+      "county": "Modoc",
+      "year": "2017-18",
+      "source": "The draft says the county imposes no impact fees. A proposed parkland amount awaits a resolution.",
+      "label": "2017 housing element draft",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/modoc-county-5th-draft110617.pdf#page=65"
+    },
+    {
+      "agency": "Oakland city",
+      "county": "Alameda",
+      "year": "2015-16",
+      "source": "The city combines FY 2013–14 and FY 2015–16 in one $396,645.75 figure. It reports a separate zero for FY 2014–15.",
+      "label": "Source, PDF p. 8",
+      "url": "https://www.oaklandca.gov/files/assets/city/v/1/planning-amp-building/documents/sp/gp/housing-element/progress-reports/2015-housing-element-annual-progress-report.pdf#page=8"
+    },
+    {
+      "agency": "Palos Verdes Estates city",
+      "county": "Los Angeles",
+      "year": "2016-17",
+      "source": "Parklands received a $100,000 transfer and $459 in investment income. Neither is a fee receipt.",
+      "label": "Source, PDF p. 108",
+      "url": "https://www.pvestates.org/home/showpublisheddocument/8166/636550009309470000#page=108"
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "year": "2021-22",
+      "source": "The sewer connection line shows a dash and an $8,800 unfavorable variance. The budget letter says the actuals omit the last two weeks of the year.",
+      "label": "Source, PDF p. 3",
+      "url": "https://drive.google.com/file/d/1bgCvdUOCDL2D-Dn36y_Son-B-opq9lC8/view#page=3"
+    },
+    {
+      "agency": "Portola Valley town",
+      "county": "San Mateo",
+      "year": "2014-15",
+      "source": "The record shows $2,888,799. The FY 2015–16 opening balance for Inclusionary In-Lieu does not establish the prior year’s collections.",
+      "label": "Source, PDF p. 26",
+      "url": "https://www.portolavalley.net/home/showpublisheddocument/10318/636281871377130000#page=26"
+    },
+    {
+      "agency": "Portola Valley town",
+      "county": "San Mateo",
+      "year": "2014-15",
+      "source": "The record shows $6,277. The Park In-Lieu fund opens FY 2015–16 with this balance on pages 66–67. $7 in activity belongs to the following year.",
+      "label": "Source, PDF p. 66",
+      "url": "https://www.portolavalley.net/home/showpublisheddocument/10318/636281871377130000#page=66"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2021-22",
+      "source": "The record shows $10,340. Account 57300 shows new water hookups through April 30 only. The fiscal year continued through June.",
+      "label": "Source, PDF p. 15",
+      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/274/2022-2023-FY23-Budget#page=15"
+    },
+    {
+      "agency": "Tulare County",
+      "county": "Tulare",
+      "year": "2015-16",
+      "source": "The budget describes discontinued work on the county impact fee program and separate agricultural easement activity. It does not establish a countywide absence of fees.",
+      "label": "Source, PDF p. 181",
+      "url": "https://tc-web.widen.net/content/084oxkhdsc/original/5B35F86C-01B6-D0EF-D8E3C74E1A512072.pdf?t.download=true#page=181"
+    },
+    {
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2019-20",
+      "source": "The city identifies deposits from residents made before 2007 for future curb, gutter and right-of-way work.",
+      "label": "FY 2019–20 budget",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202019-20/2019-20%20Budget.pdf#page=41"
+    }
   ]
 }

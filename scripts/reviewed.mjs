@@ -275,6 +275,26 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   }
   applyIncorporations(d, review.incorporations);
   applyNoFeeYears(d, review.noFeeYears);
+  // A partial record explains a gap. It never sets a coverage bit.
+  const seen = new Set();
+  d.openEvidence = (review.openEvidence ?? []).map(({agency, county, year, source, label, url}) => {
+    const matches = d.agencies.filter(a => a[0] === agency &&
+      d.classes[a[1]].key === "municipal" && d.counties[a[3]] === county);
+    const key = JSON.stringify([agency, county, year, url]);
+    const i = d.years.indexOf(year);
+    if (matches.length !== 1 || i < 0 || seen.has(key) ||
+        [agency, county, source, label, url].some(v => typeof v !== "string" || !v.trim()) ||
+        new URL(url).protocol !== "https:")
+      throw Error("Invalid open evidence for " + agency);
+    const [a] = matches;
+    const before = d.incorporations.find(r => r.agency === agency)?.before || 0;
+    if (a[6] || ((before | a[4] | a[5]) & (1 << i)) ||
+        d.noFeeYears.some(r => r.agency === agency && r.years.includes(year)) ||
+        d.nonposting.some(r => r.agency === agency && r.year === year))
+      throw Error("Resolved year still has open evidence for " + agency + " " + year);
+    seen.add(key);
+    return {agency, county, year, source, label, url};
+  });
   return d;
 }
 

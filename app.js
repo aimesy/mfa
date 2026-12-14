@@ -2350,6 +2350,10 @@ function loadCoverage() {
         const a = municipal.get(r.agency);
         if (a && a.county === r.county) a.before = r.before;
       }
+      for (const r of d.openEvidence || []) {
+        const a = municipal.get(r.agency);
+        if (a && a.county === r.county) (a.openEvidence ??= []).push(r);
+      }
       for (const r of d.noFeeYears || []) {
         const a = municipal.get(r.agency);
         if (!a || a.county !== r.county) continue;
@@ -2929,6 +2933,19 @@ function accountReportLinks(d, agency, years) {
     })));
 }
 
+function openEvidenceLinks(a, years) {
+  const notes = a.openEvidence?.filter(r => years.includes(r.year));
+  if (!notes?.length) return null;
+  return el("details", { class: "open-evidence" },
+    el("summary", { text: "Why these years remain open" }),
+    el("p", { text: "These records do not count toward coverage or confirm that a report was missing online." }),
+    notes.map(({year, source, label, url}) => {
+      const href = officialUrl(url);
+      return el("p", {}, el("strong", { text: "FY " + year + " " }), source, " ",
+        href ? el("a", { href, text: label, target: "_blank", rel: "noopener noreferrer" }) : null);
+    }));
+}
+
 function coverageList(d, m) {
   const ledgerBox = el("div", { id: "coverage-ledger" });
   const f = TABS.coverage.filter();
@@ -2944,6 +2961,7 @@ function coverageList(d, m) {
       ? el("a", { href: entityHref(a.names[0]), title: `Open ${a.names.join(", ")} in the release`, onclick: (ev) => { ev.preventDefault(); openEntity(a.names[0]); }, text: a.name })
       : a.name,
       accountReportLinks(d, a, counted),
+      openEvidenceLinks(a, counted),
       a.noFeeSource && (a.noFeeMask & m)
         ? el("details", {}, el("summary", { text: "No applicable fees" }), el("p", { text: a.noFeeSource }),
             a.noFeeLinks.map(({label, url}) => {

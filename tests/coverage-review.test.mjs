@@ -254,6 +254,17 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   const review = {agency:"Example city", county:"Lake", years:["2024-25"], source:"Finance response"};
   const run = (noFeeYears, other = {}) => applyReviewed({...data(), counties:["Lake"]},
     {reports, nonposting:[], noFeeYears, ...other});
+  const note = {agency:review.agency, county:review.county, year:"2024-25",
+    source:"Partial year", label:"Budget", url:"https://example.org/b.pdf"};
+  const withNotes = (openEvidence, noFee = []) => run(noFee, {openEvidence});
+  const partial = withNotes([note]);
+  assert.deepEqual(partial.openEvidence, [note]);
+  assert.deepEqual(partial.agencies, run([]).agencies);
+  for (const patch of [{county:"Other"}, {source:" "}, {label:""}, {year:"2023-24"},
+    {url:"javascript:void(0)"}, {year:"2012-13"}])
+    assert.throws(() => withNotes([{...note, ...patch}]));
+  assert.throws(() => withNotes([note, note]));
+  assert.throws(() => withNotes([note], [review]));
   const result = run([review]);
   assert.deepEqual(result.noFeeYears, [review]);
   const linked = {...review, links:[{label:"Audit", url:"https://example.org/audit.pdf#page=10"}]};
