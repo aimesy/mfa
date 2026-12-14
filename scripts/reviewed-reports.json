@@ -1,5 +1,5 @@
 {
-  "commit": "ccc19b5373ba18097c80ae880849c61ddb9d7f80",
+  "commit": "93b7e7ee4b7de9a7944f3d9cf7d133d215e546f6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -14193,6 +14193,11 @@
       "2022-23",
       "2023-24",
       "2024-25"
+    ],
+    "Duarte city": [
+      "2018-19",
+      "2019-20",
+      "2020-21"
     ]
   },
   "controllerYears": {
