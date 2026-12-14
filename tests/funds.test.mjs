@@ -339,9 +339,21 @@ const fundYear = (funds, agency, fund, fy) => funds.agencyByName.get(agency).fun
 }
 
 // Measure keys the view shows are the ones the model reads.
+{
+  const funds = buildFunds(["2017-18", "2018-19"].map((fiscal_year) =>
+    row({ fiscal_year, measure: "cumulative_fees_paid", value_usd: "26167874" })));
+  for (const y of funds.agencies[0].funds[0].years) {
+    assert.equal(y.cells.cumulative_fees_paid.value, 2616787400);
+    assert.equal(y.cells.total_fees_collected, undefined);
+    assert.equal(y.cells.ending_balance, undefined);
+    assert.equal(y.check.status, "none");
+  }
+  assert.deepEqual(statewideEnding(funds), []);
+}
+
 assert.deepEqual(FUND_MEASURES.map((m) => m.key), [
   "beginning_balance", "total_fees_collected", "interest_earned", "other_revenue", "total_revenue",
-  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance",
+  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "cumulative_fees_paid",
 ]);
 
 const releaseRoot = path.resolve(process.env.MFA_DATA_ROOT || fileURLToPath(new URL("../../mfa-data", import.meta.url)));
