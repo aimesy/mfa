@@ -459,3 +459,22 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   assert.throws(()=>run([{...record,agency:"School"}]));
   assert.throws(()=>run([record],"2026-27"));
 }
+
+{
+  const sample = data();
+  sample.classes.push({key:"school"});
+  sample.agencies[0][7] = ["City of Fullerton", "Fullerton School District"];
+  sample.agencies.push(["Fullerton Elementary",1,0,0,0,0,0,["Fullerton School District"]]);
+  const result = applyReviewed(sample, {reports:[], nonposting:[]});
+  assert.deepEqual(result.agencies[0][7], ["City of Fullerton"]);
+  assert.deepEqual(result.agencies[1][7], ["Fullerton School District"]);
+}
+
+if (process.env.MFA_DATA_ROOT) {
+  const { readFileSync } = await import("node:fs");
+  const index = JSON.parse(readFileSync(process.env.MFA_DATA_ROOT + "/data/municipal-years.json"));
+  for (const [agency, entry] of Object.entries(index)) {
+    const names = [...entry.names, ...Object.values(entry.years).flatMap(row => row.slice(0, 3).flat())];
+    for (const name of names) assert.doesNotMatch(name, /\bSchool District$/i, agency);
+  }
+}

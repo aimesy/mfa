@@ -67,6 +67,13 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     }
     if (r.names) a[7] = [...new Set([...(a[7] || []), ...r.names])];
   }
+  // The inventory may attach an independent school district to the city
+  // with the same geographic name. Preserve the district's own release links.
+  for (const a of d.agencies) {
+    if (d.classes[a[1]].key !== "municipal" || !a[7]) continue;
+    a[7] = a[7].filter(name => !/\bSchool District$/i.test(name));
+    if (!a[7].length) delete a[7];
+  }
   for (const r of review.noApplicableFees || []) {
     const a = find(r.agency, "municipal");
     if (!a[4] && !a[5] && r.source && d.years.every(y => y >= "2014-15" && y <= "2024-25")) a[6] = 1;
