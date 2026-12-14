@@ -1,5 +1,5 @@
 {
-  "commit": "557c9ea840e3b68910bfe8b7281abba2ba162102",
+  "commit": "1afc89b16c52f87ca7939fd8fd1a9503b8f7c795",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4230,12 +4230,48 @@
       "agency": "Monrovia city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "City of Monrovia"
-      ]
+      ],
+      "county": "Los Angeles",
+      "accountReports": {
+        "label": "Fire service impact fees and traffic impact fees",
+        "pages": {
+          "2015-16": [
+            "annual-835cdcb0ebba4372a8",
+            51
+          ],
+          "2016-17": [
+            "annual-7073a4f890356aa65c",
+            58
+          ],
+          "2017-18": [
+            "annual-b1576caf56b7193dbb",
+            52
+          ],
+          "2018-19": [
+            "annual-1d92411db11a6175cc",
+            44
+          ],
+          "2019-20": [
+            "annual-71145dcea9427efec7",
+            48
+          ],
+          "2020-21": [
+            "annual-ccb4b25f60353a41ea",
+            41
+          ]
+        }
+      }
     },
     {
       "agency": "National City city",
