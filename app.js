@@ -1236,7 +1236,7 @@ function sumNote(summary) {
   const districted = Boolean(state.ad || state.sd);
   return el("span", {
     class: "sum",
-    title: districted ? "Primary rows only. Each agency's whole total, counted in every district it touches, so district totals overlap." : "Primary rows only",
+    title: districted ? "Primary rows only. Each agency's whole total, counted in every district it touches, so district totals overlap." : "Primary rows only. Merced’s City and Developer funds may overlap.",
   }, districted ? "whole-agency sum " : "sum ", el("strong", { text: fmtSum(summary.sum) }));
 }
 
@@ -1431,6 +1431,9 @@ function regionalName(text) {
   return /\b(TUMF|RTCIP|Regional Transportation|Regional Traffic)\b/i.test(text);
 }
 
+const MERCED_NOTE = "Merced lists City and Developer funds for the same facilities. Some amounts match or differ by cents. The reports do not establish whether each pair represents separate receipts. The sum includes both entries and may overstate collections.";
+const SD_NOTE = "San Diego’s 46 FY 2023–24 fund amounts add to $69,268,542. The report prints $69,268,539. The $3 difference is consistent with rounding to whole dollars. The sum here uses the fund amounts.";
+
 function figureBadges(fig) {
   const p = fig.primary;
   const out = [scopeTag(p.land_use_scope)];
@@ -1441,6 +1444,8 @@ function figureBadges(fig) {
   } else if (regionalName(p.fee_program)) {
     out.push(badge("Regional", "Regional program named in the record. The reporting agency may remit funds to another agency.", "b-restated"));
   }
+  if (fig.entity === "City of Merced" && /should not be summed/.test(p.source_limitations))
+    out.push(badge("Possible overlap", MERCED_NOTE, "b-restated"));
   if (p.source_id === "ontario-city-d452791d638db30a")
     out.push(badge("Assessed", "Ontario defines DIF Collections as fees assessed at building permit issuance.", "b-restated"));
   // Nearly every figure has an arithmetic check, so only its absence is tagged.
@@ -1591,7 +1596,8 @@ function renderEntities(content) {
       el("td", { class: "num", text: fmtInt(e.figures.length) }),
       el("td", { class: "num", text: fmtInt(e.fees.size) }),
       el("td", { class: "num", text: fmtInt(e.sources.size) }),
-      el("td", { class: "num", text: fmtSum(e.sum) }),
+      el("td", { class: "num" }, fmtSum(e.sum),
+        e.name === "City of Merced" ? badge("Possible overlap", MERCED_NOTE, "b-restated") : null),
     ));
   }
   if (!list.length) body.append(el("tr", { class: "empty-row" }, el("td", { colspan: 9, text: "No jurisdiction matches." })));
@@ -1602,7 +1608,7 @@ function renderEntities(content) {
       el("span", { class: "active-filters" }, searchTag(state.eq, () => setFilter("entities", "eq", "")), boxTags("entities")),
       districtNote()),
     el("div", { class: "year-guide" },
-      "Sums include collections reported for other agencies. Links below the years show additional records and gaps outside each row’s sum. ",
+      "Sums include collections reported for other agencies. Merced’s paired funds may overlap. Links below the years show additional records and gaps outside each row’s sum. ",
       municipalSummary ? el("a", { href:hrefWith({view:"coverage", cyr:"recent", ccls:"municipal", cstat:"gaps", ad:"", sd:""}),
         text:municipalSummary.open + " open years across " + municipalSummary.affected + " cities and counties since FY " + fmtFy(RECENT_FROM) }) :
         "Additional municipal records unavailable for this release."),
@@ -1654,6 +1660,8 @@ function renderEntityDossier(content) {
     el("div", { class: "dossier-meta" },
       [entityTypeLabel(e.type), e.county ? `${e.county} County` : "", `${fmtInt(e.figures.length)} figures`, `${fmtInt(e.fees.size)} fees`, `${fmtInt(e.sources.size)} reports`, `FY ${fyRanges(e.yearList)}`]
         .filter(Boolean).map((t) => el("span", { text: t }))),
+    e.name === "City of Merced" ? el("p", { class: "note" }, MERCED_NOTE) : null,
+    e.name === "City of San Diego" && e.figures.some(f => f.fy === "2023-24") ? el("p", { class: "note" }, SD_NOTE) : null,
     e.figures.some(f => /Transportation Corridor Agency/i.test(f.primary.publication_title))
       ? el("p", {class:"note", text:"Transportation Corridor Agency reports list regional fees by source jurisdiction. Those amounts do not establish how much the local government retained."}) : null,
     e.figures.some(f => f.primary.source_id === "ontario-city-d452791d638db30a")
