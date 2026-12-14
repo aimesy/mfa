@@ -1,5 +1,5 @@
 {
-  "commit": "793228729ac05a0dfecfeb7bc17a5fdd9c14fedf",
+  "commit": "c3242f8b45624d2fe6ab89bdcc664df07dee79e4",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2664,13 +2664,39 @@
       "agency": "Foster City city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21"
       ],
       "names": [
         "City of Foster City"
-      ]
+      ],
+      "county": "San Mateo",
+      "accountReports": {
+        "label": "Park in-lieu fees • actual receipts",
+        "pages": {
+          "2014-15": [
+            "annual-8c1034b8f3ffd52e3b",
+            116
+          ],
+          "2015-16": [
+            "annual-2814df9d9c5a1e1d53",
+            110
+          ],
+          "2016-17": [
+            "annual-b211eb2269ccf2334a",
+            130
+          ],
+          "2019-20": [
+            "annual-1f32f7a63ddd42e8b4",
+            133
+          ]
+        }
+      }
     },
     {
       "agency": "Carson city",
