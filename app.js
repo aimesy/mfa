@@ -2746,7 +2746,7 @@ function coverageYearCells(d, a, m) {
 
 // The release keeps ledger payments separate from amounts printed in annual reports.
 let feeActivity;
-async function showFeeActivity(box, agency, years, lastCoverageYear) {
+async function showFeeActivity(box, agency, years, coverageYears) {
   const section = el("section", { class: "dossier-permits", tabIndex: -1 });
   const close = el("button", { class: "btn", type: "button", text: "Close ledger",
     onclick: () => { box.replaceChildren(); trigger?.focus(); } });
@@ -2764,9 +2764,12 @@ async function showFeeActivity(box, agency, years, lastCoverageYear) {
     const files = Object.keys(sources);
     const list = entries.filter(row => years.includes(row[0]));
     const panels = [];
-    const extra = [...new Set(entries.map(r => r[0]).filter(y => y > lastCoverageYear))].sort().reverse();
+    const allYears = [...new Set(entries.map(r => r[0]))].sort().reverse();
+    const prior = allYears.filter(y => y < coverageYears[0]);
+    const extra = allYears.filter(y => y > coverageYears.at(-1));
+    const earlier = el("details", {}, el("summary", { text: "Earlier ledger entries outside the coverage period" }));
     const later = el("details", {}, el("summary", { text: "Later ledger entries outside the coverage period" }));
-    for (const fy of [...years.slice().reverse(), ...extra]) {
+    for (const fy of [...years.slice().reverse(), ...extra, ...prior]) {
       const rows = entries.filter(r => r[0] === fy).sort((a,b) => a[4].localeCompare(b[4]));
       if (!rows.length && firstReceiptYears[fy]) {
         panels.push(el("details", {},
@@ -2802,12 +2805,13 @@ async function showFeeActivity(box, agency, years, lastCoverageYear) {
           el("thead", {}, el("tr", {}, columns.map(text => el("th", { scope: "col", text })))),
           el("tbody", {}, body))));
       });
-      if (fy > lastCoverageYear) later.append(details);
+      if (prior.includes(fy)) earlier.append(details);
+      else if (extra.includes(fy)) later.append(details);
       else panels.push(details);
     }
     content.replaceChildren(el("p", { text: note }),
       el("p", { class: "note", text: fmtInt(list.length) + " entries in the selected years. These entries are separate from annual report totals. Payer details are omitted." }),
-      ...panels, ...(extra.length ? [later] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
+      ...panels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
         el("ol", {}, files.map(file => el("li", {}, file, el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[file] }))))));
     if (panels.length) panels[0].open = true;
   } catch (err) {
@@ -2970,7 +2974,7 @@ function coverageList(d, m) {
             })) : null,
       a.cls === "municipal" && d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy))
         ? [el("br"), el("button", { type: "button", class: "btn", text: "PRA ledger",
-            "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted, d.years.at(-1)) })] : null,
+            "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted, d.years) })] : null,
       a.filing?.mask & m
         ? [el("br"), el("button", { type: "button", class: "btn", text: "State filings",
             "aria-label": "State filings for " + a.name, onclick: () => showDistrictFilings(ledgerBox, a, counted) })] : null,
