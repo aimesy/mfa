@@ -704,7 +704,7 @@ const fetchOk = (text) => async (p) => {
   assert.equal(byTag(grid, "tbody")[0].children[1].children[1].textContent, "$0 per meter");
   // The printed cells, as before, behind the grid.
   const printed = byClass(content, "schedules-grid")[0];
-  assert.deepEqual(texts(byTag(printed, "th")), ["Applies to", "Amount", "Per", "Effective", "Printed", "Page"]);
+  assert.deepEqual(texts(byTag(printed, "th")), ["Applies to", "Amount", "Per", "Dates", "Printed", "Page"]);
   const cells = texts(byTag(printed, "tbody")[0].children[0].children.slice(0, 4));
   assert.deepEqual(cells, ["3/4 inch meter", "$0", "per meter", "January 1, 2029"]);
 }
