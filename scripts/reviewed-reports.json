@@ -1,5 +1,5 @@
 {
-  "commit": "dfa6c631c92362b53a983eeb24133319848e7d6b",
+  "commit": "94645f9a39c6f4d66f6630c977500f4a25e04c44",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15221,6 +15221,31 @@
           ]
         }
       }
+    },
+    {
+      "agency": "Isleton city",
+      "county": "Sacramento",
+      "group": "municipal",
+      "processed": [
+        "2018-19",
+        "2019-20"
+      ],
+      "names": [
+        "City of Isleton"
+      ],
+      "accountReports": {
+        "label": "Sewer connection fees • preliminary",
+        "pages": {
+          "2018-19": [
+            "annual-d06b997515ce75407a",
+            170
+          ],
+          "2019-20": [
+            "annual-d06b997515ce75407a",
+            170
+          ]
+        }
+      }
     }
   ],
   "nonposting": [
@@ -15965,6 +15990,47 @@
       "2019-20",
       "2020-21",
       "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Visalia city": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Modesto city": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "San Luis Obispo city": [
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Colusa County": [
       "2022-23",
       "2023-24",
       "2024-25"
@@ -51809,14 +51875,6 @@
       "source": "The record shows $11,002. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
       "label": "Source, PDF p. 49",
       "url": "https://www.cityofisleton.com/files/021263ca6/CITY_OF_ISLETON_Audit_2016_32083.pdf#page=49"
-    },
-    {
-      "agency": "Isleton city",
-      "county": "Sacramento",
-      "year": "2018-19",
-      "source": "The record shows $17,506. The Developer Deposits fund reports service charges. The audit does not identify these amounts as impact fees.",
-      "label": "Source, PDF p. 41",
-      "url": "https://www.cityofisleton.com/files/a541e1022/Isleton-Audit-Report-2019.pdf#page=41"
     },
     {
       "agency": "La Mirada city",
