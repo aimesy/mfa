@@ -1,5 +1,5 @@
 {
-  "commit": "e80459033d24ca290056d2748fcef54c5324c2e0",
+  "commit": "59601a8b689f3b617e6456434910e9724502343d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -13563,6 +13563,26 @@
           "2024-25": [
             "annual-fa68c3ded7ddaeeb67",
             181
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Rosemead city",
+      "county": "Los Angeles",
+      "group": "municipal",
+      "processed": [
+        "2015-16"
+      ],
+      "names": [
+        "Rosemead city"
+      ],
+      "accountReports": {
+        "label": "Annual development impact fee report • funds 250–253",
+        "pages": {
+          "2015-16": [
+            "annual-84cac68ad19067b8c3",
+            7
           ]
         }
       }
