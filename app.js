@@ -2909,7 +2909,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, monthly, permitComparison, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, monthly, permitComparison, difSummary, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -2940,6 +2940,11 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       if (!rows.length) continue;
       const details = el("details", {}, el("summary", { text: "FY " + fmtFy(fy) + " • " + fmtInt(rows.length) + " entries" }));
       const comparison = permitComparison?.[fy];
+      const dif = difSummary?.[fy];
+      if (dif) {
+        const rounding = dif.positive + dif.negative === dif.net ? "" : " Rounding individual entries first changes the total by one cent.";
+        details.append(el("p", { class: "note", text: `Positive entries ${money.format(dif.positive / 100)}. Negative entries ${money.format(dif.negative / 100)}. Net city DIF on row ${dif.row} is ${money.format(dif.net / 100)}.${rounding} Matched ${dif.permits} permit numbers and ${dif.receipts} receipt numbers. Payment and receipt dates agree for ${dif.dates} of those receipts.` }));
+      }
       if (comparison) details.append(el("p", { class: "note", text: `Impact fee payments ${money.format(comparison.paid / 100)}. Permit export total ${money.format(comparison.printed / 100)}. Ledger cash receipts ${money.format(comparison.receipts / 100)}. Net ledger credits after debits ${money.format(comparison.posted / 100)}. These amounts overlap.` }));
       const columns = monthly
         ? ["Month", "Account", "Activity", "Debits", "Credits", "Credits less debits", "Source"]
