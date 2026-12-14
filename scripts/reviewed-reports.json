@@ -1,5 +1,5 @@
 {
-  "commit": "ca9f251226314de74efaa0f2f3df557ccbdf0cd7",
+  "commit": "35efce235d56a4bfc93440619cd6ec8d57d114ad",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5989,6 +5989,7 @@
       "agency": "Sand City city",
       "group": "municipal",
       "processed": [
+        "2018-19",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -6013,6 +6014,10 @@
           "2019-20": [
             "annual-801ae18295e727564b",
             19
+          ],
+          "2018-19": [
+            "annual-be41ef8df52c7b5c0c",
+            2
           ]
         }
       }
@@ -52223,6 +52228,70 @@
       "source": "The revised budget shows a dash in the FY 2018–19 actuals column for housing in-lieu fees in Fund 129. The $200,000 is a later budget amount. The separate Neighborhood Preservation Fund reports $37,028 in revenue without a fee breakdown.",
       "label": "FY 2020–21 revised budget, PDF pp. 3 and 25",
       "url": "https://www.ci.port-hueneme.ca.us/DocumentCenter/View/3440#page=25"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The only actual revenue is $15 from use of money and property. The Sewer Special Revenue Fund covers assessments and projects. This schedule does not isolate sewer connection charges or establish that none were collected.",
+      "label": "Sewer Special Revenue Fund, PDF p. 53",
+      "url": "https://www.bradburyca.gov/Document_center/About%20us/City%20Finances/Audit%20Report%20for%20FY%202014-15.pdf#page=53"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2018-19",
+      "source": "The only actual revenue is $13,902 from use of money and property. The Sewer Special Revenue Fund covers assessments and projects. This schedule does not isolate sewer connection charges or establish that none were collected.",
+      "label": "Sewer Special Revenue Fund, PDF p. 52",
+      "url": "https://www.bradburyca.gov/Document_center/About%20us/City%20Finances/2019_Bradbury_CAFR%20FINAL%20SECURED.pdf?t=202105051240050#page=52"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2019-20",
+      "source": "The schedule separates $10,551 from use of money and property and a $600,000 transfer in. The Sewer Special Revenue Fund covers assessments and projects. This schedule does not isolate sewer connection charges or establish that none were collected.",
+      "label": "Sewer Special Revenue Fund, PDF p. 51",
+      "url": "https://www.bradburyca.gov/Audit%20FY%202019-20.pdf?t=202205161942220#page=51"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2020-21",
+      "source": "The schedule classifies $67,433 as intergovernmental revenue and $6,319 as use of money and property. The Sewer Special Revenue Fund covers assessments and projects. This schedule does not isolate sewer connection charges or establish that none were collected.",
+      "label": "Sewer Special Revenue Fund, PDF p. 52",
+      "url": "https://www.bradburyca.gov/Bradbury%20Audit%20Report%20for%20June%202021.pdf?t=202209121759340#page=52"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2021-22",
+      "source": "The schedule shows $2,265 from use of money and property and $667,520 transferred out. The Sewer Special Revenue Fund covers assessments and projects. This schedule does not isolate sewer connection charges or establish that none were collected.",
+      "label": "Sewer Special Revenue Fund, PDF p. 83",
+      "url": "https://www.bradburyca.gov/2022_Bradbury_BFS%20FINAL%2009.01.2023%20(SECURED).pdf?t=202310202001000#page=83"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "The schedule shows $4 from use of money and property and $609 transferred out. The Sewer Special Revenue Fund covers assessments and projects. This schedule does not isolate sewer connection charges or establish that none were collected.",
+      "label": "Sewer Special Revenue Fund, PDF p. 77",
+      "url": "https://www.bradburyca.gov/2023_Bradbury_BFS_FINAL%20Report.pdf?t=202410031546400#page=77"
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "year": "2022-23",
+      "source": "The June 30 actuals column leaves Connection Fees blank. The $205,461 for operations and $29,875 for capital are separate sewer charges. Neither supplies a connection fee amount.",
+      "label": "Exhibit A-2.2, PDF p. 8",
+      "url": "https://drive.google.com/file/d/1QCVZYdSQyCZ-QQTC_O2vXdBI0wCojOdT/view#page=8"
+    },
+    {
+      "agency": "Del Rey Oaks city",
+      "county": "Monterey",
+      "year": "2016-17",
+      "source": "Account 40290 shows $44,297.65 in sewer impact revenue from July through October 2016. The statement covers only the first four months of the fiscal year.",
+      "label": "November 15, 2016 council packet, PDF p. 17",
+      "url": "https://web.archive.org/web/20170108020803id_/http://www.delreyoaks.org/userfiles/file/City_Council/Agenda_Packet_Regular_Meeting/20161115.pdf#page=17"
     }
   ]
 }
