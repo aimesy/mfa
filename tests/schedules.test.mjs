@@ -819,3 +819,23 @@ if (contractPath && existsSync(contractPath)) {
 }
 
 console.log("schedules tests passed");
+
+// Only complete, explicitly grouped rows with matching units are comparable.
+{
+  const { scheduleSubtotals } = await import("../lib/schedules.js");
+  const rows = ["0.101", "0.205", "0.500"].map((rate, i) => ({
+    rate, source_id: "demo", physical_pdf_page: i === 0 ? "1" : "2", schedule_row_id: String(i),
+    basis: "per_square_foot", unit_as_printed: "SF", subtotal_label: "Test zone",
+    subtotal_components: "3", subtotal_printed_usd: "0.807",
+  }));
+  const [check] = scheduleSubtotals(rows);
+  assert.equal(check.calculated, "0.806");
+  assert.equal(check.difference, "-0.001");
+  assert.equal(check.result, "Consistent with rounding");
+  assert.equal(check.row.physical_pdf_page, "2");
+  assert.deepEqual(scheduleSubtotals(rows.slice(1)), []);
+  assert.deepEqual(scheduleSubtotals([rows[0], rows[0], rows[1]]), []);
+  for (const change of [{source_id:"another"}, {unit_as_printed:"acre"}, {rate:""}, {basis:"per_acre"}])
+    assert.deepEqual(scheduleSubtotals([{ ...rows[0], ...change }, ...rows.slice(1)]), []);
+  assert.equal(scheduleSubtotals(rows.map(r => ({...r, subtotal_printed_usd:"0.810"})))[0].result, "Review");
+}
