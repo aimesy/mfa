@@ -2355,6 +2355,7 @@ function loadCoverage() {
         if (!a || a.county !== r.county) continue;
         a.noFeeMask = d.years.reduce((bits, fy, i) => r.years.includes(fy) ? bits | (1 << i) : bits, 0);
         a.noFeeSource = r.source;
+        a.noFeeLinks = r.links || [];
       }
       for (const r of d.nonposting || []) {
         const a = municipal.get(r.agency);
@@ -2944,7 +2945,11 @@ function coverageList(d, m) {
       : a.name,
       accountReportLinks(d, a, counted),
       a.noFeeSource && (a.noFeeMask & m)
-        ? el("details", {}, el("summary", { text: "No applicable fees" }), el("p", { text: a.noFeeSource })) : null,
+        ? el("details", {}, el("summary", { text: "No applicable fees" }), el("p", { text: a.noFeeSource }),
+            a.noFeeLinks.map(({label, url}) => {
+              const href = officialUrl(url);
+              return href ? el("div", {}, el("a", { href, text: label, target: "_blank", rel: "noopener noreferrer" })) : null;
+            })) : null,
       a.cls === "municipal" && d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy))
         ? [el("br"), el("button", { type: "button", class: "btn", text: "PRA ledger",
             "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted, d.years.at(-1)) })] : null,

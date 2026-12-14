@@ -256,6 +256,10 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
     {reports, nonposting:[], noFeeYears, ...other});
   const result = run([review]);
   assert.deepEqual(result.noFeeYears, [review]);
+  const linked = {...review, links:[{label:"Audit", url:"https://example.org/audit.pdf#page=10"}]};
+  assert.deepEqual(run([linked]).noFeeYears, [linked]);
+  for (const links of ["bad", [null], [{label:" ", url:"https://example.org"}], [{label:"Audit", url:"javascript:void(0)"}]])
+    assert.throws(() => run([{...review, links}]));
   assert.deepEqual(result.agencies[0].slice(4), [1,0,0]);
   for (const patch of [{source:" "}, {county:"Other"}, {years:[]}, {years:["2010-11"]},
       {years:["2024-25","2024-25"]}, {years:["2023-24"]}])

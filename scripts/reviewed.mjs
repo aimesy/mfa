@@ -357,7 +357,7 @@ export function excludeMisfiledHoldings(inventory, review) {
 // all sources after merging the records, including state and ledger entries.
 export function applyNoFeeYears(d, reviews = []) {
   d.noFeeYears = [];
-  for (const {agency, county, years, source} of reviews) {
+  for (const {agency, county, years, source, links} of reviews) {
     const matches = d.agencies.filter(a => a[0] === agency &&
       d.classes[a[1]].key === "municipal" && d.counties[a[3]] === county);
     if (!county || matches.length !== 1 || !source?.trim() || !Array.isArray(years) ||
@@ -372,6 +372,10 @@ export function applyNoFeeYears(d, reviews = []) {
           d.nonposting.some(r => r.agency === agency && r.year === year))
         throw Error("Conflicting no-fee year for " + agency + " " + year);
     }
-    d.noFeeYears.push({agency, county, years, source});
+    if (links !== undefined && (!Array.isArray(links) || links.some(link =>
+        typeof link?.label !== "string" || !link.label.trim() || typeof link.url !== "string" ||
+        new URL(link.url).protocol !== "https:")))
+      throw Error("Invalid no-fee evidence link for " + agency);
+    d.noFeeYears.push({agency, county, years, source, ...(links && {links})});
   }
 }
