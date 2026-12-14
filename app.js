@@ -2351,7 +2351,9 @@ function loadCoverage() {
         if (a && a.county === r.county) a.before = r.before;
       }
       for (const r of d.openEvidence || []) {
-        const a = municipal.get(r.agency);
+        const a = r.group === "special"
+          ? coverageData.agencies.find(item => item.cls === "special" && item.name === r.agency && item.county === r.county)
+          : municipal.get(r.agency);
         if (a && a.county === r.county) (a.openEvidence ??= []).push(r);
       }
       for (const r of d.noFeeYears || []) {
@@ -2727,6 +2729,7 @@ function schoolMeasure(filing, yearBit) {
 function schoolAccount(account) {
   const object = account.slice(-4);
   if (object === "9791") return "Fund 25 • Beginning fund balance";
+  if (object === "979Z") return "Fund 25 • Calculated ending balance";
   if (object === "9740") return "Fund 25 • Restricted balance";
   if (object === "8681") return "Fund " + account.slice(0, 2) + " • Mitigation/developer fees";
   throw Error("Unknown school account");
@@ -2865,7 +2868,7 @@ async function showDistrictFilings(box, agency, years) {
         ". No individual district share is reported. Both coverage rows open this same filing. Count it once.") : "",
       district.priorCodes ? el("p", {class:"note", text:"Lowell Joint filed under Los Angeles County code 1964766 through FY 2020–21 and Orange County code 3064766 beginning in FY 2021–22."}) : "",
       el("p", { text: special ? "California State Controller • Entity " + code.split("-")[0] + " • Utility connection fees and transportation developer fees" : "California Department of Education • " + (shared ? "Common administration " : "District ") + code + " • Fund 25, Capital Facilities Fund, and Fund 01, General Fund." }),
-      el("p", { class: "note", text: special ? "The source column distinguishes capital contributions from operating revenue. The older waste disposal worksheet lists connection fees separately from service charges. An operating fee alone does not establish that §66006 applies. These figures may overlap annual reports. Do not add the two series. A filing alone does not establish online posting." : "These are unaudited actuals from the district’s state accounting filing. Object 8681 records mitigation and developer fees. Objects 9791 and 9740 show beginning and restricted balances in Fund 25 resources with fee entries during the period. Balances can include other money and do not measure annual receipts. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
+      el("p", { class: "note", text: special ? "The source column distinguishes capital contributions from operating revenue. The older waste disposal worksheet lists connection fees separately from service charges. An operating fee alone does not establish that §66006 applies. These figures may overlap annual reports. Do not add the two series. A filing alone does not establish online posting." : "These are unaudited actuals from the district’s state accounting filing. Object 8681 records mitigation and developer fees. Objects 9791 and 9740 show beginning and restricted balances. Object 979Z shows the calculated ending balance. Each Fund 25 resource has a developer fee entry in at least one filing from FY 2005–06 through FY 2024–25. Balances can include other money and do not measure annual receipts. Each line shows a separate account. Figures can overlap annual reports and may include adjustments. Do not add them to report totals. A filing alone does not establish online posting." }),
       el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
         el("thead", {}, el("tr", {}, ["Fiscal year", special ? "District and measure" : "District and account", shared ? "Shared amount" : "Reported amount", special ? "Worksheet and cell" : "Database and table"].map(text => el("th", { scope: "col", text })))),
         el("tbody", {}, body))),

@@ -298,3 +298,17 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   assert.deepEqual(remaining(["fee-schedule"], [year]), [year]);
   assert.deepEqual(remaining(["fee-schedule"], [], ["pending"]), [year]);
 }
+
+{
+  const note = {group:"special", agency:"Example", county:"Kern", year:"2023-24",
+    source:"Survey percentage", label:"Survey", url:"https://example.org/fees.csv"};
+  const run = (openEvidence, districtFilings = {}) => {
+    const roster = specialRoster();
+    roster.agencies = roster.agencies.slice(0, 1);
+    return applyReviewed(roster, {reports:[], nonposting:[], openEvidence, districtFilings});
+  };
+  assert.deepEqual(run([note]).openEvidence, [note]);
+  assert.deepEqual(run([note]).agencies, run([]).agencies);
+  assert.throws(() => run([note], {"2132-2023":specialFiler}));
+  assert.throws(() => run([{...note, group:"municipal"}]));
+}

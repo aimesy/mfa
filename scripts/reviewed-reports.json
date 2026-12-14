@@ -1,5 +1,5 @@
 {
-  "commit": "e6cdc014a421bbc25c636f576123afc514bc0d24",
+  "commit": "c8c5551a52837c2fba171d0d8d4db1266fcf467b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -8417,6 +8417,8 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -8438,6 +8440,14 @@
           "2024-25": [
             "annual-25c3638166e2496918",
             4
+          ],
+          "2017-18": [
+            "annual-1da4bb44d2501e2e25",
+            25
+          ],
+          "2016-17": [
+            "annual-2b452ceb1e2e9bfea2",
+            25
           ]
         }
       }
@@ -21839,6 +21849,7 @@
         "2019-20",
         "2020-21",
         "2021-22",
+        "2023-24",
         "2024-25"
       ],
       "opening": [
@@ -21846,6 +21857,9 @@
         "2020-21",
         "2021-22",
         "2024-25"
+      ],
+      "balance": [
+        "2023-24"
       ]
     },
     "1075408": {
@@ -26539,6 +26553,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2020-21",
         "2021-22"
       ],
       "opening": [
@@ -26546,6 +26561,9 @@
         "2015-16",
         "2018-19",
         "2021-22"
+      ],
+      "balance": [
+        "2020-21"
       ]
     },
     "2766191": {
@@ -27227,6 +27245,10 @@
       "county": "Orange",
       "type": "elementary_school_district",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -27236,6 +27258,10 @@
         "2024-25"
       ],
       "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -27775,7 +27801,8 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "opening": [
         "2019-20",
@@ -27783,6 +27810,9 @@
         "2021-22",
         "2022-23",
         "2023-24"
+      ],
+      "balance": [
+        "2024-25"
       ]
     },
     "3366993": {
@@ -32332,6 +32362,7 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -32341,6 +32372,9 @@
         "2019-20",
         "2023-24",
         "2024-25"
+      ],
+      "balance": [
+        "2022-23"
       ]
     },
     "4770201": {
@@ -33017,6 +33051,7 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -33030,6 +33065,9 @@
         "2022-23",
         "2023-24",
         "2024-25"
+      ],
+      "balance": [
+        "2020-21"
       ]
     },
     "4970698": {
@@ -33149,12 +33187,16 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21"
       ],
       "opening": [
         "2017-18",
         "2018-19",
         "2020-21"
+      ],
+      "balance": [
+        "2019-20"
       ]
     },
     "4970797": {
@@ -34171,11 +34213,15 @@
         "2014-15",
         "2015-16",
         "2016-17",
-        "2017-18"
+        "2017-18",
+        "2024-25"
       ],
       "opening": [
         "2016-17",
         "2017-18"
+      ],
+      "balance": [
+        "2024-25"
       ]
     },
     "5171464": {
@@ -35854,6 +35900,10 @@
       "county": "Ventura",
       "type": "elementary_school_district",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -35863,6 +35913,10 @@
         "2024-25"
       ],
       "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2022-23",
@@ -36640,6 +36694,7 @@
       "county": "Butte",
       "type": "elementary_school_district",
       "years": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -36657,6 +36712,7 @@
         "2018-19"
       ],
       "balance": [
+        "2014-15",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -37517,6 +37573,282 @@
         "2023-24",
         "2024-25"
       ]
+    },
+    "0161218": {
+      "agency": "Mountain House Elementary",
+      "type": "elementary_school_district",
+      "county": "Alameda",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "1363206": {
+      "agency": "Mulberry Elementary",
+      "type": "elementary_school_district",
+      "county": "Imperial",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "1965169": {
+      "agency": "Wiseburn Elementary",
+      "type": "elementary_school_district",
+      "county": "Los Angeles",
+      "years": [
+        "2014-15"
+      ],
+      "balance": [
+        "2014-15"
+      ]
+    },
+    "2365623": {
+      "agency": "Willits Unified",
+      "type": "unified_school_district",
+      "county": "Mendocino",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ]
+    },
+    "2565896": {
+      "agency": "Surprise Valley Joint Unified",
+      "type": "unified_school_district",
+      "county": "Modoc",
+      "years": [
+        "2014-15"
+      ],
+      "balance": [
+        "2014-15"
+      ]
+    },
+    "2966381": {
+      "agency": "Pleasant Valley Elementary",
+      "type": "elementary_school_district",
+      "county": "Nevada",
+      "years": [
+        "2014-15"
+      ],
+      "balance": [
+        "2014-15"
+      ]
+    },
+    "2966399": {
+      "agency": "Ready Springs Union Elementary",
+      "type": "elementary_school_district",
+      "county": "Nevada",
+      "years": [
+        "2014-15"
+      ],
+      "balance": [
+        "2014-15"
+      ]
+    },
+    "3567488": {
+      "agency": "Jefferson Elementary",
+      "type": "elementary_school_district",
+      "county": "San Benito",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ]
+    },
+    "3667595": {
+      "agency": "Alta Loma Elementary",
+      "type": "elementary_school_district",
+      "county": "San Bernardino",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3667793": {
+      "agency": "Mt. Baldy Joint Elementary",
+      "type": "elementary_school_district",
+      "county": "San Bernardino",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "3767975": {
+      "agency": "Bonsall Union Elementary",
+      "type": "elementary_school_district",
+      "county": "San Diego",
+      "years": [
+        "2014-15"
+      ],
+      "balance": [
+        "2014-15"
+      ]
+    },
+    "4369542": {
+      "agency": "Luther Burbank",
+      "type": "elementary_school_district",
+      "county": "Santa Clara",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "4773684": {
+      "agency": "Butte Valley Unified",
+      "type": "unified_school_district",
+      "county": "Siskiyou",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "balance": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ]
+    },
+    "5371688": {
+      "agency": "Cox Bar Elementary",
+      "type": "elementary_school_district",
+      "county": "Trinity",
+      "years": [
+        "2014-15"
+      ],
+      "balance": [
+        "2014-15"
+      ]
     }
   },
   "districtFilings": {
@@ -38111,7 +38443,7 @@
       ]
     },
     "2382-2015": {
-      "agency": "Buena County Sanitation District (San Diego)",
+      "agency": "Buena Sanitation District",
       "county": "San Diego",
       "type": "special_district",
       "years": [
@@ -38120,7 +38452,8 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2024-25"
       ],
       "utility": [
         "2014-15",
@@ -38128,15 +38461,6 @@
         "2018-19",
         "2019-20"
       ]
-    },
-    "2382-2025": {
-      "agency": "Buena Sanitation District",
-      "county": "San Diego",
-      "type": "special_district",
-      "years": [
-        "2024-25"
-      ],
-      "utility": []
     },
     "2392-2016": {
       "agency": "Burlingame Hills Sewer Maintenance District",
@@ -40289,22 +40613,8 @@
         "2023-24"
       ]
     },
-    "3818-2020": {
-      "agency": "Delta Diablo",
-      "county": "Contra Costa",
-      "type": "special_district",
-      "years": [
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "utility": []
-    },
     "3818-2015": {
-      "agency": "Delta Diablo Sanitation District (Contra Costa)",
+      "agency": "Delta Diablo",
       "county": "Contra Costa",
       "type": "special_district",
       "years": [
@@ -40312,7 +40622,13 @@
         "2015-16",
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "utility": [
         "2014-15",
@@ -44004,27 +44320,6 @@
         "2017-18"
       ]
     },
-    "6311-2020": {
-      "agency": "Olympic Valley Public Service District",
-      "county": "Placer",
-      "type": "special_district",
-      "years": [
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
-      "utility": [
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ]
-    },
     "5279-2015": {
       "agency": "Orange County Sanitation District",
       "county": "Orange",
@@ -46236,7 +46531,7 @@
       ]
     },
     "6311-2015": {
-      "agency": "Squaw Valley Public Service District",
+      "agency": "Olympic Valley Public Service District",
       "county": "Placer",
       "type": "special_district",
       "years": [
@@ -46244,14 +46539,26 @@
         "2015-16",
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "utility": [
         "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ]
     },
     "6314-2017": {
@@ -46451,39 +46758,30 @@
       ]
     },
     "6409-2015": {
-      "agency": "Susanville Consolidated Sanitary District (Lassen)",
-      "county": "Lassen",
-      "type": "special_district",
-      "years": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21"
-      ],
-      "utility": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21"
-      ]
-    },
-    "6409-2022": {
       "agency": "Susanville Sanitary District",
       "county": "Lassen",
       "type": "special_district",
       "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
       ],
       "utility": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -48085,6 +48383,34 @@
       "program": "Sewer service district reorganized in October 2014, FY 2021 audit PDF page 21",
       "report": "afa6d3c302da4dc3",
       "website": "https://granada.ca.gov/files/001871de9/GCSD+FY21+Annual+Audit.pdf"
+    },
+    {
+      "alias": "Buena County Sanitation District (San Diego)",
+      "agency": "Buena Sanitation District",
+      "county": "San Diego",
+      "aliasCounty": "San Diego",
+      "controllerID": "2382"
+    },
+    {
+      "alias": "Delta Diablo Sanitation District (Contra Costa)",
+      "agency": "Delta Diablo",
+      "county": "Contra Costa",
+      "aliasCounty": "Contra Costa",
+      "controllerID": "3818"
+    },
+    {
+      "alias": "Squaw Valley Public Service District",
+      "agency": "Olympic Valley Public Service District",
+      "county": "Placer",
+      "aliasCounty": "Placer",
+      "controllerID": "6311"
+    },
+    {
+      "alias": "Susanville Consolidated Sanitary District (Lassen)",
+      "agency": "Susanville Sanitary District",
+      "county": "Lassen",
+      "aliasCounty": "Lassen",
+      "controllerID": "6409"
     }
   ],
   "historicalSchools": {
@@ -52366,6 +52692,678 @@
       "source": "Account 40290 shows $44,297.65 in sewer impact revenue from July through October 2016. The statement covers only the first four months of the fiscal year.",
       "label": "November 15, 2016 council packet, PDF p. 17",
       "url": "https://web.archive.org/web/20170108020803id_/http://www.delreyoaks.org/userfiles/file/City_Council/Agenda_Packet_Regular_Meeting/20161115.pdf#page=17"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2019-20",
+      "source": "The annual water statement combines $950 in connection and disconnection fees. It does not isolate charges for new development.",
+      "label": "Year-end water statement, PDF p. 14",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/reg_meetin_7_12_20_packet.pdf#page=14"
+    },
+    {
+      "agency": "Loyalton city",
+      "county": "Sierra",
+      "year": "2020-21",
+      "source": "The connection and disconnection line is blank. The water service total equals the Other line. Neither establishes a separate amount for new connections.",
+      "label": "Year-end water statement, PDF p. 29",
+      "url": "https://www.cityofloyalton.org/uploads/1/0/8/1/108187787/agenda_july_2021.pdf#page=29"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2019-20",
+      "source": "The housing element excludes new off-site infrastructure, park and Mello-Roos fees for a typical single-family project. It does not cover every development type.",
+      "label": "Housing element, PDF p. 41",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-5th-adopted020520.pdf#page=41"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The housing element excludes new off-site infrastructure, park and Mello-Roos fees for a typical single-family project. It does not cover every development type.",
+      "label": "Housing element, PDF p. 47",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/maywood-6th-adopted-122023.pdf#page=47"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2021-22",
+      "source": "The housing element reports no traffic impact fee and attributes water and sewer hookup charges to Las Virgenes Municipal Water District. It does not rule out other developer payments.",
+      "label": "2021–29 housing element, pp. 41–44",
+      "url": "https://hiddenhills.gov/wp-content/uploads/Hidden-Hills-Final-6th-Cycle-Housing-Element-opt.pdf#page=41"
+    },
+    {
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2016-17",
+      "source": "The city dates the Street Improvement deposits to before 2007. These historical deposits do not establish current-year fees for the city.",
+      "label": "Budget, PDF p. 45",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202016-17/FY%202016-17.pdf#page=45"
+    },
+    {
+      "agency": "Del Rey Oaks city",
+      "county": "Monterey",
+      "year": "2015-16",
+      "source": "The Controller reports $44,298 in construction development taxes. A separate city report places $44,297.65 of sewer impact revenue in July–October 2016, the next fiscal year. The dates do not establish a match.",
+      "label": "Controller city filing, CI_REV_TAXES",
+      "url": "https://bythenumbers.sco.ca.gov/d/qqwc-cejz"
+    },
+    {
+      "agency": "Del Rey Oaks city",
+      "county": "Monterey",
+      "year": "2017-18",
+      "source": "The Controller reports $14,229 in construction development taxes. The same line matches sewer impact distributions after rounding in the next seven years. The city ledger starts in June 2019, so it cannot confirm this payment.",
+      "label": "Controller city filing, CI_REV_TAXES",
+      "url": "https://bythenumbers.sco.ca.gov/d/885w-tc2s"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "Staff reported that the developer was current on payments for SC-Firestone North. The agreement took effect in November 2022. The May 2025 report does not identify amounts received in this fiscal year.",
+      "label": "May 13, 2025 staff report, p. 1",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=668&meta_id=35351#page=1"
+    },
+    {
+      "agency": "Alturas city",
+      "county": "Modoc",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.16% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 23, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv"
+    },
+    {
+      "agency": "Baker Community Services District",
+      "county": "San Bernardino",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 76, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Bayshore Sanitary District (San Mateo)",
+      "county": "San Mateo",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 90, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Bridgeport Public Utility District",
+      "county": "Mono",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 150, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Burbank Sanitary District (Santa Clara)",
+      "county": "Santa Clara",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 160, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Burney Water District",
+      "county": "Shasta",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 167, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Channel Islands Beach Community Services District",
+      "county": "Ventura",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 224, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Costa Mesa Sanitary District (Orange)",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 281, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Cucamonga Valley Water District",
+      "county": "San Bernardino",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1.87% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 303, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Cupertino Sanitary District (Santa Clara)",
+      "county": "Santa Clara",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 4% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 309, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Cuyama Community Services District",
+      "county": "Santa Barbara",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 315, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Ford City-Taft Heights County Sanitation District (Kern)",
+      "county": "Kern",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 464, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Fort Jones city",
+      "county": "Siskiyou",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line. The same response lists zero connection rates.",
+      "label": "Water Board survey CSV, row 472, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv"
+    },
+    {
+      "agency": "Garberville Sanitary District (Humboldt)",
+      "county": "Humboldt",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 490, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Grayson Community Services District",
+      "county": "Stanislaus",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 531, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Groveland Community Services District",
+      "county": "Tuolumne",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 538, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Groveland Community Services District",
+      "county": "Tuolumne",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 539, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Happy Camp Sanitary District (Siskiyou)",
+      "county": "Siskiyou",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 559, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Hidden Valley Lake Community Services District",
+      "county": "Lake",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 585, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Hidden Valley Lake Community Services District",
+      "county": "Lake",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 586, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Home Gardens Sanitary District (Riverside)",
+      "county": "Riverside",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 8% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 599, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Hopland Public Utility District",
+      "county": "Mendocino",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 603, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Idyllwild Water District",
+      "county": "Riverside",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 10% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 613, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Jurupa Community Services District",
+      "county": "Riverside",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 18.1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 652, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Keyes Community Services District",
+      "county": "Stanislaus",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.01% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 669, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Lake Arrowhead Community Services District",
+      "county": "San Bernardino",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.7% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 692, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Lake Berryessa Resort Improvement District",
+      "county": "Napa",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 694, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Lake Berryessa Resort Improvement District",
+      "county": "Napa",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 695, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Lamont Public Utility District",
+      "county": "Kern",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 716, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Laton Community Services District",
+      "county": "Fresno",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 3.2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 733, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Lemon Grove County Sanitation District (San Diego)",
+      "county": "San Diego",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.75% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 749, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Lockeford Community Services District",
+      "county": "San Joaquin",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 776, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Lone Pine Community Services District",
+      "county": "Inyo",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 792, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Los Alamos Community Services District",
+      "county": "Santa Barbara",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.3% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 799, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Malaga County Water District",
+      "county": "Fresno",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 917, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Mammoth Community Water District",
+      "county": "Mono",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 922, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Mariposa Public Utility District",
+      "county": "Mariposa",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.5% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 940, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Markleeville Public Utility District",
+      "county": "Alpine",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 943, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Miranda Community Services District",
+      "county": "Humboldt",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 984, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Mission Hills Community Services District",
+      "county": "Santa Barbara",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 21.54% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 987, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Modesto Municipal Sewer District No. 1",
+      "county": "Stanislaus",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 993, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Montague city",
+      "county": "Siskiyou",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1004, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv"
+    },
+    {
+      "agency": "Niland Sanitary District (Imperial)",
+      "county": "Imperial",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1064, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Nipomo Community Services District",
+      "county": "San Luis Obispo",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1068, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Nipomo Community Services District",
+      "county": "San Luis Obispo",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1069, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "North Marin Water District",
+      "county": "Marin",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 6% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1076, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "North Tahoe Public Utility District",
+      "county": "Placer",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1086, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Otay Water District",
+      "county": "San Diego",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1140, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Padre Dam Municipal Water District",
+      "county": "San Diego",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1.2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1150, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Rancho California Water District",
+      "county": "Riverside",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1268, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Riverdale Public Utility District",
+      "county": "Fresno",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1320, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Rubidoux Community Services District",
+      "county": "Riverside",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1343, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Running Springs Water District",
+      "county": "San Bernardino",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1348, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Salida Sanitary District (Stanislaus)",
+      "county": "Stanislaus",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1365, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Salsipuedes Sanitary District (Santa Cruz)",
+      "county": "Santa Cruz",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1370, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "San Simeon Community Services District",
+      "county": "San Luis Obispo",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 100% of revenue. The survey does not give an annual dollar amount for this line. The unusual allocation warrants confirmation with the district.",
+      "label": "Water Board survey CSV, row 1461, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Santa Cruz County Sanitation District (Santa Cruz)",
+      "county": "Santa Cruz",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 1% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1486, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Snelling Community Services District",
+      "county": "Merced",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line. The reported revenue shares do not reconcile to 100%.",
+      "label": "Water Board survey CSV, row 1558, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Stallion Springs Community Services District",
+      "county": "Kern",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 4% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1605, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Sunset Beach Sanitary District (Orange)",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.5% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1624, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Truckee Sanitary District (Nevada)",
+      "county": "Nevada",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1678, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Vallecitos Water District",
+      "county": "San Diego",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 12% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1723, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Vallecitos Water District",
+      "county": "San Diego",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 6% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1724, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Valley Springs Sanitary District",
+      "county": "Calaveras",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 10% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1738, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Valley Springs Sanitary District",
+      "county": "Calaveras",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 10% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1739, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Woodville Public Utility District",
+      "county": "Tulare",
+      "year": "2016-17",
+      "source": "The wastewater survey lists sewer connection fees at approximately 2% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1839, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Crockett Community Services District",
+      "county": "Contra Costa",
+      "year": "2014-15",
+      "source": "The wastewater survey lists sewer connection fees at approximately 0.39% of revenue. The survey does not give an annual dollar amount for this line.",
+      "label": "Water Board survey CSV, row 1892, column AP",
+      "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
     }
   ]
 }
