@@ -1,5 +1,5 @@
 {
-  "commit": "fb876f6a346192435b93ea0f4ed3c63a70ebb293",
+  "commit": "aa088b2c0741482c53a8273228e7b1c6c5aa0411",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16561,6 +16561,9 @@
     "Solana Beach city": [
       "2022-23",
       "2023-24",
+      "2024-25"
+    ],
+    "Cotati city": [
       "2024-25"
     ]
   },
@@ -56975,6 +56978,14 @@
         "ledger": false
       },
       {
+        "agency": "Cotati city",
+        "county": "Sonoma",
+        "status": "ledger",
+        "detail": "Approved park and traffic payments",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Culver City city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57039,6 +57050,14 @@
           "County of El Dorado"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Escondido city",
+        "county": "San Diego",
+        "status": "ledger",
+        "detail": "Local traffic, storm drain, park and facility postings • excludes RTCIP",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Fontana city",
@@ -57181,6 +57200,14 @@
         "county": "Monterey",
         "status": "ledger",
         "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Menlo Park city",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "Street, transportation and recreation in-lieu payments",
         "names": [],
         "ledger": true
       },
