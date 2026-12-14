@@ -1,5 +1,5 @@
 {
-  "commit": "53ea80bdfe9e72bc9e83137c36afb2ab6591cd7b",
+  "commit": "ba8171cff5ecde195556ea6cb0bd42182f60d84b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6685,6 +6685,7 @@
       "agency": "Agoura Hills city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2020-21"
@@ -6699,6 +6700,10 @@
           "2020-21": [
             "annual-8db460a9ed0b11ac88",
             101
+          ],
+          "2014-15": [
+            "annual-f0579e32cfa7b55986",
+            54
           ]
         }
       }
@@ -52198,14 +52203,6 @@
       "source": "The January 2015 plan reports $2,873,992 in the inclusionary housing fund. It includes land sale proceeds and gives no precise balance date or annual fee receipts.",
       "label": "Housing element, pp. 6–7",
       "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/portola_valley_5th_adopted012615.pdf#page=7"
-    },
-    {
-      "agency": "Agoura Hills city",
-      "county": "Los Angeles",
-      "year": "2014-15",
-      "source": "The city reports $479,772 for the Traffic Improvement Fund in June 2017. Backtracking from later revenue and spending would require unverified assumptions about transfers and adjustments in the intervening years.",
-      "label": "Midcycle budget, pp. 20, 29 and 56",
-      "url": "https://www.agourahillscity.gov/Documents/Government/Departments/Finance/Budget/201819%20midcycle%20review%20update.pdf?t=202506241225270#page=20"
     }
   ]
 }
