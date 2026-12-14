@@ -1,5 +1,5 @@
 {
-  "commit": "0588dea6ce59c6a4e3020f7c6b659c4a91c85c43",
+  "commit": "36df86223a6cb7142f1716ac1f213f0601a68449",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -13642,6 +13642,31 @@
           "2015-16": [
             "annual-84cac68ad19067b8c3",
             7
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Corning city",
+      "county": "Tehama",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Corning"
+      ],
+      "accountReports": {
+        "label": "Enterprise connection fees • historical actuals",
+        "pages": {
+          "2023-24": [
+            "annual-0dc069b25fea061d9f",
+            17
+          ],
+          "2024-25": [
+            "annual-79aebbf2f088d717c0",
+            12
           ]
         }
       }
