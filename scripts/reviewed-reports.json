@@ -1,5 +1,5 @@
 {
-  "commit": "2bbd2aa06dd7bc6bde0de9aae04ab8413f25b324",
+  "commit": "2db39042c2d2f40687ba5009815eaba06c8b5aa0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6436,21 +6436,36 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
         "2017-18",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Marysville"
       ],
       "county": "Yuba",
       "accountReports": {
-        "label": "Sewer connection fees",
+        "label": "Sewer connection fees (FY 2016–17 preliminary)",
         "pages": {
           "2017-18": [
             "annual-ec35615bbd4a418c4d",
             8
+          ],
+          "2022-23": [
+            "annual-8163a2bf3610c2d817",
+            51
+          ],
+          "2023-24": [
+            "annual-8163a2bf3610c2d817",
+            51
+          ],
+          "2016-17": [
+            "annual-b45713a97299d8be99",
+            128
           ]
         }
       }
