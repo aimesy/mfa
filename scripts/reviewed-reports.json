@@ -1,5 +1,5 @@
 {
-  "commit": "c3242f8b45624d2fe6ab89bdcc664df07dee79e4",
+  "commit": "eeb79e68636f06ff175cf66424d66b6577ea892a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1134,12 +1134,33 @@
         "2023-24"
       ],
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2019-20",
         "2023-24"
       ],
       "names": [
         "City of Pleasant Hill"
-      ]
+      ],
+      "county": "Contra Costa",
+      "accountReports": {
+        "label": "Traffic Mitigation Fund • balances and activity",
+        "pages": {
+          "2014-15": [
+            "annual-90ee8d46df2371d1fb",
+            34
+          ],
+          "2015-16": [
+            "annual-a50279db02aadc084b",
+            34
+          ],
+          "2016-17": [
+            "annual-afa50e5be08e4e495c",
+            34
+          ]
+        }
+      }
     },
     {
       "agency": "Corona city",
@@ -3592,12 +3613,23 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23"
       ],
       "names": [
         "County of Sutter",
         "Sutter County"
-      ]
+      ],
+      "county": "Sutter",
+      "accountReports": {
+        "label": "Animal Control • development impact fees",
+        "pages": {
+          "2022-23": [
+            "annual-de5ceb7fed92180cad",
+            104
+          ]
+        }
+      }
     },
     {
       "agency": "Woodlake city",
@@ -13693,6 +13725,26 @@
           "2024-25": [
             "annual-79aebbf2f088d717c0",
             12
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Santa Barbara city",
+      "county": "Santa Barbara",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Santa Barbara"
+      ],
+      "accountReports": {
+        "label": "Inclusionary housing in-lieu fees",
+        "pages": {
+          "2024-25": [
+            "annual-cf417f3e1a454d628e",
+            31
           ]
         }
       }
