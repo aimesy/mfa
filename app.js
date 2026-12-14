@@ -2753,7 +2753,7 @@ async function showFeeActivity(box, agency, years, lastCoverageYear) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, monthly, urls, inactiveYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, monthly, urls, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -2763,6 +2763,12 @@ async function showFeeActivity(box, agency, years, lastCoverageYear) {
     const later = el("details", {}, el("summary", { text: "Later ledger entries outside the coverage period" }));
     for (const fy of [...years.slice().reverse(), ...extra]) {
       const rows = entries.filter(r => r[0] === fy).sort((a,b) => a[4].localeCompare(b[4]));
+      if (!rows.length && firstReceiptYears[fy]) {
+        panels.push(el("details", {},
+          el("summary", { text: "FY " + fmtFy(fy) + " • $0 in development impact fee receipts (derived)" }),
+          el("p", { text: firstReceiptYears[fy] })));
+        continue;
+      }
       if (!rows.length && inactiveYears[fy]) {
         const result = inactiveYears[fy];
         panels.push(el("details", {},
