@@ -1,5 +1,5 @@
 {
-  "commit": "6d369c64008770b09f959e1538400e9189360fb9",
+  "commit": "593d157d8adc44710f951a71b048e25e06368ba2",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2046,7 +2046,8 @@
         "2019-20",
         "2020-21",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Marin County"
@@ -2074,6 +2075,10 @@
           "2023-24": [
             "annual-d749dd1ccbd6709593",
             130
+          ],
+          "2024-25": [
+            "annual-6d9bd5bc7ef78d6e8e",
+            142
           ]
         }
       }
@@ -3673,13 +3678,24 @@
       "agency": "Cloverdale city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
         "City of Cloverdale"
-      ]
+      ],
+      "county": "Sonoma",
+      "accountReports": {
+        "label": "Sewer capacity fee reserve",
+        "pages": {
+          "2014-15": [
+            "annual-fbaeeacf03ad8b96c6",
+            42
+          ]
+        }
+      }
     },
     {
       "agency": "Daly City city",
@@ -15114,7 +15130,11 @@
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
-      "2023-24": "impact"
+      "2023-24": "impact",
+      "2024-25": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Alameda city": {
       "2015-16": "impact",
@@ -15160,7 +15180,7 @@
       "2014-15": "utility",
       "2019-20": "capital",
       "2020-21": "utility",
-      "2023-24": "utility",
+      "2023-24": "impact",
       "2024-25": "utility"
     },
     "American Canyon city": {
@@ -15172,11 +15192,18 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Anaheim city": {
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Anderson city": {
       "2016-17": "utility",
@@ -15200,7 +15227,7 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "utility"
+      "2024-25": "impact"
     },
     "Antioch city": {
       "2014-15": "impact",
@@ -15219,7 +15246,12 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2020-21": "impact",
-      "2021-22": "impact"
+      "2021-22": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Arcadia city": {
       "2016-17": "impact",
@@ -15277,24 +15309,29 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2018-19": "impact"
     },
     "Atascadero city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
       "2024-25": "impact"
     },
     "Atherton town": {
       "2022-23": "impact",
-      "2023-24": "impact"
+      "2023-24": "impact",
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact"
     },
     "Atwater city": {
       "2014-15": "impact",
@@ -15313,7 +15350,8 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2023-24": "impact",
-      "2024-25": "utility"
+      "2024-25": "utility",
+      "2017-18": "impact"
     },
     "Avenal city": {
       "2014-15": "utility",
@@ -15417,25 +15455,31 @@
     "Belvedere city": {
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Benicia city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact"
     },
     "Berkeley city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -15532,14 +15576,17 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "utility"
+      "2024-25": "impact"
     },
     "Brentwood city": {
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Brisbane city": {
       "2014-15": "utility",
@@ -15568,7 +15615,8 @@
     "Buena Park city": {
       "2014-15": "impact",
       "2015-16": "utility",
-      "2016-17": "utility"
+      "2016-17": "utility",
+      "2021-22": "impact"
     },
     "Burbank city": {
       "2014-15": "utility",
@@ -15587,7 +15635,7 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "impact",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "impact",
       "2019-20": "utility",
       "2020-21": "utility",
@@ -15605,10 +15653,14 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Calabasas city": {
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Calaveras County": {
       "2014-15": "impact",
@@ -15616,7 +15668,9 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "Calexico city": {
       "2014-15": "utility",
@@ -15651,7 +15705,8 @@
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
-      "2023-24": "impact"
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Calipatria city": {
       "2015-16": "utility",
@@ -15725,7 +15780,12 @@
     "Cathedral City city": {
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Ceres city": {
       "2014-15": "utility",
@@ -15744,13 +15804,13 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
       "2024-25": "utility"
     },
     "Chico city": {
@@ -15783,7 +15843,7 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
@@ -15820,16 +15880,19 @@
     "Citrus Heights city": {
       "2021-22": "impact",
       "2022-23": "impact",
-      "2023-24": "impact"
+      "2023-24": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "City and County of San Francisco": {
       "2014-15": "impact",
       "2015-16": "impact",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
@@ -15877,7 +15940,7 @@
       "2017-18": "utility",
       "2018-19": "utility",
       "2019-20": "utility",
-      "2020-21": "utility",
+      "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
@@ -15907,11 +15970,13 @@
     },
     "Colfax city": {
       "2014-15": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "utility",
       "2021-22": "utility",
-      "2024-25": "utility"
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2017-18": "impact"
     },
     "Colton city": {
       "2014-15": "utility",
@@ -15924,7 +15989,7 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "utility"
+      "2024-25": "impact"
     },
     "Colusa County": {
       "2016-17": "impact",
@@ -15969,7 +16034,7 @@
       "2019-20": "utility",
       "2020-21": "utility",
       "2021-22": "utility",
-      "2024-25": "utility"
+      "2024-25": "impact"
     },
     "Corcoran city": {
       "2014-15": "capital",
@@ -16011,8 +16076,8 @@
       "2015-16": "utility",
       "2016-17": "utility",
       "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -16020,7 +16085,11 @@
       "2024-25": "impact"
     },
     "Corte Madera town": {
-      "2017-18": "utility"
+      "2017-18": "utility",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact"
     },
     "Costa Mesa city": {
       "2016-17": "impact",
@@ -16122,9 +16191,9 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -16157,7 +16226,8 @@
     "Diamond Bar city": {
       "2014-15": "impact",
       "2015-16": "impact",
-      "2022-23": "impact"
+      "2022-23": "impact",
+      "2017-18": "impact"
     },
     "Dinuba city": {
       "2014-15": "utility",
@@ -16175,14 +16245,14 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "utility",
       "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2022-23": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Dorris city": {
       "2014-15": "utility",
@@ -16248,7 +16318,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2018-19": "impact"
     },
     "Eastvale city": {
       "2016-17": "impact",
@@ -16342,11 +16413,11 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
@@ -16356,7 +16427,10 @@
       "2018-19": "capital",
       "2019-20": "capital",
       "2022-23": "capital",
-      "2024-25": "capital"
+      "2024-25": "capital",
+      "2023-24": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact"
     },
     "Escalon city": {
       "2014-15": "utility",
@@ -16441,7 +16515,7 @@
       "2016-17": "utility",
       "2017-18": "impact",
       "2018-19": "impact",
-      "2019-20": "utility",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -16487,7 +16561,10 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Fontana city": {
       "2014-15": "capital",
@@ -16499,7 +16576,8 @@
       "2021-22": "capital",
       "2022-23": "capital",
       "2023-24": "capital",
-      "2024-25": "capital"
+      "2024-25": "capital",
+      "2020-21": "impact"
     },
     "Fort Bragg city": {
       "2014-15": "utility",
@@ -16532,12 +16610,12 @@
     },
     "Fountain Valley city": {
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
     },
@@ -16546,7 +16624,7 @@
       "2015-16": "utility",
       "2016-17": "utility",
       "2017-18": "utility",
-      "2018-19": "utility",
+      "2018-19": "impact",
       "2019-20": "utility",
       "2020-21": "impact",
       "2021-22": "impact",
@@ -16558,7 +16636,11 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Fresno County": {
       "2021-22": "impact",
@@ -16584,7 +16666,7 @@
       "2015-16": "impact",
       "2016-17": "utility",
       "2017-18": "utility",
-      "2018-19": "utility",
+      "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
@@ -16609,13 +16691,13 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "impact",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
       "2024-25": "utility"
     },
     "Gardena city": {
@@ -16692,15 +16774,20 @@
     "Grand Terrace city": {
       "2014-15": "utility",
       "2016-17": "utility",
-      "2018-19": "utility",
-      "2024-25": "impact"
+      "2018-19": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2017-18": "impact"
     },
     "Grass Valley city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2017-18": "impact",
       "2018-19": "impact",
-      "2019-20": "utility",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -16774,26 +16861,27 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "utility",
       "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
       "2024-25": "utility"
     },
     "Hanford city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "impact",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "capital",
-      "2023-24": "utility"
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Hawthorne city": {
       "2014-15": "utility",
@@ -16811,11 +16899,11 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
@@ -16824,7 +16912,7 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
@@ -16847,7 +16935,12 @@
     "Hercules city": {
       "2014-15": "utility",
       "2015-16": "utility",
-      "2016-17": "utility"
+      "2016-17": "utility",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2020-21": "impact",
+      "2018-19": "impact"
     },
     "Hermosa Beach city": {
       "2016-17": "impact",
@@ -16872,27 +16965,38 @@
     },
     "Highland city": {
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Hillsborough town": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility"
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact"
     },
     "Hollister city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact"
     },
     "Holtville city": {
       "2014-15": "utility",
@@ -16996,7 +17100,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Inglewood city": {
       "2014-15": "utility",
@@ -17085,14 +17190,20 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "King City city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Kings County": {
       "2018-19": "impact",
@@ -17148,14 +17259,18 @@
       "2020-21": "utility"
     },
     "La Quinta city": {
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "La Verne city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
       "2017-18": "utility",
-      "2018-19": "utility",
+      "2018-19": "impact",
       "2019-20": "utility",
       "2020-21": "utility",
       "2021-22": "utility",
@@ -17164,7 +17279,13 @@
       "2024-25": "impact"
     },
     "Lafayette city": {
-      "2017-18": "impact"
+      "2017-18": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "Laguna Beach city": {
       "2014-15": "utility",
@@ -17185,7 +17306,8 @@
       "2024-25": "impact"
     },
     "Lakeport city": {
-      "2023-24": "impact"
+      "2023-24": "impact",
+      "2017-18": "impact"
     },
     "Lakewood city": {
       "2016-17": "utility",
@@ -17202,8 +17324,8 @@
       "2014-15": "impact",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
@@ -17215,7 +17337,12 @@
       "2016-17": "impact",
       "2018-19": "impact",
       "2020-21": "impact",
-      "2021-22": "impact"
+      "2021-22": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2019-20": "impact",
+      "2017-18": "impact"
     },
     "Lathrop city": {
       "2014-15": "utility",
@@ -17245,13 +17372,14 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "impact",
-      "2017-18": "utility",
-      "2018-19": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2019-20": "impact"
     },
     "Lincoln city": {
       "2014-15": "utility",
@@ -17283,8 +17411,14 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility"
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact"
     },
     "Livermore city": {
       "2014-15": "utility",
@@ -17359,7 +17493,8 @@
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
-      "2023-24": "impact"
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Long Beach city": {
       "2014-15": "capital",
@@ -17376,7 +17511,13 @@
     },
     "Loomis town": {
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Los Alamitos city": {
       "2019-20": "impact",
@@ -17407,7 +17548,8 @@
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "utility",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2023-24": "impact"
     },
     "Los Angeles County": {
       "2018-19": "capital",
@@ -17429,11 +17571,11 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
@@ -17509,8 +17651,8 @@
       "2014-15": "impact",
       "2015-16": "impact",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
       "2019-20": "utility",
       "2020-21": "impact",
       "2021-22": "impact",
@@ -17521,7 +17663,13 @@
     "Marin County": {
       "2014-15": "impact",
       "2015-16": "impact",
-      "2021-22": "impact"
+      "2021-22": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2020-21": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Marina city": {
       "2016-17": "impact",
@@ -17606,7 +17754,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Merced city": {
       "2016-17": "impact",
@@ -17623,13 +17772,14 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2024-25": "utility"
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact"
     },
     "Millbrae city": {
       "2014-15": "utility",
@@ -17667,7 +17817,7 @@
       "2014-15": "impact",
       "2015-16": "impact",
       "2016-17": "utility",
-      "2018-19": "utility",
+      "2018-19": "impact",
       "2019-20": "utility",
       "2020-21": "impact",
       "2021-22": "impact",
@@ -17734,7 +17884,10 @@
       "2016-17": "impact",
       "2017-18": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "Moraga town": {
       "2016-17": "impact",
@@ -17743,7 +17896,9 @@
       "2019-20": "impact",
       "2021-22": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2020-21": "impact"
     },
     "Moreno Valley city": {
       "2016-17": "impact",
@@ -17757,10 +17912,14 @@
       "2024-25": "impact"
     },
     "Morgan Hill city": {
-      "2021-22": "utility",
+      "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Morro Bay city": {
       "2014-15": "impact",
@@ -17894,11 +18053,11 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
@@ -17920,7 +18079,11 @@
       "2020-21": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Oakdale city": {
       "2014-15": "capital",
@@ -17942,7 +18105,11 @@
     "Oakley city": {
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Oceanside city": {
       "2016-17": "impact",
@@ -17966,10 +18133,14 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "Orange Cove city": {
       "2014-15": "utility",
@@ -17995,7 +18166,12 @@
     "Orinda city": {
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Orland city": {
       "2014-15": "utility",
@@ -18013,17 +18189,24 @@
     "Oroville city": {
       "2014-15": "utility",
       "2015-16": "utility",
-      "2024-25": "utility"
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Oxnard city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
@@ -18033,12 +18216,13 @@
       "2015-16": "utility",
       "2016-17": "utility",
       "2017-18": "impact",
-      "2018-19": "utility",
+      "2018-19": "impact",
       "2019-20": "impact",
-      "2020-21": "utility",
+      "2020-21": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact"
     },
     "Palm Springs city": {
       "2014-15": "utility",
@@ -18089,7 +18273,8 @@
     "Paradise town": {
       "2018-19": "impact",
       "2019-20": "impact",
-      "2020-21": "impact"
+      "2020-21": "impact",
+      "2017-18": "impact"
     },
     "Paramount city": {
       "2014-15": "utility",
@@ -18139,12 +18324,14 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
       "2021-22": "impact",
-      "2022-23": "utility"
+      "2022-23": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact"
     },
     "Petaluma city": {
       "2014-15": "utility",
@@ -18152,7 +18339,7 @@
       "2016-17": "impact",
       "2017-18": "impact",
       "2018-19": "impact",
-      "2019-20": "utility",
+      "2019-20": "impact",
       "2020-21": "utility",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -18198,7 +18385,7 @@
       "2016-17": "impact",
       "2017-18": "utility",
       "2018-19": "utility",
-      "2019-20": "utility",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -18218,9 +18405,11 @@
     },
     "Placer County": {
       "2018-19": "utility",
-      "2019-20": "utility",
+      "2019-20": "impact",
       "2020-21": "utility",
-      "2021-22": "utility"
+      "2021-22": "utility",
+      "2024-25": "impact",
+      "2023-24": "impact"
     },
     "Placerville city": {
       "2014-15": "impact",
@@ -18243,7 +18432,10 @@
       "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
-      "2021-22": "utility"
+      "2021-22": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact"
     },
     "Plymouth city": {
       "2014-15": "utility",
@@ -18324,7 +18516,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Rancho Cucamonga city": {
       "2019-20": "impact",
@@ -18341,7 +18534,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Rancho Santa Margarita city": {
       "2016-17": "impact",
@@ -18362,13 +18556,14 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
+      "2017-18": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2018-19": "impact"
     },
     "Redlands city": {
       "2014-15": "utility",
@@ -18463,7 +18658,7 @@
       "2016-17": "utility",
       "2017-18": "utility",
       "2018-19": "utility",
-      "2019-20": "utility",
+      "2019-20": "impact",
       "2020-21": "utility",
       "2021-22": "utility",
       "2022-23": "utility",
@@ -18473,12 +18668,14 @@
     "Rio Vista city": {
       "2014-15": "utility",
       "2015-16": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact"
     },
     "Ripon city": {
       "2014-15": "utility",
@@ -18622,7 +18819,13 @@
     },
     "San Anselmo town": {
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "San Benito County": {
       "2017-18": "impact",
@@ -18692,20 +18895,21 @@
       "2017-18": "capital",
       "2018-19": "capital",
       "2019-20": "capital",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "San Diego County": {
       "2018-19": "impact",
       "2019-20": "impact",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2023-24": "impact",
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "San Diego city": {
       "2014-15": "capital",
@@ -18774,7 +18978,8 @@
     },
     "San Joaquin County": {
       "2014-15": "impact",
-      "2015-16": "impact"
+      "2015-16": "impact",
+      "2017-18": "impact"
     },
     "San Joaquin city": {
       "2020-21": "utility"
@@ -18837,7 +19042,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "San Luis Obispo city": {
       "2014-15": "utility",
@@ -18848,7 +19054,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "San Marcos city": {
       "2014-15": "impact",
@@ -18877,15 +19084,30 @@
     },
     "San Rafael city": {
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "San Ramon city": {
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Sanger city": {
-      "2024-25": "utility"
+      "2024-25": "utility",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "Santa Ana city": {
       "2014-15": "utility",
@@ -18907,20 +19129,26 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Santa Barbara city": {
       "2015-16": "impact",
       "2016-17": "impact",
-      "2017-18": "impact"
+      "2017-18": "impact",
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "Santa Clara city": {
       "2014-15": "impact",
       "2015-16": "impact",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -18938,12 +19166,14 @@
       "2024-25": "impact"
     },
     "Santa Cruz County": {
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Santa Cruz city": {
       "2014-15": "utility",
@@ -18975,7 +19205,8 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Santa Monica city": {
       "2014-15": "utility",
@@ -19028,11 +19259,19 @@
     },
     "Saratoga city": {
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Sausalito city": {
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Scotts Valley city": {
       "2014-15": "utility",
@@ -19071,14 +19310,14 @@
       "2014-15": "capital",
       "2015-16": "capital",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Selma city": {
       "2016-17": "impact",
@@ -19106,7 +19345,13 @@
     },
     "Shasta Lake city": {
       "2014-15": "utility",
-      "2015-16": "utility"
+      "2015-16": "utility",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact"
     },
     "Sierra County": {
       "2021-22": "utility"
@@ -19123,11 +19368,13 @@
       "2015-16": "utility",
       "2016-17": "utility",
       "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
-      "2023-24": "impact"
+      "2023-24": "impact",
+      "2024-25": "impact",
+      "2022-23": "impact"
     },
     "Simi Valley city": {
       "2014-15": "capital",
@@ -19187,7 +19434,15 @@
     "Sonoma County": {
       "2014-15": "impact",
       "2015-16": "impact",
-      "2016-17": "impact"
+      "2016-17": "impact",
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Sonoma city": {
       "2014-15": "utility",
@@ -19289,9 +19544,9 @@
       "2014-15": "impact",
       "2015-16": "impact",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -19365,9 +19620,9 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
@@ -19379,7 +19634,10 @@
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Torrance city": {
       "2014-15": "utility",
@@ -19401,8 +19659,8 @@
       "2017-18": "utility",
       "2018-19": "utility",
       "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
@@ -19449,7 +19707,7 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "capital",
       "2019-20": "capital",
       "2020-21": "capital",
@@ -19531,16 +19789,20 @@
       "2019-20": "capital",
       "2020-21": "capital",
       "2021-22": "capital",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2017-18": "impact"
     },
     "Ventura County": {
       "2018-19": "capital",
-      "2019-20": "utility",
+      "2019-20": "impact",
       "2020-21": "impact",
       "2021-22": "impact",
       "2022-23": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2017-18": "impact"
     },
     "Vernon city": {
       "2014-15": "utility",
@@ -19570,19 +19832,7 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility"
-    },
-    "Vista city": {
-      "2014-15": "utility",
-      "2015-16": "utility"
-    },
-    "Walnut Creek city": {
+      "2017-18": "impact",
       "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
@@ -19591,18 +19841,36 @@
       "2023-24": "impact",
       "2024-25": "impact"
     },
+    "Vista city": {
+      "2014-15": "utility",
+      "2015-16": "utility",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Walnut Creek city": {
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact",
+      "2017-18": "impact"
+    },
     "Wasco city": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
       "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2022-23": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Waterford city": {
       "2017-18": "impact",
@@ -19621,11 +19889,11 @@
       "2017-18": "impact",
       "2018-19": "impact",
       "2019-20": "impact",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2022-23": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2022-23": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact"
     },
     "Weed city": {
       "2021-22": "utility",
@@ -19647,11 +19915,11 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2018-19": "utility",
-      "2019-20": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
+      "2017-18": "impact",
+      "2018-19": "impact",
+      "2019-20": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
       "2022-23": "utility",
       "2023-24": "utility",
       "2024-25": "utility"
@@ -19660,7 +19928,7 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
+      "2017-18": "impact",
       "2018-19": "impact",
       "2019-20": "impact",
       "2020-21": "impact",
@@ -19676,7 +19944,8 @@
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility"
+      "2017-18": "utility",
+      "2018-19": "impact"
     },
     "Westmorland city": {
       "2014-15": "utility",
@@ -19731,7 +20000,8 @@
       "2024-25": "impact"
     },
     "Willits city": {
-      "2020-21": "impact"
+      "2020-21": "impact",
+      "2017-18": "impact"
     },
     "Willows city": {
       "2014-15": "utility",
@@ -19789,17 +20059,21 @@
       "2020-21": "impact",
       "2021-22": "impact",
       "2023-24": "impact",
-      "2024-25": "impact"
+      "2024-25": "impact",
+      "2022-23": "impact"
     },
     "Woodside town": {
       "2014-15": "utility",
       "2015-16": "utility",
       "2016-17": "utility",
-      "2017-18": "utility",
-      "2020-21": "utility",
-      "2021-22": "utility",
-      "2023-24": "utility",
-      "2024-25": "utility"
+      "2017-18": "impact",
+      "2020-21": "impact",
+      "2021-22": "impact",
+      "2023-24": "impact",
+      "2024-25": "impact",
+      "2022-23": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
     },
     "Yorba Linda city": {
       "2017-18": "impact",
@@ -19851,7 +20125,11 @@
     },
     "Yuba County": {
       "2014-15": "impact",
-      "2015-16": "impact"
+      "2015-16": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
     },
     "Yucaipa city": {
       "2018-19": "impact",
@@ -19870,6 +20148,185 @@
       "2022-23": "impact",
       "2023-24": "impact",
       "2024-25": "impact"
+    },
+    "Alameda County": {
+      "2024-25": "impact"
+    },
+    "Amador County": {
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Avalon city": {
+      "2024-25": "impact"
+    },
+    "Campbell city": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Contra Costa County": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Cypress city": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "El Dorado County": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "La Mirada city": {
+      "2020-21": "impact"
+    },
+    "Laguna Woods city": {
+      "2017-18": "impact"
+    },
+    "Lake County": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Lake Forest city": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Napa County": {
+      "2024-25": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
+    },
+    "Nevada County": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Palm Desert city": {
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Pleasant Hill city": {
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Rancho Palos Verdes city": {
+      "2019-20": "impact"
+    },
+    "Riverside County": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "San Bernardino County": {
+      "2024-25": "impact",
+      "2023-24": "impact"
+    },
+    "San Mateo County": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact"
+    },
+    "San Pablo city": {
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Shasta County": {
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Sonora city": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Truckee town": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2022-23": "impact",
+      "2021-22": "impact",
+      "2020-21": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Tuolumne County": {
+      "2024-25": "impact",
+      "2023-24": "impact",
+      "2019-20": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Walnut city": {
+      "2022-23": "impact",
+      "2018-19": "impact",
+      "2017-18": "impact"
+    },
+    "Yolo County": {
+      "2023-24": "impact"
     }
   },
   "controllerSupplement": {
@@ -19880,6 +20337,9 @@
       "2020-21",
       "2022-23",
       "2023-24",
+      "2024-25"
+    ],
+    "Siskiyou County": [
       "2024-25"
     ]
   },
