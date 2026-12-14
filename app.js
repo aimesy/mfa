@@ -2909,7 +2909,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, monthly, permitComparison, difSummary, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, monthly, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -2940,6 +2940,11 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       if (!rows.length) continue;
       const details = el("details", {}, el("summary", { text: "FY " + fmtFy(fy) + " • " + fmtInt(rows.length) + " entries" }));
       const comparison = permitComparison?.[fy];
+      if (postedActivity?.[fy] != null) {
+        const signed = rows.reduce((sum, row) => sum + row[6], 0);
+        if (signed !== postedActivity[fy]) throw Error("Ledger total differs from the displayed entries.");
+        details.append(el("p", { class: "note", text: `These entries sum to ${money.format(signed / 100)} after signed adjustments. Coverage is limited to the listed accounts.` }));
+      }
       const dif = difSummary?.[fy];
       if (dif) {
         const rounding = dif.positive + dif.negative === dif.net ? "" : " Rounding individual entries first changes the total by one cent.";

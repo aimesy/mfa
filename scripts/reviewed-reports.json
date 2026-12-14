@@ -1,5 +1,5 @@
 {
-  "commit": "f9d788aa9d0fcaa5de1b492bdc72e6cf0c900d16",
+  "commit": "b103a768973d5593596031d0d9e903ae0602f145",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16531,6 +16531,34 @@
       "2024-25"
     ],
     "Wildomar city": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Aliso Viejo city": [
+      "2022-23"
+    ],
+    "Arcadia city": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Culver City city": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Davis city": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Monterey County": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Solana Beach city": [
       "2022-23",
       "2023-24",
       "2024-25"
@@ -56849,6 +56877,22 @@
         "ledger": true
       },
       {
+        "agency": "Aliso Viejo city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Development impact fund 245",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Arcadia city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "Park, transportation and fire accounts",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Berkeley city",
         "county": "Alameda",
         "status": "collections",
@@ -56931,6 +56975,14 @@
         "ledger": false
       },
       {
+        "agency": "Culver City city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "Quimby park facilities account",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Cupertino city",
         "county": "Santa Clara",
         "status": "fund collections",
@@ -56949,6 +57001,14 @@
           "City of Daly City"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Davis city",
+        "county": "Yolo",
+        "status": "ledger",
+        "detail": "Selected impact fee accounts • repeated worksheet block removed",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Dublin city",
@@ -57139,6 +57199,14 @@
         "county": "Stanislaus",
         "status": "ledger",
         "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Monterey County",
+        "county": "Monterey",
+        "status": "ledger",
+        "detail": "County traffic accounts • excludes cannabis and TAMC",
         "names": [],
         "ledger": true
       },
@@ -57359,6 +57427,14 @@
         "county": "Sierra",
         "status": "ledger",
         "detail": "PRA ledger • water hookup account credit",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Solana Beach city",
+        "county": "San Diego",
+        "status": "ledger",
+        "detail": "Impact payments • excludes sewer accounts",
         "names": [],
         "ledger": true
       },
