@@ -1,5 +1,5 @@
 {
-  "commit": "caed431af574bde9ad5ffcf73679e71bbaac8fcb",
+  "commit": "01824e04d473ba2de53cc8bd7b371c1d79f4faf8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -55042,6 +55042,22 @@
       "source": "The miscellaneous revenue schedule has a zero in E59. D59 and F59 are blank, leaving no confirmed total for the year.",
       "label": "Controller workbook 2024-25",
       "url": "https://bythenumbers.sco.ca.gov/d/8pg7-23gy"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "label": "2022–23 ACFR, notes 14–15, pp. 69–70",
+      "source": "The city lists developer fees for capital projects among its restricted funds. It combines construction and maintenance in one balance and gives no separate developer fee amount.",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=559&meta_id=30390#page=89"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "label": "May 13, 2025 SC-Firestone South staff report, p. 1",
+      "source": "The city reported that SC-Firestone Retail was current on payments under the agreement for 14500 S. Firestone Boulevard. It gave no amount received during the year.",
+      "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=668&meta_id=35353#page=1"
     }
   ],
   "schoolLapses": [

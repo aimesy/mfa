@@ -637,12 +637,14 @@ async function boot() {
     await resolveRef();
     renderReleaseLabel();
     showLoading("Loading", "Reading release.");
-    const [feeText, sourceText] = await Promise.all([
+    const [feeText, sourceText, municipalIndex] = await Promise.all([
       fetchText("data/reported-fee-collections.csv"),
       fetchText("sources/index.csv"),
+      fetchJson("data/municipal-years.json").catch(err => { console.warn(err); return null; }),
     ]);
     const fees = parseCsvObjects(feeText);
     const sources = parseCsvObjects(sourceText);
+    indexMunicipalYears(municipalIndex);
     columns = fees.columns;
     model = buildModel(fees.rows, sources.rows);
     if (model.problems.length) console.warn("Figure groups without exactly one primary row:", model.problems);
@@ -1425,9 +1427,20 @@ function scopeTag(code, named = false) {
     symbol(sym), named ? el("span", { class: "t", text: name }) : null);
 }
 
+function regionalName(text) {
+  return /\b(TUMF|RTCIP|Regional Transportation|Regional Traffic)\b/i.test(text);
+}
+
 function figureBadges(fig) {
   const p = fig.primary;
   const out = [scopeTag(p.land_use_scope)];
+  if (/pass[ -]through fees agency fund/i.test(p.fee_program)) {
+    out.push(badge("Pass-through", "Collected for another agency", "b-restated"));
+  } else if (regionalName(p.fee_program)) {
+    out.push(badge("Regional", "Regional program named in the record. The reporting agency may remit funds to another agency.", "b-restated"));
+  }
+  if (p.source_id === "ontario-city-d452791d638db30a")
+    out.push(badge("Assessed", "Ontario defines DIF Collections as fees assessed at building permit issuance.", "b-restated"));
   // Nearly every figure has an arithmetic check, so only its absence is tagged.
   if (!fig.arith) out.push(tagLink({ arith: "no" }, "No arithmetic check", "b-noarith one", symbol("\u{1F4F7}\uFE0E")));
   if (fig.restatements.length) out.push(badge(`×${fig.rows.length}`, `${fig.rows.length} rows, counted once`, "b-restated"));
@@ -1481,6 +1494,55 @@ function figureRow(fig, list) {
 
 // ------------------------------------------------------------ ENTITIES
 
+// Keep the row's sums scoped to the collections file. Link out to other
+// records by exact release name. The roster can have multiple release names.
+const municipalYears = new Map();
+let municipalSummary;
+function indexMunicipalYears(index) {
+  if (!index) return;
+  let open = 0, affected = 0;
+  for (const [agency, {names, years}] of Object.entries(index)) {
+    const gaps = Object.keys(years).filter(y => y >= RECENT_FROM && years[y][5] === "open");
+    open += gaps.length;
+    if (gaps.length) affected++;
+    for (const name of names) municipalYears.set(name, {agency, years});
+  }
+  municipalSummary = {open, affected};
+}
+
+function yearLinks(e) {
+  const entry = municipalYears.get(e.name);
+  if (!entry) return [];
+  const groups = new Map();
+  function add(label, target, fy) {
+    const key = label + "|" + target;
+    if (!groups.has(key)) groups.set(key, {label, target, years: []});
+    groups.get(key).years.push(fy);
+  }
+  const coverage = hrefWith({view:"coverage", ccls:"municipal", cyr:"all", cq:entry.agency});
+  for (const [fy, [names, collections, accounts, kind, ledger, status]] of Object.entries(entry.years)) {
+    if (e.years.has(fy) || status === "before") continue;
+    if (names.length) {
+      for (const name of names) add(name, entityHref(name), fy);
+    } else if (collections.length || accounts.length) {
+      for (const fa of collections) add("Fund collections", hrefWith({view:"funds", fa}), fy);
+      for (const fa of accounts) add("Other fund figures", hrefWith({view:"funds", fa}), fy);
+    } else if (ledger) add("PRA ledger", coverage, fy);
+    else if (kind) add(({impact:"Local filing with Controller", capital:"Capital connection fees", utility:"Utility connection fees"})[kind], coverage, fy);
+    else if (status === "open") add("Open", coverage, fy);
+    else if (status === "no fees") add("No applicable fees", coverage, fy);
+  }
+  return [...groups.values()];
+}
+
+function yearDetails(e) {
+  return yearLinks(e).map(({label,target,years}) =>
+    el("a", {class:"year-source", href:target, text:label + " · " + fyRanges(years)}));
+}
+function yearText(e) {
+  return yearLinks(e).map(({label,years}) => label + " " + fyRanges(years)).join("; ");
+}
+
 function entityMatches(f) {
   const q = (f.eq || "").trim().toLowerCase();
   const inDistricts = districtTest(f);
@@ -1522,7 +1584,7 @@ function renderEntities(content) {
       el("td", { class: "col-entity" }, el("a", { href: entityHref(e.name), onclick: (ev) => { ev.preventDefault(); openEntity(e.name); }, text: e.name })),
       el("td", { text: entityTypeLabel(e.type) }),
       el("td", { text: e.county || "" }),
-      el("td", { class: "col-years", title: fyRanges(e.yearList), text: fyRanges(e.yearList) }),
+      el("td", { class: "col-years" }, fyRanges(e.yearList), yearDetails(e)),
       el("td", { class: "num", text: fmtInt(e.years.size) }),
       el("td", { class: "num", text: fmtInt(e.figures.length) }),
       el("td", { class: "num", text: fmtInt(e.fees.size) }),
@@ -1537,12 +1599,17 @@ function renderEntities(content) {
       sumNote({ sum: total }),
       el("span", { class: "active-filters" }, searchTag(state.eq, () => setFilter("entities", "eq", "")), boxTags("entities")),
       districtNote()),
+    el("div", { class: "year-guide" },
+      "Sums include collections reported for other agencies. Links below the years show additional records and gaps outside each row’s sum. ",
+      municipalSummary ? el("a", { href:hrefWith({view:"coverage", cyr:"recent", ccls:"municipal", cstat:"gaps", ad:"", sd:""}),
+        text:municipalSummary.open + " open years across " + municipalSummary.affected + " cities and counties since FY " + fmtFy(RECENT_FROM) }) :
+        "Additional municipal records unavailable for this release."),
     el("div", { class: "table-scroll" }, el("table", { class: "grid entities-grid" },
       el("thead", {}, el("tr", {},
         sortHeader("Jurisdiction", "name", s, onSort, "col-entity"),
         sortHeader("Type", "type", s, onSort, "", "etype"),
         sortHeader("County", "county", s, onSort, "", "ecounty"),
-        el("th", { scope: "col", class: "col-years" }, el("span", { class: "col-label", text: "Fiscal years" })),
+        el("th", { scope: "col", class: "col-years" }, el("span", { class: "col-label", text: "Fiscal years in sum" })),
         sortHeader("Years", "years", s, onSort, "num"),
         sortHeader("Figures", "figures", s, onSort, "num"),
         sortHeader("Fees", "fees", s, onSort, "num"),
@@ -1585,6 +1652,11 @@ function renderEntityDossier(content) {
     el("div", { class: "dossier-meta" },
       [entityTypeLabel(e.type), e.county ? `${e.county} County` : "", `${fmtInt(e.figures.length)} figures`, `${fmtInt(e.fees.size)} fees`, `${fmtInt(e.sources.size)} reports`, `FY ${fyRanges(e.yearList)}`]
         .filter(Boolean).map((t) => el("span", { text: t }))),
+    e.figures.some(f => f.primary.source_id === "ontario-city-d452791d638db30a")
+      ? el("p", {class:"note", text:"Ontario’s FY 2024–25 report defines DIF Collections as fees assessed at permit issuance. Cash receipts can differ."}) : null,
+    e.figures.some(f => f.primary.source_id === "48baeea36c53fdb9")
+      ? el("p", {class:"note", text:"Elk Grove’s FY 2024–25 statements report modified-accrual revenue, including repayments of deferred fees."}) : null,
+    yearLinks(e).length ? el("div", { class:"year-guide" }, "Other municipal records and gaps outside this sum", yearDetails(e)) : null,
     districtLines(...releaseWhere(e.name)),
     el("div", { class: "dossier-actions" },
       el("a", { class: "btn", href: figuresHref({ entity: e.name, sort: "fy.asc" }), onclick: (ev) => {
@@ -2754,7 +2826,7 @@ function coverageYearCells(d, a, m) {
     if (!(m & b)) return [];
     const kind = a.excluded & b ? "before" : a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.noFeeMask & b ? "n" : "m";
     const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
-    const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, " + schoolMeasure(a.filing, b)) : { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
+    const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, " + schoolMeasure(a.filing, b)) : { impact: "local filing with Controller, impact or related fee", capital: "local filing with Controller, capital connection fee", utility: "local filing with Controller, operating or service connection fee" }[source];
     const said = { before: a.reorg ? ((a.reorg.before & b) ? "before formation, excluded" : "after closure, excluded") : a.lapse ? "after school agency lapse, excluded" : "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource || "charges no such fees", m: "not harvested" }[kind];
     return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
@@ -2921,16 +2993,19 @@ async function showController(box, agency, years) {
       files.add(id);
       const only = coverageData.controllerOnly?.[agency]?.[fy];
       return el("tr", {}, el("th", { scope: "row" }, fmtFy(fy),
-        only ? [el("br"), el("small", { text: only === "utility" ? "Connection fees only" : "State filing only" })] : null),
-        el("td", {}, label, el("details", {}, el("summary", { text: "Source field" }),
+        only ? [el("br"), el("small", { text: only === "utility" ? "Connection fees only" : "Local filing with Controller" })] : null),
+        el("td", {}, label,
+          regionalName(field) ? el("div", {class:"note", text:"Regional program named in filing"}) : null,
+          el("div", {}, el("small", {text:"Reported by " + name + " • " + source.title.split(" Raw Data")[0] + " ID " + entity})),
+          el("details", {}, el("summary", { text: "Source field" }),
           el("div", { style: { overflowWrap: "anywhere", whiteSpace: "normal" }, text: field + " • " + name + " (ID " + entity + ")" }))),
         el("td", { class: "num", text: money.format(amount) }),
         el("td", {}, el("a", { href: source.url, target: "_blank", rel: "noopener noreferrer", text: sheet + "!" + cell, title: source.title })));
     });
-    content.replaceChildren(el("p", { text: "California State Controller • Financial Transactions Reports. Each link opens the workbook page. Use the sheet name and cell shown. The fiscal year ends in the second year listed." }),
+    content.replaceChildren(el("p", { text: "The California State Controller publishes these local filings. The filer may collect for another agency. A filing alone does not identify who imposed or kept the fee. Each link opens the workbook page. Use the sheet name and cell shown." }),
       el("p", { class: "note", text: "Only nonzero fee entries are shown. Street and road funding can include transfers from other agencies. A total can include individual lines. These figures may also appear in municipal reports, so do not add them together. Utility connection charges can fall outside §66006. State filings do not establish online posting." }),
       el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list controller-table" },
-        el("thead", {}, el("tr", {}, ["Fiscal year", "Reported item", "Amount", "Workbook and cell"].map(text => el("th", { scope: "col", text })))),
+        el("thead", {}, el("tr", {}, ["Fiscal year", "Reported item and filer", "Amount", "Workbook and cell"].map(text => el("th", { scope: "col", text })))),
         el("tbody", {}, body))),
       el("details", {}, el("summary", { text: "Workbook editions and SHA-256 hashes" }),
         el("ul", {}, [...files].map(id => el("li", {}, sources[id].title, el("br"),
@@ -4249,7 +4324,8 @@ async function tabExport(view, { page = true } = {}) {
         { key: "name", label: "Jurisdiction", kind: "link", value: (e) => siteLink(e.name, { view: "entities", e: e.name }) },
         { key: "type", label: "Type", value: (e) => entityTypeLabel(e.type) },
         { key: "county", label: "County", value: (e) => e.county },
-        { key: "years", label: "Fiscal years", value: (e) => fyRanges(e.yearList) },
+        { key: "years", label: "Fiscal years in sum", value: (e) => fyRanges(e.yearList) },
+        { key: "other_years", label: "Other municipal records and gaps", value: yearText },
         { key: "figures", label: "Figures", kind: "int", value: (e) => e.figures.length },
         { key: "fees", label: "Fees", kind: "int", value: (e) => e.fees.size },
         { key: "reports", label: "Reports", kind: "int", value: (e) => e.sources.size },
@@ -4261,6 +4337,7 @@ async function tabExport(view, { page = true } = {}) {
         { key: "entity_type_label", value: (e) => entityTypeLabel(e.type) },
         { key: "county", value: (e) => e.county },
         { key: "fiscal_years", value: (e) => e.yearList.join("; ") },
+        { key: "other_municipal_records_and_gaps", value: yearText },
         { key: "years", value: (e) => e.years.size },
         { key: "figures", value: (e) => e.figures.length },
         { key: "fees", value: (e) => e.fees.size },

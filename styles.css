@@ -1189,3 +1189,7 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .cov-bar .cov-fill { flex-shrink: 1; }
 
 .cov-yr.before { background: linear-gradient(135deg, transparent 42%, currentColor 43% 57%, transparent 58%); opacity: .65; }
+
+.year-guide { font-size: .9em; padding: .45rem .75rem; color: var(--ink-2); }
+.year-source { display: block; font-size: .88em; margin-top: .18rem; white-space: normal; }
+.entities-grid .col-years { min-width: 15rem; }
