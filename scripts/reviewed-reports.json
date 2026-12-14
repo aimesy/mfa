@@ -1,5 +1,5 @@
 {
-  "commit": "fe66337b8a484c4445c8282664ff96003d4cebea",
+  "commit": "43fced7d8c70fff8b8f9ddad9293ea1085f7ed03",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3156,6 +3156,7 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -3165,7 +3166,17 @@
       ],
       "names": [
         "City of Rohnert Park"
-      ]
+      ],
+      "county": "Sonoma",
+      "accountReports": {
+        "label": "Affordable linkage and regional traffic fees",
+        "pages": {
+          "2015-16": [
+            "annual-0d0bdc70c3236ca554",
+            156
+          ]
+        }
+      }
     },
     {
       "agency": "Sutter Creek city",
@@ -4557,11 +4568,23 @@
       "agency": "Sacramento County",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2019-20"
       ],
       "names": [
-        "County of Sacramento"
-      ]
+        "County of Sacramento",
+        "Sacramento County"
+      ],
+      "county": "Sacramento",
+      "accountReports": {
+        "label": "Transportation and Zone 11 development fees",
+        "pages": {
+          "2014-15": [
+            "annual-b565bd5586ed0e4df2",
+            773
+          ]
+        }
+      }
     },
     {
       "agency": "Porterville city",
@@ -5488,11 +5511,27 @@
       "group": "municipal",
       "processed": [
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Sand City"
-      ]
+      ],
+      "county": "Monterey",
+      "accountReports": {
+        "label": "Seaside Sanitation • account 4350",
+        "pages": {
+          "2022-23": [
+            "annual-56c50688b967387741",
+            27
+          ],
+          "2023-24": [
+            "annual-da73470f239b8042d2",
+            5
+          ]
+        }
+      }
     },
     {
       "agency": "Calabasas city",
@@ -6187,14 +6226,15 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2024-25"
       ],
       "names": [
         "City of Laguna Woods"
       ],
       "county": "Orange",
       "accountReports": {
-        "label": "CARITS road fee fund • city audits",
+        "label": "CARITS and San Joaquin Hills road fee records",
         "pages": {
           "2017-18": [
             "annual-87dc4387590c71bbe9",
@@ -6215,6 +6255,10 @@
           "2021-22": [
             "annual-82bdb77340a5b17250",
             97
+          ],
+          "2024-25": [
+            "annual-ed3c6a99323a5b9f8e",
+            18
           ]
         }
       }
@@ -6853,11 +6897,37 @@
       "agency": "San Joaquin city",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2022-23"
       ],
       "names": [
         "City of San Joaquin"
-      ]
+      ],
+      "county": "Fresno",
+      "accountReports": {
+        "label": "Impact Fees fund balances and interest",
+        "pages": {
+          "2016-17": [
+            "annual-76882bc5b668e79cc1",
+            49
+          ],
+          "2017-18": [
+            "annual-bb97d3dec8ffdec3bc",
+            50
+          ],
+          "2018-19": [
+            "annual-be2a9def457f86550a",
+            50
+          ],
+          "2022-23": [
+            "annual-fa69fede5535f1387c",
+            52
+          ]
+        }
+      }
     },
     {
       "agency": "Laguna Niguel city",
@@ -6934,6 +7004,8 @@
       "agency": "Pacific Grove city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -6947,11 +7019,19 @@
       ],
       "county": "Monterey",
       "accountReports": {
-        "label": "General Plan Maintenance Fee Fund",
+        "label": "Sewer connections and General Plan Maintenance Fee Fund",
         "pages": {
           "2024-25": [
             "annual-8cf08ddf72f0807874",
             3
+          ],
+          "2014-15": [
+            "annual-b695359f9a4f224ecd",
+            1
+          ],
+          "2015-16": [
+            "annual-b695359f9a4f224ecd",
+            2
           ]
         }
       }
@@ -13754,6 +13834,11 @@
       "county": "Sierra",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2024-25"
       ],
       "names": [
@@ -13765,6 +13850,26 @@
           "2024-25": [
             "annual-fa68c3ded7ddaeeb67",
             181
+          ],
+          "2015-16": [
+            "annual-5c244080341454320e",
+            181
+          ],
+          "2016-17": [
+            "annual-5c244080341454320e",
+            181
+          ],
+          "2017-18": [
+            "annual-ce391f8bf4c977b109",
+            185
+          ],
+          "2018-19": [
+            "annual-ce391f8bf4c977b109",
+            185
+          ],
+          "2019-20": [
+            "annual-6014b4aba80f6a533d",
+            187
           ]
         }
       }
@@ -13865,6 +13970,36 @@
           "2023-24": [
             "annual-4370e0b5e334c81d4b",
             7
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Glenn County",
+      "county": "Glenn",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "names": [
+        "Glenn County"
+      ],
+      "accountReports": {
+        "label": "Development impact fee fund revenue",
+        "pages": {
+          "2014-15": [
+            "annual-1a9e5fe7767f41cd76",
+            136
+          ],
+          "2015-16": [
+            "annual-1a9e5fe7767f41cd76",
+            136
+          ],
+          "2016-17": [
+            "annual-3a6aaaf666bebc90d6",
+            129
           ]
         }
       }
