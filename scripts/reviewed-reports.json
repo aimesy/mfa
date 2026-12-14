@@ -1,5 +1,5 @@
 {
-  "commit": "2079b84d5801e36e5fd363983447fe56f1a842a0",
+  "commit": "dd8109c9551a33e5298a922c9cd3a5ed9a0654c7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3518,11 +3518,22 @@
       "agency": "Oakland city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2021-22"
       ],
       "names": [
         "City of Oakland"
-      ]
+      ],
+      "county": "Alameda",
+      "accountReports": {
+        "label": "Jobs/Housing Impact Fee",
+        "pages": {
+          "2014-15": [
+            "annual-533e46f95666f6804c",
+            8
+          ]
+        }
+      }
     },
     {
       "agency": "Placer County",
@@ -4636,12 +4647,23 @@
       "agency": "Baldwin Park city",
       "group": "municipal",
       "processed": [
+        "2017-18",
         "2018-19",
         "2019-20"
       ],
       "names": [
         "City of Baldwin Park"
-      ]
+      ],
+      "county": "Los Angeles",
+      "accountReports": {
+        "label": "Park Land, Storm Drain NPDS and General Plan fees",
+        "pages": {
+          "2017-18": [
+            "annual-e0b792b4a115604f2a",
+            136
+          ]
+        }
+      }
     },
     {
       "agency": "Calistoga city",
@@ -5118,6 +5140,7 @@
       "agency": "Oroville city",
       "group": "municipal",
       "processed": [
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -5141,6 +5164,10 @@
           "2021-22": [
             "annual-ecdb11a8a1024a9d14",
             42
+          ],
+          "2016-17": [
+            "annual-69b77f81b83e57ca6c",
+            125
           ]
         }
       }
@@ -7210,6 +7237,8 @@
       "agency": "Diamond Bar city",
       "group": "municipal",
       "processed": [
+        "2020-21",
+        "2021-22",
         "2023-24",
         "2024-25"
       ],
@@ -7223,6 +7252,14 @@
           "2024-25": [
             "annual-937188c838e3c7b421",
             77
+          ],
+          "2020-21": [
+            "annual-188915dfc643cd5772",
+            42
+          ],
+          "2021-22": [
+            "annual-65d1df12f20402a4b5",
+            44
           ]
         }
       }
@@ -14946,6 +14983,26 @@
           "2018-19": [
             "annual-df0ac25cdd4281db00",
             153
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Calipatria city",
+      "county": "Imperial",
+      "group": "municipal",
+      "processed": [
+        "2017-18"
+      ],
+      "names": [
+        "City of Calipatria"
+      ],
+      "accountReports": {
+        "label": "Impact Fees and Sewer Connection Fees funds",
+        "pages": {
+          "2017-18": [
+            "annual-dd26b820c8b2e46cd3",
+            50
           ]
         }
       }
