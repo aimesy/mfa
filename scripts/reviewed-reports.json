@@ -1,5 +1,5 @@
 {
-  "commit": "3a1d389242e384bb97b2f73346a38bbc3d3be16c",
+  "commit": "be83d440369b3edacffd2d7ebc3d8857d43f6863",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2044,7 +2044,9 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Marin County"
@@ -2064,6 +2066,14 @@
           "2020-21": [
             "annual-f5950d61846638fba0",
             70
+          ],
+          "2022-23": [
+            "annual-d7367e3890ebeb2ed2",
+            67
+          ],
+          "2023-24": [
+            "annual-d749dd1ccbd6709593",
+            130
           ]
         }
       }
@@ -2308,12 +2318,29 @@
       "agency": "Yuba County",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20"
       ],
       "names": [
-        "County of Yuba"
-      ]
+        "County of Yuba",
+        "Yuba County"
+      ],
+      "county": "Yuba",
+      "accountReports": {
+        "label": "Fire mitigation fees",
+        "pages": {
+          "2016-17": [
+            "annual-aa3eb6685a97f60bce",
+            6
+          ],
+          "2017-18": [
+            "annual-aa3eb6685a97f60bce",
+            6
+          ]
+        }
+      }
     },
     {
       "agency": "Concord city",
