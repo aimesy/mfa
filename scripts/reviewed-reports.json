@@ -1,5 +1,5 @@
 {
-  "commit": "7c72db707d0a1e5a95466a773229219176950201",
+  "commit": "75ba9f8b7262366d56cba18641fb644d88e59df5",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -53449,6 +53449,36 @@
           "url": "https://www.lassencounty.gov/Archive.aspx?ADID=51#page=21"
         }
       ]
+    },
+    {
+      "agency": "Mariposa County",
+      "county": "Mariposa",
+      "years": [
+        "2024-25"
+      ],
+      "source": "In June 2025 the county reported that it imposed no public facility improvement or other impact fees of its own. It distinguished a state-imposed charge, school district fees and the Mariposa Public Utility District’s capacity charges. The March 2026 board packet repeats the county finding. Yosemite West fund 3535 records water and sewer standby charges, without a separate development fee. This finding covers county-imposed impact fees only.",
+      "links": [
+        {
+          "label": "June 2025 housing element, pp. 171–172",
+          "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7655,plainText=false)#page=171"
+        },
+        {
+          "label": "Public utility district charges, p. 187",
+          "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7655,plainText=false)#page=187"
+        },
+        {
+          "label": "Adopted 2024–29 housing element, pp. 42–44",
+          "url": "https://www.mariposacounty.gov/DocumentCenter/View/102248#page=43"
+        },
+        {
+          "label": "Yosemite West FY 2024–25 ledger, p. 33",
+          "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8664,plainText=false)#page=33"
+        },
+        {
+          "label": "Utility district capacity charges, pp. 60–61",
+          "url": "https://www.mariposacounty.gov/DocumentCenter/View/102248#page=61"
+        }
+      ]
     }
   ],
   "nonAnnualHoldings": [
@@ -55113,6 +55143,78 @@
       "source": "The June 2026 council packet labels connection fees for this year as projected. Actual receipts remain unverified.",
       "label": "Council packet, PDF p. 144",
       "url": "https://cityofsanjoaquin.org/wp-content/uploads/2026/06/6-9-26-CoSJ-Regular-Council-Agenda-Packet-Final.pdf#page=144"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2022-23",
+      "source": "Tables 51 and 52 show example water and sewer connection fees. The county identifies Crescent City as the collector on PDF page 213. Those amounts are not county receipts.",
+      "label": "2023 Housing Element, PDF pp. 118–119 and 213",
+      "url": "https://housingdelnorte.com/images/docs/DNCHEU_HE_BR_2023%2003%2007.pdf#page=213"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2022-23",
+      "source": "Table HE-40 attributes fire, water and sewer hookups to independent providers. Traffic charges vary and may depend on individual project conditions. The table does not establish payments to the county.",
+      "label": "2019–24 housing plan, PDF pp. 147–148",
+      "url": "https://legistar2.granicus.com/lassen/attachments/c8729511-091e-4176-a8b3-91394c36ebed.pdf#page=148"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2023-24",
+      "source": "The county submitted its draft on March 11, 2024. The June 7 state review records that the county charges no impact fees. The 2019–24 plan allowed project-specific traffic mitigation. Neither document establishes whether such payments occurred.",
+      "label": "Board packet, PDF pp. 3–4 and 9",
+      "url": "https://legistar2.granicus.com/lassen/attachments/ef28d39a-8193-49e2-8d6e-c43d04710a0c.pdf#page=9"
+    },
+    {
+      "agency": "Lassen County",
+      "county": "Lassen",
+      "year": "2023-24",
+      "source": "Schedule 6 lists $21,247 in actual planning fees in FY 2023–24. This is a processing account without a separately identified development impact fee.",
+      "label": "FY 2024–25 Final Budget, PDF p. 29",
+      "url": "https://www.lassencounty.gov/Archive.aspx?ADID=53#page=29"
+    },
+    {
+      "agency": "Dos Palos city",
+      "county": "Merced",
+      "year": "2022-23",
+      "source": "Page 16 combines $226,941 in licenses, fees and permits. Page 19 groups water and sewer revenue. The storm drain fund shows only investment earnings on page 60. These figures do not isolate fees collected.",
+      "label": "June 2023 audit",
+      "url": "https://dospalos.gov/government/financial-documents/financial-statements/416-city-of-dos-palos-2022-2023-financial-statements-1/file#page=16"
+    },
+    {
+      "agency": "Westmorland city",
+      "county": "Imperial",
+      "year": "2024-25",
+      "source": "The city describes the final FY 2025 payment under the Love’s development agreement as a sales-tax reimbursement. It does not identify a fee received from the developer.",
+      "label": "Proposed FY 2026–27 budget, PDF p. 2",
+      "url": "https://www.cityofwestmorland.net/wp-content/uploads/2026/06/1.-Adopt-FY-26-27-Budget-via-Resolution-2026-11.pdf#page=2"
+    },
+    {
+      "agency": "Mariposa County",
+      "county": "Mariposa",
+      "year": "2022-23",
+      "source": "Yosemite West utility capital reserve fund 3535 shows zero in water and sewer standby fees. The account does not isolate development charges or establish a countywide zero.",
+      "label": "June 11, 2026 committee packet, PDF p. 32",
+      "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8664,plainText=false)#page=32"
+    },
+    {
+      "agency": "Mariposa County",
+      "county": "Mariposa",
+      "year": "2023-24",
+      "source": "Yosemite West utility capital reserve fund 3535 shows $120 in standby fee credits and $3,183 in miscellaneous revenue credits. The ledger does not identify either amount as a new development payment.",
+      "label": "June 11, 2026 committee packet, PDF p. 31",
+      "url": "https://mariposacoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8664,plainText=false)#page=31"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2024-25",
+      "source": "The 2024 Master Fee Ordinance lists the Pebble Beach lift station development fee under County Service Area. County Service Area No. 1 reports separately. The schedule does not establish county receipts.",
+      "label": "Ordinance 2024-001, PDF p. 14",
+      "url": "https://drive.google.com/file/d/1tdACLWestBVJEKQVCtmnrXh2gq2I-hmD/view#page=14"
     }
   ],
   "schoolLapses": [
