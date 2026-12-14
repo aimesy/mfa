@@ -1,5 +1,5 @@
 {
-  "commit": "7b60f5c1898df31ddf54322c753d5f5440f5dc76",
+  "commit": "db1c4fce00d4d67cb5f5c073122cc4a5d627f92c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2639,11 +2639,22 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2024-25"
       ],
       "names": [
         "City of Paramount"
-      ]
+      ],
+      "county": "Los Angeles",
+      "accountReports": {
+        "label": "Sewer reconstruction, public art, storm drain and General Plan fees",
+        "pages": {
+          "2024-25": [
+            "annual-6327fa4ed5cb9f48d5",
+            151
+          ]
+        }
+      }
     },
     {
       "agency": "Benicia city",
@@ -7287,10 +7298,12 @@
       "agency": "San Joaquin city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
+        "2021-22",
         "2022-23"
       ],
       "names": [
@@ -7298,7 +7311,7 @@
       ],
       "county": "Fresno",
       "accountReports": {
-        "label": "Impact Fees fund balances and interest",
+        "label": "Impact fee fund balances, interest and sewer connection fees",
         "pages": {
           "2016-17": [
             "annual-76882bc5b668e79cc1",
@@ -7315,6 +7328,14 @@
           "2022-23": [
             "annual-fa69fede5535f1387c",
             52
+          ],
+          "2021-22": [
+            "annual-2b5da44da3d3365ad8",
+            16
+          ],
+          "2014-15": [
+            "annual-61ce50cd81d388b51f",
+            21
           ]
         }
       }
@@ -14580,6 +14601,26 @@
           "2019-20": [
             "annual-ba784ffc3d1a5cfda9",
             24
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Mariposa County",
+      "county": "Mariposa",
+      "group": "municipal",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "Mariposa County"
+      ],
+      "accountReports": {
+        "label": "EDU additional capacity • account 001-0000-307.10-10",
+        "pages": {
+          "2014-15": [
+            "annual-55237250d4ffe7c41a",
+            33
           ]
         }
       }
