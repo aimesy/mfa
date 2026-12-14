@@ -51236,12 +51236,59 @@
       "agency": "Modoc County",
       "county": "Modoc",
       "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24"
       ],
-      "source": "FY 2021–22 through 2023–24. Modoc County says it imposes no development impact fees in both its January 2021 and May 2025 adopted housing elements. Both cite the 2016 planning fee schedule and describe a park fee whose amount was still to be set. The listed $1,000 sewer hookup is a rate, with no county receipt identified. The plans name separate utility districts, and each annual audit lists the county’s three enterprise funds. None operates a sewer utility. This finding covers scheduled county impact fees during the full fiscal years between the plans. It excludes district fees and project-specific conditions.",
+      "source": "FY 2018–19 through 2023–24. Modoc County reports no development impact fees in its January 2021 and May 2025 adopted plans. For the first three years we infer the same policy from the county’s 2017 public draft, the March 2018 plan adoption and the 2021 plan. The draft and 2021 plan cite the same 2016 fee schedule. We could verify adoption but could not check the final 2018 fee page. The subdivision ordinance leaves the park fee amount to a separate resolution. We found none in the minutes reviewed, and the 2021 and 2025 plans still say the amount is to be set. County audits list no sewer enterprise. The plans list a $1,000 hookup price without identifying a county receipt. This finding covers scheduled county impact fees only. It excludes district charges and project-specific conditions.",
       "links": [
+        {
+          "label": "2016 fee schedule approval",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=187,plainText=false)#page=5"
+        },
+        {
+          "label": "September 2017 minutes, pp. 5–6",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=631,plainText=false)#page=5"
+        },
+        {
+          "label": "Subdivision ordinance, p. 95",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=630,plainText=false)#page=95"
+        },
+        {
+          "label": "2017 public draft, pp. 64–66",
+          "url": "https://www.hcd.ca.gov/housing-elements/docs/modoc-county-5th-draft110617.pdf#page=64"
+        },
+        {
+          "label": "2018 adoption packet, pp. 36–40",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=264,plainText=false)#page=36"
+        },
+        {
+          "label": "March 2018 minutes, pp. 3–4",
+          "url": "https://modoccoca.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=265,plainText=false)#page=3"
+        },
+        {
+          "label": "Adopted General Plan, p. 119",
+          "url": "https://www.countyofmodoc.gov/DocumentCenter/View/589/2018-General-Plan-Amendment-PDF#page=119"
+        },
+        {
+          "label": "Newell district review, p. 15",
+          "url": "https://www.modoclafco.org/uploads/1/1/4/5/11454087/adopted_newell_county_h2o_dist_msr-soi_d3_10.4.16.pdf#page=15"
+        },
+        {
+          "label": "FY 2018-19 audit, pp. 10 and 14",
+          "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=67#page=10"
+        },
+        {
+          "label": "FY 2019-20 audit, pp. 10 and 14",
+          "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=63#page=10"
+        },
+        {
+          "label": "FY 2020-21 audit, pp. 10 and 14",
+          "url": "https://www.countyofmodoc.gov/Archive.aspx?ADID=78#page=10"
+        },
         {
           "label": "2021 adopted plan, pp. 73–76",
           "url": "https://www.hcd.ca.gov/housing-elements/docs/modoc-county-6th-adopted012721.pdf#page=74"
@@ -51773,6 +51820,38 @@
       "source": "The city identifies deposits from residents made before 2007 for future curb, gutter and right-of-way work.",
       "label": "FY 2019–20 budget",
       "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202019-20/2019-20%20Budget.pdf#page=41"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2014-15",
+      "source": "Fire Fund 2042 reports commercial and noncommercial mitigation revenue in accounts 461057 and 461058. The county lists impact fees separately in its later budget. These entries alone do not show what developers paid.",
+      "label": "FY 2016–17 budget, PDF p. 145",
+      "url": "https://www.tehama.gov/wp-content/uploads/2021/06/16-17-BUDGET_.pdf#page=145"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2014-15",
+      "source": "The later fire budget distinguishes impact fees from the two mitigation accounts. It cannot establish the earlier amounts.",
+      "label": "FY 2024–25 budget, PDF p. 27",
+      "url": "https://www.tehama.gov/wp-content/uploads/2024/11/2024-2025-Adopted-Budget.pdf#page=27"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2015-16",
+      "source": "Fire Fund 2042 reports commercial and noncommercial mitigation revenue in accounts 461057 and 461058. The county lists impact fees separately in its later budget. These entries alone do not show what developers paid.",
+      "label": "FY 2016–17 budget, PDF p. 145",
+      "url": "https://www.tehama.gov/wp-content/uploads/2021/06/16-17-BUDGET_.pdf#page=145"
+    },
+    {
+      "agency": "Tehama County",
+      "county": "Tehama",
+      "year": "2015-16",
+      "source": "The later fire budget distinguishes impact fees from the two mitigation accounts. It cannot establish the earlier amounts.",
+      "label": "FY 2024–25 budget, PDF p. 27",
+      "url": "https://www.tehama.gov/wp-content/uploads/2024/11/2024-2025-Adopted-Budget.pdf#page=27"
     }
   ]
 }
