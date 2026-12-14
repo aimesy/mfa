@@ -1,5 +1,5 @@
 {
-  "commit": "a125bb58e8bd652673322a7f31ba06878a69c06a",
+  "commit": "cbfebf4284ffa63eb6587234a7544ef6b9e6214e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -730,11 +730,22 @@
         "2024-25"
       ],
       "processed": [
+        "2019-20",
         "2024-25"
       ],
       "names": [
         "City of Irwindale"
-      ]
+      ],
+      "county": "Los Angeles",
+      "accountReports": {
+        "label": "Development impact fee receipts",
+        "pages": {
+          "2019-20": [
+            "annual-ad4a4e8a3c979ad3f7",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Modesto city",
