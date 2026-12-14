@@ -1,5 +1,5 @@
 {
-  "commit": "1980be0e8df6341911581273dd0dc35a64595021",
+  "commit": "f5f3bc9fea1a0b1eee938ddf0e7aa4f500f3e1df",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2762,6 +2762,7 @@
       "agency": "Winters city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -2773,7 +2774,17 @@
       ],
       "names": [
         "City of Winters"
-      ]
+      ],
+      "county": "Yolo",
+      "accountReports": {
+        "label": "Historical impact fee receipts",
+        "pages": {
+          "2014-15": [
+            "annual-e26424ae1399780b41",
+            3
+          ]
+        }
+      }
     },
     {
       "agency": "Lodi city",
@@ -3862,6 +3873,7 @@
       "agency": "San Carlos city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -3871,7 +3883,17 @@
       ],
       "names": [
         "City of San Carlos"
-      ]
+      ],
+      "county": "San Mateo",
+      "accountReports": {
+        "label": "Park Fee and Parking In-Lieu funds",
+        "pages": {
+          "2014-15": [
+            "annual-fa04158dbf1b5ed396",
+            192
+          ]
+        }
+      }
     },
     {
       "agency": "Sutter County",
@@ -7298,6 +7320,8 @@
       "agency": "Diamond Bar city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2023-24",
@@ -7321,6 +7345,14 @@
           "2021-22": [
             "annual-65d1df12f20402a4b5",
             44
+          ],
+          "2016-17": [
+            "annual-e9410302b6a3a440b9",
+            20
+          ],
+          "2019-20": [
+            "annual-e407c2fc4d6e6adf19",
+            7
           ]
         }
       }
@@ -51586,14 +51618,6 @@
       "source": "The record shows $28,006. Schedule 9, account 101-100-90772 identifies Elk Valley Rancheria impact fees. The county lists Stimson transfers separately. The purpose of the payment and its connection to development remain unverified.",
       "label": "Source, PDF p. 77",
       "url": "https://drive.google.com/file/d/1We0ztYvdWLFUOt30jbq1yeHpOmLXkROr/view?usp=drivesdk#page=77"
-    },
-    {
-      "agency": "Diamond Bar city",
-      "county": "Los Angeles",
-      "year": "2019-20",
-      "source": "The record shows $40,000. The city reports construction development taxes in CI_FUNC_REV_EXP row 2591. The record does not distinguish a fee from a tax.",
-      "label": "Controller dataset",
-      "url": "https://bythenumbers.sco.ca.gov/d/885w-tc2s"
     },
     {
       "agency": "Dos Palos city",
