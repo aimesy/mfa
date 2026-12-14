@@ -339,9 +339,9 @@ export function reconcilePublishedCounties(inventory) {
   }
 }
 
-// Keep a new report even when an older one for the same year was misfiled.
+// Keep new evidence when a provisional holding was misfiled or was not an annual report.
 export function excludeMisfiledHoldings(inventory, review) {
-  for (const r of [...review.misfiledSchoolReports, ...review.misfiledReports]) {
+  for (const r of [...review.misfiledSchoolReports, ...review.misfiledReports, ...(review.nonAnnualHoldings || [])]) {
     const entry = inventory[r.agencyID];
     if (!entry || entry.agency_name !== r.agency || (entry.county || "") !== r.county) continue;
     for (const fy of r.years) {

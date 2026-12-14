@@ -49604,6 +49604,30 @@
         "2021-22"
       ],
       "source": "On October 10, 2022, Bell Gardens staff told the City Council the city had yet to adopt development impact fee legislation. Item 1 proposed adding Chapter 3.27. The eight full fiscal years through June 2022 predate this program. See PRA 26-470, Agenda Packet_2022-10-10_CC.pdf, PDF page 1 (printed page 8). This finding concerns the development impact fees only.\n"
+    },
+    {
+      "agency": "Rosemead city",
+      "county": "Los Angeles",
+      "years": [
+        "2014-15"
+      ],
+      "source": "Rosemead’s Resolution 2015-07 added four development impact fees to the fee schedule. Section 4 deferred the effective date by 60 days. The city’s December 13, 2016 council packet (PDF pages 4 and 7) confirms implementation in FY 2015–16 and a zero opening balance. FY 2014–15 predates the program."
+    }
+  ],
+  "nonAnnualHoldings": [
+    {
+      "agencyID": "ca-incorporated_city_or_town-0662896",
+      "agency": "Rosemead city",
+      "county": "Los Angeles",
+      "years": [
+        "2014-15"
+      ],
+      "excludedHashes": [
+        "3e05f53ce41823e5f9747dbd724db94856a91fb2d29b67a4db6ccb0c8abe8bf6"
+      ],
+      "reason": "Resolution 2015-07 establishes a fee schedule. It contains no annual activity report.",
+      "url": "https://rosemeadca.gov/Documents/Departments/Community%20Development/Planning/CC.pdf?t=202510211856400",
+      "report": "https://cityofrosemead.granicus.com/MetaViewer.php?view_id=2&clip_id=1535&meta_id=115882#page=7"
     }
   ]
 }

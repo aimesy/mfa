@@ -265,3 +265,21 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   assert.throws(() => run([review], {ledgerYears}));
   assert.throws(() => run([review], {controllerYears}));
 }
+
+{
+  const year = "2014-15";
+  const rule = {agencyID:"rose", agency:"Rosemead city", county:"Los Angeles",
+    years:[year], excludedHashes:["fee-schedule"]};
+  const review = {misfiledSchoolReports:[], misfiledReports:[], nonAnnualHoldings:[rule]};
+  const remaining = (hashes, published = [], candidates = []) => {
+    const rose = {agency_name:rule.agency, county:rule.county,
+      held_annual:{[year]:hashes.map(sha256 => ({sha256}))},
+      annual_years_held_provisional:[year], published_years:published, annual_candidates:candidates};
+    excludeMisfiledHoldings({rose}, review);
+    return rose.annual_years_held_provisional;
+  };
+  assert.deepEqual(remaining(["fee-schedule"]), []);
+  assert.deepEqual(remaining(["fee-schedule", "new-report"]), [year]);
+  assert.deepEqual(remaining(["fee-schedule"], [year]), [year]);
+  assert.deepEqual(remaining(["fee-schedule"], [], ["pending"]), [year]);
+}
