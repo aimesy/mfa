@@ -1,5 +1,5 @@
 {
-  "commit": "c8c5551a52837c2fba171d0d8d4db1266fcf467b",
+  "commit": "93d525370669af6361f8d82a56f4ab6ccc57664c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -9514,11 +9514,26 @@
       "county": "Lake",
       "processed": [
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Lake County Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2023-24": [
+            "annual-1e32514a5f698561d5",
+            19
+          ],
+          "2024-25": [
+            "annual-737408d9904ff74ad8",
+            59
+          ]
+        }
+      }
     },
     {
       "agency": "Lake County Sanitation District",
@@ -9959,13 +9974,23 @@
       "group": "special",
       "county": "Nevada",
       "processed": [
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
       ],
       "names": [
         "Nevada County Consolidated Fire District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2021-22": [
+            "annual-3759bb6df0c0e6ec0e",
+            24
+          ]
+        }
+      }
     },
     {
       "agency": "Nevada Joint Union High",
@@ -13245,11 +13270,21 @@
       "county": "Mendocino",
       "group": "special",
       "processed": [
+        "2022-23",
         "2023-24"
       ],
       "names": [
         "Ukiah Valley Fire Protection District"
-      ]
+      ],
+      "accountReports": {
+        "label": "Mitigation fees • draft",
+        "pages": {
+          "2022-23": [
+            "annual-330a0b2265d3ee393d",
+            13
+          ]
+        }
+      }
     },
     {
       "agency": "Arvin Community Services District",
@@ -14016,7 +14051,8 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "Fresno County Transportation Authority"
@@ -14059,6 +14095,10 @@
           "2020-21": [
             "source-e9055ac4c1e584b9",
             1
+          ],
+          "2023-24": [
+            "annual-49f84afbde357bef67",
+            23
           ]
         }
       }
@@ -15264,6 +15304,56 @@
           "2019-20": [
             "annual-d06b997515ce75407a",
             170
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Western Riverside County Regional Conservation Authority",
+      "county": "Riverside",
+      "group": "special",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "Western Riverside County Regional Conservation Authority"
+      ],
+      "accountReports": {
+        "label": "Impact fee reports",
+        "pages": {
+          "2018-19": [
+            "annual-b47fe2d9a623fd1abe",
+            2
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Nevada County Local Transportation Commission",
+      "county": "",
+      "group": "special",
+      "processed": [
+        "2021-22",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Nevada County Local Transportation Commission"
+      ],
+      "accountReports": {
+        "label": "Regional cash accounts",
+        "pages": {
+          "2024-25": [
+            "annual-c5f07a533648ec5033",
+            5
+          ],
+          "2021-22": [
+            "annual-35b51142249dcafdf3",
+            42
+          ],
+          "2023-24": [
+            "annual-1e48099ec2bebe45f7",
+            28
           ]
         }
       }
@@ -51616,6 +51706,57 @@
         "c807ed7650b98e9c5a7237a26a016f7b051a29865d21c2b16786807b65e7f4d2",
         "d8b7df019ab23303c8aff2173d5d7b0bdad9954fc3a4130f1761f4315ad3107a"
       ]
+    },
+    {
+      "agency": "North County Regional Occupational Center/Program (ROC/P)",
+      "county": "Santa Clara",
+      "recipient": "Fremont Union High",
+      "inventory": "2026-12-13T21:34:11.190189+00:00",
+      "years": [
+        "2024-25"
+      ],
+      "agencyID": "43766200000000",
+      "excludedHashes": [
+        "29b5985b330507e2e9f3f26f76d1ce129975cedd3c5d1009e6fee9eda3ae6297",
+        "d6f115b23cdae15da7aaecb1b94b05af07a8f11066ea4330dc25f88ceac42fb2"
+      ]
+    },
+    {
+      "agency": "North County Regional Occupational Center/Program (ROC/P)",
+      "county": "Santa Clara",
+      "recipient": "Palo Alto Unified",
+      "inventory": "2026-12-13T21:34:11.190189+00:00",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "agencyID": "43766200000000",
+      "excludedHashes": [
+        "14877659caf3b578b876df7281907f428203f2b48d2ec0b47e7e7ef2522cca9e",
+        "2f7dd994bf0cff5c2cdddb8c70d4b9c91c639107a23c245a4d7de37294724548",
+        "3f496253c235a63e88f9aa4b801f464eb9a63bfef167c5c78f10005d6a7f5fe8",
+        "43d9e5529e9ba00087bb12250ebb324674d1e6166072c1a25ad4671954819689",
+        "496e560287b95e7212de2a1b879b731220b7b336baa8df55c88896aaeb55f212",
+        "4d59b5f3bda0453e8e9826425c65f4bb96b49ad1d1fcd6a94cdf4d480fd6ab5d",
+        "53f585c27b2bd43c61e15d66ffc1d97aeb20eed3cbcace1036b628a3f19105e0",
+        "5b43e1dff3843410f51adba9dc7f10420ba7ffa07b23fe016d75d32ba8b2ef1f",
+        "747c308642ce75c97463e0d9a7b78ee99fd034e7a8a2422b3028c8278bc48bb7",
+        "a5cb1c1bcace9d15b21033b24358ddd29b9a3c9fb41e56b21dc4cd4b24858391",
+        "bf55c9e4c36812804eb489e39afec0a078824566f3847b606217f207b178ddd4",
+        "c22eac64abe36561940e1a337876e22f171fea03583ba14e15128b03d12fafef",
+        "d84da8b6f65912ee6f61ae49bc6b051613da82fa9e6f561d8a5ab6190bf09cbb",
+        "e0def051b214d7feeb19402417b0bc9c975743f6618863f8f82ed203f5d31219",
+        "e1f872c1bf7731ff4c9a08ccdab6ee7c648966d35da7788f907dc2070dcc9e94",
+        "e96cf5eac15c3cec06868720f3c8d87e4c6a4ebe2b09938b6cffad195184aa5a",
+        "fac0054d9a963fbca45eef8dfdb26ae0ff30b63f88981bb65aa92972d59f1646"
+      ]
     }
   ],
   "misfiledReports": [
@@ -53363,6 +53504,204 @@
       "source": "The wastewater survey lists sewer connection fees at approximately 0.39% of revenue. The survey does not give an annual dollar amount for this line.",
       "label": "Water Board survey CSV, row 1892, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2014-15",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district. The row label appears on the preceding page, PDF page 38.",
+      "label": "Murrieta annual financial report, p. 25",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=90#page=39",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2015-16",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district. The row label appears on the preceding page, PDF page 37.",
+      "label": "Murrieta annual financial report, p. 23",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=91#page=38",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2016-17",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 24",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=92#page=44",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2017-18",
+      "source": "The district reports $100 in Developer Participation. The budget comparison confirms the actual amount on PDF page 103. Neither schedule identifies how much, if any, came from impact fees.",
+      "label": "Murrieta annual financial report, p. 24",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=93#page=44",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2018-19",
+      "source": "The district reports $145 in Developer Participation. The budget comparison confirms the actual amount on PDF page 107. Neither schedule identifies how much, if any, came from impact fees.",
+      "label": "Murrieta annual financial report, p. 26",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=640#page=48",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2019-20",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 28",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=727#page=53",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2020-21",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 94",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=798#page=131",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2021-22",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 98",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=878#page=135",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2022-23",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 108",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=915#page=149",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2023-24",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 106",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=942#page=143",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Community Services District",
+      "county": "Riverside",
+      "year": "2024-25",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 109",
+      "url": "https://www.murrietaca.gov/DocumentCenter/View/16323#page=153",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2014-15",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 24",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=90#page=38",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2015-16",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 22",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=91#page=37",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2016-17",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 24",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=92#page=44",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2017-18",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 24",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=93#page=44",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2018-19",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 26",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=640#page=48",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2019-20",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 28",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=727#page=53",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2020-21",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 25",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=798#page=55",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2021-22",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 25",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=878#page=55",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2022-23",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 27",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=915#page=61",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2023-24",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 24",
+      "url": "https://www.murrietaca.gov/Archive.aspx?ADID=942#page=54",
+      "group": "special"
+    },
+    {
+      "agency": "Murrieta Fire Protection District",
+      "county": "Riverside",
+      "year": "2024-25",
+      "source": "The district’s column shows a dash for Developer Participation. This does not establish an annual impact fee amount for the district.",
+      "label": "Murrieta annual financial report, p. 25",
+      "url": "https://www.murrietaca.gov/DocumentCenter/View/16323#page=61",
       "group": "special"
     }
   ]

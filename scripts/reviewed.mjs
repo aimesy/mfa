@@ -288,7 +288,7 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       throw Error("Invalid open evidence for " + agency);
     const [a] = matches;
     const before = group === "municipal" ? (d.incorporations.find(r => r.agency === agency)?.before || 0) : 0;
-    if (a[6] || ((before | a[4] | a[5]) & (1 << i)) ||
+    if (a[6] || ((before | (group === "municipal" ? a[4] : 0) | a[5]) & (1 << i)) ||
         group === "municipal" && d.noFeeYears.some(r => r.agency === agency && r.years.includes(year)) ||
         group === "municipal" && d.nonposting.some(r => r.agency === agency && r.year === year))
       throw Error("Resolved year still has open evidence for " + agency + " " + year);
@@ -361,15 +361,27 @@ export function reconcilePublishedCounties(inventory) {
 
 // Keep new evidence when a provisional holding was misfiled or was not an annual report.
 export function excludeMisfiledHoldings(inventory, review) {
+  // One agency-year can hold reports from several other districts. Combine
+  // only the reviewed hashes for that specific inventory entry and year.
+  const exclusions = new Map();
   for (const r of [...review.misfiledSchoolReports, ...review.misfiledReports, ...(review.nonAnnualHoldings || [])]) {
     const entry = inventory[r.agencyID];
     if (!entry || entry.agency_name !== r.agency || (entry.county || "") !== r.county) continue;
+    if (!exclusions.has(entry)) exclusions.set(entry, new Map());
+    const years = exclusions.get(entry);
     for (const fy of r.years) {
-      const docs = entry.held_annual[fy];
-      if (docs?.length && docs.every(doc => r.excludedHashes.includes(doc.sha256)) &&
-          !entry.published_years.includes(fy) && !entry.annual_candidates.length)
-        entry.annual_years_held_provisional = entry.annual_years_held_provisional.filter(y => y !== fy);
+      if (!years.has(fy)) years.set(fy, new Set());
+      for (const hash of r.excludedHashes) years.get(fy).add(hash);
     }
+  }
+  for (const [entry, years] of exclusions) {
+    if (entry.annual_candidates.length) continue;
+    entry.annual_years_held_provisional = entry.annual_years_held_provisional.filter(fy => {
+      const docs = entry.held_annual[fy];
+      const excluded = years.get(fy);
+      return !excluded || !docs?.length || entry.published_years.includes(fy) ||
+        docs.some(doc => !excluded.has(doc.sha256));
+    });
   }
 }
 

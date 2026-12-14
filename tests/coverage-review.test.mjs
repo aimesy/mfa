@@ -237,6 +237,29 @@ assert.throws(()=>applyReviewed(pairedSchools(),{...pairReview(),schoolFilings:{
   assert.deepEqual(marin.annual_years_held_provisional,[]);
 }
 
+{
+  const program = "North County Regional Occupational Center/Program (ROC/P)";
+  const first = "2023-24", second = "2024-25";
+  const school = {agencyID:"43766200000000", agency:program, county:"Santa Clara"};
+  const review = {misfiledReports:[], misfiledSchoolReports:[
+    {...school, recipient:"Palo Alto Unified", years:[first, second], excludedHashes:["pa23","pa24"]},
+    {...school, recipient:"Fremont Union High", years:[second], excludedHashes:["fu24","five-year"]}
+  ]};
+  const inventory = {[school.agencyID]:{
+    agency_name:program, county:school.county, annual_candidates:[], published_years:[],
+    annual_years_held_provisional:[first, second],
+    held_annual:{[first]:[{sha256:"pa23"},{sha256:"fu24"}],
+      [second]:[{sha256:"pa24"},{sha256:"fu24"},{sha256:"five-year"}]}
+  }};
+  const entry = inventory[school.agencyID];
+  excludeMisfiledHoldings(inventory, review);
+  // The Fremont review applies only to the second year.
+  assert.deepEqual(entry.annual_years_held_provisional,[first]);
+  entry.held_annual[first].pop();
+  excludeMisfiledHoldings(inventory, review);
+  assert.deepEqual(entry.annual_years_held_provisional,[]);
+}
+
 const newlyIncorporated = () => ({...data(), types:["city"], counties:["Example"]});
 const incorporation = {agency:"Example city", county:"Example", date:"2024-07-01", source:"City clerk"};
 const incorporated = (r, other = {}) => applyReviewed(newlyIncorporated(), {
@@ -302,12 +325,14 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
 {
   const note = {group:"special", agency:"Example", county:"Kern", year:"2023-24",
     source:"Survey percentage", label:"Survey", url:"https://example.org/fees.csv"};
-  const run = (openEvidence, districtFilings = {}) => {
+  const run = (openEvidence, districtFilings = {}, held = false) => {
     const roster = specialRoster();
     roster.agencies = roster.agencies.slice(0, 1);
+    if (held) roster.agencies[0][4] |= 1 << roster.years.indexOf(note.year);
     return applyReviewed(roster, {reports:[], nonposting:[], openEvidence, districtFilings});
   };
   assert.deepEqual(run([note]).openEvidence, [note]);
+  assert.deepEqual(run([note], {}, true).openEvidence, [note]);
   assert.deepEqual(run([note]).agencies, run([]).agencies);
   assert.throws(() => run([note], {"2132-2023":specialFiler}));
   assert.throws(() => run([{...note, group:"municipal"}]));
