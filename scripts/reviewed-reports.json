@@ -1,5 +1,5 @@
 {
-  "commit": "6f8257f5c37fc154e295107092c0119e9c226da0",
+  "commit": "20a01321a705b220c1580945f479444bc30c5514",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -55337,6 +55337,22 @@
       "label": "Water Board survey CSV, row 1839, column AP",
       "url": "https://publish.data.ca.gov/dataset/21415426-f919-4f79-a1cf-7804a9110152/resource/ebac19f0-618f-4d5f-8610-c826877b66c2/download/standard-1218-public-only.csv",
       "group": "special"
+    },
+    {
+      "agency": "La Palma city",
+      "county": "Orange",
+      "year": "2025-26",
+      "source": "On December 14, 2026, the deputy city clerk replied, “The records included in my previous email were the only records responsive to this request.” The FY 2025–26 ledger entries are annual display sign fees. They do not establish development impact fee receipts.",
+      "label": "City of La Palma website",
+      "url": "https://www.lapalmaca.gov"
+    },
+    {
+      "agency": "Stanton city",
+      "county": "Orange",
+      "year": "2025-26",
+      "source": "On December 14, 2026, the city clerk reported no responsive documents for the payment and refund follow-up. The explanation concerns refund and audit requests and cites annual reports only through FY 2024–25. It does not establish FY 2025–26 receipts or zero collections.",
+      "label": "City of Stanton website",
+      "url": "https://www.stantonca.gov"
     }
   ],
   "schoolLapses": [
@@ -56888,6 +56904,14 @@
         "ledger": true
       },
       {
+        "agency": "Anderson city",
+        "county": "Shasta",
+        "status": "ledger",
+        "detail": "Parks improvement payments",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Arcadia city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57084,6 +57108,14 @@
           "City of Fontana"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Fremont city",
+        "county": "Alameda",
+        "status": "ledger",
+        "detail": "City DIF payments with signed adjustments",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Fullerton city",
@@ -57342,6 +57374,14 @@
         "ledger": false
       },
       {
+        "agency": "Oroville city",
+        "county": "Butte",
+        "status": "ledger",
+        "detail": "Development impact fee account 1341540-4720",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Oxnard city",
         "county": "Ventura",
         "status": "collections",
@@ -57376,6 +57416,14 @@
         "county": "Ventura",
         "status": "open",
         "detail": "The four ledger entries are meter payments. They do not establish impact or capacity fees.",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Rancho Cordova city",
+        "county": "Sacramento",
+        "status": "ledger",
+        "detail": "Completed community facilities and library payments",
         "names": [],
         "ledger": true
       },
@@ -57454,6 +57502,16 @@
         "ledger": true
       },
       {
+        "agency": "Santa Ana city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "13 fee amounts reconciled against dated balances • conflicting year in table heading",
+        "names": [
+          "City of Santa Ana"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Santa Barbara County",
         "county": "Santa Barbara",
         "status": "collections",
@@ -57472,6 +57530,14 @@
           "County of Santa Cruz"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Santa Rosa city",
+        "county": "Sonoma",
+        "status": "ledger",
+        "detail": "Park payments and credits • repeated rows excluded",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Sierra County",
@@ -57554,6 +57620,14 @@
         "county": "Tulare",
         "status": "ledger",
         "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Watsonville city",
+        "county": "Santa Cruz",
+        "status": "ledger",
+        "detail": "Eight impact fee accounts",
         "names": [],
         "ledger": true
       },
