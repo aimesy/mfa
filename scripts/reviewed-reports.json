@@ -1,5 +1,5 @@
 {
-  "commit": "eeb79e68636f06ff175cf66424d66b6577ea892a",
+  "commit": "5710a99da16527f9b20e9786e2a42079cbfc78e2",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1950,6 +1950,12 @@
       "agency": "Desert Hot Springs city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -1959,7 +1965,37 @@
       "names": [
         "City of Desert Hot Springs",
         "Desert Hot Springs city"
-      ]
+      ],
+      "county": "Riverside",
+      "accountReports": {
+        "label": "Quimby Act fund",
+        "pages": {
+          "2014-15": [
+            "annual-44eed5945e319f1717",
+            123
+          ],
+          "2015-16": [
+            "annual-9ae52fe3e2fa05c462",
+            123
+          ],
+          "2016-17": [
+            "annual-982ec819f4c6ed8ec8",
+            119
+          ],
+          "2017-18": [
+            "annual-85f30cd20406e0d974",
+            113
+          ],
+          "2018-19": [
+            "annual-e9394f44e3b8688435",
+            119
+          ],
+          "2019-20": [
+            "annual-ebb261bdd1f55599ab",
+            115
+          ]
+        }
+      }
     },
     {
       "agency": "Indio city",
@@ -2034,6 +2070,7 @@
       "agency": "Imperial County",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -2047,7 +2084,17 @@
       ],
       "names": [
         "Imperial County"
-      ]
+      ],
+      "county": "Imperial",
+      "accountReports": {
+        "label": "Public Works Impact Fees",
+        "pages": {
+          "2014-15": [
+            "annual-765708bc19f332e20c",
+            107
+          ]
+        }
+      }
     },
     {
       "agency": "Petaluma city",
@@ -2313,6 +2360,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2023-24"
@@ -2320,7 +2368,17 @@
       "names": [
         "County of Yolo",
         "Yolo County"
-      ]
+      ],
+      "county": "Yolo",
+      "accountReports": {
+        "label": "Annual development impact fee report",
+        "pages": {
+          "2019-20": [
+            "annual-293027ab0c77ee0b45",
+            11
+          ]
+        }
+      }
     },
     {
       "agency": "Carpinteria city",
@@ -5314,12 +5372,23 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19"
       ],
       "names": [
         "City of Anaheim"
-      ]
+      ],
+      "county": "Orange",
+      "accountReports": {
+        "label": "Transportation corridor impact fees",
+        "pages": {
+          "2016-17": [
+            "annual-f5b821c9f44a3d1e4b",
+            18
+          ]
+        }
+      }
     },
     {
       "agency": "Selma city",
@@ -13734,17 +13803,52 @@
       "county": "Santa Barbara",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
         "City of Santa Barbara"
       ],
       "accountReports": {
-        "label": "Inclusionary housing in-lieu fees",
+        "label": "Development, utility and housing fee records",
         "pages": {
           "2024-25": [
             "annual-cf417f3e1a454d628e",
             31
+          ],
+          "2014-15": [
+            "annual-4370e0b5e334c81d4b",
+            1
+          ],
+          "2018-19": [
+            "annual-4370e0b5e334c81d4b",
+            2
+          ],
+          "2019-20": [
+            "annual-4370e0b5e334c81d4b",
+            3
+          ],
+          "2020-21": [
+            "annual-4370e0b5e334c81d4b",
+            4
+          ],
+          "2021-22": [
+            "annual-4370e0b5e334c81d4b",
+            5
+          ],
+          "2022-23": [
+            "annual-4370e0b5e334c81d4b",
+            6
+          ],
+          "2023-24": [
+            "annual-4370e0b5e334c81d4b",
+            7
           ]
         }
       }
