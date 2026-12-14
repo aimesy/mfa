@@ -302,28 +302,47 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   return d;
 }
 
+// Exclude complete fiscal years only. The same CDE code can have both
+// formation and closure notices, sometimes in the same fiscal year.
 function applySchoolReorganizations(d, reviews = []) {
   d.schoolReorganizations = {};
-  const seen = new Set();
+  const seen = new Map();
   for (const r of reviews) {
-    const {code, county, agency, type, effective, status, source, years} = r;
+    const {code, county, agency, type, effective, status, source, archiveURL, years} = r;
     const matches = d.agencies.filter(a => a[0] === agency && d.classes[a[1]].key === "school" &&
       d.types[a[2]] === type && d.counties[a[3]] === county);
     const index = d.agencies.indexOf(matches[0]);
-    const start = Number(effective.slice(0, 4));
-    const expected = d.years.filter(y => status === "New" ? Number(y.slice(0,4)) < start : Number(y.slice(0,4)) >= start);
-    const suffix = String(start).slice(2) + String(start + 1).slice(2);
-    if (matches.length !== 1 || !/^\d{7}$/.test(code) || !r.reportedName || seen.has(code) ||
-        d.schoolReorganizations[index] || d.schoolLapses[index] || !["New","Closed"].includes(status) ||
-        effective !== start + "-07-01" || source !== "https://www.cde.ca.gov/ds/si/ds/reorg" + suffix + ".asp" ||
+    const prior = d.schoolReorganizations[index];
+    const opened = status === "New";
+    const date = new Date(effective);
+    const notice = /^https:\/\/www\.cde\.ca\.gov\/ds\/si\/ds\/reorg(\d\d)(\d\d)\.asp$/.exec(source);
+    const start = Number("20" + notice?.[1]);
+    // June closures may appear in the following school year's notice.
+    const earliest = start + (opened ? "-07-01" : "-06-01");
+    const latest = (start + 1) + "-06-30";
+    const archive = /^https:\/\/web\.archive\.org\/web\/\d{14}id_\/(?:https:\/\/www\.cde\.ca\.gov|http:\/\/www\.cde\.ca\.gov:80)(\/ds\/si\/ds\/reorg\d{4}\.asp)$/.exec(archiveURL);
+    const expected = d.years.filter(y => opened ? (Number(y.slice(0,4)) + 1) + "-06-30" < effective :
+      y.slice(0,4) + "-07-01" >= effective);
+    if (matches.length !== 1 || !/^\d{7}$/.test(code) || !r.reportedName ||
+        (seen.has(code) && seen.get(code) !== index) || d.schoolLapses[index] ||
+        (prior && (prior.code !== code || prior.events.some(e => e.status === status ||
+          (opened ? e.effective <= effective : e.effective >= effective)))) ||
+        !["New","Closed"].includes(status) || !Number.isFinite(+date) || date.toISOString().slice(0,10) !== effective ||
+        !notice || start + 1 !== Number("20" + notice[2]) || effective < earliest || effective > latest ||
+        (archiveURL !== undefined && (!archive || "https://www.cde.ca.gov" + archive[1] !== source)) ||
         (d.schoolFilings[index] && d.schoolFilings[index].code !== code) ||
         !expected.length || JSON.stringify(years) !== JSON.stringify(expected))
       throw Error("Invalid school reorganization for " + agency);
-    const excluded = years.reduce((m, y) => m | (1 << d.years.indexOf(y)), 0);
+    const mask = years.reduce((m, y) => m | (1 << d.years.indexOf(y)), 0);
     const [row] = matches;
-    if (row[6] || ((row[4] | row[5]) & excluded)) throw Error("Conflicting school reorganization for " + agency);
-    seen.add(code);
-    d.schoolReorganizations[index] = {...r, excluded};
+    if (row[6] || ((row[4] | row[5]) & mask)) throw Error("Conflicting school reorganization for " + agency);
+    seen.set(code, index);
+    const entry = prior || {code, events:[], before:0, after:0};
+    entry[opened ? "before" : "after"] = mask;
+    entry.excluded = entry.before | entry.after;
+    if (opened) entry.events.unshift(r);
+    else entry.events.push(r);
+    d.schoolReorganizations[index] = entry;
   }
 }
 

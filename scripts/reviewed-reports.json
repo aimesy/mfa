@@ -1,5 +1,5 @@
 {
-  "commit": "5838936064adf994025434f042a54f9b167122c0",
+  "commit": "caed431af574bde9ad5ffcf73679e71bbaac8fcb",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15514,6 +15514,166 @@
           "2019-20": [
             "annual-92e22f0acc53391943",
             1
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Orangevale Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Orangevale Recreation and Park District"
+      ],
+      "accountReports": {
+        "label": "Park Development Fees",
+        "pages": {
+          "2016-17": [
+            "annual-5c048ab5fda7453c64",
+            9
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Orangevale Recreation and Park District",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2016-17"
+      ],
+      "names": [
+        "Orangevale Recreation and Park District"
+      ],
+      "accountReports": {
+        "label": "Developer In-Lieu Fees",
+        "pages": {
+          "2016-17": [
+            "annual-5c048ab5fda7453c64",
+            9
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Sacramento Regional Transit System",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Sacramento Regional Transit District"
+      ],
+      "accountReports": {
+        "label": "Vineyard Transit Development Impact Fee",
+        "pages": {
+          "2023-24": [
+            "annual-892af39a8570751c34",
+            1
+          ],
+          "2024-25": [
+            "annual-75efc12dc5fabd020b",
+            9
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Sacramento Regional Transit System",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Sacramento Regional Transit District"
+      ],
+      "accountReports": {
+        "label": "North Vineyard Station Transit Development Impact Fee",
+        "pages": {
+          "2023-24": [
+            "annual-892af39a8570751c34",
+            2
+          ],
+          "2024-25": [
+            "annual-75efc12dc5fabd020b",
+            40
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Sacramento Regional Transit System",
+      "group": "special",
+      "county": "Sacramento",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Sacramento Regional Transit District"
+      ],
+      "accountReports": {
+        "label": "Florin Vineyard Community Plan Transit Development Impact Fee",
+        "pages": {
+          "2023-24": [
+            "annual-892af39a8570751c34",
+            3
+          ],
+          "2024-25": [
+            "annual-75efc12dc5fabd020b",
+            51
+          ]
+        }
+      }
+    },
+    {
+      "agency": "County Service Area No. 1 (Del Norte)",
+      "group": "special",
+      "county": "Del Norte",
+      "processed": [
+        "2014-15",
+        "2018-19"
+      ],
+      "names": [
+        "County Service Area No. 1 (Del Norte)"
+      ],
+      "accountReports": {
+        "label": "CSA Sewer Mitigation/County Co",
+        "pages": {
+          "2014-15": [
+            "annual-391c65735270554ab2",
+            355
+          ],
+          "2018-19": [
+            "annual-97ec970a080f601026",
+            342
+          ]
+        }
+      }
+    },
+    {
+      "agency": "County Service Area No. 1 (Del Norte)",
+      "group": "special",
+      "county": "Del Norte",
+      "processed": [
+        "2014-15"
+      ],
+      "names": [
+        "County Service Area No. 1 (Del Norte)"
+      ],
+      "accountReports": {
+        "label": "Collection System Oversizing Charges",
+        "pages": {
+          "2014-15": [
+            "annual-391c65735270554ab2",
+            355
           ]
         }
       }
@@ -54866,6 +55026,22 @@
       "source": "The Water Fund shows a dash for new water hookups in account 57300 through March 27, 2025. The fiscal year continued through June, so the entry cannot establish an annual amount.",
       "label": "City budget, PDF p. 15",
       "url": "https://www.trinidad.ca.gov/DocumentCenter/View/275/2025-2026-FY26-Budget#page=15"
+    },
+    {
+      "agency": "Sand City city",
+      "county": "Monterey",
+      "year": "2014-15",
+      "source": "CI_OTHR_FUNC_REV lists $1,803 for TAMC/RDIF Impact in G18259 under federal intergovernmental revenue. CI_OTHR_FIELDS lists $1,257 for Mitigation in D5387 without specifying development fees. Neither entry establishes local development fee collections.",
+      "label": "Controller workbook 2014-15",
+      "url": "https://bythenumbers.sco.ca.gov/d/qqwc-cejz"
+    },
+    {
+      "agency": "Calipatria city",
+      "county": "Imperial",
+      "year": "2024-25",
+      "source": "The miscellaneous revenue schedule has a zero in E59. D59 and F59 are blank, leaving no confirmed total for the year.",
+      "label": "Controller workbook 2024-25",
+      "url": "https://bythenumbers.sco.ca.gov/d/8pg7-23gy"
     }
   ],
   "schoolLapses": [
@@ -55488,6 +55664,883 @@
         "2024-25"
       ],
       "source": "https://www.cde.ca.gov/ds/si/ds/reorg2324.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "0976596",
+      "reportedName": "SBE - Pacific Technology",
+      "agency": "SBC - Pacific Technology",
+      "county": "El Dorado",
+      "type": "statewide_benefit_charter_entity",
+      "effective": "2014-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1415.asp",
+      "archiveURL": "https://web.archive.org/web/20150401094420id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1415.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "5076638",
+      "reportedName": "SBE - Aspire Vanguard College Preparatory Academy",
+      "agency": "SBE - Aspire Vanguard College Preparatory Academy",
+      "county": "Stanislaus",
+      "type": "state_board_charter_entity",
+      "effective": "2014-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1415.asp",
+      "archiveURL": "https://web.archive.org/web/20150401094420id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1415.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "4876661",
+      "reportedName": "SBE - Dixon Montessori Charter",
+      "agency": "SBE - Dixon Montessori Charter",
+      "county": "Solano",
+      "type": "state_board_charter_entity",
+      "effective": "2014-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1415.asp",
+      "archiveURL": "https://web.archive.org/web/20150401094420id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1415.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "4176588",
+      "reportedName": "SBE - Everest Public High",
+      "agency": "SBE - Everest Public High",
+      "county": "San Mateo",
+      "type": "state_board_charter_entity",
+      "effective": "2014-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1415.asp",
+      "archiveURL": "https://web.archive.org/web/20150401094420id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1415.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "4976604",
+      "reportedName": "SBE - River Montessori Elementary Charter",
+      "agency": "SBE - River Montessori Elementary Charter",
+      "county": "Sonoma",
+      "type": "state_board_charter_entity",
+      "effective": "2014-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1415.asp",
+      "archiveURL": "https://web.archive.org/web/20150401094420id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1415.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3176570",
+      "reportedName": "SBE - Western Sierra Collegiate Academy",
+      "agency": "SBE - Western Sierra Collegiate Academy",
+      "county": "Placer",
+      "type": "state_board_charter_entity",
+      "effective": "2014-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1415.asp",
+      "archiveURL": "https://web.archive.org/web/20150401094420id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1415.asp"
+    },
+    {
+      "status": "New",
+      "code": "4276950",
+      "reportedName": "SBE - Olive Grove Charter",
+      "agency": "SBE - Olive Grove Charter",
+      "county": "Santa Barbara",
+      "type": "state_board_charter_entity",
+      "effective": "2015-07-01",
+      "years": [
+        "2014-15"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1516.asp",
+      "archiveURL": "https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"
+    },
+    {
+      "status": "New",
+      "code": "1976968",
+      "reportedName": "SBE - Academia Avance Charter",
+      "agency": "SBE - Academia Avance Charter",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2015-07-01",
+      "years": [
+        "2014-15"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1516.asp",
+      "archiveURL": "https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"
+    },
+    {
+      "status": "New",
+      "code": "3376943",
+      "reportedName": "SBE - Baypoint Preparatory Academy",
+      "agency": "SBE - Baypoint Preparatory Academy",
+      "county": "Riverside",
+      "type": "state_board_charter_entity",
+      "effective": "2015-07-01",
+      "years": [
+        "2014-15"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1516.asp",
+      "archiveURL": "https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"
+    },
+    {
+      "status": "New",
+      "code": "3476935",
+      "reportedName": "SBE - Paramount Collegiate Academy",
+      "agency": "SBE - Paramount Collegiate Academy",
+      "county": "Sacramento",
+      "type": "state_board_charter_entity",
+      "effective": "2015-07-01",
+      "years": [
+        "2014-15"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1516.asp",
+      "archiveURL": "https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"
+    },
+    {
+      "status": "New",
+      "code": "3876919",
+      "reportedName": "SBE - OnePurpose",
+      "agency": "SBE - OnePurpose",
+      "county": "San Francisco",
+      "type": "state_board_charter_entity",
+      "effective": "2015-07-01",
+      "years": [
+        "2014-15"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1516.asp",
+      "archiveURL": "https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"
+    },
+    {
+      "status": "New",
+      "code": "3876927",
+      "reportedName": "SBE - The New School of San Francisco",
+      "agency": "SBE - The New School of San Francisco",
+      "county": "San Francisco",
+      "type": "state_board_charter_entity",
+      "effective": "2015-07-01",
+      "years": [
+        "2014-15"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1516.asp",
+      "archiveURL": "https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1976679",
+      "reportedName": "SBE - Ingenium Charter",
+      "agency": "SBE - Ingenium Charter",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2015-07-01",
+      "years": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1516.asp",
+      "archiveURL": "https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"
+    },
+    {
+      "status": "New",
+      "code": "1977008",
+      "reportedName": "California Advancing Pathways for Students in Los Angeles County JPA",
+      "agency": "California Advancing Pathways for Students in Los Angeles County JPA",
+      "county": "",
+      "type": "education_jpa_sacs_filer",
+      "effective": "2016-07-01",
+      "years": [
+        "2014-15",
+        "2015-16"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1617.asp",
+      "archiveURL": "https://web.archive.org/web/20160731023023id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1617.asp"
+    },
+    {
+      "status": "New",
+      "code": "1977016",
+      "reportedName": "California Advancing Pathways for Students in Los Angeles County ROC/P",
+      "agency": "California Advancing Pathways for Students in Los Angeles County ROC/P",
+      "county": "Los Angeles",
+      "type": "regional_occupational_center_program",
+      "effective": "2016-07-01",
+      "years": [
+        "2014-15",
+        "2015-16"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1617.asp",
+      "archiveURL": "https://web.archive.org/web/20160731023023id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1617.asp"
+    },
+    {
+      "status": "New",
+      "code": "1976992",
+      "reportedName": "SBE - Prepa Tec Los Angeles High",
+      "agency": "SBE - Prepa Tec Los Angeles High",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2016-07-01",
+      "years": [
+        "2014-15",
+        "2015-16"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1617.asp",
+      "archiveURL": "https://web.archive.org/web/20160731023023id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1617.asp"
+    },
+    {
+      "status": "New",
+      "code": "4376984",
+      "reportedName": "SBE - Wei Yu International Charter",
+      "agency": "SBE - Wei Yu International Charter",
+      "county": "Santa Clara",
+      "type": "state_board_charter_entity",
+      "effective": "2016-07-01",
+      "years": [
+        "2014-15",
+        "2015-16"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1617.asp",
+      "archiveURL": "https://web.archive.org/web/20160731023023id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1617.asp"
+    },
+    {
+      "status": "New",
+      "code": "1776976",
+      "reportedName": "Upper Lake Unified",
+      "agency": "Upper Lake Unified",
+      "county": "Lake",
+      "type": "unified_school_district",
+      "effective": "2016-07-01",
+      "years": [
+        "2014-15",
+        "2015-16"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1617.asp",
+      "archiveURL": "https://web.archive.org/web/20160731023023id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1617.asp"
+    },
+    {
+      "status": "New",
+      "code": "1977073",
+      "reportedName": "SBE - Celerity Rolas",
+      "agency": "SBE - Celerity Rolas",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2017-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1718.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073222id_/https://www.cde.ca.gov/ds/si/ds/reorg1718.asp"
+    },
+    {
+      "status": "New",
+      "code": "1977081",
+      "reportedName": "SBE - Celerity Himalia",
+      "agency": "SBE - Celerity Himalia",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2017-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1718.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073222id_/https://www.cde.ca.gov/ds/si/ds/reorg1718.asp"
+    },
+    {
+      "status": "New",
+      "code": "2177065",
+      "reportedName": "SBE – Ross Valley Elementary",
+      "agency": "SBE - Ross Valley Elementary",
+      "county": "Marin",
+      "type": "state_board_charter_entity",
+      "effective": "2017-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1718.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073222id_/https://www.cde.ca.gov/ds/si/ds/reorg1718.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3476935",
+      "reportedName": "SBE – Paramount Collegiate Academy",
+      "agency": "SBE - Paramount Collegiate Academy",
+      "county": "Sacramento",
+      "type": "state_board_charter_entity",
+      "effective": "2018-04-06",
+      "years": [
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1718.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073222id_/https://www.cde.ca.gov/ds/si/ds/reorg1718.asp"
+    },
+    {
+      "status": "New",
+      "code": "3777099",
+      "reportedName": "SBE – Grossmont Secondary",
+      "agency": "SBE - Altus Schools East County",
+      "county": "San Diego",
+      "type": "state_board_charter_entity",
+      "effective": "2017-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1718.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073222id_/https://www.cde.ca.gov/ds/si/ds/reorg1718.asp"
+    },
+    {
+      "status": "New",
+      "code": "3777107",
+      "reportedName": "SBE – Sweetwater Secondary",
+      "agency": "SBE - Altus Schools South Bay",
+      "county": "San Diego",
+      "type": "state_board_charter_entity",
+      "effective": "2017-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1718.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073222id_/https://www.cde.ca.gov/ds/si/ds/reorg1718.asp"
+    },
+    {
+      "status": "New",
+      "code": "1077255",
+      "reportedName": "Education Technology JPA",
+      "agency": "Education Technology JPA",
+      "county": "",
+      "type": "education_jpa_sacs_filer",
+      "effective": "2019-03-20",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1819.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073219id_/https://www.cde.ca.gov/ds/si/ds/reorg1819.asp"
+    },
+    {
+      "status": "New",
+      "code": "3777172",
+      "reportedName": "SBE - Baypoint Preparatory Academy San Diego",
+      "agency": "SBE - Baypoint Preparatory Academy San Diego",
+      "county": "San Diego",
+      "type": "state_board_charter_entity",
+      "effective": "2018-08-20",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1819.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073219id_/https://www.cde.ca.gov/ds/si/ds/reorg1819.asp"
+    },
+    {
+      "status": "New",
+      "code": "0177180",
+      "reportedName": "SBE - Latitude 37.8 High",
+      "agency": "SBE - Latitude 37.8 High",
+      "county": "Alameda",
+      "type": "state_board_charter_entity",
+      "effective": "2018-08-27",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1819.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073219id_/https://www.cde.ca.gov/ds/si/ds/reorg1819.asp"
+    },
+    {
+      "status": "New",
+      "code": "4277214",
+      "reportedName": "SBE - Olive Grove Charter - Buellton",
+      "agency": "SBE - Olive Grove Charter - Buellton",
+      "county": "Santa Barbara",
+      "type": "state_board_charter_entity",
+      "effective": "2018-08-10",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1819.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073219id_/https://www.cde.ca.gov/ds/si/ds/reorg1819.asp"
+    },
+    {
+      "status": "New",
+      "code": "4277206",
+      "reportedName": "SBE - Olive Grove Charter - Lompoc",
+      "agency": "SBE - Olive Grove Charter - Lompoc",
+      "county": "Santa Barbara",
+      "type": "state_board_charter_entity",
+      "effective": "2018-08-10",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1819.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073219id_/https://www.cde.ca.gov/ds/si/ds/reorg1819.asp"
+    },
+    {
+      "status": "New",
+      "code": "4277198",
+      "reportedName": "SBE - Olive Grove Charter - Orcutt/Santa Maria",
+      "agency": "SBE - Olive Grove Charter - Orcutt/Santa Maria",
+      "county": "Santa Barbara",
+      "type": "state_board_charter_entity",
+      "effective": "2018-08-10",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1819.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073219id_/https://www.cde.ca.gov/ds/si/ds/reorg1819.asp"
+    },
+    {
+      "status": "New",
+      "code": "4277222",
+      "reportedName": "SBE - Olive Grove Charter - Santa Barbara",
+      "agency": "SBE - Olive Grove Charter - Santa Barbara",
+      "county": "Santa Barbara",
+      "type": "state_board_charter_entity",
+      "effective": "2018-08-10",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1819.asp",
+      "archiveURL": "https://web.archive.org/web/20190820073219id_/https://www.cde.ca.gov/ds/si/ds/reorg1819.asp"
+    },
+    {
+      "status": "New",
+      "code": "4577339",
+      "reportedName": "Mountain Valley Special Education JPA",
+      "agency": "Mountain Valley Special Education JPA",
+      "county": "",
+      "type": "education_jpa_sacs_filer",
+      "effective": "2020-01-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "New",
+      "code": "1977289",
+      "reportedName": "SBE – Los Angeles College Prep Academy",
+      "agency": "SBE - Los Angeles College Prep Academy",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2019-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "New",
+      "code": "3877230",
+      "reportedName": "SBE – Mary L. Booker Leadership Academy",
+      "agency": "SBE - Mary L. Booker Leadership Academy",
+      "county": "San Francisco",
+      "type": "state_board_charter_entity",
+      "effective": "2019-08-26",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "New",
+      "code": "4377115",
+      "reportedName": "SBE – Perseverance Preparatory",
+      "agency": "SBE - Perseverance Preparatory",
+      "county": "Santa Clara",
+      "type": "state_board_charter_entity",
+      "effective": "2019-08-19",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "New",
+      "code": "4377123",
+      "reportedName": "SBE – Promise Academy",
+      "agency": "SBE - Promise Academy",
+      "county": "Santa Clara",
+      "type": "state_board_charter_entity",
+      "effective": "2019-08-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "New",
+      "code": "4477248",
+      "reportedName": "SBE – Watsonville Prep",
+      "agency": "SBE - Watsonville Prep",
+      "county": "Santa Cruz",
+      "type": "state_board_charter_entity",
+      "effective": "2019-08-13",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1976885",
+      "reportedName": "SBE – Anahuacalmecac International University Preparatory of North America",
+      "agency": "SBE - Anahuacalmecac International University Preparatory of North America",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2019-06-30",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1976547",
+      "reportedName": "SBE – Barack Oabama Charter",
+      "agency": "SBE - Barack Obama Charter",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2019-06-30",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1575630",
+      "reportedName": "SBE – Ridgecrest Charter",
+      "agency": "SBE - Ridgecrest Charter",
+      "county": "Kern",
+      "type": "state_board_charter_entity",
+      "effective": "2019-06-30",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3776901",
+      "reportedName": "SBE – Thrive Public",
+      "agency": "SBE - Thrive Public",
+      "county": "San Diego",
+      "type": "state_board_charter_entity",
+      "effective": "2019-06-30",
+      "years": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg1920.asp",
+      "archiveURL": "https://web.archive.org/web/20201018035748id_/https://www.cde.ca.gov/ds/si/ds/reorg1920.asp"
+    },
+    {
+      "status": "New",
+      "code": "0777354",
+      "reportedName": "SBE - John Henry High",
+      "agency": "SBE - John Henry High",
+      "county": "Contra Costa",
+      "type": "state_board_charter_entity",
+      "effective": "2020-07-01",
+      "years": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2021.asp",
+      "archiveURL": "https://web.archive.org/web/20201018022442id_/https://www.cde.ca.gov/ds/si/ds/reorg2021.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1574757",
+      "reportedName": "North Kern Vocational Training Center (ROC/P)",
+      "agency": "North Kern Vocational Training Center",
+      "county": "Kern",
+      "type": "regional_occupational_center_program",
+      "effective": "2020-06-30",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2021.asp",
+      "archiveURL": "https://web.archive.org/web/20201018022442id_/https://www.cde.ca.gov/ds/si/ds/reorg2021.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3376943",
+      "reportedName": "SBE - Baypoint Preparatory Academy",
+      "agency": "SBE - Baypoint Preparatory Academy",
+      "county": "Riverside",
+      "type": "state_board_charter_entity",
+      "effective": "2020-06-30",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2021.asp",
+      "archiveURL": "https://web.archive.org/web/20201018022442id_/https://www.cde.ca.gov/ds/si/ds/reorg2021.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3876919",
+      "reportedName": "SBE – OnePurpose",
+      "agency": "SBE - OnePurpose",
+      "county": "San Francisco",
+      "type": "state_board_charter_entity",
+      "effective": "2020-06-30",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2021.asp",
+      "archiveURL": "https://web.archive.org/web/20201018022442id_/https://www.cde.ca.gov/ds/si/ds/reorg2021.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "3877230",
+      "reportedName": "SBE - Mary L. Booker Leadership Academy",
+      "agency": "SBE - Mary L. Booker Leadership Academy",
+      "county": "San Francisco",
+      "type": "state_board_charter_entity",
+      "effective": "2020-06-30",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2021.asp",
+      "archiveURL": "https://web.archive.org/web/20201018022442id_/https://www.cde.ca.gov/ds/si/ds/reorg2021.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "4276950",
+      "reportedName": "SBE - Olive Grove Charter",
+      "agency": "SBE - Olive Grove Charter",
+      "county": "Santa Barbara",
+      "type": "state_board_charter_entity",
+      "effective": "2020-06-30",
+      "years": [
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2021.asp",
+      "archiveURL": "https://web.archive.org/web/20201018022442id_/https://www.cde.ca.gov/ds/si/ds/reorg2021.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "4376612",
+      "reportedName": "North County Regional Occupational Program Joint Powers Agency",
+      "agency": "North County Regional Occupational Program Joint Powers Agency",
+      "county": "",
+      "type": "regional_occupational_program_jpa",
+      "effective": "2024-06-06",
+      "years": [
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2425.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "4376620",
+      "reportedName": "North County Regional Occupational Center/Program (ROC/P)",
+      "agency": "North County Regional Occupational Center/Program (ROC/P)",
+      "county": "Santa Clara",
+      "type": "regional_occupational_center_program",
+      "effective": "2024-06-06",
+      "years": [
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2425.asp"
+    },
+    {
+      "status": "Closed",
+      "code": "1977289",
+      "reportedName": "SBE - Los Angeles College Prep Academy",
+      "agency": "SBE - Los Angeles College Prep Academy",
+      "county": "Los Angeles",
+      "type": "state_board_charter_entity",
+      "effective": "2024-06-30",
+      "years": [
+        "2024-25"
+      ],
+      "source": "https://www.cde.ca.gov/ds/si/ds/reorg2425.asp"
     }
   ]
 }

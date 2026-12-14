@@ -413,4 +413,29 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   assert.throws(() => run(event, 1));
   for (const bad of [{status:"Closed"}, {years:[]}, {effective:"2015-06-30"}, {source:""}])
     assert.throws(() => run({...event, ...bad}));
+
+  const opening = {...event, effective:"2015-09-01",
+    archiveURL:"https://web.archive.org/web/20160113101718id_/http://www.cde.ca.gov:80/ds/si/ds/reorg1516.asp"};
+  const closing = {...event, status:"Closed", effective:"2016-06-06",
+    source:"https://www.cde.ca.gov/ds/si/ds/reorg1617.asp", years:["2016-17","2017-18"]};
+  const schoolHistory = (events, mask = 2) => {
+    const d = formerSchool();
+    d.years.push("2015-16","2016-17","2017-18");
+    d.agencies[1][4] = mask;
+    return applyReviewed(d, {reports:[], nonposting:[], schoolReorganizations:events}).schoolReorganizations;
+  };
+  const paired = schoolHistory([closing, opening]);
+  assert.deepEqual(paired[1], {code:event.code, events:[opening,closing], before:1, after:12, excluded:13});
+  assert.deepEqual(schoolHistory([opening,closing]), paired);
+  // A mid-year closure leaves the partial year in scope.
+  assert.equal(schoolHistory([{...closing, source:event.source, effective:"2016-04-06"}])[1].excluded, 12);
+  assert.throws(() => schoolHistory([opening,closing], 8), /Conflicting school/);
+  for (const bad of [
+    [opening, opening], [closing, closing], [opening, {...closing, code:"2100001"}],
+    [opening, {...closing, agency:"Former School"}],
+    [opening, {...closing, source:event.source, effective:"2015-08-31"}],
+    [{...opening, effective:"2015-09-31"}], [{...opening, effective:"2016-07-01"}],
+    [{...opening, archiveURL:opening.archiveURL.replace("1516.asp","1617.asp")}],
+    [{...opening, archiveURL:opening.archiveURL.replace("web.archive.org","example.org")}],
+  ]) assert.throws(() => schoolHistory(bad), /Invalid school reorganization/);
 }

@@ -2336,6 +2336,13 @@ function loadCoverage() {
       if (!res.ok) throw new Error(`HTTP ${res.status} reading ${COVERAGE_URL}`);
       const d = await res.json();
       const col = Object.fromEntries(d.columns.map((c, i) => [c, i]));
+      // Previous releases stored a single notice directly on each agency.
+      for (const r of Object.values(d.schoolReorganizations || {})) {
+        if (!r.events) {
+          r.events = [{...r}];
+          r.before = r.status === "New" ? r.excluded : 0;
+        }
+      }
       coverageData = {
         ...d,
         agencies: d.agencies.map((a, index) => ({
@@ -2748,7 +2755,7 @@ function coverageYearCells(d, a, m) {
     const kind = a.excluded & b ? "before" : a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.noFeeMask & b ? "n" : "m";
     const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
     const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, " + schoolMeasure(a.filing, b)) : { impact: "state filing only, impact or related fee", capital: "state filing only, capital connection fee", utility: "state filing only, operating or service connection fee" }[source];
-    const said = { before: a.reorg ? (a.reorg.status === "New" ? "before formation, excluded" : "after closure, excluded") : a.lapse ? "after school agency lapse, excluded" : "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource || "charges no such fees", m: "not harvested" }[kind];
+    const said = { before: a.reorg ? ((a.reorg.before & b) ? "before formation, excluded" : "after closure, excluded") : a.lapse ? "after school agency lapse, excluded" : "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource || "charges no such fees", m: "not harvested" }[kind];
     return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
 }
@@ -2979,8 +2986,10 @@ function coverageList(d, m) {
       openEvidenceLinks(a, counted),
       a.reorg ? el("details", {},
         el("summary", { text: "School reorganization" }),
-        el("p", { text: a.reorg.reportedName + " • " + a.reorg.code + " • " + a.reorg.status + " effective " + a.reorg.effective }),
-        el("a", {href: officialUrl(a.reorg.source), target: "_blank", rel: "noopener noreferrer", text: "CDE reorganization notice"})) : null,
+        ...a.reorg.events.map(r => el("p", {},
+          r.reportedName + " • " + r.code + " • " + r.status + " effective " + r.effective + " ",
+          el("a", { href: officialUrl(r.archiveURL || r.source), target: "_blank", rel: "noopener noreferrer",
+            text: r.archiveURL ? "Archived CDE reorganization notice" : "CDE reorganization notice" })))) : null,
       a.lapse ? el("details", {},
         el("summary", { text: "School agency lapse" }),
         el("p", { text: `The state lists a lapse date of ${a.lapse.lapsed} for code ${a.lapse.code}. We count through FY ${fmtFy(a.lapse.finalRegister)}, its last year in the state register, to retain closing filings.` }),
@@ -4201,7 +4210,7 @@ function coverageYearWords(d, m) {
     if (!(m & b)) return [];
     return [{
       key: `fy_${fy.replace("-", "_")}`,
-      value: (a) => (a.excluded & b ? (a.reorg ? (a.reorg.status === "New" ? "before formation" : "after closure") : a.lapse ? "after school agency lapse" : "before incorporation") : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no such fees" : "not harvested"),
+      value: (a) => (a.excluded & b ? (a.reorg ? ((a.reorg.before & b) ? "before formation" : "after closure") : a.lapse ? "after school agency lapse" : "before incorporation") : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no such fees" : "not harvested"),
     }];
   });
 }
@@ -4345,8 +4354,8 @@ async function tabExport(view, { page = true } = {}) {
         { key: "years_processed", value: (a) => bitCount(a.p & m) },
         { key: "cde_district_code", value: (a) => a.cls === "school" ? a.filing?.code || a.lapse?.code || a.reorg?.code || "" : "" },
         { key: "school_lapse_date", value: (a) => a.lapse?.lapsed || "" },
-        { key: "school_reorganization", value: (a) => a.reorg ? a.reorg.status + " " + a.reorg.effective : "" },
-        { key: "school_reorganization_source", value: (a) => a.reorg?.source || "" },
+        { key: "school_reorganization", value: (a) => a.reorg?.events.map(r => r.status + " " + r.effective).join(" | ") || "" },
+        { key: "school_reorganization_source", value: (a) => a.reorg?.events.map(r => r.archiveURL || r.source).join(" | ") || "" },
         { key: "school_lapse_source", value: (a) => a.lapse?.archiveURL || "" },
         { key: "state_filing_years", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.mask & (1 << i)).join("; ") : a.cls === "municipal" ? d.years.filter((fy, i) => (m & (1 << i)) && d.controllerYears?.[a.name]?.includes(fy)).join("; ") : "" },
         { key: "state_filing_only", value: (a) => a.filing ? d.years.filter((fy, i) => m & a.filing.only & (1 << i)).map(fy => fy + " " + (a.filing.utility & (1 << d.years.indexOf(fy)) ? "utility" : a.cls === "school" ? schoolMeasure(a.filing, 1 << d.years.indexOf(fy)) : a.cls)).join("; ") : a.cls === "municipal" ? Object.entries(d.controllerOnly?.[a.name] || {}).filter(([fy]) => m & (1 << d.years.indexOf(fy))).map(([fy, kind]) => fy + " " + kind).join("; ") : "" },
