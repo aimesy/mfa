@@ -1,5 +1,5 @@
 {
-  "commit": "aba3dcdaf05e9f8fa82006b0af089c02bd008fee",
+  "commit": "1980be0e8df6341911581273dd0dc35a64595021",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2896,6 +2896,7 @@
       "agency": "Carson city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2016-17",
         "2017-18",
@@ -2915,6 +2916,10 @@
           "2016-17": [
             "annual-70cb6b62dd3dd0d269",
             165
+          ],
+          "2014-15": [
+            "annual-917cf7e9978fc80463",
+            3
           ]
         }
       }
@@ -51527,14 +51532,6 @@
       "url": "https://ci.carmel.ca.us/sites/main/files/file-attachments/final_fy1617_budget_book.pdf?1526313513#page=16"
     },
     {
-      "agency": "Carson city",
-      "county": "Los Angeles",
-      "year": "2014-15",
-      "source": "The record shows $1,254,162. The following audit reports this as the opening Park Development fund balance. It gives no separate FY 2014–15 fee receipts and does not identify the entire balance as development fees.",
-      "label": "Source, PDF p. 177",
-      "url": "https://carsonca.gov/Images/Documents/Department/Finance/Accounting/City%20of%20Carson%20Audited%20CAFR%202015-16.pdf?t=202610201109530#page=177"
-    },
-    {
       "agency": "Commerce city",
       "county": "Los Angeles",
       "year": "2015-16",
@@ -51898,7 +51895,7 @@
       "agency": "Portola Valley town",
       "county": "San Mateo",
       "year": "2014-15",
-      "source": "The record shows $6,277. The Park In-Lieu fund opens FY 2015–16 with this balance on pages 66–67. $7 in activity belongs to the following year.",
+      "source": "The record shows $6,277. The Park In-Lieu fund opens FY 2015–16 with this balance on pages 66–67. The fund closed the following year at $6,304, an increase of $27.",
       "label": "Source, PDF p. 66",
       "url": "https://www.portolavalley.net/home/showpublisheddocument/10318/636281871377130000#page=66"
     },
@@ -52149,6 +52146,22 @@
       "source": "The December 2015 plan reports no development impact fees. It does not show the preceding year’s activity in the parking and road funds.",
       "label": "Housing element, PDF p. 82",
       "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/carmel-5th-adopted120915.pdf#page=82"
+    },
+    {
+      "agency": "Portola Valley town",
+      "county": "San Mateo",
+      "year": "2014-15",
+      "source": "The January 2015 plan reports $2,873,992 in the inclusionary housing fund. It includes land sale proceeds and gives no precise balance date or annual fee receipts.",
+      "label": "Housing element, pp. 6–7",
+      "url": "https://hcdpowerbi.blob.core.windows.net/housing-elements/portola_valley_5th_adopted012615.pdf#page=7"
+    },
+    {
+      "agency": "Agoura Hills city",
+      "county": "Los Angeles",
+      "year": "2014-15",
+      "source": "The city reports $479,772 for the Traffic Improvement Fund in June 2017. Backtracking from later revenue and spending would require unverified assumptions about transfers and adjustments in the intervening years.",
+      "label": "Midcycle budget, pp. 20, 29 and 56",
+      "url": "https://www.agourahillscity.gov/Documents/Government/Departments/Finance/Budget/201819%20midcycle%20review%20update.pdf?t=202506241225270#page=20"
     }
   ]
 }

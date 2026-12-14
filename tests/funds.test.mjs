@@ -351,9 +351,19 @@ const fundYear = (funds, agency, fund, fy) => funds.agencyByName.get(agency).fun
   assert.deepEqual(statewideEnding(funds), []);
 }
 
+{
+  const records = buildFunds([row({ measure: "encumbrances", value_usd: "1582" })]);
+  const y = records.agencies[0].funds[0].years[0];
+  assert.equal(y.cells.encumbrances.value, 158200);
+  assert.equal(y.cells.total_fees_collected, undefined);
+  assert.equal(y.cells.expenditures, undefined);
+  assert.equal(y.cells.ending_balance, undefined);
+  assert.equal(y.check.status, "none");
+  assert.deepEqual(statewideEnding(records), []);
+}
 assert.deepEqual(FUND_MEASURES.map((m) => m.key), [
   "beginning_balance", "total_fees_collected", "interest_earned", "other_revenue", "total_revenue",
-  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "cumulative_fees_paid",
+  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "cumulative_fees_paid", "encumbrances",
 ]);
 
 const releaseRoot = path.resolve(process.env.MFA_DATA_ROOT || fileURLToPath(new URL("../../mfa-data", import.meta.url)));
