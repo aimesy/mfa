@@ -1,5 +1,5 @@
 {
-  "commit": "94645f9a39c6f4d66f6630c977500f4a25e04c44",
+  "commit": "e6cdc014a421bbc25c636f576123afc514bc0d24",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6043,11 +6043,22 @@
       "agency": "Gridley city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2019-20"
       ],
       "names": [
         "City of Gridley"
-      ]
+      ],
+      "county": "Butte",
+      "accountReports": {
+        "label": "Impact and connection fees",
+        "pages": {
+          "2014-15": [
+            "annual-dbc6655edb432b015c",
+            19
+          ]
+        }
+      }
     },
     {
       "agency": "Ridgecrest city",
@@ -51795,14 +51806,6 @@
       "source": "Account 4213 is blank. Other sewer income sums to the $91,655 subtotal. Page 131 leaves water connections blank and the other items sum to $159,557. Neither line prints a zero.",
       "label": "Source, PDF p. 130",
       "url": "https://cdn.townweb.com/fortjonesca.org/wp-content/uploads/2021/09/July-Council-Packet-2021-1.pdf#page=130"
-    },
-    {
-      "agency": "Gridley city",
-      "county": "Butte",
-      "year": "2014-15",
-      "source": "The record shows $620,794. The General Impact Fee opening balance on July 1, 2015 and separate $12,215 development agreement balance are dated in the following year.",
-      "label": "Source, PDF p. 76",
-      "url": "https://app.fac.gov/dissemination/report/pdf/2016-06-CENSUS-0000131941#page=76"
     },
     {
       "agency": "Hawaiian Gardens city",
