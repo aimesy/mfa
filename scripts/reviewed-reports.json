@@ -1,5 +1,5 @@
 {
-  "commit": "8d44689212f4fbb4410dcb047147af4629c74bb3",
+  "commit": "400fc227d23c84775bedd51a258ad63946ebd7f7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1932,6 +1932,7 @@
       "processed": [
         "2016-17",
         "2017-18",
+        "2018-19",
         "2019-20"
       ],
       "names": [
@@ -1943,6 +1944,10 @@
         "pages": {
           "2016-17": [
             "annual-a737dcbc15e47cca3c",
+            2
+          ],
+          "2018-19": [
+            "annual-defd6a477fe03b3259",
             2
           ]
         }
