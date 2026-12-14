@@ -1,5 +1,5 @@
 {
-  "commit": "593d157d8adc44710f951a71b048e25e06368ba2",
+  "commit": "93ec2dbc6a81882077ef8183e49060e8f51e2ca9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4197,12 +4197,34 @@
       "agency": "Tulare County",
       "group": "municipal",
       "processed": [
+        "2017-18",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23"
       ],
       "names": [
-        "County of Tulare"
-      ]
+        "County of Tulare",
+        "Tulare County"
+      ],
+      "county": "Tulare",
+      "accountReports": {
+        "label": "Agricultural in-lieu and Sequoia Gateway impact fees",
+        "pages": {
+          "2019-20": [
+            "annual-96ae337f641f6171e6",
+            11
+          ],
+          "2020-21": [
+            "annual-96ae337f641f6171e6",
+            11
+          ],
+          "2017-18": [
+            "annual-96ae337f641f6171e6",
+            19
+          ]
+        }
+      }
     },
     {
       "agency": "Lancaster city",
@@ -6996,11 +7018,22 @@
       "agency": "Diamond Bar city",
       "group": "municipal",
       "processed": [
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Diamond Bar"
-      ]
+      ],
+      "county": "Los Angeles",
+      "accountReports": {
+        "label": "Traffic Improvement and Sewer Mitigation funds",
+        "pages": {
+          "2024-25": [
+            "annual-937188c838e3c7b421",
+            77
+          ]
+        }
+      }
     },
     {
       "agency": "Banning city",
