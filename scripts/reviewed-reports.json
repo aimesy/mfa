@@ -1,5 +1,5 @@
 {
-  "commit": "56f0436bc78d9418de4fcfaba1158b115f50a563",
+  "commit": "9e6b7cb29b36c0fbf65840eb562b22ab9cd9cc9f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -6394,7 +6394,9 @@
       "agency": "San Jose city",
       "group": "municipal",
       "processed": [
-        "2015-16"
+        "2015-16",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of San Jose"
