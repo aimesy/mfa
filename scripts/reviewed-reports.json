@@ -1,5 +1,5 @@
 {
-  "commit": "44f1bab13359a0e5311f1049bab84dfdba58398c",
+  "commit": "96cb4e72f3551dae4e051ee54e336844a8593014",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5953,6 +5953,7 @@
       "agency": "Sand City city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -5972,6 +5973,10 @@
           "2023-24": [
             "annual-da73470f239b8042d2",
             5
+          ],
+          "2019-20": [
+            "annual-801ae18295e727564b",
+            19
           ]
         }
       }
