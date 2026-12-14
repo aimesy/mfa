@@ -1,5 +1,5 @@
 {
-  "commit": "41905b016e6d6bb46693dc470ebae3f6df7bfe67",
+  "commit": "3ea67c7806afb63849fb302e7abe13a1b07b24b3",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2254,6 +2254,9 @@
       "agency": "Seaside city",
       "group": "municipal",
       "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
         "2019-20",
         "2020-21",
         "2022-23",
@@ -2261,7 +2264,25 @@
       ],
       "names": [
         "City of Seaside"
-      ]
+      ],
+      "county": "Monterey",
+      "accountReports": {
+        "label": "Impact fee fund • budget actuals",
+        "pages": {
+          "2016-17": [
+            "annual-2a406e98478d85d055",
+            148
+          ],
+          "2017-18": [
+            "annual-2a406e98478d85d055",
+            148
+          ],
+          "2018-19": [
+            "annual-2a406e98478d85d055",
+            148
+          ]
+        }
+      }
     },
     {
       "agency": "Yolo County",
@@ -4973,6 +4994,7 @@
       "group": "municipal",
       "processed": [
         "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -4984,7 +5006,17 @@
       ],
       "names": [
         "City of Carmel-by-the-Sea"
-      ]
+      ],
+      "county": "Monterey",
+      "accountReports": {
+        "label": "Road and parking fee funds • audit",
+        "pages": {
+          "2016-17": [
+            "annual-037fea54a266cb8e43",
+            80
+          ]
+        }
+      }
     },
     {
       "agency": "Culver City city",
