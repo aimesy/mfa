@@ -1,5 +1,5 @@
 {
-  "commit": "f77ae6de293d0d8b3261876f26ae429c3e4007fb",
+  "commit": "940115ef21b7b5cc56ef9e6a8f3007f9d06ac6a7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4296,11 +4296,22 @@
       "agency": "Rocklin city",
       "group": "municipal",
       "processed": [
+        "2015-16",
         "2021-22"
       ],
       "names": [
         "City of Rocklin"
-      ]
+      ],
+      "county": "Placer",
+      "accountReports": {
+        "label": "Fee fund balances",
+        "pages": {
+          "2015-16": [
+            "annual-be86bcd0d4560e00ac",
+            100
+          ]
+        }
+      }
     },
     {
       "agency": "Clayton city",
@@ -4640,12 +4651,24 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2017-18",
         "2018-19",
         "2019-20"
       ],
       "names": [
-        "County of Merced"
-      ]
+        "County of Merced",
+        "Merced County"
+      ],
+      "county": "Merced",
+      "accountReports": {
+        "label": "Road and fire control impact fees",
+        "pages": {
+          "2017-18": [
+            "annual-c673193b8a082d271a",
+            41
+          ]
+        }
+      }
     },
     {
       "agency": "Burbank city",
@@ -4845,11 +4868,22 @@
       "agency": "Beaumont city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2019-20"
       ],
       "names": [
         "City of Beaumont"
-      ]
+      ],
+      "county": "Riverside",
+      "accountReports": {
+        "label": "Mitigation fee fund • auditor disclaimed opinion",
+        "pages": {
+          "2014-15": [
+            "annual-ae01a1f0275693bce3",
+            26
+          ]
+        }
+      }
     },
     {
       "agency": "Farmersville city",
@@ -14214,6 +14248,116 @@
           "2024-25": [
             "annual-5d3301594331cdde8b",
             108
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Santa Fe Springs city",
+      "county": "Los Angeles",
+      "group": "municipal",
+      "processed": [
+        "2015-16",
+        "2016-17",
+        "2020-21"
+      ],
+      "names": [
+        "City of Santa Fe Springs"
+      ],
+      "accountReports": {
+        "label": "Heritage Artwork Program fund",
+        "pages": {
+          "2015-16": [
+            "annual-ba9e0da44f4eb5b1c5",
+            118
+          ],
+          "2016-17": [
+            "annual-dfdc71da2b17f97e2d",
+            121
+          ],
+          "2020-21": [
+            "annual-417081ae5b307a63f9",
+            136
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Commerce city",
+      "county": "Los Angeles",
+      "group": "municipal",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Commerce"
+      ],
+      "accountReports": {
+        "label": "Art in Public Places fund",
+        "pages": {
+          "2016-17": [
+            "annual-75eba9066bb8248017",
+            109
+          ],
+          "2017-18": [
+            "annual-b7097dcf61f3b22c26",
+            119
+          ],
+          "2018-19": [
+            "annual-097eca9a3f0e6d858d",
+            114
+          ],
+          "2019-20": [
+            "annual-dbf27ea90530ee92ec",
+            107
+          ],
+          "2020-21": [
+            "annual-6feb89af7c52d34e60",
+            108
+          ],
+          "2021-22": [
+            "annual-9e811a4d8bca1ef7c9",
+            106
+          ],
+          "2022-23": [
+            "annual-2850cb9dc3a18f28f6",
+            127
+          ],
+          "2023-24": [
+            "annual-7669435de3e5b83918",
+            143
+          ],
+          "2024-25": [
+            "annual-ee4b3f77a7f3285744",
+            138
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Lemoore city",
+      "county": "Kings",
+      "group": "municipal",
+      "processed": [
+        "2019-20"
+      ],
+      "names": [
+        "City of Lemoore"
+      ],
+      "accountReports": {
+        "label": "Water connection and development fees",
+        "pages": {
+          "2019-20": [
+            "annual-5eba01aaa73052ac24",
+            11
           ]
         }
       }
