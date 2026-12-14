@@ -1434,7 +1434,9 @@ function regionalName(text) {
 function figureBadges(fig) {
   const p = fig.primary;
   const out = [scopeTag(p.land_use_scope)];
-  if (/pass[ -]through fees agency fund/i.test(p.fee_program)) {
+  if (/Transportation Corridor Agency/i.test(p.publication_title)) {
+    out.push(badge("Regional", "Reported by the corridor agency by source jurisdiction. Local retention is not established.", "b-restated"));
+  } else if (/pass[ -]through fees agency fund/i.test(p.fee_program)) {
     out.push(badge("Pass-through", "Collected for another agency", "b-restated"));
   } else if (regionalName(p.fee_program)) {
     out.push(badge("Regional", "Regional program named in the record. The reporting agency may remit funds to another agency.", "b-restated"));
@@ -1652,6 +1654,8 @@ function renderEntityDossier(content) {
     el("div", { class: "dossier-meta" },
       [entityTypeLabel(e.type), e.county ? `${e.county} County` : "", `${fmtInt(e.figures.length)} figures`, `${fmtInt(e.fees.size)} fees`, `${fmtInt(e.sources.size)} reports`, `FY ${fyRanges(e.yearList)}`]
         .filter(Boolean).map((t) => el("span", { text: t }))),
+    e.figures.some(f => /Transportation Corridor Agency/i.test(f.primary.publication_title))
+      ? el("p", {class:"note", text:"Transportation Corridor Agency reports list regional fees by source jurisdiction. Those amounts do not establish how much the local government retained."}) : null,
     e.figures.some(f => f.primary.source_id === "ontario-city-d452791d638db30a")
       ? el("p", {class:"note", text:"Ontario’s FY 2024–25 report defines DIF Collections as fees assessed at permit issuance. Cash receipts can differ."}) : null,
     e.figures.some(f => f.primary.source_id === "48baeea36c53fdb9")

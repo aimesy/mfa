@@ -1,5 +1,5 @@
 {
-  "commit": "1e565ae5f5ca2d5aa0e80f6b4612215b45218325",
+  "commit": "f33e213c2b96215d8083db8d8a9539895479710b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -55058,6 +55058,30 @@
       "label": "May 13, 2025 SC-Firestone South staff report, p. 1",
       "source": "The city reported that SC-Firestone Retail was current on payments under the agreement for 14500 S. Firestone Boulevard. It gave no amount received during the year.",
       "url": "https://cityoflamirada.granicus.com/MetaViewer.php?view_id=1&clip_id=668&meta_id=35353#page=1"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2023-24",
+      "source": "The 2025 regional report names Laguna Woods and prints a dash in the 2024 column. The table uses thousands of dollars. This establishes neither an exact amount nor a citywide zero.",
+      "label": "San Joaquin Hills Transportation Corridor Agency, Note 3, PDF p. 18",
+      "url": "https://ocauditor.gov/wp-content/uploads/2026/03/San-Joaquin-Hills-Transportation-Corridor-Agency.pdf#page=18"
+    },
+    {
+      "agency": "San Joaquin city",
+      "county": "Fresno",
+      "year": "2023-24",
+      "source": "The June 2026 council packet labels connection fees for this year as projected. Actual receipts remain unverified.",
+      "label": "Council packet, PDF p. 144",
+      "url": "https://cityofsanjoaquin.org/wp-content/uploads/2026/06/6-9-26-CoSJ-Regular-Council-Agenda-Packet-Final.pdf#page=144"
+    },
+    {
+      "agency": "San Joaquin city",
+      "county": "Fresno",
+      "year": "2024-25",
+      "source": "The June 2026 council packet labels connection fees for this year as projected. Actual receipts remain unverified.",
+      "label": "Council packet, PDF p. 144",
+      "url": "https://cityofsanjoaquin.org/wp-content/uploads/2026/06/6-9-26-CoSJ-Regular-Council-Agenda-Packet-Final.pdf#page=144"
     }
   ],
   "schoolLapses": [
