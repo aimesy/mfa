@@ -1,5 +1,5 @@
 {
-  "commit": "1535b0f2911f1fc6a864787d5acda73eba909d54",
+  "commit": "44eca0bce5097890d2863c842ea4f3846d3298aa",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -7430,11 +7430,22 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Plumas County"
-      ]
+      ],
+      "county": "Plumas",
+      "accountReports": {
+        "label": "Schedule 6 • development impact fees and interest",
+        "pages": {
+          "2024-25": [
+            "annual-e5bd74c8e59f57f52a",
+            11
+          ]
+        }
+      }
     },
     {
       "agency": "La Cañada Flintridge city",
