@@ -1,5 +1,5 @@
 {
-  "commit": "456ff55400467aea8f0027b40f98f3a1667e3769",
+  "commit": "91e601594c9ff83de6b8c706f1cc5e55fdaff50c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2787,7 +2787,21 @@
       ],
       "names": [
         "City of Hayward"
-      ]
+      ],
+      "county": "Alameda",
+      "accountReports": {
+        "label": "Water System Facilities Fees",
+        "pages": {
+          "2018-19": [
+            "annual-f307b93966a00dcd8e",
+            2
+          ],
+          "2020-21": [
+            "annual-8fb55b1d53138646e7",
+            1
+          ]
+        }
+      }
     },
     {
       "agency": "Los Gatos town",
