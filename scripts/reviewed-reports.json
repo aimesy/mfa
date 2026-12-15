@@ -1,5 +1,5 @@
 {
-  "commit": "2b2159b15f06dbbaed1e57c7b1b760c5704d4c00",
+  "commit": "3384745faf396d553a2d9e338875e527be410b3a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56986,6 +56986,16 @@
         "ledger": true
       },
       {
+        "agency": "Arroyo Grande city",
+        "county": "San Luis Obispo",
+        "status": "collections",
+        "detail": "Twelve charge lines including water and sewer capacity. The report has two offsetting one-dollar differences.",
+        "names": [
+          "City of Arroyo Grande"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Atascadero city",
         "county": "San Luis Obispo",
         "status": "ledger",
@@ -57000,6 +57010,16 @@
         "detail": "Impact Fee (110) payments • county charges excluded",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Bakersfield city",
+        "county": "Kern",
+        "status": "collections",
+        "detail": "Park and transportation fees only. Excludes the North of the River district and interest.",
+        "names": [
+          "City of Bakersfield"
+        ],
+        "ledger": false
       },
       {
         "agency": "Banning city",
@@ -57586,6 +57606,16 @@
         "ledger": true
       },
       {
+        "agency": "Lake Elsinore city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Eight city fee lines from Item 14.1. Excludes investment earnings, development agreements and regional fees.",
+        "names": [
+          "City of Lake Elsinore"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Lake Forest city",
         "county": "Orange",
         "status": "open",
@@ -57658,6 +57688,16 @@
         "detail": "Parkland in-lieu tax • separate from impact fee collections",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Mammoth Lakes town",
+        "county": "Mono",
+        "status": "other fund figures",
+        "detail": "Eight town revenue lines. Interest is not separated. Excludes MCOE and fire district funds.",
+        "names": [
+          "Town of Mammoth Lakes"
+        ],
+        "ledger": false
       },
       {
         "agency": "Manteca city",
