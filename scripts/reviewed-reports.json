@@ -1,5 +1,5 @@
 {
-  "commit": "84b056453bd1f4cbff8214db8e6108e37f7cfc5c",
+  "commit": "4b41f982c99660cde1576961709b19c85220742b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57422,9 +57422,11 @@
       {
         "agency": "Escondido city",
         "county": "San Diego",
-        "status": "ledger",
-        "detail": "Local traffic, storm drain, park and facility postings • excludes RTCIP",
-        "names": [],
+        "status": "collections",
+        "detail": "The annual tables show developer fee revenue. The PRA ledger covers a narrower set of transactions, including local traffic only. The tables and the ledger overlap.",
+        "names": [
+          "City of Escondido"
+        ],
         "ledger": true
       },
       {
@@ -58352,9 +58354,11 @@
       {
         "agency": "San Luis Obispo city",
         "county": "San Luis Obispo",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
+        "status": "collections",
+        "detail": "The FY 25–26 columns show $9,191,150.76 in impact fees and $1,821,237.74 in separate in-lieu fees. Page 7 reports $9,972,317 for the capital facilities program. This differs from the impact fee lines by $781,166.24. The report provides no reconciliation. The PRA ledger is separate and overlaps.",
+        "names": [
+          "City of San Luis Obispo"
+        ],
         "ledger": true
       },
       {
@@ -58668,9 +58672,11 @@
       {
         "agency": "Visalia city",
         "county": "Tulare",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
+        "status": "collections",
+        "detail": "The annual report lists fund activity through June 30, 2026. Count individual fees net of the printed infill credit. The city’s separate transaction ledger is available for comparison. Do not add it to these fees.",
+        "names": [
+          "City of Visalia"
+        ],
         "ledger": true
       },
       {

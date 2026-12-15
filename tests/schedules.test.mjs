@@ -860,6 +860,26 @@ console.log("schedules tests passed");
   const rate = {agency:"City of Orange", county:"Orange", entity_type:"city",
     review_status:"verified", rate_status:"adopted", rate:"0", source_sha256:"a",
     effective_date:"2026-07-01", end_date:""};
+  const archived = { ...rate, source_id:"city-schedule", source_sha256:"c".repeat(64),
+    official_source_url:"https://example.org/schedule.pdf", effective_date:"2021-01-01" };
+  const listing = { jurisdiction:archived.agency, source_id:archived.source_id, source_sha256:archived.source_sha256,
+    official_source_url:archived.official_source_url, observed_date:"2026-12-10", heading:"Current schedule",
+    url:"https://example.org/fees", capture_sha256:"f".repeat(64) };
+  const withListing = (changes = {}, patch = {}, today = "2026-12-15") =>
+    scheduleCoverage(roster, [{...archived, ...changes}], today, [{...listing, ...patch}]).records[0];
+  assert.equal(withListing().dated,1);
+  assert.equal(withListing().latest,"2021-01-01");
+  assert.equal(withListing().years.get(2026),"p");
+  assert.equal(withListing().years.has(2025),false);
+  assert.equal(withListing({end_date:"2027-06-30"}).dated,1);
+  assert.equal(withListing({}, {}, "2027-07-01").dated,0);
+  for (const patch of [{jurisdiction:"County of Orange"}, {source_sha256:"b".repeat(64)}, {source_id:"other"},
+    {official_source_url:"https://example.org/different.pdf"}, {observed_date:"2026-12-16"}, {observed_date:"2026-09-31"},
+    {capture_sha256:""}, {url:"javascript:void(0)"}]) assert.equal(withListing({},patch).dated,0);
+  for (const row of [{rate_status:"reported"}, {rate_status:"proposed"}, {end_date:"2026-12-11"}, {rate:""},
+    {date_as_printed:"FY 2023-24"}, {applicability_conditions:"District program • Fire district"}]) {
+    assert.equal(withListing(row).dated,0);
+  }
   const cases = [rate, {...rate, rate:""}, {...rate, rate_status:"proposed", end_date:"2027-06-30"},
     {...rate, effective_date:"2026-12-30"}, {...rate, end_date:"2026-09-30"},
     {...rate, agency:"County of Orange", entity_type:"county", end_date:"2027-06-30"},
