@@ -1,5 +1,5 @@
 {
-  "commit": "90c1388cd935eb19e6aab67dc8d873a4060d426c",
+  "commit": "934c3a427cec39364ba758befb4a4977155655ea",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56937,6 +56937,14 @@
         "ledger": true
       },
       {
+        "agency": "Avenal city",
+        "county": "Kings",
+        "status": "ledger",
+        "detail": "Impact Fee (110) payments • county charges excluded",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Berkeley city",
         "county": "Alameda",
         "status": "collections",
@@ -57003,6 +57011,14 @@
         "county": "San Bernardino",
         "status": "ledger",
         "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Clearlake city",
+        "county": "Lake",
+        "status": "ledger",
+        "detail": "Traffic and cannabis development impact accounts",
         "names": [],
         "ledger": true
       },
@@ -57819,6 +57835,14 @@
         "ledger": true
       },
       {
+        "agency": "Waterford city",
+        "county": "Stanislaus",
+        "status": "ledger",
+        "detail": "Permit amounts by issuance date • cash receipt unconfirmed",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Watsonville city",
         "county": "Santa Cruz",
         "status": "ledger",
@@ -57843,6 +57867,14 @@
           "City of Woodland"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Woodside town",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "Road impact payments • hauling excluded",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Yorba Linda city",
