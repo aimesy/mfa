@@ -1,5 +1,5 @@
 {
-  "commit": "7b9933ceffb08618d011adfaed5e43fa0a32b5e9",
+  "commit": "db43e3181fb142f9456035061ef808b8ef2b37e6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57915,6 +57915,16 @@
         "detail": "Regional transportation fees collected locally",
         "names": [
           "City of Lodi"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Los Angeles County",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "LA County Library, Attachment A. Seven planning areas report $1,170,144 in fees, including two printed zeros. This is the county library program only.",
+        "names": [
+          "County of Los Angeles"
         ],
         "ledger": false
       },
