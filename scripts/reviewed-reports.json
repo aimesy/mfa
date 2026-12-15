@@ -1,5 +1,5 @@
 {
-  "commit": "a3116d7f228d096d3f0bb67bfb25801f39d7bdc4",
+  "commit": "486733cd19cc7c61f952f5cf81d2b3f179feeb8e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58927,6 +58927,16 @@
     ]
   },
   "scheduleStatements": [
+    {
+      "agency": "Canyon Lake city",
+      "county": "Riverside",
+      "label": "Housing element · Towne Center redevelopment fees",
+      "detail": "PDF page 184, appendix C-15, item 8. “There are no Development Impact Fees adopted specifically for City use.” Historical context only. Mixed-use redevelopment at the Towne Center. Cover says adopted August 8, 2022, revised in response to comments received March 4, 2024. No fiscal period or exemption for all developments established. Regional district fees appear elsewhere in this document.",
+      "checked": "2026-12-15",
+      "url": "https://www.canyonlakeca.gov/vertical/sites/%7B914485A7-E93B-4BFA-A369-593050FBB784%7D/uploads/City_of_Canyon_Lake_6th_Cycle_Housing_Element_Update.pdf",
+      "source_id": "canyon-lake-3ba6e0f3dfd0",
+      "source_sha256": "3ba6e0f3dfd0c1e9a14a9a71782d93a1bd8aa581b9ec2f431c413b0cb32816ee"
+    },
     {
       "agency": "Del Rey Oaks city",
       "county": "Monterey",
