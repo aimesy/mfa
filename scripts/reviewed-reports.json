@@ -1,5 +1,5 @@
 {
-  "commit": "3db299dd1bf5df1b900d7e7628513dbd4ada0f02",
+  "commit": "e68a94db4181abe4343452c7957471021c127846",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -55395,6 +55395,22 @@
       "source": "The city said on December 14, 2026 that it was still searching for records under PRA 26-734 and expected to respond by December 28. The extension makes no finding about online posting.",
       "label": "City of Perris website",
       "url": "https://www.cityofperris.org"
+    },
+    {
+      "agency": "Rancho Santa Margarita city",
+      "county": "Orange",
+      "year": "2025-26",
+      "source": "The Fund 220 workbook lists only interest of $2,133.77 for FY 2025–26. This does not establish a fee receipt or a zero.",
+      "label": "Park fund summary",
+      "url": "https://github.com/aimesy/mfa-data/blob/main/docs/pra-fee-activity.md#rancho-santa-margarita-park-fund"
+    },
+    {
+      "agency": "Lake Forest city",
+      "county": "Orange",
+      "year": "2025-26",
+      "source": "The city states that it imposes no fees subject to section 66006. Its development-agreement receipts are separate. The response does not specify the fiscal years of that statement.",
+      "label": "City response R004855-110326",
+      "url": "https://github.com/aimesy/mfa-data/blob/main/docs/pra-fee-activity.md#lake-forest-agreements"
     }
   ],
   "schoolLapses": [
@@ -56954,6 +56970,14 @@
         "ledger": true
       },
       {
+        "agency": "Antioch city",
+        "county": "Contra Costa",
+        "status": "ledger",
+        "detail": "Development impact journal • net credits less debits",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Arcadia city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57162,6 +57186,14 @@
         "ledger": false
       },
       {
+        "agency": "El Centro city",
+        "county": "Imperial",
+        "status": "ledger",
+        "detail": "Water and wastewater capacity payments only",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "El Cerrito city",
         "county": "Contra Costa",
         "status": "collections",
@@ -57270,6 +57302,14 @@
         "ledger": false
       },
       {
+        "agency": "Half Moon Bay city",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "Entries shown July–December 2025 • partial year",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Hanford city",
         "county": "Kings",
         "status": "collections",
@@ -57364,6 +57404,14 @@
         "county": "Orange",
         "status": "ledger",
         "detail": "Paid amounts • includes regional fee zones",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Lake Forest city",
+        "county": "Orange",
+        "status": "open",
+        "detail": "Development agreements • separate from section 66006 fees",
         "names": [],
         "ledger": true
       },
@@ -57494,6 +57542,14 @@
         "ledger": true
       },
       {
+        "agency": "Monterey Park city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "Ten DIF accounts • excludes interest",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Moreno Valley city",
         "county": "Riverside",
         "status": "collections",
@@ -57610,6 +57666,14 @@
         "ledger": false
       },
       {
+        "agency": "Pico Rivera city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "Park development billing • payment unverified",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Pinole city",
         "county": "Contra Costa",
         "status": "collections",
@@ -57618,6 +57682,14 @@
           "City of Pinole"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Placerville city",
+        "county": "El Dorado",
+        "status": "ledger",
+        "detail": "Six accounts • includes adjustments and connection charges",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Port Hueneme city",
@@ -57848,6 +57920,14 @@
           "County of Solano"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Solvang city",
+        "county": "Santa Barbara",
+        "status": "ledger",
+        "detail": "Fund 200 traffic and drainage revenue • excludes interest",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Sonoma County",
