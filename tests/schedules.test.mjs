@@ -862,4 +862,20 @@ console.log("schedules tests passed");
   const printed = {...rate, effective_date:"",date_as_printed:"FY 2026-27"};
   assert.equal(scheduleCoverage(roster,[printed],"2026-12-15").records[0].dated,1);
   assert.equal(scheduleCoverage(roster,[printed],"2027-07-01").records[0].dated,0);
+  const dated = (row) => scheduleCoverage(roster, [{...rate, ...row}], "2026-12-15").records[0];
+  for (const label of ["Calculations for Fiscal Year 2026-27 effective July 1, 2026 (1)", "FY 26/27", "FY26-27", "Fiscal Year 2026- 2027", "FY 2027",
+    "FY 2026-27 Fee (Effective July 1, 2026)", "Effective July 1, 2026 • FY2026/27"]) {
+    assert.equal(dated({date_as_printed:label}).dated,1,label);
+  }
+  for (const label of ["26/27", "FY 26/28", "FY 2026-27 • FY 2025-26", "Next update FY 2027"]) {
+    assert.equal(dated({date_as_printed:label}).dated,0,label);
+  }
+  const prior = dated({...printed, effective_date:"2023-06-01"});
+  assert.equal(prior.years.get(2022),"h");
+  assert.equal(prior.years.has(2024),false);
+  assert.equal(prior.years.get(2026),"p");
+  assert.equal(dated({...printed, end_date:"2026-09-30"}).dated,0);
+  assert.equal(dated({...printed, effective_date:"2026-10-01",end_date:"2026-10-31"}).dated,0);
+  assert.equal(dated({...printed, applicability_conditions:"Regional program • Another district"}).rates,0);
+  assert.equal(dated({...printed, rate_status:"reported"}).dated,0);
 }
