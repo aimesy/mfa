@@ -1,5 +1,5 @@
 {
-  "commit": "934c3a427cec39364ba758befb4a4977155655ea",
+  "commit": "4d9389206191b3aed122bb181397f782d8882cb9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57555,6 +57555,16 @@
         "detail": "Completed community facilities and library payments",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Rancho Mirage city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Six fee amounts • repeated five-year figures counted once",
+        "names": [
+          "City of Rancho Mirage"
+        ],
+        "ledger": false
       },
       {
         "agency": "Red Bluff city",
