@@ -922,7 +922,7 @@ console.log("schedules tests passed");
   assert.equal(scheduleCoverage(roster,[printed],"2026-12-15").records[0].dated,1);
   assert.equal(scheduleCoverage(roster,[printed],"2027-07-01").records[0].dated,0);
   const dated = (row) => scheduleCoverage(roster, [{...rate, ...row}], "2026-12-15").records[0];
-  for (const label of ["Calculations for Fiscal Year 2026-27 effective July 1, 2026 (1)", "FY 26/27", "2026 to 2027", "FY26-27", "Fiscal Year 2026- 2027", "FY 2027",
+  for (const label of ["Calculations for Fiscal Year 2026-27 effective July 1, 2026 (1)", "FY 26/27", "FY 2026‐27", "2026 to 2027", "FY26-27", "Fiscal Year 2026- 2027", "FY 2027",
     "FY 2026-27 Fee (Effective July 1, 2026)", "Effective July 1, 2026 • FY2026/27"]) {
     assert.equal(dated({date_as_printed:label}).dated,1,label);
   }

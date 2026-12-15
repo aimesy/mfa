@@ -1,5 +1,5 @@
 {
-  "commit": "87aef406be8bd2e4a8dca577947c56c24fe1b3a3",
+  "commit": "bbd96f764034d733910f397028851b9287592f94",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58976,6 +58976,16 @@
       "url": "https://www.cityoflagunawoods.org/wp-content/uploads/2023/08/2023-08-16-General-Plan-Housing-Element-Adopted.pdf",
       "source_id": "laguna-woods-de11304a50ba",
       "source_sha256": "de11304a50ba1831ca28f77189e5a0c6f7d8fecd305e80e4cdc29c1b543bd147"
+    },
+    {
+      "agency": "Piedmont city",
+      "county": "Alameda",
+      "label": "August 2023 · City reported no impact fee requirement for housing sites",
+      "detail": "Appendix C, page C-31 (PDF page 239). “Because Piedmont is generally built out and all development opportunities are on sites with a full complement of existing urban services, impact fees have not been required.” The City specifically mentions school and park fees. Program 1.K (PDF page 51) calls for review of a possible multifamily city services impact fee. This statement predates that review.",
+      "checked": "2026-12-15",
+      "url": "https://piedmont.ca.gov/UserFiles/Servers/Server_13659739/File/Government/Departments/Planning%20Division/General%20Plan/LWC_Piedmont_HEU_Final_083123_compiled_compressed.pdf?v=hgUk1kOwp",
+      "source_id": "piedmont-fa38e4e8942d",
+      "source_sha256": "fa38e4e8942d6af75372b62428d96ab5789256a715a60dbdda05a2eda5775b44"
     },
     {
       "agency": "Point Arena city",
