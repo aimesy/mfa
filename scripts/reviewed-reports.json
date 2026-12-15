@@ -1,5 +1,5 @@
 {
-  "commit": "4d9389206191b3aed122bb181397f782d8882cb9",
+  "commit": "a4d0f19447a2b699e665e6cea980618548d236ff",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57307,6 +57307,16 @@
         "detail": "Regional transportation fees collected locally",
         "names": [
           "City of Lathrop"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Lawndale city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Park development fees • six payments reconciled to the city report",
+        "names": [
+          "City of Lawndale"
         ],
         "ledger": false
       },
