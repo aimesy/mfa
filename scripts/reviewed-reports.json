@@ -1,5 +1,5 @@
 {
-  "commit": "7b562de1ed7e2e3a0594e85ba3fe91e01b1ada19",
+  "commit": "90c1388cd935eb19e6aab67dc8d873a4060d426c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56947,6 +56947,14 @@
         "ledger": false
       },
       {
+        "agency": "Bishop city",
+        "county": "Inyo",
+        "status": "ledger",
+        "detail": "Water and sewer fees issued • payment unconfirmed",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Brentwood city",
         "county": "Contra Costa",
         "status": "fund collections",
@@ -57151,6 +57159,14 @@
         "ledger": false
       },
       {
+        "agency": "Fountain Valley city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Transportation and paramedic impact payments",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Fremont city",
         "county": "Alameda",
         "status": "ledger",
@@ -57207,6 +57223,14 @@
         "ledger": true
       },
       {
+        "agency": "Hillsborough town",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "Vehicle impact and water and sewer connections • excludes budgets",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Hughson city",
         "county": "Stanislaus",
         "status": "ledger",
@@ -57243,6 +57267,14 @@
           "County of Kern"
         ],
         "ledger": false
+      },
+      {
+        "agency": "La Habra city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Development, park, transportation and art accounts • general plan excluded",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "La Palma city",
@@ -57509,6 +57541,22 @@
         "ledger": true
       },
       {
+        "agency": "Red Bluff city",
+        "county": "Tehama",
+        "status": "ledger",
+        "detail": "Springbrook receipts • excludes inspections",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Redlands city",
+        "county": "San Bernardino",
+        "status": "ledger",
+        "detail": "Local arterial, capital improvements and water source • regional fees excluded",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Redwood City city",
         "county": "San Mateo",
         "status": "ledger",
@@ -57525,6 +57573,14 @@
           "City of Richmond"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Rio Dell city",
+        "county": "Humboldt",
+        "status": "ledger",
+        "detail": "Water and sewer connection activity • agrees with both annual summaries",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Ripon city",
@@ -57545,6 +57601,14 @@
           "Town of Ross"
         ],
         "ledger": false
+      },
+      {
+        "agency": "San Bernardino city",
+        "county": "San Bernardino",
+        "status": "ledger",
+        "detail": "AB 1600 and Quimby parkland • net activity after accrual adjustments",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "San Clemente city",
@@ -57597,6 +57661,14 @@
         "county": "San Luis Obispo",
         "status": "ledger",
         "detail": "PRA ledger entries",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "San Mateo County",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "Mitigation payments • matching parcel and account rows counted once",
         "names": [],
         "ledger": true
       },
@@ -57685,6 +57757,14 @@
         "ledger": false
       },
       {
+        "agency": "Sunnyvale city",
+        "county": "Santa Clara",
+        "status": "ledger",
+        "detail": "Posted development water fees • excludes investment earnings",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Temecula city",
         "county": "Riverside",
         "status": "collections",
@@ -57693,6 +57773,14 @@
           "City of Temecula"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Thousand Oaks city",
+        "county": "Ventura",
+        "status": "ledger",
+        "detail": "Eight city accounts • includes water and wastewater charges",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Tiburon town",
