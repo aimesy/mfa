@@ -1,5 +1,5 @@
 {
-  "commit": "12bb4e39c6d8e490b655e0f3ea65b13addd07b51",
+  "commit": "e4c0f9ec81b51f896613a953a267cf7140b6bd0e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57110,6 +57110,16 @@
         "ledger": false
       },
       {
+        "agency": "Carpinteria city",
+        "county": "Santa Barbara",
+        "status": "collections",
+        "detail": "Eight audited credits net of a $4,360.85 open space refund • Exhibit 5 counted once",
+        "names": [
+          "City of Carpinteria"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Cathedral City city",
         "county": "Riverside",
         "status": "collections",
@@ -57516,6 +57526,16 @@
         "detail": "Eleven selected accounts • excludes habitat and regional TUMF",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Laguna Hills city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Four impact fee accounts including two with zero activity",
+        "names": [
+          "City of Laguna Hills"
+        ],
+        "ledger": false
       },
       {
         "agency": "Laguna Niguel city",
@@ -57972,6 +57992,16 @@
         "ledger": false
       },
       {
+        "agency": "Riverbank city",
+        "county": "Stanislaus",
+        "status": "collections",
+        "detail": "Nine development funds including three inactive funds with explicit zeros",
+        "names": [
+          "City of Riverbank"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Ross town",
         "county": "Marin",
         "status": "collections",
@@ -58200,6 +58230,16 @@
         "ledger": true
       },
       {
+        "agency": "Sutter Creek city",
+        "county": "Amador",
+        "status": "collections",
+        "detail": "Ten local accounts • $7,756 collected for Amador County Transportation Commission reported separately",
+        "names": [
+          "City of Sutter Creek"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Temecula city",
         "county": "Riverside",
         "status": "collections",
@@ -58270,6 +58310,16 @@
         "detail": "Park fee ledger • includes reversals and adjustments",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Vallejo city",
+        "county": "Solano",
+        "status": "collections",
+        "detail": "Two developer fee lines • Fund 211 reports only interest and other revenue",
+        "names": [
+          "City of Vallejo"
+        ],
+        "ledger": false
       },
       {
         "agency": "Visalia city",
