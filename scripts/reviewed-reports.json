@@ -1,5 +1,5 @@
 {
-  "commit": "e68a94db4181abe4343452c7957471021c127846",
+  "commit": "8cf7e10e3e342b29581e46b94c83a97596622841",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57002,6 +57002,14 @@
         "ledger": true
       },
       {
+        "agency": "Bell Gardens city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "Net DIF journal with accruals, reversals and invoice debits",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Berkeley city",
         "county": "Alameda",
         "status": "collections",
@@ -57028,6 +57036,14 @@
           "Brentwood city"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Brisbane city",
+        "county": "San Mateo",
+        "status": "ledger",
+        "detail": "Water meter and sewer connections • includes installation",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Buena Park city",
@@ -57150,6 +57166,14 @@
         "ledger": false
       },
       {
+        "agency": "Cypress city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Traffic and drainage • includes regional charges",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Daly City city",
         "county": "San Mateo",
         "status": "collections",
@@ -57238,6 +57262,14 @@
           "City of Fontana"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Fortuna city",
+        "county": "Humboldt",
+        "status": "ledger",
+        "detail": "Drainage, traffic and capital connections",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Fountain Valley city",
@@ -57354,6 +57386,14 @@
         "ledger": false
       },
       {
+        "agency": "Imperial city",
+        "county": "Imperial",
+        "status": "ledger",
+        "detail": "Six impact fee accounts • receipts only",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Irwindale city",
         "county": "Los Angeles",
         "status": "fund collections",
@@ -57396,6 +57436,14 @@
         "county": "Orange",
         "status": "open",
         "detail": "Only annual display sign entries were supplied for this year. Their status as impact fees is unconfirmed.",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "La Quinta city",
+        "county": "Riverside",
+        "status": "ledger",
+        "detail": "Eleven selected accounts • excludes habitat and regional TUMF",
         "names": [],
         "ledger": true
       },
@@ -57550,6 +57598,14 @@
         "ledger": true
       },
       {
+        "agency": "Moorpark city",
+        "county": "Ventura",
+        "status": "ledger",
+        "detail": "Net activity including separate development agreements",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Moreno Valley city",
         "county": "Riverside",
         "status": "collections",
@@ -57638,6 +57694,14 @@
         "ledger": false
       },
       {
+        "agency": "Novato city",
+        "county": "Marin",
+        "status": "ledger",
+        "detail": "Eight fee objects • includes both sides of a reclassification",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Oroville city",
         "county": "Butte",
         "status": "ledger",
@@ -57688,6 +57752,14 @@
         "county": "El Dorado",
         "status": "ledger",
         "detail": "Six accounts • includes adjustments and connection charges",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Plymouth city",
+        "county": "Amador",
+        "status": "ledger",
+        "detail": "Revenue credits by accounting month",
         "names": [],
         "ledger": true
       },
@@ -58048,6 +58120,14 @@
         "county": "Riverside",
         "status": "ledger",
         "detail": "City DIF ledger • $466,477.17 less $97,452 reimbursement",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Woodlake city",
+        "county": "Tulare",
+        "status": "ledger",
+        "detail": "Storm drain, park, water and sewer receipts",
         "names": [],
         "ledger": true
       },
