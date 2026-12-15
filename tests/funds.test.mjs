@@ -363,8 +363,14 @@ const fundYear = (funds, agency, fund, fy) => funds.agencyByName.get(agency).fun
 }
 assert.deepEqual(FUND_MEASURES.map((m) => m.key), [
   "beginning_balance", "total_fees_collected", "interest_earned", "other_revenue", "total_revenue",
-  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "cumulative_fees_paid", "encumbrances",
+  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "balance_date_uncertain", "cumulative_fees_paid", "encumbrances",
 ]);
+
+{
+  const uncertain = row({ measure: "balance_date_uncertain", measure_as_printed: "Fund Balance", value_usd: "99.98" });
+  const recs = buildFunds([uncertain]);
+  assert.deepEqual(statewideEnding(recs), [], "Balances with an uncertain date cannot enter year-end totals");
+}
 
 // Corroborating copies can prove two primary lines belong to one table.
 {

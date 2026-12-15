@@ -1,5 +1,5 @@
 {
-  "commit": "876393087d659753249fa30c097acd127240b718",
+  "commit": "83e7e298dab13841a177ed1a1c516dc499cad48f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4797,6 +4797,7 @@
       "agency": "Kerman city",
       "group": "municipal",
       "processed": [
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
