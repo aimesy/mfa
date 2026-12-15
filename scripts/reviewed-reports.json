@@ -1,5 +1,5 @@
 {
-  "commit": "dcb334a648d53b66e00aadb8f8f1a1274d53339e",
+  "commit": "8f4564abfd41f67f8084c5de2fd1d2a01acf8978",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58560,7 +58560,7 @@
         "agency": "San Joaquin County",
         "county": "San Joaquin",
         "status": "collections",
-        "detail": "Regional transportation fees collected locally",
+        "detail": "The county reports $615,969.72 for water and $983,518 for its three traffic components. SJCOG reports $1,766,481.12 collected locally for the separate Regional Transportation Impact Fee.",
         "names": [
           "County of San Joaquin"
         ],
@@ -58679,6 +58679,16 @@
         "detail": "Childcare and two public safety funds • Staff report combines administrative and impact fees for police and fire",
         "names": [
           "City of Santa Cruz"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Santa Monica city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Santa Monica prints $158,365 in collections across four programs. Page 8 shows an unchanged $256,514 water balance and a blank fee cell. No amount is inferred for that program.",
+        "names": [
+          "City of Santa Monica"
         ],
         "ledger": false
       },
