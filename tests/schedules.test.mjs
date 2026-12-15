@@ -229,7 +229,7 @@ City of Alpha,apartment,total,,,,465.75,yes
     assert.ok(problems({...pct,rate:"0.25"}).includes("rate does not match rate_as_printed"));
     assert.ok(problems({...pct,rate_as_printed:"$25"}).includes("rate does not match rate_as_printed"));
   }
-  for (const [printed, rate] of [["1/4%","0.25"],["1/2%","0.5"],["1/2 percent","0.5"],["one-half of one percent","0.5"],
+  for (const [printed, rate] of [["1/4%","0.25"],["1/2%","0.5"],["1/2 percent","0.5"],["one-half of one percent","0.5"],["one-half percent","0.5"],["one and one-half percent","1.5"],
       ["one percent","1"],["seventy-five percent","75"],
       ["ninety percent","90"],["sixty percent","60"],["fifty percent","50"]]) {
     const entry = {basis:"percent_of_fee", unit_as_printed:"of base rate", rate, rate_as_printed:printed,
@@ -244,6 +244,25 @@ City of Alpha,apartment,total,,,,465.75,yes
       .includes("rate does not match rate_as_printed"));
   }
   assert.equal(displayRate({basis:"percent_of_valuation",rate:"7",rate_as_printed:"7",unit_as_printed:""}),"7%");
+  const acreage = {basis:"acres_per_resident", unit_as_printed:"per resident", rate:"0.005",
+    rate_as_printed:".005", row_as_printed:".005 × land value per acre × projected population"};
+  assert.deepEqual(problems(acreage), []);
+  assert.equal(displayRate(acreage), ".005");
+  const perHome = {basis:"acres_per_dwelling_unit", unit_as_printed:"per dwelling unit", rate:"0.0298",
+    rate_as_printed:".0298", row_as_printed:"Single family .0298"};
+  assert.deepEqual(problems(perHome), []);
+  assert.equal(displayRate(perHome), ".0298");
+  for (const [printed, rate] of [["3.0","3.0"],["Three","3"],["five","5"],["4.26","4.26"]]) {
+    const area = {basis:"acres_per_1000_residents", unit_as_printed:"acres per 1,000 persons", rate,
+      rate_as_printed:printed, row_as_printed:printed + " acres per 1,000 persons"};
+    assert.deepEqual(problems(area), []);
+    assert.equal(displayRate(area), printed);
+    assert.ok(problems({...area, rate:"0.003"}).includes("rate does not match rate_as_printed"));
+  }
+  assert.deepEqual(problems({...acreage, rate_as_printed:"Five thousandths", row_as_printed:"Five thousandths of an acre per person"}), []);
+  for (const text of ["$0.005", ".005%", "0.5", "five cents"]) {
+    assert.ok(problems({...acreage, rate_as_printed:text, row_as_printed:text}).includes("rate does not match rate_as_printed"));
+  }
   const value = row({basis:"land_value_per_acre", unit_as_printed:"per acre", rate:"2500000", rate_as_printed:"$2.5 million", row_as_printed:"$2.5 million per acre"});
   assert.deepEqual(rowProblems(value), []);
   assert.equal(displayRate(value), "$2.5 million");
@@ -892,6 +911,7 @@ console.log("schedules tests passed");
   }));
   const [check] = scheduleSubtotals(rows);
   assert.deepEqual(scheduleSubtotals(rows.map(r => ({...r, basis:"land_value_per_acre"}))), []);
+  assert.deepEqual(scheduleSubtotals(rows.map(r => ({...r, basis:"acres_per_resident"}))), []);
   assert.equal(check.calculated, "0.806");
   assert.equal(check.difference, "-0.001");
   assert.equal(check.result, "Consistent with rounding");
@@ -911,6 +931,18 @@ console.log("schedules tests passed");
   const rate = {agency:"City of Orange", county:"Orange", entity_type:"city",
     review_status:"verified", rate_status:"adopted", rate:"0", source_sha256:"a",
     effective_date:"2026-07-01", end_date:""};
+  for (const basis of ["acres_per_1000_residents", "acres_per_dwelling_unit", "acres_per_resident"]) {
+    const factor = {...rate, rate:"0.005", basis, end_date:"2027-06-30"};
+    const one = scheduleCoverage([city], [factor], "2026-12-15").records[0];
+    assert.equal(one.parklandFactors, 1);
+    assert.equal(one.documents.size, 1);
+    assert.equal(one.rates, 0);
+    assert.equal(one.dated, 0);
+    assert.equal(one.years.size, 0);
+    const both = scheduleCoverage([city], [factor, {...rate, end_date:"2027-06-30"}], "2026-12-15").records[0];
+    assert.equal(both.rates, 1);
+    assert.equal(both.dated, 1);
+  }
   const amador = scheduleCoverage([
     {...city, county:"Amador", name:"Amador City city"},
     {...city, county:"Amador", name:"Amador County", type:"county"}
