@@ -1,5 +1,5 @@
 {
-  "commit": "bc20981ffba1dc9c6378da320d079cb914b6e22d",
+  "commit": "75e334c5d744378be82063a8936d078509701ab6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -54015,14 +54015,6 @@
     {
       "agency": "Dos Palos city",
       "county": "Merced",
-      "year": "2022-23",
-      "source": "Page 16 combines $226,941 in licenses, fees and permits. Page 19 groups water and sewer revenue. The storm drain fund shows only investment earnings on page 60. These figures do not isolate fees collected.",
-      "label": "June 2023 audit",
-      "url": "https://dospalos.gov/government/financial-documents/financial-statements/416-city-of-dos-palos-2022-2023-financial-statements-1/file#page=16"
-    },
-    {
-      "agency": "Dos Palos city",
-      "county": "Merced",
       "year": "2024-25",
       "source": "The June cash flow reconciliation lists $1,000 for sidewalk mitigation separately from revenues received. It does not identify the payer or show full-year fee collections.",
       "label": "June 2025 cash flow report, PDF p. 17",
@@ -57752,7 +57744,7 @@
         "agency": "Highland city",
         "county": "San Bernardino",
         "status": "collections",
-        "detail": "Highland’s ten funds show $2,953,792.85. The PRA ledger covers seven of these funds totaling $1,237,795.12. The annual report also includes Regional Flood Control, Regional Circulation and the separate Quimby account.",
+        "detail": "Ten impact fee accounts total $2,953,792.85, including regional flood control and circulation. The PRA ledger covers seven of these accounts totaling $1,237,795.12. A separate in-lieu report shows $806,480.37 from three more accounts.",
         "names": [
           "City of Highland"
         ],
@@ -58089,9 +58081,11 @@
       {
         "agency": "Mono County",
         "county": "Mono",
-        "status": "ledger",
-        "detail": "Housing mitigation fees • permit payments matched without adding them twice",
-        "names": [],
+        "status": "collections",
+        "detail": "Housing mitigation fees • $32,333 reported in the June 30 actuals • PRA ledger $32,333.31 after adjustments",
+        "names": [
+          "Mono County"
+        ],
         "ledger": true
       },
       {
@@ -59252,6 +59246,16 @@
       "source_sha256": "fa129752c61b5a0f0bff270e1333a34326d2298f29291f81443b5e561af927ce"
     },
     {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "label": "General Plan Maintenance Fee · September 19, 2026",
+      "detail": "The County’s Master Fee Schedule, adopted by Resolution 26-129, lists General Plan Maintenance Fees of $500 for a major project and $200 for a minor project under Government Code §66014(a) (PDF page 22). PDF page 25 lists 0.65% of job cost valuation for permits valued at $17,001 or more under §66014(b) and a flat $20 for permits valued at $17,000 or less. These planning charges are excluded from impact fee coverage. This entry addresses only the General Plan Maintenance Fee.",
+      "checked": "2026-12-15",
+      "url": "https://www.mendocinocounty.gov/files/assets/public/v/2/ceo/documents/master-fee-schedule.pdf",
+      "source_id": "mendocino-county-eb29fce8b6c8",
+      "source_sha256": "eb29fce8b6c8913ee04e21842745952971e489dc2b0f8300651f0c7ee4a5434e"
+    },
+    {
       "agency": "Modoc County",
       "county": "Modoc",
       "label": "Housing element · May 13, 2025",
@@ -59260,6 +59264,16 @@
       "url": "https://cms5.revize.com/revize/modoc/Modoc%20County_2024-2029%20Housing%20Element_HCD%20Submittal%205-20-25.pdf",
       "source_id": "modoc-county-6408ca01e266",
       "source_sha256": "6408ca01e2661c473727148769d445040a3c0783611d04422336d76be3a78860"
+    },
+    {
+      "agency": "Mono County",
+      "county": "Mono",
+      "label": "December 2026 draft · County reports no infrastructure impact fees",
+      "detail": "Public review draft, Appendix C, p. C-28 (PDF p. 160). “The County currently does not impose development impact fees for infrastructure to help reduce costs to developers to build.” The draft distinguishes county housing mitigation fees from separate fire and school district fees. Appendix D, p. D-26 (PDF p. 192), describes housing mitigation collections and exemptions. This statement covers infrastructure only. It does not establish a zero charge or an exemption for any fiscal year.",
+      "checked": "2026-12-15",
+      "url": "https://monococa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1313,plainText=false)",
+      "source_id": "mono-county-a87a7490c427",
+      "source_sha256": "a87a7490c427f3da3b9f38b814361c97a045fc749b53223c3f2dee51ebf6d144"
     },
     {
       "agency": "Piedmont city",
