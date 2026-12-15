@@ -1,5 +1,5 @@
 {
-  "commit": "4b41f982c99660cde1576961709b19c85220742b",
+  "commit": "94624849caebcaeb00634137d0accc1943b6b807",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58218,6 +58218,16 @@
         "ledger": false
       },
       {
+        "agency": "Riverside city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "The city reports actual cash receipts for four local funds. Exclude the $920,753 transfer from the General Fund, interest and opening balances. Regional and Reserve Parks is the name of the city fund.",
+        "names": [
+          "City of Riverside"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Rocklin city",
         "county": "Placer",
         "status": "collections",
@@ -58360,6 +58370,16 @@
           "City of San Luis Obispo"
         ],
         "ledger": true
+      },
+      {
+        "agency": "San Marcos city",
+        "county": "San Diego",
+        "status": "collections",
+        "detail": "Exhibit A reports $8,621,441.33 in annual fee revenues. The lower table reports collections to date. Count only the upper table. Interest, spending and prior balances are separate. The city reports no refunds or interfund transfers or loans.",
+        "names": [
+          "City of San Marcos"
+        ],
+        "ledger": false
       },
       {
         "agency": "San Mateo County",
@@ -58819,6 +58839,26 @@
       "url": "https://www.cityofrsm.org/282/Development-Impact-Fees",
       "source_id": "rancho-santa-margarita-fc9b1570ea2a",
       "source_sha256": "fc9b1570ea2a67c60bc9386c9d14c65ed21eaec19c84c215ba31210ae405da00"
+    },
+    {
+      "agency": "El Cajon city",
+      "county": "San Diego",
+      "label": "April 2023 · City reported no development impact fees",
+      "detail": "City Council meeting minutes, page 3. This statement covers the policy discussed at that meeting. Sewer connection revenue is recorded separately.",
+      "checked": "2026-12-15",
+      "url": "https://www.elcajon.gov/home/showpublisheddocument/27254/638193016942230000",
+      "source_id": "el-cajon-73a7c6c33374",
+      "source_sha256": "73a7c6c3337465db128530a5cc257f550c3d5cb520481c1ab1196b30a24e322a"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "label": "August 2023 · City reported no locally created impact fees",
+      "detail": "Housing Element, Exhibit B-24, PDF page 112. The city collects some fees on behalf of other agencies. The statement does not establish an entire fiscal year without fees.",
+      "checked": "2026-12-15",
+      "url": "https://www.cityoflagunawoods.org/wp-content/uploads/2023/08/2023-08-16-General-Plan-Housing-Element-Adopted.pdf",
+      "source_id": "laguna-woods-de11304a50ba",
+      "source_sha256": "de11304a50ba1831ca28f77189e5a0c6f7d8fecd305e80e4cdc29c1b543bd147"
     }
   ]
 }
