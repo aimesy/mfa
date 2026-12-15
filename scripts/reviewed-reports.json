@@ -1,5 +1,5 @@
 {
-  "commit": "05959cda6c151041866ff91e2b26a5f9a17a2b8a",
+  "commit": "debff39107565d362624ecfb418fed0898b7ae7d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57188,6 +57188,16 @@
         "ledger": false
       },
       {
+        "agency": "Citrus Heights city",
+        "county": "Sacramento",
+        "status": "collections",
+        "detail": "City developer fees total $66,559. Excludes $17,090 collected on behalf of Sacramento Metropolitan Fire District. The city forwards 100% of fire fees to the district (pages 23 and 29). Dashes are left uncounted.",
+        "names": [
+          "City of Citrus Heights"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Clearlake city",
         "county": "Lake",
         "status": "ledger",
@@ -57822,6 +57832,16 @@
         "ledger": true
       },
       {
+        "agency": "Monrovia city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Net refund of $175,100. The city returned a prior-year payment on January 22, 2026 after the project was withdrawn (page 4).",
+        "names": [
+          "City of Monrovia"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Monterey County",
         "county": "Monterey",
         "status": "ledger",
@@ -58380,6 +58400,16 @@
         "ledger": true
       },
       {
+        "agency": "Santee city",
+        "county": "San Diego",
+        "status": "collections",
+        "detail": "Nine city funds total $976,182 in unaudited impact fees. Santee holds and programs its RTCIP receipts for regional arterial improvements (page 224). Excludes interest and transfers.",
+        "names": [
+          "City of Santee"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Saratoga city",
         "county": "Santa Clara",
         "status": "collections",
@@ -58662,6 +58692,16 @@
         "detail": "City DIF ledger • $466,477.17 less $97,452 reimbursement",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Willows city",
+        "county": "Glenn",
+        "status": "collections",
+        "detail": "Eight Developer Fees lines total $731.41, including two printed zeros. The Freeway Interchange closing balance is inconsistent with the activity shown.",
+        "names": [
+          "City of Willows"
+        ],
+        "ledger": false
       },
       {
         "agency": "Woodlake city",
