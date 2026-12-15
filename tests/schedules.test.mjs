@@ -229,7 +229,7 @@ City of Alpha,apartment,total,,,,465.75,yes
     assert.ok(problems({...pct,rate:"0.25"}).includes("rate does not match rate_as_printed"));
     assert.ok(problems({...pct,rate_as_printed:"$25"}).includes("rate does not match rate_as_printed"));
   }
-  for (const [printed, rate] of [["1/4%","0.25"],["1/2%","0.5"],["one-half of one percent","0.5"],
+  for (const [printed, rate] of [["1/4%","0.25"],["1/2%","0.5"],["1/2 percent","0.5"],["one-half of one percent","0.5"],
       ["one percent","1"],["seventy-five percent","75"],
       ["ninety percent","90"],["sixty percent","60"],["fifty percent","50"]]) {
     const entry = {basis:"percent_of_fee", unit_as_printed:"of base rate", rate, rate_as_printed:printed,

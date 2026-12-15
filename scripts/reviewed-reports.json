@@ -1,5 +1,5 @@
 {
-  "commit": "c7e5894fec4aa81782077a7ccf9773c40a4a6d6c",
+  "commit": "39a464b0d72534651875dc7f7eb43cab3e41a6cc",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57647,6 +57647,16 @@
         "detail": "Quimby payments • excludes map fees and deposits",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Garden Grove city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Section 3 on page 5 reports $3,023,026.13 across ten city accounts. The $228,831.63 in drainage interest is shown separately and excluded. Each balance reconciles to the cent.",
+        "names": [
+          "City of Garden Grove"
+        ],
+        "ledger": false
       },
       {
         "agency": "Gilroy city",
