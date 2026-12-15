@@ -1,5 +1,5 @@
 {
-  "commit": "18f892319a04caac7da4ec5a4eef73647f389a19",
+  "commit": "ce1e519941c57ff103d05b83f47aa5e8929fe4db",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57035,6 +57035,14 @@
         "ledger": true
       },
       {
+        "agency": "Crescent City city",
+        "county": "Del Norte",
+        "status": "ledger",
+        "detail": "Water connection account • credits less debits",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Culver City city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57175,6 +57183,14 @@
         "ledger": false
       },
       {
+        "agency": "Highland city",
+        "county": "San Bernardino",
+        "status": "ledger",
+        "detail": "Seven local DIF accounts • regional fees, interest and agreement proceeds excluded",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Huntington Beach city",
         "county": "Orange",
         "status": "collections",
@@ -57251,6 +57267,14 @@
         "ledger": false
       },
       {
+        "agency": "Malibu city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "Parkland in-lieu tax • separate from impact fee collections",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Manteca city",
         "county": "San Joaquin",
         "status": "collections",
@@ -57285,6 +57309,14 @@
           "City of Milpitas"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Mission Viejo city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Park development fund • zero activity in the reported account",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Modesto city",
