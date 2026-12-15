@@ -1,5 +1,5 @@
 {
-  "commit": "2618702c9344eb3bb2f3d27da64bd07f2ff1a62b",
+  "commit": "8124fde04434ac698ee89c860e27bdaadbbf656d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57236,9 +57236,11 @@
       {
         "agency": "Corona city",
         "county": "Riverside",
-        "status": "ledger",
-        "detail": "Fund 217 permit payments • PRA C001354-110326",
-        "names": [],
+        "status": "collections",
+        "detail": "Developer Fee Revenue totals $2,221,268.01 across 14 numeric funds. Fund 261 has a dash. Excludes interest, other revenues, transfers, regional fee schedules and PRA payments already represented by the annual report.",
+        "names": [
+          "City of Corona"
+        ],
         "ledger": true
       },
       {
@@ -58670,6 +58672,16 @@
         "detail": "PRA ledger entries",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Walnut Creek city",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "Seven funds total $397,682.57 using six fee-column amounts and the separately reported developer share of public art fees. Excludes interest and a $10,000 Council contribution.",
+        "names": [
+          "City of Walnut Creek"
+        ],
+        "ledger": false
       },
       {
         "agency": "Waterford city",
