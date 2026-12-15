@@ -1,5 +1,5 @@
 {
-  "commit": "8f14fc18fda9212406098cfba6c4efcb4137dd1e",
+  "commit": "a2dfc76811cfeece877c2f6d1a21511fb3ee010e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16587,6 +16587,9 @@
     "Selma city": [
       "2023-24",
       "2024-25"
+    ],
+    "Grand Terrace city": [
+      "2019-20"
     ]
   },
   "controllerYears": {
@@ -57318,6 +57321,14 @@
         "county": "Orange",
         "status": "open",
         "detail": "Only annual display sign entries were supplied for this year. Their status as impact fees is unconfirmed.",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Laguna Niguel city",
+        "county": "Orange",
+        "status": "ledger",
+        "detail": "Paid amounts • includes regional fee zones",
         "names": [],
         "ledger": true
       },

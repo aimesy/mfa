@@ -839,3 +839,27 @@ console.log("schedules tests passed");
     assert.deepEqual(scheduleSubtotals([{ ...rows[0], ...change }, ...rows.slice(1)]), []);
   assert.equal(scheduleSubtotals(rows.map(r => ({...r, subtotal_printed_usd:"0.810"})))[0].result, "Review");
 }
+
+{
+  const {scheduleCoverage} = await import("../lib/schedules.js");
+  const city = {name:"Orange city", county:"Orange", cls:"municipal", type:"city"};
+  const roster = [city, {...city, name:"Orange County", type:"county"},
+    {...city, name:"Empty city"}];
+  const rate = {agency:"City of Orange", county:"Orange", entity_type:"city",
+    review_status:"verified", rate_status:"adopted", rate:"0", source_sha256:"a",
+    effective_date:"2026-07-01", end_date:""};
+  const cases = [rate, {...rate, rate:""}, {...rate, rate_status:"proposed", end_date:"2027-06-30"},
+    {...rate, effective_date:"2026-12-30"}, {...rate, end_date:"2026-09-30"},
+    {...rate, agency:"County of Orange", entity_type:"county", end_date:"2027-06-30"},
+    {...rate, county:"Other"}, {...rate, entity_type:"special_district"}];
+  const {records,extra} = scheduleCoverage(roster,cases,"2026-12-15");
+  assert.equal(records[0].years.get(2026),"h");
+  assert.equal(records[0].dated,0);
+  assert.equal(records[0].documents.size,1);
+  assert.equal(records[1].dated,1);
+  assert.equal(records[2].rates,0);
+  assert.equal(extra.length,2);
+  const printed = {...rate, effective_date:"",date_as_printed:"FY 2026-27"};
+  assert.equal(scheduleCoverage(roster,[printed],"2026-12-15").records[0].dated,1);
+  assert.equal(scheduleCoverage(roster,[printed],"2027-07-01").records[0].dated,0);
+}

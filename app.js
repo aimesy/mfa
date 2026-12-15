@@ -3849,7 +3849,7 @@ function schedulesCtx() {
     .map(([key, value]) => [`sc${key}`, value]));
   return {
     ...libCtx(),
-    fetchText, officialUrl, openDoc,
+    fetchText, officialUrl, openDoc, loadCoverage, barCell,
     sourceById: model.sourceById,
     sourceIdBySha: new Map(model.sources.filter((x) => x.source_sha256).map((x) => [x.source_sha256, x.source_id])),
     agencyHref: (name) => hrefWith({ view: "schedules", ...scheduleFilters, scagency: name }),

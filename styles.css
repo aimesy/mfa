@@ -1193,3 +1193,24 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .year-guide { font-size: .9em; padding: .45rem .75rem; color: var(--ink-2); }
 .year-source { display: block; font-size: .88em; margin-top: .18rem; white-space: normal; }
 .entities-grid .col-years { min-width: 15rem; }
+
+.sched-coverage { margin: 1rem 0; }
+.sched-coverage .link-button { color: var(--link); font: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+.sched-cov-controls { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin: .7rem 0; }
+.sched-cov-controls > * { max-width: 100%; }
+.sched-coverage .cov-more .table-scroll { max-height: 26rem; }
+.sched-coverage .cov-more thead th { position: sticky; top: 0; }
+@media (max-width: 700px) {
+  .sched-coverage > .table-scroll > table,
+  .sched-coverage > .table-scroll > table > tbody { display: block; min-width: 0; }
+  .sched-coverage > .table-scroll > table > thead { position: absolute; clip-path: inset(50%); }
+  .sched-coverage > .table-scroll > table > tbody > tr {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+  }
+  .sched-coverage > .table-scroll > table > tbody > tr > .cov-bar-cell {
+    grid-column: 1 / -1; min-width: 0; display: grid;
+    grid-template-columns: 7rem minmax(0,1fr); align-items: center;
+  }
+  .sched-coverage > .table-scroll .cov-bar { grid-template-columns: minmax(2rem,1fr) 3.2rem 5.6rem; }
+  .sched-coverage > .table-scroll .cov-bar-cell::before { content: attr(data-heading); font-size: .76rem; }
+}
