@@ -1,5 +1,5 @@
 {
-  "commit": "e8fc438912471e7af48ce6498213cbd078c719a0",
+  "commit": "8bcfb5ceffa512f6a7779cb204abc1842c2d5df8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57424,6 +57424,16 @@
         "ledger": true
       },
       {
+        "agency": "Irvine city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Four section 4 fee lines • Fund balances remain unreconciled by $3,937,265.08",
+        "names": [
+          "City of Irvine"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Irwindale city",
         "county": "Los Angeles",
         "status": "fund collections",
@@ -57760,6 +57770,16 @@
         "ledger": false
       },
       {
+        "agency": "Palm Springs city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Three printed fee lines • Loan and expense refund excluded",
+        "names": [
+          "City of Palm Springs"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Palo Alto city",
         "county": "Santa Clara",
         "status": "fund collections",
@@ -57998,6 +58018,16 @@
         "detail": "Park payments and credits • repeated rows excluded",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Sausalito city",
+        "county": "Marin",
+        "status": "collections",
+        "detail": "Fund 122 fee credit • Annual summary includes interest in its fee total",
+        "names": [
+          "City of Sausalito"
+        ],
+        "ledger": false
       },
       {
         "agency": "Selma city",
