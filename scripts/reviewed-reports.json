@@ -1,5 +1,5 @@
 {
-  "commit": "bdbda8db4d39e3451d7515e42b7a701be3052938",
+  "commit": "debea913bcb470eb9fb96753a21f4d084cda4af6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57098,6 +57098,16 @@
         "ledger": true
       },
       {
+        "agency": "Avalon city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "December 15 agenda packet, pp. 21, 24, 27, 30 and 32. Five fee amounts total $17,139.05. The five-year tables repeat the same amounts.",
+        "names": [
+          "City of Avalon"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Avenal city",
         "county": "Kings",
         "status": "ledger",
@@ -57144,6 +57154,16 @@
           "City of Bell Gardens"
         ],
         "ledger": true
+      },
+      {
+        "agency": "Belmont city",
+        "county": "San Mateo",
+        "status": "collections",
+        "detail": "Four printed amounts total $555,556. Excludes $200,733 interest and transfers. The report uses dashes for commercial linkage and park in-lieu fees.",
+        "names": [
+          "City of Belmont"
+        ],
+        "ledger": false
       },
       {
         "agency": "Berkeley city",
