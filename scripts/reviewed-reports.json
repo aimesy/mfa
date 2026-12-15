@@ -1,5 +1,5 @@
 {
-  "commit": "093f1cca37bd6b0ac1d7b571babc7983c981d740",
+  "commit": "d0036ce4eb02e2f3c6f556b51b746bf85c7a089c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57032,6 +57032,16 @@
         "ledger": false
       },
       {
+        "agency": "Beaumont city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Excludes interest, transfers and the five-year expenditure test. The transportation fund includes Oak Valley widening and citywide signal projects.",
+        "names": [
+          "City of Beaumont"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Bell Gardens city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57482,6 +57492,16 @@
         "ledger": false
       },
       {
+        "agency": "Healdsburg city",
+        "county": "Sonoma",
+        "status": "collections",
+        "detail": "Includes water and sewer capacity charges. Housing and parking in-lieu lines show dashes.",
+        "names": [
+          "City of Healdsburg"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Hesperia city",
         "county": "San Bernardino",
         "status": "collections",
@@ -57806,6 +57826,16 @@
         "ledger": true
       },
       {
+        "agency": "Moraga town",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "Park fees include the administrative charge. Excludes interest and earlier years.",
+        "names": [
+          "Town of Moraga"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Moreno Valley city",
         "county": "Riverside",
         "status": "collections",
@@ -57822,6 +57852,16 @@
         "detail": "PRA ledger entries",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Morro Bay city",
+        "county": "San Luis Obispo",
+        "status": "collections",
+        "detail": "Excludes interest, corrections and transfers. The government fee subtotal is counted once.",
+        "names": [
+          "City of Morro Bay"
+        ],
+        "ledger": false
       },
       {
         "agency": "Mountain House city",
@@ -58112,6 +58152,16 @@
         "ledger": false
       },
       {
+        "agency": "Rohnert Park city",
+        "county": "Sonoma",
+        "status": "collections",
+        "detail": "Includes water capacity. Excludes interest and accounts showing dashes.",
+        "names": [
+          "City of Rohnert Park"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Ross town",
         "county": "Marin",
         "status": "collections",
@@ -58232,6 +58282,16 @@
         "ledger": true
       },
       {
+        "agency": "San Mateo city",
+        "county": "San Mateo",
+        "status": "collections",
+        "detail": "The negative park in-lieu amount is unexplained. Its interest entry is incomplete. Excludes loans, interest, balances and cumulative receipts.",
+        "names": [
+          "City of San Mateo"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Santa Ana city",
         "county": "Orange",
         "status": "collections",
@@ -58296,6 +58356,16 @@
         "detail": "Fund 122 fee credit • Annual summary includes interest in its fee total",
         "names": [
           "City of Sausalito"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Scotts Valley city",
+        "county": "Santa Cruz",
+        "status": "collections",
+        "detail": "City accounts only. Excludes interest and receipts for the independent fire district.",
+        "names": [
+          "City of Scotts Valley"
         ],
         "ledger": false
       },
@@ -58496,6 +58566,16 @@
         "ledger": true
       },
       {
+        "agency": "Westlake Village city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "The city reports zero collections. Maximum allowable rates are separate.",
+        "names": [
+          "City of Westlake Village"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Whittier city",
         "county": "Los Angeles",
         "status": "collections",
@@ -58546,6 +58626,16 @@
         "detail": "Park in-lieu developer account",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Yountville city",
+        "county": "Napa",
+        "status": "collections",
+        "detail": "Excludes interest, project costs and repeated expenditure amounts.",
+        "names": [
+          "Town of Yountville"
+        ],
+        "ledger": false
       },
       {
         "agency": "Yreka city",
