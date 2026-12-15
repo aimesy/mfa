@@ -1,5 +1,5 @@
 {
-  "commit": "a2811c4e21686cf6d3b9e3872036658f5184c248",
+  "commit": "5ecc05df5397f95a7e9b34bc86148e62e727cef8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57289,6 +57289,16 @@
         "detail": "Eleven city accounts. Excludes collections held for fire and health care districts.",
         "names": [
           "City of Cloverdale"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Colma town",
+        "county": "San Mateo",
+        "status": "collections",
+        "detail": "The staff report explicitly states $0 for each of three fees. The town treats only the Housing Impact Fee as a Mitigation Fee Act charge. Park and housing in-lieu amounts are supplementary. Interest and balances are excluded.",
+        "names": [
+          "Town of Colma"
         ],
         "ledger": false
       },
