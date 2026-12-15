@@ -919,6 +919,17 @@ console.log("schedules tests passed");
     assert.equal(dated({...cycle, date_as_printed:cycle.date_as_printed.replace("2027", "2028")}).dated, 0);
     assert.equal(dated({...cycle, rate_status:"reported"}).dated, 0);
   }
+  const impact = { ...edition, date_as_printed:"2026 IMPACT FEE SCHEDULE" };
+  assert.equal(dated(impact).dated, 1);
+  assert.equal(datedAt(impact, "2027-01-01").dated, 0);
+  assert.equal(dated({...impact, date_as_printed:"2026 IMPACT FEE SCHEDULE draft"}).dated, 0);
+  assert.equal(dated({...impact, rate_status:"proposed"}).dated, 0);
+  const adjusted = {...impact, date_as_printed:"2026 Adjusted Development Impact Fees • July 1, 2026", effective_date:"2026-07-01"};
+  assert.equal(datedAt(adjusted, "2026-06-30").dated, 0);
+  assert.equal(datedAt(adjusted, "2026-07-01").dated, 1);
+  assert.equal(datedAt(adjusted, "2027-01-01").dated, 0);
+  assert.equal(dated({...adjusted, effective_date:""}).dated, 0);
+  assert.equal(dated(adjusted).years.has(2025), false);
   const adjustment = {...rate, effective_date:"2026-01-01",date_as_printed:"EFFECTIVE JANUARY 1, 2026 • Annual CPI, November, LA • 3.6% • 1/1/2026"};
   assert.equal(dated(adjustment).dated, 1);
   assert.equal(datedAt(adjustment, "2027-01-01").dated, 0);

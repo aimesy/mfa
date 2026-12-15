@@ -1437,7 +1437,9 @@ const SD_NOTE = "San Diego’s 46 FY 2023–24 fund amounts add to $69,268,542. 
 function figureBadges(fig) {
   const p = fig.primary;
   const out = [scopeTag(p.land_use_scope)];
-  if (/Transportation Corridor Agency/i.test(p.publication_title)) {
+  if (/Transportation Corridor Agency$/i.test(fig.entity)) {
+    out.push(badge("Regional", "Agency total across participating jurisdictions.", "b-restated"));
+  } else if (/Transportation Corridor Agency/i.test(p.publication_title)) {
     out.push(badge("Regional", "Reported by the corridor agency by source jurisdiction. Local retention is not established.", "b-restated"));
   } else if (/pass[ -]through fees agency fund/i.test(p.fee_program)) {
     out.push(badge("Pass-through", "Collected for another agency", "b-restated"));
@@ -1648,7 +1650,7 @@ function entityFigureOrder(entity) {
 // These city reports also contain amounts that would overlap a district
 // or a more specific annual report. Keep their highlighted evidence accessible.
 let collectionScope;
-function attachCollectionScope(head, name) {
+function attachCollectionScope(head, name, missing = false) {
   if (!collectionScope) {
     const path = "data/collection-scope.json";
     collectionScope = ensureManifest().then(m => m.files.has(path) ? fetchJson(path) : {});
@@ -1656,6 +1658,17 @@ function attachCollectionScope(head, name) {
   collectionScope.then(entries => {
     const entry = entries[name];
     if (!entry?.rows?.length || !head.isConnected) return;
+    if (missing) {
+      const county = entry.rows[0].entity_type === "county";
+      const agency = county ? name.replace(/^County of /, "") + " County" : name.replace(/^City of /, "") + " city";
+      head.className = "dossier-head";
+      head.replaceChildren(
+        el("a", {class:"back", href:hrefWith({view:"entities"}), text:"← All jurisdictions"}),
+        el("h2", {text:name}),
+        el("p", {class:"note", text:"No separate local collection total in this release. The reported amounts below are included in the regional totals."}),
+        el("div", {class:"dossier-actions"},
+          el("a", {class:"btn", href:hrefWith({view:"coverage", ccls:"municipal", cyr:"all", cq:agency}), text:"See municipal records and gaps"})));
+    }
     const links = entry.rows.map(r => {
       const url = dataUrl(r.outlined_figure_pdf);
       const report = dataUrl(r.source_pdf);
@@ -1666,9 +1679,11 @@ function attachCollectionScope(head, name) {
         url ? el("a", { href:url, target:"_blank", rel:"noopener", text:"Highlighted amount" }) : null,
         report ? el("a", { href:report + "#page=" + Number(r.physical_pdf_page), target:"_blank", rel:"noopener", text:"Report" }) : null);
     });
+    const kind = entry.rows[0].entity_type === "county" ? "county" : "city";
     const details = el("details", { class:"year-guide collection-scope" },
-      el("summary", { text:"Reported amounts excluded from the city sum (" + links.length + ")" }),
+      el("summary", { text:"Reported amounts excluded from the " + kind + " sum (" + links.length + ")" }),
       el("p", { text:entry.detail }), el("ul", {}, links));
+    if (missing) details.open = true;
     head.querySelector(".dossier-actions").before(details);
   }).catch(() => { collectionScope = null; });
 }
@@ -1676,8 +1691,10 @@ function attachCollectionScope(head, name) {
 function renderEntityDossier(content) {
   const e = model.entityByName.get(state.entity);
   if (!e) {
-    content.append(el("div", { class: "empty-state" }, `No jurisdiction named “${state.entity}” in this release. `,
-      el("a", { href: hrefWith({ view: "entities" }), onclick: (ev) => { ev.preventDefault(); state.entity = ""; update({ push: true }); }, text: "All jurisdictions" })));
+    const empty = el("div", { class: "empty-state" }, `No jurisdiction named “${state.entity}” in this release. `,
+      el("a", { href: hrefWith({ view: "entities" }), onclick: (ev) => { ev.preventDefault(); state.entity = ""; update({ push: true }); }, text: "All jurisdictions" }));
+    content.append(empty);
+    attachCollectionScope(empty, state.entity, true);
     return;
   }
   const matrix = entityMatrix(e);
@@ -1690,7 +1707,9 @@ function renderEntityDossier(content) {
         .filter(Boolean).map((t) => el("span", { text: t }))),
     e.name === "City of Merced" ? el("p", { class: "note" }, MERCED_NOTE) : null,
     e.name === "City of San Diego" && e.figures.some(f => f.fy === "2023-24") ? el("p", { class: "note" }, SD_NOTE) : null,
-    e.figures.some(f => /Transportation Corridor Agency/i.test(f.primary.publication_title))
+    /Transportation Corridor Agency$/i.test(e.name)
+      ? el("p", {class:"note", text:"Each year includes the regional total once. Geographic breakdowns are shown separately on the city and county pages. Audited revenue can differ from cash collections."})
+      : e.figures.some(f => /Transportation Corridor Agency/i.test(f.primary.publication_title))
       ? el("p", {class:"note", text:"Transportation Corridor Agency reports list regional fees by source jurisdiction. Those amounts do not establish how much the local government retained."}) : null,
     e.figures.some(f => f.primary.source_id === "ontario-city-d452791d638db30a")
       ? el("p", {class:"note", text:"Ontario’s FY 2024–25 report defines DIF Collections as fees assessed at permit issuance. Cash receipts can differ."}) : null,

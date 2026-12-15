@@ -1,5 +1,5 @@
 {
-  "commit": "94624849caebcaeb00634137d0accc1943b6b807",
+  "commit": "2f1fd609aa45f19905d18c53aa04d1549a2d2656",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3067,7 +3067,6 @@
         "2014-15",
         "2015-16",
         "2016-17",
-        "2017-18",
         "2021-22",
         "2022-23",
         "2024-25"
@@ -3850,8 +3849,6 @@
       "agency": "Orange County",
       "group": "municipal",
       "processed": [
-        "2014-15",
-        "2015-16",
         "2016-17",
         "2017-18",
         "2021-22"
@@ -5872,11 +5869,7 @@
       "agency": "Anaheim city",
       "group": "municipal",
       "processed": [
-        "2014-15",
         "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
         "2019-20",
         "2020-21",
         "2021-22",
@@ -5889,10 +5882,6 @@
       "accountReports": {
         "label": "Development Impact Projects and transportation fees",
         "pages": {
-          "2016-17": [
-            "annual-f5b821c9f44a3d1e4b",
-            18
-          ],
           "2019-20": [
             "annual-cd345cf668e8005453",
             14
@@ -6824,15 +6813,14 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22",
-        "2024-25"
+        "2021-22"
       ],
       "names": [
         "City of Laguna Woods"
       ],
       "county": "Orange",
       "accountReports": {
-        "label": "CARITS and San Joaquin Hills road fee records",
+        "label": "CARITS road fee records",
         "pages": {
           "2017-18": [
             "annual-87dc4387590c71bbe9",
@@ -6853,10 +6841,6 @@
           "2021-22": [
             "annual-82bdb77340a5b17250",
             97
-          ],
-          "2024-25": [
-            "annual-ed3c6a99323a5b9f8e",
-            18
           ]
         }
       }
@@ -7638,22 +7622,9 @@
       }
     },
     {
-      "agency": "Laguna Niguel city",
-      "group": "municipal",
-      "processed": [
-        "2014-15",
-        "2015-16"
-      ],
-      "names": [
-        "City of Laguna Niguel"
-      ]
-    },
-    {
       "agency": "Tustin city",
       "group": "municipal",
       "processed": [
-        "2014-15",
-        "2015-16",
         "2016-17"
       ],
       "names": [
@@ -55419,6 +55390,110 @@
       "source": "Water Fund 601, account 57300, reports $4,500 for new hookups through March 31, 2026. The $37,500 in the next column is a budget estimate for FY 2026–27. Neither gives full-year receipts for FY 2025–26.",
       "label": "Draft city budget, PDF p. 18",
       "url": "https://www.trinidad.ca.gov/DocumentCenter/View/270/2026-2027-FY27-Budget#page=18"
+    },
+    {
+      "agency": "Tustin city",
+      "county": "Orange",
+      "year": "2015-16",
+      "source": "Foothill/Eastern Transportation Corridor Agency lists $1,119,000 from City of Tustin in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/Foothill-Eastern-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-Ended-6-30-2016.pdf"
+    },
+    {
+      "agency": "Tustin city",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "Foothill/Eastern Transportation Corridor Agency lists $338,000 from City of Tustin in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/Foothill-Eastern-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-Ended-6-30-2016.pdf"
+    },
+    {
+      "agency": "Anaheim city",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "Foothill/Eastern Transportation Corridor Agency lists $52,000 from City of Anaheim in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/Foothill-Eastern-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-Ended-6-30-2016.pdf"
+    },
+    {
+      "agency": "Anaheim city",
+      "county": "Orange",
+      "year": "2016-17",
+      "source": "Foothill/Eastern Transportation Corridor Agency lists $377,000 from City of Anaheim in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
+      "url": "https://ocauditor.gov/wp-content/uploads/2018/10/Foothill_Eastern_Trans_Corridor_Agency_Financial_Statements.pdf"
+    },
+    {
+      "agency": "Orange County",
+      "county": "Orange",
+      "year": "2015-16",
+      "source": "Foothill/Eastern Transportation Corridor Agency lists $109,000 from County of Orange in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/Foothill-Eastern-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-Ended-6-30-2016.pdf"
+    },
+    {
+      "agency": "Orange County",
+      "county": "Orange",
+      "year": "2015-16",
+      "source": "San Joaquin Hills Transportation Corridor Agency lists $250,000 from County of Orange in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "San Joaquin Hills Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/San-Joaquin-Hills-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-6-30-2016.pdf"
+    },
+    {
+      "agency": "Orange County",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "Foothill/Eastern Transportation Corridor Agency lists $1,016,000 from County of Orange in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/Foothill-Eastern-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-Ended-6-30-2016.pdf"
+    },
+    {
+      "agency": "Orange County",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "San Joaquin Hills Transportation Corridor Agency lists $115,000 from County of Orange in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "San Joaquin Hills Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/San-Joaquin-Hills-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-6-30-2016.pdf"
+    },
+    {
+      "agency": "Laguna Niguel city",
+      "county": "Orange",
+      "year": "2015-16",
+      "source": "San Joaquin Hills Transportation Corridor Agency lists $820,000 from City of Laguna Niguel in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "San Joaquin Hills Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/San-Joaquin-Hills-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-6-30-2016.pdf"
+    },
+    {
+      "agency": "Laguna Niguel city",
+      "county": "Orange",
+      "year": "2014-15",
+      "source": "San Joaquin Hills Transportation Corridor Agency lists $219,000 from City of Laguna Niguel in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "San Joaquin Hills Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/San-Joaquin-Hills-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-6-30-2016.pdf"
+    },
+    {
+      "agency": "Irvine city",
+      "county": "Orange",
+      "year": "2017-18",
+      "source": "Foothill/Eastern Transportation Corridor Agency lists $17,802,000 from City of Irvine in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2019/12/2019-Foothill-Eastern-Audited-Financial-Statements.pdf"
+    },
+    {
+      "agency": "Irvine city",
+      "county": "Orange",
+      "year": "2017-18",
+      "source": "San Joaquin Hills Transportation Corridor Agency lists $3,195,000 from City of Irvine in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "San Joaquin Hills Transportation Corridor Agency · Note 3",
+      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2019/12/2019-San-Joaquin-Hills-Audited-Financial-Statements.pdf"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2024-25",
+      "source": "San Joaquin Hills Transportation Corridor Agency lists $13,000 from City of Laguna Woods in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
+      "label": "San Joaquin Hills Transportation Corridor Agency · Note 3",
+      "url": "https://ocauditor.gov/wp-content/uploads/2026/03/San-Joaquin-Hills-Transportation-Corridor-Agency.pdf"
     }
   ],
   "schoolLapses": [
