@@ -1,5 +1,5 @@
 {
-  "commit": "e24910a64f77094d58bda8f6fc3908302b528680",
+  "commit": "2b2159b15f06dbbaed1e57c7b1b760c5704d4c00",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57314,6 +57314,16 @@
         "detail": "County traffic impact fees before refunds",
         "names": [
           "County of El Dorado"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Emeryville city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Three fee accounts. The detailed FY 2025–26 transportation amount rounds to the memo total. Parks and housing show explicit zeroes.",
+        "names": [
+          "City of Emeryville"
         ],
         "ledger": false
       },
