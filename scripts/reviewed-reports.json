@@ -1,5 +1,5 @@
 {
-  "commit": "78f624e79098d400782198ad0a7106ac0ce7973b",
+  "commit": "3234197b760d194e264ef97b06f42ca8af12fbcf",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57002,6 +57002,16 @@
         "ledger": true
       },
       {
+        "agency": "Banning city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Seven funds including water and wastewater capacity charges • Estimated ending balances differ from the printed total by $264,247",
+        "names": [
+          "City of Banning"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Bell Gardens city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57052,6 +57062,16 @@
         "detail": "Park, water and sewer impact receipts • repeated rows excluded",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Burbank city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Seven subfunds • Development impact fees in account 41008",
+        "names": [
+          "City of Burbank"
+        ],
+        "ledger": false
       },
       {
         "agency": "Burlingame city",
