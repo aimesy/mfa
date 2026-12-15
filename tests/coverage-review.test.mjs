@@ -493,6 +493,11 @@ if (process.env.MFA_DATA_ROOT) {
   const withStatement = entries => applyReviewed({...data(),counties:["Orange"]},{reports:[],nonposting:[],scheduleStatements:entries});
   const d = withStatement([sample]);
   assert.deepEqual(d.scheduleStatements,[sample]);
+  const other = {...sample, source_id:"second-source", source_sha256:"d".repeat(64), url:"https://example.org/second.pdf"};
+  const both = withStatement([sample, other]);
+  assert.deepEqual(both.scheduleStatements, [sample, other]);
+  assert.deepEqual(both.agencies[0].slice(4,7), [0,0,0]);
+  assert.throws(() => withStatement([sample, {...sample, label:"Another label"}]), /Invalid fee schedule statement/);
   assert.deepEqual(d.agencies[0].slice(4,7),[0,0,0]);
   assert.deepEqual(d.nonposting,[]);
   assert.throws(() => withStatement([sample,sample]),/Invalid fee schedule statement/);

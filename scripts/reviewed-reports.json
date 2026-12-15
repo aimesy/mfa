@@ -1,5 +1,5 @@
 {
-  "commit": "bd020153d05be535455a84bb9bc71cc2245c20f4",
+  "commit": "c4b7237ae264eee0806dff30dbb23485beb40bce",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -59103,6 +59103,16 @@
       "url": "https://mfa-data.amyc.us/releases/download/pdf-schedules-20261215-676/pra-20261104-siskiyou-02b8a50ed5b1.pdf",
       "source_id": "pra-20261104-siskiyou-02b8a50ed5b1",
       "source_sha256": "02b8a50ed5b1dde5b881f718a6ae2e154c3c4845e24e1ac756cc2f2c1b3c79da"
+    },
+    {
+      "agency": "Siskiyou County",
+      "county": "Siskiyou",
+      "label": "October 2023 · Housing Element discussion of impact fees",
+      "detail": "The county’s revised 2023–2031 Housing Element draft, PDF page 241, states “Siskiyou County does not charge impact fees” and separately discusses school fees. The State Controller’s FY 2024–25 road report lists $3,550,000 in developer or traffic impact mitigation fees. This discrepancy remains unresolved. The draft describes housing constraints and does not establish a full year without fees.",
+      "checked": "2026-12-15",
+      "url": "https://bosagenda.co.siskiyou.ca.us/450580/450591/459292/459293/459760/Final%202023-2031%20Housing%20Element459760.pdf",
+      "source_id": "siskiyou-county-6dad9c7a27ff",
+      "source_sha256": "6dad9c7a27ff9599f9138898d4b6d8c5694cdbb5564a666b34438d2660c4f8d5"
     },
     {
       "agency": "Tehama city",

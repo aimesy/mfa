@@ -2548,7 +2548,7 @@ function loadCoverage() {
       }
       for (const r of d.scheduleStatements || []) {
         const a = municipal.get(r.agency);
-        if (a && a.county === r.county) a.scheduleStatement = r;
+        if (a && a.county === r.county) (a.scheduleStatements ??= []).push(r);
       }
       for (const r of d.openEvidence || []) {
         const a = r.group === "special"
