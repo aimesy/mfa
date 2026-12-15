@@ -1,5 +1,5 @@
 {
-  "commit": "ba017b58429a138f98d9653bb0839541e6907755",
+  "commit": "093f1cca37bd6b0ac1d7b571babc7983c981d740",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57176,6 +57176,16 @@
         "ledger": true
       },
       {
+        "agency": "Cloverdale city",
+        "county": "Sonoma",
+        "status": "collections",
+        "detail": "Eleven city accounts. Excludes collections held for fire and health care districts.",
+        "names": [
+          "City of Cloverdale"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Colusa County",
         "county": "Colusa",
         "status": "ledger",
@@ -57468,6 +57478,16 @@
         "detail": "Reported collections • council meeting packet",
         "names": [
           "City of Hanford"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Hesperia city",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "Thirteen fee accounts, pending audit. Excludes land sales, interest and other income.",
+        "names": [
+          "City of Hesperia"
         ],
         "ledger": false
       },
