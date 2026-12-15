@@ -1,5 +1,5 @@
 {
-  "commit": "c4b7237ae264eee0806dff30dbb23485beb40bce",
+  "commit": "aa8e8aeecd8e2f06ba7f395c4172b5c47a1a60b9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57070,9 +57070,11 @@
       {
         "agency": "Arcadia city",
         "county": "Los Angeles",
-        "status": "ledger",
-        "detail": "Park, transportation and fire accounts",
-        "names": [],
+        "status": "collections",
+        "detail": "December 1 amended agenda, pp. 59, 61 and 63. The three fee lines total $1,496,057. The park report’s cumulative total omits FY 2025–26. Permit entries overlap these fees.",
+        "names": [
+          "City of Arcadia"
+        ],
         "ledger": true
       },
       {
@@ -58400,9 +58402,11 @@
       {
         "agency": "San Clemente city",
         "county": "Orange",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
+        "status": "collections",
+        "detail": "December 8 agenda, p. 61. Nine lines total $40,168. Excludes interest and overlapping permit records. The sewer fund and certain project lines do not fully reconcile with balances.",
+        "names": [
+          "City of San Clemente"
+        ],
         "ledger": true
       },
       {
@@ -58672,6 +58676,16 @@
         "ledger": false
       },
       {
+        "agency": "Sonoma city",
+        "county": "Sonoma",
+        "status": "collections",
+        "detail": "December 16 agenda item 7.3, pp. 19–23. The city reports $106,071.60 for development impact fees plus $13,400 of Quimby fees. The city fire account funds district facilities. No transfer is shown.",
+        "names": [
+          "City of Sonoma"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Stockton city",
         "county": "San Joaquin",
         "status": "collections",
@@ -58826,9 +58840,11 @@
       {
         "agency": "Waterford city",
         "county": "Stanislaus",
-        "status": "ledger",
-        "detail": "Permit amounts by issuance date • cash receipt unconfirmed",
-        "names": [],
+        "status": "collections",
+        "detail": "December 17 packet, pp. 26–34. Section D in each of nine accounts. $1,128,413.94 collected. Traffic activity differs by 30 cents from the printed total. Permit records are shown separately.",
+        "names": [
+          "City of Waterford"
+        ],
         "ledger": true
       },
       {
