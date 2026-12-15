@@ -1,5 +1,5 @@
 {
-  "commit": "8bcfb5ceffa512f6a7779cb204abc1842c2d5df8",
+  "commit": "3584d2d62ccf71ba8172041595eb4920bd60cf61",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57090,12 +57090,32 @@
         "ledger": true
       },
       {
+        "agency": "Camarillo city",
+        "county": "Ventura",
+        "status": "collections",
+        "detail": "Three numeric city fee lines • Excludes the separate sanitary district",
+        "names": [
+          "City of Camarillo"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Carlsbad city",
         "county": "San Diego",
         "status": "collections",
         "detail": "Reported collections • draft report",
         "names": [
           "City of Carlsbad"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Cathedral City city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Eight collection lines in Appendices A–H",
+        "names": [
+          "City of Cathedral City"
         ],
         "ledger": false
       },
@@ -57504,6 +57524,16 @@
         "ledger": true
       },
       {
+        "agency": "Lancaster city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Six funds • Biological fee and interest exceed stated revenue by $30",
+        "names": [
+          "City of Lancaster"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Lathrop city",
         "county": "San Joaquin",
         "status": "collections",
@@ -57724,6 +57754,16 @@
         "ledger": false
       },
       {
+        "agency": "Newark city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Five net fee amounts • Includes a negative transportation amount after refund",
+        "names": [
+          "City of Newark"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Newman city",
         "county": "Stanislaus",
         "status": "fund collections",
@@ -57790,6 +57830,16 @@
         "ledger": false
       },
       {
+        "agency": "Petaluma city",
+        "county": "Sonoma",
+        "status": "collections",
+        "detail": "Six impact funds • Excludes returns of unused funds and loan repayments",
+        "names": [
+          "City of Petaluma"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Pico Rivera city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57804,6 +57854,16 @@
         "detail": "Reported collections • council meeting packet",
         "names": [
           "City of Pinole"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Pismo Beach city",
+        "county": "San Luis Obispo",
+        "status": "collections",
+        "detail": "Six fee lines • Excludes Water Tax Fund • Sum is $1 below the printed total",
+        "names": [
+          "City of Pismo Beach"
         ],
         "ledger": false
       },
@@ -58160,6 +58220,16 @@
         "detail": "Reported collections",
         "names": [
           "Twentynine Palms city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Union City city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Six fee and charge lines checked against the fund summary",
+        "names": [
+          "City of Union City"
         ],
         "ledger": false
       },
