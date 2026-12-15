@@ -1,5 +1,5 @@
 {
-  "commit": "ca936feb4295adebf0a5e656c1b8f1e162170f25",
+  "commit": "a70c1caf465924f4aade0380f621a103bae891c7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58793,6 +58793,16 @@
         "detail": "December 16 agenda item 7.3, pp. 19–23. The city reports $106,071.60 for development impact fees plus $13,400 of Quimby fees. The city fire account funds district facilities. No transfer is shown.",
         "names": [
           "City of Sonoma"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Sonora city",
+        "county": "Tuolumne",
+        "status": "collections",
+        "detail": "December 14, 2026 agenda report, Attachment A. The city explicitly reports zero fees. The $42,094.76 increase is entirely interest. The beginning balance date is inconsistent with the stated fiscal year.",
+        "names": [
+          "City of Sonora"
         ],
         "ledger": false
       },
