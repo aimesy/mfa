@@ -1,5 +1,5 @@
 {
-  "commit": "debff39107565d362624ecfb418fed0898b7ae7d",
+  "commit": "c78811b1c2860a633088aa7d462681d6951a915a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57344,9 +57344,11 @@
       {
         "agency": "Dixon city",
         "county": "Solano",
-        "status": "ledger",
-        "detail": "City development fee accounts • excludes DFPD",
-        "names": [],
+        "status": "collections",
+        "detail": "Nine fee lines total $13,147,502. The eight impact and connection lines reconcile to PRA revenue credits within $0.50 per line. Transportation also reports $75,427 in mitigation fees. Exclude the separate Flexible Grant Fee ledger line, interest and transfers.",
+        "names": [
+          "City of Dixon"
+        ],
         "ledger": true
       },
       {
@@ -57384,6 +57386,16 @@
         "detail": "County traffic impact fees before refunds",
         "names": [
           "County of El Dorado"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "El Monte city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Six printed fees total $860,450. The city prints $860,449 on the total line. Count the six funds once and exclude interest and the total row.",
+        "names": [
+          "City of El Monte"
         ],
         "ledger": false
       },
@@ -58732,9 +58744,11 @@
       {
         "agency": "Yorba Linda city",
         "county": "Orange",
-        "status": "ledger",
-        "detail": "Park in-lieu developer account",
-        "names": [],
+        "status": "collections",
+        "detail": "Fees received total $865,683.54 across three reports. Local park receipts agree with the PRA ledger to the cent. Exclude investment earnings.",
+        "names": [
+          "City of Yorba Linda"
+        ],
         "ledger": true
       },
       {

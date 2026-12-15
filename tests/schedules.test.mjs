@@ -220,6 +220,10 @@ City of Alpha,apartment,total,,,,465.75,yes
 
   const problems = (over) => rowProblems(row(over));
   assert.deepEqual(problems({ agency: " " }), ["agency is empty"]);
+  const zero = {rate:"0", rate_as_printed:"-0-", row_as_printed:"Park development -0-"};
+  assert.deepEqual(problems(zero), []);
+  assert.deepEqual(problems({...zero,rate:"1"}), ["rate does not match rate_as_printed"]);
+  assert.deepEqual(problems({...zero,rate_as_printed:"-"}), ["rate does not match rate_as_printed"]);
   const cents = {rate:"0.50", rate_as_printed:"$.50", row_as_printed:"Residential $.50 per sq. ft."};
   assert.deepEqual(problems(cents), []);
   assert.deepEqual(problems({rate:"0.33", rate_as_printed:"$.33", row_as_printed:"Commercial $.33"}), []);
@@ -878,6 +882,28 @@ console.log("schedules tests passed");
   for (const label of ["26/27", "FY 26/28", "FY 2026-27 • FY 2025-26", "Next update FY 2027"]) {
     assert.equal(dated({date_as_printed:label}).dated,0,label);
   }
+  const edition = {...rate, effective_date:"", date_as_printed:"Development Impact Fee Schedule (2026)"};
+  const datedAt = (r, when) => scheduleCoverage(roster, [r], when).records[0];
+  assert.equal(dated(edition).dated, 1);
+  assert.equal(dated(edition).latest, "");
+  assert.equal(datedAt(edition, "2026-02-01").dated, 1);
+  assert.equal(datedAt(edition, "2027-01-01").dated, 0);
+  assert.equal(datedAt(edition, "2025-12-31").dated, 0);
+  assert.equal(dated({...edition,rate_status:"reported"}).dated, 0);
+  assert.equal(dated({...edition,date_as_printed:"Fee Schedule 2026 (FSA-26-07) • FSA26-07(7-26)"}).dated, 1);
+  const adjustment = {...rate, effective_date:"2026-01-01",date_as_printed:"EFFECTIVE JANUARY 1, 2026 • Annual CPI, November, LA • 3.6% • 1/1/2026"};
+  assert.equal(dated(adjustment).dated, 1);
+  assert.equal(datedAt(adjustment, "2027-01-01").dated, 0);
+  assert.equal(dated({...adjustment,effective_date:"2026-02-01"}).dated, 0);
+  const snapshot = {...edition,date_as_printed:"Current Master Fee Schedule • Print Date: 9/14/2026"};
+  assert.equal(dated(snapshot).dated, 1);
+  assert.equal(dated(snapshot).latest, "");
+  assert.equal(datedAt(snapshot,"2026-09-13").dated, 0);
+  assert.equal(datedAt(snapshot,"2027-07-01").dated, 0);
+  for (const label of ["Print Date: 9/14/2026","Master Fee Schedule • Print Date: 9/14/2026",
+    "Current Master Fee Schedule • Print Date: 9/31/2026","FY 2026 projection","Effective July 1, 2026"])
+    assert.equal(dated({...edition,date_as_printed:label}).dated, 0);
+  assert.equal(dated({date_as_printed:"July 1, 2026 • July 1st (Fiscal Year)"}).dated, 1);
   const quarter = {...rate, effective_date:"", end_date:"2026-12-31",
     date_as_printed:"Above valid thru 12/31/2026 (updated 09/25/2026 CPI AUG2026)"};
   assert.equal(dated(quarter).dated,1);
