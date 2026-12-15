@@ -226,6 +226,12 @@ City of Alpha,apartment,total,,,,465.75,yes
   assert.deepEqual(problems({...zero,rate_as_printed:"-"}), ["rate does not match rate_as_printed"]);
   const cents = {rate:"0.50", rate_as_printed:"$.50", row_as_printed:"Residential $.50 per sq. ft."};
   assert.deepEqual(problems(cents), []);
+  for (const [text, rate] of [["20.3¢", "0.203"], ["4.0¢", "0.040"], ["1¢", "0.01"], ["100¢", "1.00"], ["129.2 ¢", "1.292"]]) {
+    const printed = { rate, rate_as_printed:text, row_as_printed:"Commercial " + text };
+    assert.deepEqual(problems(printed), []);
+    assert.deepEqual(problems({...printed, rate:text.split("¢")[0].trim()}), ["rate does not match rate_as_printed"]);
+  }
+  assert.deepEqual(problems({rate:"0.203", rate_as_printed:"$20.3¢", row_as_printed:"Rate $20.3¢"}), ["rate does not match rate_as_printed"]);
   assert.deepEqual(problems({rate:"0.33", rate_as_printed:"$.33", row_as_printed:"Commercial $.33"}), []);
   for (const rate of ["50", "0.5", "0.51", "00.50"]) {
     assert.deepEqual(problems({...cents, rate}), ["rate does not match rate_as_printed"]);

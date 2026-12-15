@@ -1,5 +1,5 @@
 {
-  "commit": "2f1fd609aa45f19905d18c53aa04d1549a2d2656",
+  "commit": "a2811c4e21686cf6d3b9e3872036658f5184c248",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57129,9 +57129,11 @@
       {
         "agency": "Bell Gardens city",
         "county": "Los Angeles",
-        "status": "ledger",
-        "detail": "Net DIF journal with accruals, reversals and invoice debits",
-        "names": [],
+        "status": "collections",
+        "detail": "Six fee lines total $184,376.60. The report shows no interest or expenditures. Four closing balances are below opening balance plus fees by a combined $217,261.52. The city’s PRA 26-470 ledger shows $217,263.52 in invoice debits on December 30, 2025. General Government Facilities shows $6,805.44 before that debit, $2 above the printed $6,803.44. All six balances reconcile using the ledger. Net ledger activity was −$32,884.92. The sum uses the printed fees once and excludes ledger movements.",
+        "names": [
+          "City of Bell Gardens"
+        ],
         "ledger": true
       },
       {
@@ -58385,6 +58387,16 @@
         "detail": "Five fee lines • $673,939.78 interest excluded",
         "names": [
           "City of San Gabriel"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "San Jacinto city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Seven printed fee amounts total $1,737,869. Community Amenities shows a dash. The city includes the Regional Transportation Fund for Ramona Expressway and Sanderson Avenue in the combined transportation amount. Interest and transfers are separate. Government facilities fees plus interest exceed the printed revenue subtotal by $1.",
+        "names": [
+          "City of San Jacinto"
         ],
         "ledger": false
       },
