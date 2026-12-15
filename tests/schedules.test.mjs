@@ -220,6 +220,14 @@ City of Alpha,apartment,total,,,,465.75,yes
 
   const problems = (over) => rowProblems(row(over));
   assert.deepEqual(problems({ agency: " " }), ["agency is empty"]);
+  const cents = {rate:"0.50", rate_as_printed:"$.50", row_as_printed:"Residential $.50 per sq. ft."};
+  assert.deepEqual(problems(cents), []);
+  assert.deepEqual(problems({rate:"0.33", rate_as_printed:"$.33", row_as_printed:"Commercial $.33"}), []);
+  for (const rate of ["50", "0.5", "0.51", "00.50"]) {
+    assert.deepEqual(problems({...cents, rate}), ["rate does not match rate_as_printed"]);
+  }
+  assert.deepEqual(problems({...cents, row_as_printed:"Residential $0.50 per sq. ft."}),
+    ["rate_as_printed is not inside row_as_printed"]);
   assert.deepEqual(problems({ rate: "1300.50" }), ["rate does not match rate_as_printed"]);
   assert.deepEqual(problems({ rate: "1,200.50" }), ["rate is not a decimal amount"]);
   assert.deepEqual(problems({ rate: "", rate_as_printed: "" }), ["rate_as_printed is empty"]);
