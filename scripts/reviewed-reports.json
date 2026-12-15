@@ -1,5 +1,5 @@
 {
-  "commit": "6af834a23993fd2b5e6df5bde1b9498dbf61eac0",
+  "commit": "876393087d659753249fa30c097acd127240b718",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1485,8 +1485,7 @@
         "2024-25"
       ],
       "names": [
-        "City of Coachella",
-        "Coachella city"
+        "City of Coachella"
       ]
     },
     {
@@ -13985,16 +13984,56 @@
       "group": "special",
       "county": "Riverside",
       "processed": [
-        "2023-24"
+        "2015-16",
+        "2016-17",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Indio Water Authority"
       ],
       "accountReports": {
-        "label": "Indio water accounts 310 and 321",
+        "label": "Water facilities and supplemental supply",
         "pages": {
+          "2015-16": [
+            "indio-water-authority-2015-16-e2452b96",
+            2
+          ],
+          "2016-17": [
+            "indio-water-authority-2016-17-23312d24",
+            3
+          ],
+          "2018-19": [
+            "city-of-indio-2018-19-06c51963",
+            8
+          ],
+          "2019-20": [
+            "city-of-indio-2019-20-03edbfb6",
+            8
+          ],
+          "2020-21": [
+            "annual-6f0e28cccd3a3d2d4e",
+            8
+          ],
+          "2021-22": [
+            "city-of-indio-2021-22-38635c9f",
+            8
+          ],
+          "2022-23": [
+            "city-of-indio-2022-23-8a1c3a6e",
+            10
+          ],
           "2023-24": [
             "indio-4e01a1700a9486b7",
+            10
+          ],
+          "2024-25": [
+            "indio-e6f5059dc46e0c5b",
             10
           ]
         }
@@ -15686,6 +15725,96 @@
       "names": [
         "East Palo Alto Sanitary District"
       ]
+    },
+    {
+      "agency": "Coachella Sanitary District (Riverside)",
+      "group": "special",
+      "county": "Riverside",
+      "processed": [
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Coachella Sanitary District (Riverside)"
+      ],
+      "accountReports": {
+        "label": "Sanitary district connection fees",
+        "pages": {
+          "2018-19": [
+            "annual-f683751fc54244e7cf",
+            7
+          ],
+          "2020-21": [
+            "annual-dadd87f562585c5a88",
+            11
+          ],
+          "2021-22": [
+            "annual-04980aea1b86f064b0",
+            11
+          ],
+          "2022-23": [
+            "annual-8afe41373062a1da06",
+            10
+          ],
+          "2023-24": [
+            "annual-fe1bc66aa0f26b7776",
+            12
+          ],
+          "2024-25": [
+            "annual-f04fb36b5dfa8a9ac5",
+            9
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Coachella Water Authority",
+      "group": "special",
+      "county": "Riverside",
+      "processed": [
+        "2018-19",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Coachella Water Authority"
+      ],
+      "accountReports": {
+        "label": "Water connection fees",
+        "pages": {
+          "2018-19": [
+            "annual-f683751fc54244e7cf",
+            8
+          ],
+          "2020-21": [
+            "annual-dadd87f562585c5a88",
+            10
+          ],
+          "2021-22": [
+            "annual-04980aea1b86f064b0",
+            10
+          ],
+          "2022-23": [
+            "annual-8afe41373062a1da06",
+            9
+          ],
+          "2023-24": [
+            "annual-fe1bc66aa0f26b7776",
+            11
+          ],
+          "2024-25": [
+            "annual-f04fb36b5dfa8a9ac5",
+            8
+          ]
+        }
+      }
     }
   ],
   "nonposting": [
@@ -16471,11 +16600,6 @@
       "2024-25"
     ],
     "Colusa County": [
-      "2022-23",
-      "2023-24",
-      "2024-25"
-    ],
-    "Livingston city": [
       "2022-23",
       "2023-24",
       "2024-25"
@@ -57385,6 +57509,16 @@
         "ledger": false
       },
       {
+        "agency": "Coachella city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Eight city fee lines total $1,302,505.90. Exhibit A flags pending finance review. No receipt is inferred from the bus shelter balance. Fund 7110 remains unresolved.",
+        "names": [
+          "City of Coachella"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Colma town",
         "county": "San Mateo",
         "status": "collections",
@@ -57845,6 +57979,16 @@
         "ledger": false
       },
       {
+        "agency": "Indio city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "The six city fee accounts total $2,986,778. Water Authority accounts 310 and 321 are separate. The two one-dollar differences are in total sources.",
+        "names": [
+          "City of Indio"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Ione city",
         "county": "Amador",
         "status": "other fund figures",
@@ -57909,6 +58053,14 @@
         "county": "Orange",
         "status": "ledger",
         "detail": "Development, park, transportation and art accounts • general plan excluded",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "La Mesa city",
+        "county": "San Diego",
+        "status": "ledger",
+        "detail": "74 payments dated in FY 2025–26 from PaidDate in the permit export. Undated charges are excluded.",
         "names": [],
         "ledger": true
       },
@@ -58013,14 +58165,6 @@
           "City of Live Oak"
         ],
         "ledger": false
-      },
-      {
-        "agency": "Livingston city",
-        "county": "Merced",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
-        "ledger": true
       },
       {
         "agency": "Lodi city",
@@ -59078,7 +59222,7 @@
         "names": [
           "City of Waterford"
         ],
-        "ledger": true
+        "ledger": false
       },
       {
         "agency": "Watsonville city",

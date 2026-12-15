@@ -2952,15 +2952,32 @@ function coverageYearCells(d, a, m) {
 }
 
 // The release keeps ledger payments separate from amounts printed in annual reports.
+const issueRecords = new Set(["Waterford city", "Livingston city"]);
+const permitSummaries = new Map([["La Mesa city", "City of La Mesa"], ["Piedmont city", "City of Piedmont"]]);
+
+function showPermitSummary(box, agency) {
+  const trigger = document.activeElement;
+  const panel = el("section", { class: "dossier-permits", tabIndex: -1 });
+  const content = el("div", { role: "status", text: "Loading permit summaries…" });
+  panel.append(el("h3", { class: "section-label", text: agency + " • Permit summaries for all available years" }),
+    el("button", { class: "btn", type: "button", text: "Close permit summary",
+      onclick: () => { box.replaceChildren(); trigger?.focus(); } }),
+    el("p", { class: "note", text: "These permit summaries are separate from the annual reports and do not add years to coverage." }), content);
+  box.replaceChildren(panel);
+  panel.focus({ preventScroll: true });
+  panel.scrollIntoView({ block: "center" });
+  renderEntityPayments(content, { name: permitSummaries.get(agency) }, { fetchText });
+}
+
 let feeActivity;
 async function showFeeActivity(box, agency, years, coverageYears) {
-  const permitOnly = agency === "Waterford city";
+  const permitOnly = issueRecords.has(agency);
   const section = el("section", { class: "dossier-permits", tabIndex: -1 });
-  const close = el("button", { class: "btn", type: "button", text: "Close ledger",
+  const close = el("button", { class: "btn", type: "button", text: permitOnly ? "Close permit records" : "Close ledger",
     onclick: () => { box.replaceChildren(); trigger?.focus(); } });
   const trigger = document.activeElement;
   const content = el("div", { role: "status", text: "Loading fee entries…" });
-  section.append(el("h3", { class: "section-label", text: agency + (permitOnly ? " • Permit charges by issue date" : " • PRA ledger") }), close, content);
+  section.append(el("h3", { class: "section-label", text: agency + (permitOnly ? " • Permit records by issue date" : " • PRA ledger") }), close, content);
   box.replaceChildren(section);
   section.focus({ preventScroll: true });
   section.scrollIntoView({ block: "center" });
@@ -3010,7 +3027,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       if (comparison) details.append(el("p", { class: "note", text: `Impact fee payments ${money.format(comparison.paid / 100)}. Permit export total ${money.format(comparison.printed / 100)}. Ledger cash receipts ${money.format(comparison.receipts / 100)}. Net ledger credits after debits ${money.format(comparison.posted / 100)}. These amounts overlap.` }));
       const columns = monthly
         ? ["Month", "Account", "Activity", "Debits", "Credits", "Credits less debits", "Source"]
-        : [permitOnly ? "Permit issue date" : "Date", "Fee or account", "Status", permitOnly ? "Charge" : "Amount", "Refund", "Source"];
+        : [permitOnly ? (agency === "Livingston city" ? "Permit issue month" : "Permit issue date") : "Date", "Fee or account", "Status", permitOnly ? (agency === "Livingston city" ? "Paid, date unknown" : "Charge") : "Amount", ...(permitOnly ? [] : ["Refund"]), "Source"];
       details.addEventListener("toggle", () => {
         if (!details.open || details.querySelector("table")) return;
         const valueCell = cents => el("td", { class: "num", text: cents == null ? "—" : money.format(cents / 100) });
@@ -3018,7 +3035,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
           const label = "[" + (files.indexOf(file) + 1) + "] " + ref;
           const href = officialUrl(urls?.[file], /^PDF page (\d+)$/.exec(ref)?.[1]);
           return el("tr", {}, el("td", { text: date }), el("th", { scope: "row", text: fee }), el("td", { text: status }),
-            ...(monthly ? [valueCell(debit), valueCell(credit), valueCell(amount)] : [valueCell(amount), valueCell(refund)]),
+            ...(monthly ? [valueCell(debit), valueCell(credit), valueCell(amount)] : permitOnly ? [valueCell(amount)] : [valueCell(amount), valueCell(refund)]),
             el("td", { title: file }, href ? el("a", { href, target: "_blank", rel: "noopener", text: label }) : label));
         });
         details.append(el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list" },
@@ -3270,9 +3287,13 @@ function coverageList(d, m) {
               const href = officialUrl(url);
               return href ? el("div", {}, el("a", { href, text: label, target: "_blank", rel: "noopener noreferrer" })) : null;
             })) : null,
-      a.cls === "municipal" && d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy))
-        ? [el("br"), el("button", { type: "button", class: "btn", text: a.name === "Waterford city" ? "Permit charges" : "PRA ledger",
-            "aria-label": (a.name === "Waterford city" ? "Permit charges for " : "PRA ledger for ") + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted, d.years) })] : null,
+      a.cls === "municipal" && (issueRecords.has(a.name) || d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy)))
+        ? [el("br"), el("button", { type: "button", class: "btn", text: issueRecords.has(a.name) ? "Permit records" : "PRA ledger",
+            "aria-label": (issueRecords.has(a.name) ? "Permit records for " : "PRA ledger for ") + a.name,
+            onclick: () => showFeeActivity(ledgerBox, a.name, counted, d.years) })] : null,
+      a.cls === "municipal" && permitSummaries.has(a.name)
+        ? [el("br"), el("button", { type: "button", class: "btn", text: "Permit summary",
+            "aria-label": "Permit summary for " + a.name, onclick: () => showPermitSummary(ledgerBox, a.name) })] : null,
       a.filing?.mask & m
         ? [el("br"), el("button", { type: "button", class: "btn", text: "State filings",
             "aria-label": "State filings for " + a.name, onclick: () => showDistrictFilings(ledgerBox, a, counted) })] : null,
