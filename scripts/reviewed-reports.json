@@ -1,5 +1,5 @@
 {
-  "commit": "8f4564abfd41f67f8084c5de2fd1d2a01acf8978",
+  "commit": "e515e53473e512fcf6661834398fc6a0945b6caf",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -59115,6 +59115,16 @@
         "detail": "PRA ledger entries",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Yucca Valley town",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "The Town’s draft summary and its annual financial report both show $51,904. The five-year detail shows $50 for Facility and $44,471 for Parks. The summary shows $1,552 and $44,470. The discrepancy is unresolved.",
+        "names": [
+          "Town of Yucca Valley"
+        ],
+        "ledger": false
       }
     ]
   },
