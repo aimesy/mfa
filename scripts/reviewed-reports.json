@@ -1,5 +1,5 @@
 {
-  "commit": "486733cd19cc7c61f952f5cf81d2b3f179feeb8e",
+  "commit": "87aef406be8bd2e4a8dca577947c56c24fe1b3a3",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58988,6 +58988,16 @@
       "source_sha256": "18b939d7cb2e40f8249924dab5a5e9ae749bd6dab7d0fac0411222f5ab7fb2a5"
     },
     {
+      "agency": "Portola Valley town",
+      "county": "San Mateo",
+      "label": "February 2024 · Town identified a park in-lieu exception",
+      "detail": "Housing Element, page 65 (PDF page 73). “Other than a park in lieu fee under the Quimby Act for subdivisions, the Town does not currently have any impact fees”. West Bay Sanitary District charges are separate. This statement concerns residential development and does not establish the amount of the park fee.",
+      "checked": "2026-12-15",
+      "url": "https://www.portolavalley.net/home/showpublisheddocument/18176/638457695180570000",
+      "source_id": "portola-valley-d3e0d4328df0",
+      "source_sha256": "d3e0d4328df0931816eeea723cc2a8f53fc11529afd9f37947daa83113df7978"
+    },
+    {
       "agency": "Rancho Santa Margarita city",
       "county": "Orange",
       "label": "City reports no development impact fees",
@@ -58996,6 +59006,26 @@
       "url": "https://www.cityofrsm.org/282/Development-Impact-Fees",
       "source_id": "rancho-santa-margarita-fc9b1570ea2a",
       "source_sha256": "fc9b1570ea2a67c60bc9386c9d14c65ed21eaec19c84c215ba31210ae405da00"
+    },
+    {
+      "agency": "San Pablo city",
+      "county": "Contra Costa",
+      "label": "March 2024 · City reported no development impact fees of its own",
+      "detail": "Housing Element, Volume 2, Appendix C, pages C-48 and C-51 (PDF pages 115 and 118). “City has not established any impact fees but collects school and STMP fees imposed by other agencies.” This statement concerns housing development. Regional transportation and school fees are separate.",
+      "checked": "2026-12-15",
+      "url": "https://www.sanpabloca.gov/DocumentCenter/View/17187/2023-31-Housing-Element-Certified-Volume-2",
+      "source_id": "san-pablo-c4e784a3c660",
+      "source_sha256": "c4e784a3c66068c33ed0ce5552fdf6f809ab31c73ac12e61f04473390628840d"
+    },
+    {
+      "agency": "Santa Clara County",
+      "county": "Santa Clara",
+      "label": "January 2025 · County reported no impact fees of its own on private residential development",
+      "detail": "Adopted Housing Element, PDF pages 149–150. “The County does not impose development impact fees of its own upon private residential development.” School fees are separate. Certain projects creating three or more units are subject to an inclusionary requirement with an in-lieu option. The County describes its adoption on January 28, 2025.",
+      "checked": "2026-12-15",
+      "url": "https://stgenpln.blob.core.windows.net/document/2023-2031_HousingElementUpdate_Final.pdf",
+      "source_id": "santa-clara-county-523ba2580b63",
+      "source_sha256": "523ba2580b634b3491231ee447f49c4d9a9441246b437caa352b8bce6ba3223e"
     },
     {
       "agency": "Siskiyou County",
