@@ -1,5 +1,5 @@
 {
-  "commit": "ce1e519941c57ff103d05b83f47aa5e8929fe4db",
+  "commit": "88931e2d9cc863e9b16f46e0ec0297b3d6a56389",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56973,6 +56973,14 @@
         "ledger": true
       },
       {
+        "agency": "Calexico city",
+        "county": "Imperial",
+        "status": "ledger",
+        "detail": "Net DIF revenue activity • excludes investment earnings",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Carlsbad city",
         "county": "San Diego",
         "status": "collections",
@@ -57075,6 +57083,14 @@
         "county": "Yolo",
         "status": "ledger",
         "detail": "Selected impact fee accounts • repeated worksheet block removed",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Dixon city",
+        "county": "Solano",
+        "status": "ledger",
+        "detail": "City development fee accounts • excludes DFPD",
         "names": [],
         "ledger": true
       },
@@ -57187,6 +57203,14 @@
         "county": "San Bernardino",
         "status": "ledger",
         "detail": "Seven local DIF accounts • regional fees, interest and agreement proceeds excluded",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Hughson city",
+        "county": "Stanislaus",
+        "status": "ledger",
+        "detail": "Signed capacity and development fee postings",
         "names": [],
         "ledger": true
       },
@@ -57661,6 +57685,14 @@
           "City of Temecula"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Tiburon town",
+        "county": "Marin",
+        "status": "ledger",
+        "detail": "Five mitigation and related accounts",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Tracy city",
