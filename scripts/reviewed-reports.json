@@ -1,5 +1,5 @@
 {
-  "commit": "83e7e298dab13841a177ed1a1c516dc499cad48f",
+  "commit": "e492a57bd282f80a3f726ad9ba6a343fedb95673",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4853,7 +4853,8 @@
         "2019-20",
         "2020-21",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Watsonville"
@@ -58885,7 +58886,7 @@
         "agency": "Santa Cruz County",
         "county": "Santa Cruz",
         "status": "collections",
-        "detail": "Reported collections",
+        "detail": "Reported collections The Child Care Developer Fee report on page 2 lists an additional $130,503.87.",
         "names": [
           "County of Santa Cruz"
         ],
@@ -59058,6 +59059,16 @@
         "detail": "Regional transportation fees collected locally",
         "names": [
           "City of Stockton"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Suisun City city",
+        "county": "Solano",
+        "status": "collections",
+        "detail": "Exhibit A on PDF page 191 lists five developer fee amounts for the year ended June 30, 2026. The total excludes investment income and transfers.",
+        "names": [
+          "City of Suisun City"
         ],
         "ledger": false
       },
@@ -59240,6 +59251,16 @@
         "detail": "The city reports zero collections. Maximum allowable rates are separate.",
         "names": [
           "City of Westlake Village"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Wheatland city",
+        "county": "Yuba",
+        "status": "collections",
+        "detail": "Impact fee activity on PDF pages 48–52, year ended June 30, 2026. Fourteen printed developer fee amounts. The parkland column is blank. Fund 134000 serves Wheatland Fire Authority facilities.",
+        "names": [
+          "City of Wheatland"
         ],
         "ledger": false
       },
