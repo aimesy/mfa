@@ -870,6 +870,18 @@ console.log("schedules tests passed");
   for (const label of ["26/27", "FY 26/28", "FY 2026-27 • FY 2025-26", "Next update FY 2027"]) {
     assert.equal(dated({date_as_printed:label}).dated,0,label);
   }
+  const quarter = {...rate, effective_date:"", end_date:"2026-12-31",
+    date_as_printed:"Above valid thru 12/31/2026 (updated 09/25/2026 CPI AUG2026)"};
+  assert.equal(dated(quarter).dated,1);
+  assert.equal(dated(quarter).latest,"");
+  assert.equal(dated({...quarter, date_as_printed:"FEES VALID TO 12/31/2026 (Updated 09/25/2026; CPI: AUG2026)"}).dated,1);
+  for (const d of ["2026-09-30","2027-01-01"]) assert.equal(scheduleCoverage(roster,[quarter],d).records[0].dated,0);
+  for (const d of ["2026-10-01","2026-12-31"]) assert.equal(scheduleCoverage(roster,[quarter],d).records[0].dated,1);
+  for (const changes of [{end_date:"2027-03-31"},{end_date:""},{rate_status:"proposed"},
+    {date_as_printed:"Valid to 12/31/2026"},{date_as_printed:quarter.date_as_printed.replace("09/25","12/30")},
+    {date_as_printed:quarter.date_as_printed.replace("09/25","09/31")},
+    {applicability_conditions:"District program • CFD"},{applicability_conditions:"Other agency • Listed locally"}])
+    assert.equal(dated({...quarter, ...changes}).dated,0);
   const prior = dated({...printed, effective_date:"2023-06-01"});
   assert.equal(prior.years.get(2022),"h");
   assert.equal(prior.years.has(2024),false);

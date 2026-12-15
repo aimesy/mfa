@@ -1,5 +1,5 @@
 {
-  "commit": "0c26c1c2f9838eddf364a54dafae7c30e93db0b1",
+  "commit": "6a14514b6da1015c8b7baa7f0fddd540086d81f7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -55411,6 +55411,14 @@
       "source": "The city states that it imposes no fees subject to section 66006. Its development-agreement receipts are separate. The response does not specify the fiscal years of that statement.",
       "label": "City response R004855-110326",
       "url": "https://github.com/aimesy/mfa-data/blob/main/docs/pra-fee-activity.md#lake-forest-agreements"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2025-26",
+      "source": "Water Fund 601, account 57300, reports $4,500 for new hookups through March 31, 2026. The $37,500 in the next column is a budget estimate for FY 2026–27. Neither gives full-year receipts for FY 2025–26.",
+      "label": "Draft city budget, PDF p. 18",
+      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/270/2026-2027-FY27-Budget#page=18"
     }
   ],
   "schoolLapses": [
