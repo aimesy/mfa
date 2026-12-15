@@ -1,5 +1,5 @@
 {
-  "commit": "5ecc05df5397f95a7e9b34bc86148e62e727cef8",
+  "commit": "a3116d7f228d096d3f0bb67bfb25801f39d7bdc4",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58928,14 +58928,14 @@
   },
   "scheduleStatements": [
     {
-      "agency": "Rancho Santa Margarita city",
-      "county": "Orange",
-      "label": "City reports no development impact fees",
-      "detail": "The city says other service providers may charge their own fees. This statement concerns city development impact fees only.",
-      "checked": "2026-12-14",
-      "url": "https://www.cityofrsm.org/282/Development-Impact-Fees",
-      "source_id": "rancho-santa-margarita-fc9b1570ea2a",
-      "source_sha256": "fc9b1570ea2a67c60bc9386c9d14c65ed21eaec19c84c215ba31210ae405da00"
+      "agency": "Del Rey Oaks city",
+      "county": "Monterey",
+      "label": "April 2025 · City reported no citywide impact fees on new housing",
+      "detail": "Revised final draft Housing Element, page 4-17 (PDF page 101). “Currently, the City does not charge any City-wide development impact fees on new residential development.” Table 4-5 lists fees collected by other agencies. Regional fees may apply.",
+      "checked": "2026-12-15",
+      "url": "https://www.delreyoaks.org/media/11676",
+      "source_id": "del-rey-oaks-310b41910c75",
+      "source_sha256": "310b41910c758ddcdf7ec3009895931242c88d277b2a348e02b1688164b13fa3"
     },
     {
       "agency": "El Cajon city",
@@ -58948,6 +58948,16 @@
       "source_sha256": "73a7c6c3337465db128530a5cc257f550c3d5cb520481c1ab1196b30a24e322a"
     },
     {
+      "agency": "Inyo County",
+      "county": "Inyo",
+      "label": "September 2023 · County described project-specific mitigation",
+      "detail": "Revised Housing Element, page 75 (PDF page 96), adopted September 26, 2023. “The County does not currently charge the type of impact fees common in many municipalities.” Developers mitigate project-specific impacts. The county attributes water and sewer connection fees and school impact fees to individual districts.",
+      "checked": "2026-12-15",
+      "url": "https://www.inyocounty.us/sites/default/files/2026-03/20230926Planning%20-%20GeneralPlanAmendmentNo.2023-02.PublicHearing.Reso_.No_.2023-30.pdf",
+      "source_id": "inyo-county-6463ff3cc5f6",
+      "source_sha256": "6463ff3cc5f63bc58128d11b9c120f2fb3832790b8cf62cb0fa814d3dad49b10"
+    },
+    {
       "agency": "Laguna Woods city",
       "county": "Orange",
       "label": "August 2023 · City reported no locally created impact fees",
@@ -58956,6 +58966,56 @@
       "url": "https://www.cityoflagunawoods.org/wp-content/uploads/2023/08/2023-08-16-General-Plan-Housing-Element-Adopted.pdf",
       "source_id": "laguna-woods-de11304a50ba",
       "source_sha256": "de11304a50ba1831ca28f77189e5a0c6f7d8fecd305e80e4cdc29c1b543bd147"
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "label": "November 18, 2026 · City reported no development impact fee or capacity charge collections",
+      "detail": "Public records reply, transcribed excerpt. “The City of Point Arena does not collect development impact fees or capacity charges, primarily due to the City's small size and limited development activity.” The State Controller separately lists earlier sewer connection revenue of $4,400 in 2016–17, $43,600 in 2018–19 and $4,400 in 2020–21. This reply does not establish a full fiscal year without fees.",
+      "checked": "2026-12-15",
+      "url": "https://mfa-data.amyc.us/releases/download/pdf-schedules-20261215-676/pra-20261118-arena-18b939d7cb2e.pdf",
+      "source_id": "pra-20261118-arena-18b939d7cb2e",
+      "source_sha256": "18b939d7cb2e40f8249924dab5a5e9ae749bd6dab7d0fac0411222f5ab7fb2a5"
+    },
+    {
+      "agency": "Rancho Santa Margarita city",
+      "county": "Orange",
+      "label": "City reports no development impact fees",
+      "detail": "The city says other service providers may charge their own fees. This statement concerns city development impact fees only.",
+      "checked": "2026-12-14",
+      "url": "https://www.cityofrsm.org/282/Development-Impact-Fees",
+      "source_id": "rancho-santa-margarita-fc9b1570ea2a",
+      "source_sha256": "fc9b1570ea2a67c60bc9386c9d14c65ed21eaec19c84c215ba31210ae405da00"
+    },
+    {
+      "agency": "Siskiyou County",
+      "county": "Siskiyou",
+      "label": "November 4, 2026 · County reported no impact fees",
+      "detail": "Public records reply, transcribed excerpt. “Siskiyou County does not charge impact fees, and the school impact fees are collected at the school districts throughout the county.” The State Controller separately lists $3,550,000 in developer or traffic impact mitigation fees in the 2024–25 road report. The county statement and that historical entry remain unreconciled. This reply does not establish a full fiscal year without fees.",
+      "checked": "2026-12-15",
+      "url": "https://mfa-data.amyc.us/releases/download/pdf-schedules-20261215-676/pra-20261104-siskiyou-02b8a50ed5b1.pdf",
+      "source_id": "pra-20261104-siskiyou-02b8a50ed5b1",
+      "source_sha256": "02b8a50ed5b1dde5b881f718a6ae2e154c3c4845e24e1ac756cc2f2c1b3c79da"
+    },
+    {
+      "agency": "Tehama city",
+      "county": "Tehama",
+      "label": "November 3, 2026 · City reported no collections subject to § 66006",
+      "detail": "Public records reply, transcribed excerpt. “The county of Tehama issues our building permits and keeps any fees charged.  We have not collected any fees subject to 66006.” The city described who keeps the fees. It did not say the county charged no fees. This reply does not establish a full fiscal year without fees.",
+      "checked": "2026-12-15",
+      "url": "https://mfa-data.amyc.us/releases/download/pdf-schedules-20261215-676/pra-20261103-tehama-7f848c2b55ee.pdf",
+      "source_id": "pra-20261103-tehama-7f848c2b55ee",
+      "source_sha256": "7f848c2b55eeb442e21f6306803a1c8d96c61806d02528bebcdb98bc7c926f2c"
+    },
+    {
+      "agency": "Tulare County",
+      "county": "Tulare",
+      "label": "January 2025 · County reported no general housing development impact fees",
+      "detail": "Amended Housing Element, page 4-13 (PDF page 144). “The County of Tulare does not collect development impact fees for new development.” This statement concerns housing. It does not cover school fees, separate districts, agricultural mitigation or the project-specific Sequoia Gateway accounts.",
+      "checked": "2026-12-15",
+      "url": "https://tc-web.widen.net/content/xstf1jiy4r/original/Amended-Housing-Element---January-28-2025.pdf?u=o60gz8&use=hflnp&download=true",
+      "source_id": "tulare-county-5340d260e313",
+      "source_sha256": "5340d260e31341c00d4899e27c51448ea6a5dece2eeb555bceaa370687ea8679"
     }
   ]
 }

@@ -879,6 +879,17 @@ console.log("schedules tests passed");
   assert.equal(withListing().years.has(2025),false);
   assert.equal(withListing({end_date:"2027-06-30"}).dated,1);
   assert.equal(withListing({}, {}, "2027-07-01").dated,0);
+  const partialListing = {required_effective_date:"2021-01-01"};
+  assert.equal(withListing({}, partialListing).dated,1);
+  assert.equal(withListing({effective_date:""}, partialListing).dated,0);
+  assert.equal(withListing({effective_date:"2022-01-01"}, partialListing).dated,0);
+  assert.equal(withListing({effective_date:""}, {required_effective_date:""}).dated,0);
+  const calendarListing = {valid_through:"2026-12-31"};
+  assert.equal(withListing({}, calendarListing, "2026-12-31").dated,1);
+  assert.equal(withListing({}, calendarListing, "2027-01-01").dated,0);
+  assert.equal(withListing({}, {valid_through:"2027-02-29"}).dated,0);
+  assert.equal(withListing({end_date:"2027-06-30"}, calendarListing, "2027-01-01").dated,1);
+
   for (const patch of [{jurisdiction:"County of Orange"}, {source_sha256:"b".repeat(64)}, {source_id:"other"},
     {official_source_url:"https://example.org/different.pdf"}, {observed_date:"2026-12-16"}, {observed_date:"2026-09-31"},
     {capture_sha256:""}, {url:"javascript:void(0)"}]) assert.equal(withListing({},patch).dated,0);
