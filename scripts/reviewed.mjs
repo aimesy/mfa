@@ -535,9 +535,9 @@ export function extendMunicipalYears(d, review) {
   for (const r of records) {
     const a = byName.get(r.agency);
     if (!a || d.counties[a[3]] !== r.county || seen.has(r.agency) || !r.detail?.trim() ||
-        !["collections","fund collections","ledger","open"].includes(r.status) ||
+        !["collections","fund collections","other fund figures","ledger","open"].includes(r.status) ||
         (r.status === "ledger" && !r.ledger) ||
-        (r.status.endsWith("collections") !== Boolean(r.names?.length)))
+        ((r.status.endsWith("collections") || r.status === "other fund figures") !== Boolean(r.names?.length)))
       throw Error("Invalid annual evidence for " + r.agency);
     seen.add(r.agency);
     if (r.status !== "open") {

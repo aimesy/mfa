@@ -459,6 +459,10 @@ assert.throws(() => incorporated(incorporation, {incorporations:[incorporation,i
   assert.deepEqual(d.noFeeYears[0].years,["2023-24","2024-25"]);
   assert.deepEqual(d.ledgerYears["Example city"],["2025-26"]);
   assert.equal(run([{...record,status:"open"}]).agencies[0][5],0);
+  const revenue = {...record,status:"other fund figures",names:["City of Example"],ledger:false};
+  assert.equal(run([revenue]).agencies[0][5],4);
+  assert.equal(run([revenue]).agencies[0][7],undefined);
+  assert.throws(()=>run([{...revenue,names:[]}]));
   assert.throws(()=>run([record,record]));
   assert.throws(()=>run([{...record,county:"Orange"}]));
   assert.throws(()=>run([{...record,agency:"School"}]));

@@ -3163,8 +3163,8 @@ function coverageList(d, m) {
         ? el("div", {class:"note latest-evidence"},
             "FY " + fmtFy(d.municipalExtension.year) + " • " + a.latestEvidence.detail,
             a.latestEvidence.names.map(name => el("div", {}, el("a", {
-              href: a.latestEvidence.status === "fund collections" ? hrefWith({view:"funds",fa:name}) : entityHref(name),
-              text: a.latestEvidence.status === "fund collections" ? "View fund figures" : "View collections",
+              href: ["fund collections","other fund figures"].includes(a.latestEvidence.status) ? hrefWith({view:"funds",fa:name}) : entityHref(name),
+              text: ["fund collections","other fund figures"].includes(a.latestEvidence.status) ? "View fund figures" : "View collections",
             })))) : null,
       accountReportLinks(d, a, counted),
       openEvidenceLinks(a, counted),

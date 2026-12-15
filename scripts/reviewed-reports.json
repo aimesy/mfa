@@ -1,5 +1,5 @@
 {
-  "commit": "3234197b760d194e264ef97b06f42ca8af12fbcf",
+  "commit": "e8fc438912471e7af48ce6498213cbd078c719a0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57212,6 +57212,16 @@
         "ledger": true
       },
       {
+        "agency": "Desert Hot Springs city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Developer fees from eight accounts • City report preserved by DHS Records",
+        "names": [
+          "City of Desert Hot Springs"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Dixon city",
         "county": "Solano",
         "status": "ledger",
@@ -57684,6 +57694,16 @@
         "ledger": false
       },
       {
+        "agency": "National City city",
+        "county": "San Diego",
+        "status": "other fund figures",
+        "detail": "Fund revenues and balances only • RTCIP is a separate regional program • Interest is not broken out",
+        "names": [
+          "City of National City"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Nevada County",
         "county": "Nevada",
         "status": "collections",
@@ -57994,6 +58014,16 @@
         "detail": "PRA ledger • water hookup account credit",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Simi Valley city",
+        "county": "Ventura",
+        "status": "collections",
+        "detail": "Service charges from funds 263 and 260 • Excludes contributions and interest",
+        "names": [
+          "City of Simi Valley"
+        ],
+        "ledger": false
       },
       {
         "agency": "Solana Beach city",
