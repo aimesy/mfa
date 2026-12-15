@@ -1428,7 +1428,7 @@ function scopeTag(code, named = false) {
 }
 
 function regionalName(text) {
-  return /\b(TUMF|RTCIP|Regional Transportation|Regional Traffic)\b/i.test(text);
+  return /\b(TUMF|RTCIP|Regional Transportation|Regional Trans Mitigation|Regional Traffic)\b/i.test(text);
 }
 
 const MERCED_NOTE = "Merced lists City and Developer funds for the same facilities. Some amounts match or differ by cents. The reports do not establish whether each pair represents separate receipts. The sum includes both entries and may overstate collections.";
