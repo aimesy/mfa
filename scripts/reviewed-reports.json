@@ -1,5 +1,5 @@
 {
-  "commit": "76c2f80f2dc7abf3620f44bdbd99d5da673b49cb",
+  "commit": "0c26c1c2f9838eddf364a54dafae7c30e93db0b1",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57250,6 +57250,16 @@
         "ledger": true
       },
       {
+        "agency": "Covina city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Six reported fee lines exclude $120,069.45 in interest. Table 5.1 has a $150,268.20 discrepancy in the transportation fund balance. The fee amount agrees with the narrative.",
+        "names": [
+          "City of Covina"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Crescent City city",
         "county": "Del Norte",
         "status": "ledger",
@@ -58386,6 +58396,16 @@
         "detail": "City accounts only. Excludes interest and receipts for the independent fire district.",
         "names": [
           "City of Scotts Valley"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Sebastopol city",
+        "county": "Sonoma",
+        "status": "other fund figures",
+        "detail": "Page 4, FY25-26, note 3. Preliminary fund figures. Revenue may include interest, so it is excluded from fee collections. The FY 2024–25 reference in the restated recommendation on page 2 differs from the heading and attached table.",
+        "names": [
+          "City of Sebastopol"
         ],
         "ledger": false
       },
