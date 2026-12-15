@@ -1,5 +1,5 @@
 {
-  "commit": "9132b89dcec774cf5fabf2d34828603a385bdc25",
+  "commit": "8f14fc18fda9212406098cfba6c4efcb4137dd1e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16583,6 +16583,10 @@
     ],
     "Napa County": [
       "2021-22"
+    ],
+    "Selma city": [
+      "2023-24",
+      "2024-25"
     ]
   },
   "controllerYears": {
@@ -56946,6 +56950,14 @@
         "ledger": true
       },
       {
+        "agency": "Atascadero city",
+        "county": "San Luis Obispo",
+        "status": "ledger",
+        "detail": "Parkland payments • one account",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Avenal city",
         "county": "Kings",
         "status": "ledger",
@@ -57752,6 +57764,14 @@
         "county": "Sonoma",
         "status": "ledger",
         "detail": "Park payments and credits • repeated rows excluded",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Selma city",
+        "county": "Fresno",
+        "status": "ledger",
+        "detail": "Development impact fee postings • ten funds",
         "names": [],
         "ledger": true
       },
