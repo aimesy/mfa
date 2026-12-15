@@ -1,5 +1,5 @@
 {
-  "commit": "578961ff0433151c79a49bff48078a77dcebbb73",
+  "commit": "ca936feb4295adebf0a5e656c1b8f1e162170f25",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57733,6 +57733,16 @@
         "detail": "Vehicle impact and water and sewer connections • excludes budgets",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Hollister city",
+        "county": "San Benito",
+        "status": "collections",
+        "detail": "City year-end account detail. Sixteen fee revenue lines total $8,266,497.39. The detention fund, interest, grants and transfers are excluded. These are accounting revenues.",
+        "names": [
+          "City of Hollister"
+        ],
+        "ledger": false
       },
       {
         "agency": "Hughson city",
