@@ -1,5 +1,5 @@
 {
-  "commit": "e4c0f9ec81b51f896613a953a267cf7140b6bd0e",
+  "commit": "b231b5bc0fd1560d3b5dbf952390141dea935515",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57138,6 +57138,16 @@
         "ledger": true
       },
       {
+        "agency": "Chowchilla city",
+        "county": "Madera",
+        "status": "collections",
+        "detail": "Financial summary matches all eleven fund statements • Three revenue totals differ by $1",
+        "names": [
+          "City of Chowchilla"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Clearlake city",
         "county": "Lake",
         "status": "ledger",
@@ -57170,6 +57180,16 @@
         "detail": "Fund 217 permit payments • PRA C001354-110326",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Corte Madera town",
+        "county": "Marin",
+        "status": "collections",
+        "detail": "Street and parking funds • Blank entries omitted",
+        "names": [
+          "Town of Corte Madera"
+        ],
+        "ledger": false
       },
       {
         "agency": "Costa Mesa city",
@@ -58038,6 +58058,16 @@
         "ledger": true
       },
       {
+        "agency": "San Gabriel city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Five fee lines • $673,939.78 interest excluded",
+        "names": [
+          "City of San Gabriel"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "San Joaquin County",
         "county": "San Joaquin",
         "status": "collections",
@@ -58138,6 +58168,16 @@
         "detail": "Park payments and credits • repeated rows excluded",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Saratoga city",
+        "county": "Santa Clara",
+        "status": "collections",
+        "detail": "Actual park in-lieu fees • Excludes next year’s budget and closed project balances",
+        "names": [
+          "City of Saratoga"
+        ],
+        "ledger": false
       },
       {
         "agency": "Sausalito city",
