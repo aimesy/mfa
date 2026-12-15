@@ -19,7 +19,7 @@ import { categoryLabel, categoryParam, NOT_CLASSIFIED } from "../lib/taxonomy.js
 import { EXAMPLES, EXAMPLES_PATH, filterExample, parseExamples } from "../lib/schedule-examples.js";
 import {
   SCHEDULES_PATH, SCHEDULE_COLUMNS, FEE_TYPES, PURPOSES, BASES, RATE_STATUSES, LAND_USES, REVIEW_STATUSES,
-  NO_BASIS, PURPOSE_CATEGORY, rowProblems, parseSchedules, rateValue, buildSchedules, groupByPurpose,
+  NO_BASIS, PURPOSE_CATEGORY, rowProblems, parseSchedules, rateValue, percentRate, displayRate, buildSchedules, groupByPurpose,
   filterSchedules, facetCounts, sortSchedules, evidenceFor, conditionParts, footnoteParts, scheduleStats,
   basisLabel, feeTypeLabel, landUseLabel,
 } from "../lib/schedules.js";
@@ -220,6 +220,17 @@ City of Alpha,apartment,total,,,,465.75,yes
 
   const problems = (over) => rowProblems(row(over));
   assert.deepEqual(problems({ agency: " " }), ["agency is empty"]);
+  for (const text of ["25%", "25 percent", "25"]) {
+    const pct = {basis:"percent_of_fee",rate:"25",rate_as_printed:text,unit_as_printed:"of single-family fee",row_as_printed:"ADU 25 percent"};
+    pct.row_as_printed = "ADU " + text + " of single-family fee";
+    assert.deepEqual(problems(pct), []);
+    assert.equal(percentRate(pct), true);
+    assert.match(displayRate(pct), /^25(%| percent)$/);
+    assert.ok(problems({...pct,rate:"0.25"}).includes("rate does not match rate_as_printed"));
+    assert.ok(problems({...pct,rate_as_printed:"$25"}).includes("rate does not match rate_as_printed"));
+  }
+  assert.equal(displayRate({basis:"percent_of_valuation",rate:"7",rate_as_printed:"7",unit_as_printed:""}),"7%");
+  assert.equal(displayRate({basis:"per_dwelling_unit",rate:"7",rate_as_printed:"$7",unit_as_printed:"each"}),"$7");
   const zero = {rate:"0", rate_as_printed:"-0-", row_as_printed:"Park development -0-"};
   assert.deepEqual(problems(zero), []);
   assert.deepEqual(problems({...zero,rate:"1"}), ["rate does not match rate_as_printed"]);

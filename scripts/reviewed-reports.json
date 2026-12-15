@@ -1,5 +1,5 @@
 {
-  "commit": "046abdfefd7b080d5701629f217b33f895d32f03",
+  "commit": "c8fcd50b0427e892af971a6e14b9612dccd57fe8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58943,6 +58943,16 @@
       "source_sha256": "3ba6e0f3dfd0c1e9a14a9a71782d93a1bd8aa581b9ec2f431c413b0cb32816ee"
     },
     {
+      "agency": "Carmel-by-the-Sea city",
+      "county": "Monterey",
+      "label": "April 2024 · City identified a parking in-lieu exception",
+      "detail": "Review of the previous Housing Element, Appendix D, Program 3-5.5.a, page D-11 (PDF page 361). “Other than the parking in-lieu fee (which has not been collected in years), the City does not impose impact fees.” The review concerns residential development. Separate school, regional transportation and utility fees are described in the housing constraints chapter.",
+      "checked": "2026-12-15",
+      "url": "https://ci.carmel.ca.us/sites/main/files/carmel_6th_cycle_housing_element_adopted_040824_sm_4.pdf",
+      "source_id": "carmel-by-the-sea-a62ff47656e7",
+      "source_sha256": "a62ff47656e796ef46cd61d3984d6f181c9795e6f8b5afa550ba9805ff7db33d"
+    },
+    {
       "agency": "Del Rey Oaks city",
       "county": "Monterey",
       "label": "April 2025 · City reported no citywide impact fees on new housing",
@@ -58983,6 +58993,16 @@
       "source_sha256": "de11304a50ba1831ca28f77189e5a0c6f7d8fecd305e80e4cdc29c1b543bd147"
     },
     {
+      "agency": "Mariposa County",
+      "county": "Mariposa",
+      "label": "March 2026 · County identified only a state-mandated exception",
+      "detail": "Housing Element, page 8-40 (PDF page 43), adopted by Resolution 2026-117. “Mariposa County does not impose public facility improvement fees or any other type of impact fee, other than what is State-mandated.” This passage concerns residential development. Building permit and school impact fees are separate.",
+      "checked": "2026-12-15",
+      "url": "https://www.mariposacounty.gov/DocumentCenter/View/101884",
+      "source_id": "mariposa-county-fa129752c61b",
+      "source_sha256": "fa129752c61b5a0f0bff270e1333a34326d2298f29291f81443b5e561af927ce"
+    },
+    {
       "agency": "Piedmont city",
       "county": "Alameda",
       "label": "August 2023 · City reported no impact fee requirement for housing sites",
@@ -58991,6 +59011,16 @@
       "url": "https://piedmont.ca.gov/UserFiles/Servers/Server_13659739/File/Government/Departments/Planning%20Division/General%20Plan/LWC_Piedmont_HEU_Final_083123_compiled_compressed.pdf?v=hgUk1kOwp",
       "source_id": "piedmont-fa38e4e8942d",
       "source_sha256": "fa38e4e8942d6af75372b62428d96ab5789256a715a60dbdda05a2eda5775b44"
+    },
+    {
+      "agency": "Plumas County",
+      "county": "Plumas",
+      "label": "November 2026 · County reports no development impact fees",
+      "detail": "The Housing Element adopted November 17, 2026 states on PDF page 117, “The County does not have development impact fees.” Planning Commission minutes on PDF page 134 describe “development impact fees in the code which are not enforced pursuant to Board of Supervisors direction.” The response on PDF page 157 also addresses current fees. Earlier county records report interest on a Development/Impact Fees account, including FY 2024-25. This statement does not establish any annual balance or collection amount.",
+      "checked": "2026-12-15",
+      "url": "https://www.plumascounty.us/DocumentCenter/View/54321",
+      "source_id": "plumas-county-964790865650",
+      "source_sha256": "964790865650535aa8f9c9bc76c889ad6ccfd13f94316e1621d2254cbc254c46"
     },
     {
       "agency": "Point Arena city",
@@ -59041,6 +59071,16 @@
       "url": "https://stgenpln.blob.core.windows.net/document/2023-2031_HousingElementUpdate_Final.pdf",
       "source_id": "santa-clara-county-523ba2580b63",
       "source_sha256": "523ba2580b634b3491231ee447f49c4d9a9441246b437caa352b8bce6ba3223e"
+    },
+    {
+      "agency": "Sierra County",
+      "county": "Sierra",
+      "label": "2024 · County identifies a fire district fee only",
+      "detail": "The 2024-29 Housing Element adopted March 4, 2025 (Resolution 2025-013), PDF page 63, says “The only development impact fee charged in the County is from the Sierra County Fire Protection District 1, which covers most of Eastern Sierra County.” It dates the fee to 2024 and states “No other impact fees, including school district fees, are charged in the County.” This covers development impact fees in the housing discussion. Utility connection charges are separate.",
+      "checked": "2026-12-15",
+      "url": "https://www.sierracounty.ca.gov/DocumentCenter/View/10950",
+      "source_id": "sierra-county-b72d20076758",
+      "source_sha256": "b72d200767585c48c592bbcf7fe00f81561d15b02ec8d123a40b8f1aea7781bb"
     },
     {
       "agency": "Siskiyou County",
