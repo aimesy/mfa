@@ -1,5 +1,5 @@
 {
-  "commit": "39a464b0d72534651875dc7f7eb43cab3e41a6cc",
+  "commit": "522582995862f27fd9343edd226babef42e6838f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57757,9 +57757,11 @@
       {
         "agency": "Hughson city",
         "county": "Stanislaus",
-        "status": "ledger",
-        "detail": "Signed capacity and development fee postings",
-        "names": [],
+        "status": "collections",
+        "detail": "The eight Fees Collected lines total $3,114,379. Fund 370 reports $144,414. Both the city ledger and permit payments show $83,664, leaving $60,750 unexplained. The $182,536 park grant, interest and transfers are excluded. The PRA ledger remains separate.",
+        "names": [
+          "Hughson city"
+        ],
         "ledger": true
       },
       {
@@ -58901,6 +58903,16 @@
           "Town of Truckee"
         ],
         "ledger": true
+      },
+      {
+        "agency": "Tuolumne County",
+        "county": "Tuolumne",
+        "status": "collections",
+        "detail": "On p. 106 the traffic program reports $469,677.68 including administration. The separate Golf Links account on p. 118 adds $1,040. The $120,000 Tribal Road Mitigation payment is governed by a separate agreement on p. 121 and excluded.",
+        "names": [
+          "County of Tuolumne"
+        ],
+        "ledger": false
       },
       {
         "agency": "Tustin city",
