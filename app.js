@@ -1645,6 +1645,34 @@ function entityFigureOrder(entity) {
   return sortFigures(entity.figures, { col: "fy", dir: "asc" });
 }
 
+// These city reports also contain amounts that would overlap a district
+// or a more specific annual report. Keep their highlighted evidence accessible.
+let collectionScope;
+function attachCollectionScope(head, name) {
+  if (!collectionScope) {
+    const path = "data/collection-scope.json";
+    collectionScope = ensureManifest().then(m => m.files.has(path) ? fetchJson(path) : {});
+  }
+  collectionScope.then(entries => {
+    const entry = entries[name];
+    if (!entry?.rows?.length || !head.isConnected) return;
+    const links = entry.rows.map(r => {
+      const url = dataUrl(r.outlined_figure_pdf);
+      const report = dataUrl(r.source_pdf);
+      const label = r.beneficiary || "Broader financial statement total";
+      return el("li", {},
+        "FY " + fmtFy(r.fiscal_year) + " · " + r.fee_program + " · ",
+        el("strong", { text:fmtUsd(Number(r.value_usd)) }), " · " + label + " · ",
+        url ? el("a", { href:url, target:"_blank", rel:"noopener", text:"Highlighted amount" }) : null,
+        report ? el("a", { href:report + "#page=" + Number(r.physical_pdf_page), target:"_blank", rel:"noopener", text:"Report" }) : null);
+    });
+    const details = el("details", { class:"year-guide collection-scope" },
+      el("summary", { text:"Reported amounts excluded from the city sum (" + links.length + ")" }),
+      el("p", { text:entry.detail }), el("ul", {}, links));
+    head.querySelector(".dossier-actions").before(details);
+  }).catch(() => { collectionScope = null; });
+}
+
 function renderEntityDossier(content) {
   const e = model.entityByName.get(state.entity);
   if (!e) {
@@ -1683,6 +1711,7 @@ function renderEntityDossier(content) {
       copyButton("Copy link", () => new URL(urlFor(), location.href).href)),
   );
 
+  attachCollectionScope(head, e.name);
   const years = matrix.years;
   const thead = el("thead", {}, el("tr", {},
     el("th", { class: "mx-program", scope: "col", text: "Fee" }),

@@ -891,6 +891,14 @@ console.log("schedules tests passed");
   assert.equal(datedAt(edition, "2025-12-31").dated, 0);
   assert.equal(dated({...edition,rate_status:"reported"}).dated, 0);
   assert.equal(dated({...edition,date_as_printed:"Fee Schedule 2026 (FSA-26-07) • FSA26-07(7-26)"}).dated, 1);
+  for (const next of ["January 2027", "January 1, 2027"]) {
+    const cycle = { ...edition, end_date:"2026-12-31", date_as_printed:"LAST UPDATED: January 2026 • Next Scheduled Update: " + next };
+    assert.equal(datedAt(cycle, "2026-12-15").dated, 1);
+    assert.equal(datedAt(cycle, "2027-01-01").dated, 0);
+    assert.equal(dated({...cycle, end_date:""}).dated, 0);
+    assert.equal(dated({...cycle, date_as_printed:cycle.date_as_printed.replace("2027", "2028")}).dated, 0);
+    assert.equal(dated({...cycle, rate_status:"reported"}).dated, 0);
+  }
   const adjustment = {...rate, effective_date:"2026-01-01",date_as_printed:"EFFECTIVE JANUARY 1, 2026 • Annual CPI, November, LA • 3.6% • 1/1/2026"};
   assert.equal(dated(adjustment).dated, 1);
   assert.equal(datedAt(adjustment, "2027-01-01").dated, 0);

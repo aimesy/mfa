@@ -1214,3 +1214,8 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
   .sched-coverage > .table-scroll .cov-bar { grid-template-columns: minmax(2rem,1fr) 3.2rem 5.6rem; }
   .sched-coverage > .table-scroll .cov-bar-cell::before { content: attr(data-heading); font-size: .76rem; }
 }
+
+.collection-scope summary { cursor: pointer; color: var(--ink); }
+.collection-scope ul { padding-left: 1.25rem; }
+.collection-scope li { margin: .4rem 0; overflow-wrap: anywhere; }
+.collection-scope li a + a { margin-left: .65rem; }
