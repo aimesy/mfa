@@ -1,5 +1,5 @@
 {
-  "commit": "7d817e715e029f4c0c59107c49c74de345217873",
+  "commit": "bdbda8db4d39e3451d7515e42b7a701be3052938",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57620,9 +57620,11 @@
       {
         "agency": "Half Moon Bay city",
         "county": "San Mateo",
-        "status": "ledger",
-        "detail": "Entries shown July–December 2025 • partial year",
-        "names": [],
+        "status": "collections",
+        "detail": "Tables 3, 6, 10, 15 and 17. Fees total $283,643, including $99,389 in sewer capacity charges. Excludes earnings, transfers and expenditures. The park fund’s closing balances in Tables 1 and 10 disagree.",
+        "names": [
+          "City of Half Moon Bay"
+        ],
         "ledger": true
       },
       {
@@ -58276,9 +58278,11 @@
       {
         "agency": "Redlands city",
         "county": "San Bernardino",
-        "status": "ledger",
-        "detail": "Local arterial, capital improvements and water source • regional fees excluded",
-        "names": [],
+        "status": "collections",
+        "detail": "December 15 report, pp. 2–20. Fee components total $7,513,457. Excludes investment income and a county reimbursement. Several fund balances differ from the prior year. The arterial table repeats its 2024–25 header.",
+        "names": [
+          "City of Redlands"
+        ],
         "ledger": true
       },
       {
@@ -59029,6 +59033,16 @@
       "source_sha256": "de11304a50ba1831ca28f77189e5a0c6f7d8fecd305e80e4cdc29c1b543bd147"
     },
     {
+      "agency": "Maricopa city",
+      "county": "Kern",
+      "label": "Housing element · single-family infill example",
+      "detail": "PDF page 164, Table 6-6 and accompanying text. “There are no impact fees levied by the City of Maricopa or by the Maricopa Unified School District on single-family projects.” The July 13, 2026 draft describes a by-right, 1,500-square-foot single-family home on a serviced infill lot. The same table shows $3,967 in city impact fees per unit for a hypothetical 12-unit building. The August 25 council packet links the draft on PDF page 12. Minutes in the September 8 packet on PDF pages 3–4 record adoption of the housing element. The vote did not establish a fee schedule or a general exemption.",
+      "checked": "2026-12-15",
+      "url": "https://cityofmaricopa.org/wp-content/uploads/2026/07/6TH-CYCLE_HE_DRAFT-No.-2_PRD_JULY-13_2026.pdf",
+      "source_id": "maricopa-3eb55190ef62",
+      "source_sha256": "3eb55190ef62ccfbe26635fa88c1a94522b0a5fdcb312925fd15c8e38fee51eb"
+    },
+    {
       "agency": "Mariposa County",
       "county": "Mariposa",
       "label": "March 2026 · County identified only a state-mandated exception",
@@ -59037,6 +59051,16 @@
       "url": "https://www.mariposacounty.gov/DocumentCenter/View/101884",
       "source_id": "mariposa-county-fa129752c61b",
       "source_sha256": "fa129752c61b5a0f0bff270e1333a34326d2298f29291f81443b5e561af927ce"
+    },
+    {
+      "agency": "Modoc County",
+      "county": "Modoc",
+      "label": "Housing element · May 13, 2025",
+      "detail": "The housing element adopted May 13, 2025 (Resolution 2025-18) states on PDF page 163, “Modoc County does not impose any impact fees or off-site development requirements.” The same page says a new subdivision ordinance establishes a parkland dedication or in-lieu fee, with the amount to be set by Board resolution. PDF page 164 separately lists a $1,000 sewer hookup. The statement describes conditions at the time of the housing element and does not resolve later fees or annual collections.",
+      "checked": "2026-12-15",
+      "url": "https://cms5.revize.com/revize/modoc/Modoc%20County_2024-2029%20Housing%20Element_HCD%20Submittal%205-20-25.pdf",
+      "source_id": "modoc-county-6408ca01e266",
+      "source_sha256": "6408ca01e2661c473727148769d445040a3c0783611d04422336d76be3a78860"
     },
     {
       "agency": "Piedmont city",
