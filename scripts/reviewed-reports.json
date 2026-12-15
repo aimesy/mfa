@@ -1,5 +1,5 @@
 {
-  "commit": "c8fcd50b0427e892af971a6e14b9612dccd57fe8",
+  "commit": "7e01b5a642a27bc2c2a41f67277a85e7a2613dfc",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58206,6 +58206,16 @@
         "ledger": false
       },
       {
+        "agency": "Placer County",
+        "county": "Placer",
+        "status": "collections",
+        "detail": "FY 2025–26 county reports and Board items 13A and 18E, December 8. Includes eleven countywide traffic accounts and a separately labeled joint program. Conservation authority, named city and regional charges and amounts for external or undetermined projects are displayed separately. The public facilities report remains under review.",
+        "names": [
+          "County of Placer"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Placerville city",
         "county": "El Dorado",
         "status": "ledger",
@@ -58738,9 +58748,11 @@
       {
         "agency": "Truckee town",
         "county": "Nevada",
-        "status": "ledger",
-        "detail": "Signed impact fee activity • includes administration",
-        "names": [],
+        "status": "collections",
+        "detail": "FY 2025–26, December 7 council report, attachments 2 and 4. Traffic includes Nevada County mitigation. The four facility lines sum to $472,802, one dollar more than the reported total. Permit-level records remain separate.",
+        "names": [
+          "Town of Truckee"
+        ],
         "ledger": true
       },
       {

@@ -231,6 +231,20 @@ City of Alpha,apartment,total,,,,465.75,yes
   }
   assert.equal(displayRate({basis:"percent_of_valuation",rate:"7",rate_as_printed:"7",unit_as_printed:""}),"7%");
   assert.equal(displayRate({basis:"per_dwelling_unit",rate:"7",rate_as_printed:"$7",unit_as_printed:"each"}),"$7");
+  for (const [text, amount] of [["one thousand nine hundred ninety three dollars and six cents", "1993.06"],
+    ["three thousand seven hundred twenty-four dollars and fourteen cents", "3724.14"],
+    ["thirty-six dollars", "36"], ["nine dollars and twenty-two cents", "9.22"],
+    ["one thousand dollars", "1000"], ["two hundred dollars", "200"], ["one dollar and one cent", "1.01"]]) {
+    const r = {rate:amount,rate_as_printed:text,row_as_printed:"Fee of " + text};
+    assert.deepEqual(problems(r), []);
+    assert.equal(displayRate(r), text);
+    assert.ok(problems({...r, rate:"10"}).includes("rate does not match rate_as_printed"));
+  }
+  for (const text of ["dollars", "two cents", "hundred dollars", "one dollar and thirty cents extra",
+    "two thousand five hundred six seven dollars", "twenty-four dollars per hundred dollars",
+    "one dollar and one hundred cents"]) {
+    assert.ok(problems({rate:"1",rate_as_printed:text,row_as_printed:text}).includes("rate does not match rate_as_printed"));
+  }
   const zero = {rate:"0", rate_as_printed:"-0-", row_as_printed:"Park development -0-"};
   assert.deepEqual(problems(zero), []);
   assert.deepEqual(problems({...zero,rate:"1"}), ["rate does not match rate_as_printed"]);
