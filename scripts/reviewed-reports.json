@@ -1,5 +1,5 @@
 {
-  "commit": "3584d2d62ccf71ba8172041595eb4920bd60cf61",
+  "commit": "12bb4e39c6d8e490b655e0f3ea65b13addd07b51",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57304,6 +57304,16 @@
         "ledger": true
       },
       {
+        "agency": "Fillmore city",
+        "county": "Ventura",
+        "status": "collections",
+        "detail": "Ten city DIF funds • Excludes county library and traffic fees",
+        "names": [
+          "City of Fillmore"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Fontana city",
         "county": "San Bernardino",
         "status": "collections",
@@ -57980,6 +57990,16 @@
         "ledger": true
       },
       {
+        "agency": "San Carlos city",
+        "county": "San Mateo",
+        "status": "collections",
+        "detail": "Three numeric fee lines • Excludes regional sewer pass-through • Park fund components $1 below printed revenue",
+        "names": [
+          "City of San Carlos"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "San Clemente city",
         "county": "Orange",
         "status": "ledger",
@@ -58068,6 +58088,16 @@
         "detail": "Reported collections",
         "names": [
           "County of Santa Cruz"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Santa Cruz city",
+        "county": "Santa Cruz",
+        "status": "collections",
+        "detail": "Childcare and two public safety funds • Staff report combines administrative and impact fees for police and fire",
+        "names": [
+          "City of Santa Cruz"
         ],
         "ledger": false
       },
@@ -58264,6 +58294,16 @@
         "detail": "Eight impact fee accounts",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Whittier city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Five fees in Table 4 • Unaudited",
+        "names": [
+          "City of Whittier"
+        ],
+        "ledger": false
       },
       {
         "agency": "Wildomar city",
