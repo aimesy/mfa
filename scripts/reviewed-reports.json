@@ -1,5 +1,5 @@
 {
-  "commit": "6c3831686eb495ebaf5a5638d298dc0f1c0a7176",
+  "commit": "c01a14da4888e5815397df2579d08c39db9b13c8",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57027,10 +57027,10 @@
       {
         "agency": "Agoura Hills city",
         "county": "Los Angeles",
-        "status": "fund collections",
-        "detail": "Fund table collections",
+        "status": "collections",
+        "detail": "The transportation report explicitly shows $0 collected. Interest is separate.",
         "names": [
-          "Agoura Hills city"
+          "City of Agoura Hills"
         ],
         "ledger": false
       },
@@ -57207,10 +57207,10 @@
       {
         "agency": "Brentwood city",
         "county": "Contra Costa",
-        "status": "fund collections",
-        "detail": "Fund table collections",
+        "status": "collections",
+        "detail": "The city reports $10,079,859 in five fee accounts. Fire has a dash. Other revenues combine transfers and developer contributions.",
         "names": [
-          "Brentwood city"
+          "City of Brentwood"
         ],
         "ledger": false
       },
@@ -57439,10 +57439,10 @@
       {
         "agency": "Cupertino city",
         "county": "Santa Clara",
-        "status": "fund collections",
-        "detail": "Fund table collections",
+        "status": "collections",
+        "detail": "Five city programs total $811,432. Ten separate project accounts add $120,000 for the Stevens Creek Boulevard bicycle lanes. The report distinguishes the fiscal year from inception to date.",
         "names": [
-          "Cupertino city"
+          "City of Cupertino"
         ],
         "ledger": false
       },
@@ -57805,10 +57805,10 @@
       {
         "agency": "Irwindale city",
         "county": "Los Angeles",
-        "status": "fund collections",
-        "detail": "Fund table collections",
+        "status": "collections",
+        "detail": "The draft supplied by Irwindale shows $82,958.47 for seven facilities accounts. Interest is separate.",
         "names": [
-          "Irwindale city"
+          "City of Irwindale"
         ],
         "ledger": false
       },
@@ -58207,10 +58207,10 @@
       {
         "agency": "Newman city",
         "county": "Stanislaus",
-        "status": "fund collections",
-        "detail": "Fund table collections",
+        "status": "collections",
+        "detail": "Newman reports $574,439.79 for four capital facilities funds.",
         "names": [
-          "Newman city"
+          "City of Newman"
         ],
         "ledger": false
       },
@@ -58283,10 +58283,10 @@
       {
         "agency": "Palo Alto city",
         "county": "Santa Clara",
-        "status": "fund collections",
-        "detail": "Fund table collections",
+        "status": "collections",
+        "detail": "Nine impact fee accounts total $727,682. The city also lists $2,281,288 in separate informational housing, parkland, public art and utility capacity fees. Connection charges are excluded. The two discontinued transportation accounts and the parking dash have no numeric collection entry.",
         "names": [
-          "Palo Alto city"
+          "City of Palo Alto"
         ],
         "ledger": false
       },
