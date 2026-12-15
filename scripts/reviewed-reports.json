@@ -1,5 +1,5 @@
 {
-  "commit": "e515e53473e512fcf6661834398fc6a0945b6caf",
+  "commit": "12e25e1d16f532be42bcd809a434b8aa5cf568a0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57061,6 +57061,26 @@
         "ledger": true
       },
       {
+        "agency": "Amador City city",
+        "county": "Amador",
+        "status": "other fund figures",
+        "detail": "Draft ACTC report • Regional traffic fee remittance only • $7,940.00 • Other local accounts unverified",
+        "names": [
+          "Amador City city"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Amador County",
+        "county": "Amador",
+        "status": "other fund figures",
+        "detail": "Draft ACTC report • Regional traffic fee remittance only • $95,735.85 • Other local accounts unverified",
+        "names": [
+          "Amador County"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Anderson city",
         "county": "Shasta",
         "status": "collections",
@@ -57795,6 +57815,16 @@
         "ledger": true
       },
       {
+        "agency": "Ione city",
+        "county": "Amador",
+        "status": "other fund figures",
+        "detail": "Draft ACTC report • Regional traffic fee remittance only • $0.00 • Other local accounts unverified",
+        "names": [
+          "Ione city"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Irvine city",
         "county": "Orange",
         "status": "collections",
@@ -57811,6 +57841,16 @@
         "detail": "The draft lists $82,958.47 in collections on page 5. Each account balance on page 4 increases by the fee shown. The sentence on page 4 saying no fees were collected as of July 1 refers to the opening date and cannot describe the entire year.",
         "names": [
           "City of Irwindale"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Jackson city",
+        "county": "Amador",
+        "status": "other fund figures",
+        "detail": "Draft ACTC report • Regional traffic fee remittance only • $3,880.00 • Other local accounts unverified",
+        "names": [
+          "City of Jackson"
         ],
         "ledger": false
       },
@@ -58353,9 +58393,11 @@
       {
         "agency": "Plymouth city",
         "county": "Amador",
-        "status": "ledger",
-        "detail": "Revenue credits by accounting month",
-        "names": [],
+        "status": "other fund figures",
+        "detail": "Revenue credits by accounting month • Draft report shows $0 remitted to ACTC for the regional traffic fee",
+        "names": [
+          "Plymouth city"
+        ],
         "ledger": true
       },
       {
