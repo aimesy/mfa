@@ -904,6 +904,15 @@ console.log("schedules tests passed");
     "Current Master Fee Schedule • Print Date: 9/31/2026","FY 2026 projection","Effective July 1, 2026"])
     assert.equal(dated({...edition,date_as_printed:label}).dated, 0);
   assert.equal(dated({date_as_printed:"July 1, 2026 • July 1st (Fiscal Year)"}).dated, 1);
+  const carried = {...rate, effective_date:"2025-05-15", date_as_printed:"Effective May 15, 2025 • December 8, 2026 • water fees",
+    applicability_conditions:"Current rate confirmed December 8, 2026. See https://example.org/report"};
+  assert.equal(dated(carried).dated, 1);
+  assert.equal(dated(carried).latest, "2025-05-15");
+  assert.equal(datedAt(carried, "2026-12-07").dated, 0);
+  assert.equal(datedAt(carried, "2027-07-01").dated, 0);
+  assert.equal(dated({...carried, applicability_conditions:""}).dated, 0);
+  assert.equal(dated({...carried, date_as_printed:"Effective May 15, 2025"}).dated, 0);
+  assert.equal(dated({...carried, applicability_conditions:"Current rate confirmed December 8, 2026. No link."}).dated, 0);
   const quarter = {...rate, effective_date:"", end_date:"2026-12-31",
     date_as_printed:"Above valid thru 12/31/2026 (updated 09/25/2026 CPI AUG2026)"};
   assert.equal(dated(quarter).dated,1);

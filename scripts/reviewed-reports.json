@@ -1,5 +1,5 @@
 {
-  "commit": "c78811b1c2860a633088aa7d462681d6951a915a",
+  "commit": "2618702c9344eb3bb2f3d27da64bd07f2ff1a62b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58210,6 +58210,16 @@
         "detail": "Nine development funds including three inactive funds with explicit zeros",
         "names": [
           "City of Riverbank"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Rocklin city",
+        "county": "Placer",
+        "status": "collections",
+        "detail": "Nine separate Rocklin funds total $2,755,924, excluding interest. Exhibits A and H use the same revenue label for two different accounts. The city reuses its report URLs. The linked archived copies preserve the FY 2025–26 editions.",
+        "names": [
+          "City of Rocklin"
         ],
         "ledger": false
       },
