@@ -287,6 +287,21 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   applyIncorporations(d, review.incorporations);
   applyNoFeeYears(d, review.noFeeYears);
   extendMunicipalYears(d, review);
+  // These statements explain the scope of a schedule. They never establish
+  // annual collections, an exemption, or a finding about online publication.
+  const scheduleKeys = new Set();
+  d.scheduleStatements = (review.scheduleStatements ?? []).map(r => {
+    const matches = d.agencies.filter(a => a[0] === r.agency &&
+      d.classes[a[1]].key === "municipal" && d.counties[a[3]] === r.county);
+    const key = JSON.stringify([r.agency, r.county]);
+    if (matches.length !== 1 || scheduleKeys.has(key) ||
+        [r.label,r.detail,r.source_id,r.checked,r.url].some(v => typeof v !== "string" || !v.trim()) ||
+        !/^[a-f0-9]{64}$/.test(r.source_sha256) || !/^\d{4}-\d{2}-\d{2}$/.test(r.checked) ||
+        new URL(r.url).protocol !== "https:") throw Error("Invalid fee schedule statement for " + r.agency);
+    scheduleKeys.add(key);
+    return {...r};
+  });
+
   // A partial record explains a gap. It never sets a coverage bit.
   const seen = new Set();
   d.openEvidence = (review.openEvidence ?? []).map(({agency, county, year, source, label, url, group = "municipal"}) => {

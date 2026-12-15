@@ -487,3 +487,15 @@ if (process.env.MFA_DATA_ROOT) {
     for (const name of names) assert.doesNotMatch(name, /\bSchool District$/i, agency);
   }
 }
+{
+  const sample = {agency:"Example city",county:"Orange",checked:"2026-12-14",source_id:"city",url:"https://example.org/fees",
+    source_sha256:"a".repeat(64),label:"No city impact fees",detail:"Service providers set their own rates."};
+  const withStatement = entries => applyReviewed({...data(),counties:["Orange"]},{reports:[],nonposting:[],scheduleStatements:entries});
+  const d = withStatement([sample]);
+  assert.deepEqual(d.scheduleStatements,[sample]);
+  assert.deepEqual(d.agencies[0].slice(4,7),[0,0,0]);
+  assert.deepEqual(d.nonposting,[]);
+  assert.throws(() => withStatement([sample,sample]),/Invalid fee schedule statement/);
+  for (const changes of [{county:"Ventura"},{url:"http://example.org"},{label:""},{source_sha256:"x"}])
+    assert.throws(() => withStatement([{...sample,...changes}]),/Invalid fee schedule statement/);
+}

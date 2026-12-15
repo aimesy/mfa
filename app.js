@@ -2494,6 +2494,10 @@ function loadCoverage() {
         const a = municipal.get(r.agency);
         if (a && a.county === r.county) a.excluded = r.before;
       }
+      for (const r of d.scheduleStatements || []) {
+        const a = municipal.get(r.agency);
+        if (a && a.county === r.county) a.scheduleStatement = r;
+      }
       for (const r of d.openEvidence || []) {
         const a = r.group === "special"
           ? coverageData.agencies.find(item => item.cls === "special" && item.name === r.agency && item.county === r.county)

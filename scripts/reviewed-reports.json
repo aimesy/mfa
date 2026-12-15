@@ -1,5 +1,5 @@
 {
-  "commit": "fe24d8ea6ec8bbdffbc94d7349ed133d8a15ca36",
+  "commit": "05959cda6c151041866ff91e2b26a5f9a17a2b8a",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -56980,9 +56980,11 @@
       {
         "agency": "Antioch city",
         "county": "Contra Costa",
-        "status": "ledger",
-        "detail": "Development impact journal • net credits less debits",
-        "names": [],
+        "status": "collections",
+        "detail": "Four fee accounts total $495,065.61. The annual amounts match PRA 26-783 ledger activity by account. Count the annual amounts once. Exclude interest of $290,706.",
+        "names": [
+          "City of Antioch"
+        ],
         "ledger": true
       },
       {
@@ -58724,5 +58726,17 @@
         "ledger": true
       }
     ]
-  }
+  },
+  "scheduleStatements": [
+    {
+      "agency": "Rancho Santa Margarita city",
+      "county": "Orange",
+      "label": "City reports no development impact fees",
+      "detail": "The city says other service providers may charge their own fees. This statement concerns city development impact fees only.",
+      "checked": "2026-12-14",
+      "url": "https://www.cityofrsm.org/282/Development-Impact-Fees",
+      "source_id": "rancho-santa-margarita-fc9b1570ea2a",
+      "source_sha256": "fc9b1570ea2a67c60bc9386c9d14c65ed21eaec19c84c215ba31210ae405da00"
+    }
+  ]
 }
