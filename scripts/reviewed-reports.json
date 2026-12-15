@@ -1,5 +1,5 @@
 {
-  "commit": "29e95437d129ea04d818bec7a6f03621429c4d15",
+  "commit": "dcb334a648d53b66e00aadb8f8f1a1274d53339e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57731,9 +57731,11 @@
       {
         "agency": "Highland city",
         "county": "San Bernardino",
-        "status": "ledger",
-        "detail": "Seven local DIF accounts • regional fees, interest and agreement proceeds excluded",
-        "names": [],
+        "status": "collections",
+        "detail": "Highland’s ten funds show $2,953,792.85. The PRA ledger covers seven of these funds totaling $1,237,795.12. The annual report also includes Regional Flood Control, Regional Circulation and the separate Quimby account.",
+        "names": [
+          "City of Highland"
+        ],
         "ledger": true
       },
       {
@@ -58303,9 +58305,11 @@
       {
         "agency": "Pico Rivera city",
         "county": "Los Angeles",
-        "status": "ledger",
-        "detail": "Park development billing • payment unverified",
-        "names": [],
+        "status": "collections",
+        "detail": "Pico Rivera reports $950,000 for Park Development Fund 270. The report covers payment in lieu of land dedication. The same $950,000 appears in the PRA ledger.",
+        "names": [
+          "City of Pico Rivera"
+        ],
         "ledger": true
       },
       {
