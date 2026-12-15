@@ -4288,12 +4288,16 @@ function figureDetails(fig) {
     ])),
     fig.rows.length > 1 ? section("Rows",
       el("table", { class: "grid rows" },
-        el("thead", {}, el("tr", {}, ["Record", "Measure", "Role"].map((h) => el("th", { scope: "col", text: h })))),
+        el("thead", {}, el("tr", {}, ["Record", "Measure", "Role", "Amount", "Source"].map((h) => el("th", { scope: "col", text: h })))),
         el("tbody", {}, fig.rows.map((r) => el("tr", {},
           el("td", {}, mono(r.record_id)),
           el("td", { text: humanize(r.measure) }),
-          el("td", { text: roleLabel(r.measure_role) }))))),
-      el("p", { class: "note", text: "Only the primary row is summed." })) : null,
+          el("td", { text: roleLabel(r.measure_role) }),
+          el("td", { class: "num", text: fmtUsd(Number(r.value_usd)) }),
+          el("td", {}, fileLink(r.outlined_figure_pdf || r.page_extract_pdf || r.source_pdf, "PDF p. " + r.physical_pdf_page)))))),
+      el("p", { class: "note", text: fig.rows.some((r) => Number(r.value_usd) !== Number(p.value_usd))
+        ? "The sources give different amounts. Only the primary row is summed."
+        : "Only the primary row is summed." })) : null,
     section("Source", dl([
       ["Publication", p.publication_title],
       ["Type", publicationTypeLabel(p.publication_type)],

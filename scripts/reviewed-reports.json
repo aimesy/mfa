@@ -1,5 +1,5 @@
 {
-  "commit": "baa80d894a0c0661e1e38fd296e84efab0868ffb",
+  "commit": "8d7c65524f198685ad79a07fefa0a7ad415f4b52",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -27,6 +27,9 @@
       "processed": [
         "2020-21",
         "2024-25"
+      ],
+      "names": [
+        "City of Chula Vista"
       ]
     },
     {
@@ -1463,7 +1466,9 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Brawley"
@@ -1554,7 +1559,8 @@
         "2018-19",
         "2019-20",
         "2021-22",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Hemet"
@@ -2187,7 +2193,8 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2020-21"
+        "2020-21",
+        "2023-24"
       ],
       "names": [
         "City of Lafayette"
@@ -2790,7 +2797,8 @@
       "group": "municipal",
       "processed": [
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2024-25"
       ],
       "names": [
         "City of Lodi"
@@ -2801,10 +2809,14 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
-        "Vacaville city"
+        "Vacaville city",
+        "City of Vacaville"
       ]
     },
     {
@@ -2968,7 +2980,10 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2020-21",
+        "2021-22",
         "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -3543,7 +3558,9 @@
       "processed": [
         "2014-15",
         "2015-16",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Oakland"
@@ -4073,6 +4090,8 @@
       "agency": "Shasta Lake city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
         "2017-18",
         "2018-19",
@@ -4235,6 +4254,7 @@
         "2018-19",
         "2020-21",
         "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -5003,7 +5023,10 @@
       "agency": "Redlands city",
       "group": "municipal",
       "processed": [
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Redlands"
@@ -5097,7 +5120,8 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2019-20"
+        "2019-20",
+        "2022-23"
       ],
       "names": [
         "City of Beaumont"
@@ -6537,7 +6561,9 @@
       "processed": [
         "2015-16",
         "2016-17",
-        "2017-18"
+        "2017-18",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Grover Beach"
@@ -6661,6 +6687,7 @@
         "2017-18",
         "2018-19",
         "2019-20",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -6724,7 +6751,8 @@
       "agency": "Atascadero city",
       "group": "municipal",
       "processed": [
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Atascadero"
@@ -6917,7 +6945,9 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Campbell"
@@ -6927,7 +6957,9 @@
       "agency": "Coalinga city",
       "group": "municipal",
       "processed": [
-        "2020-21"
+        "2020-21",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Coalinga"
@@ -12596,7 +12628,14 @@
       "agency": "Livingston city",
       "group": "municipal",
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Livingston"
@@ -15830,6 +15869,60 @@
       "names": [
         "City of Taft"
       ]
+    },
+    {
+      "agency": "Orange Cove city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "Orange Cove city"
+      ]
+    },
+    {
+      "agency": "Delano city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Delano"
+      ]
+    },
+    {
+      "agency": "Arroyo Grande city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Arroyo Grande"
+      ]
+    },
+    {
+      "agency": "Merced city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Merced"
+      ]
+    },
+    {
+      "agency": "San Bernardino County",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "County of San Bernardino"
+      ]
     }
   ],
   "nonposting": [
@@ -16733,6 +16826,17 @@
       "2022-23",
       "2023-24",
       "2024-25"
+    ],
+    "Oxnard city": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23"
     ]
   },
   "controllerYears": {
@@ -57826,9 +57930,11 @@
       {
         "agency": "Fremont city",
         "county": "Alameda",
-        "status": "ledger",
-        "detail": "City DIF payments with signed adjustments",
-        "names": [],
+        "status": "collections",
+        "detail": "The November 2026 draft reports five FY 2025–26 fee amounts. Each reconciles with spending, interest and the change in balance. A final report may revise these figures.",
+        "names": [
+          "City of Fremont"
+        ],
         "ledger": true
       },
       {
@@ -59106,6 +59212,16 @@
         "ledger": false
       },
       {
+        "agency": "Stanislaus County",
+        "county": "Stanislaus",
+        "status": "collections",
+        "detail": "FY 2025–26 accruals for 15 public facilities funds, page 32 of the November 19 packet. The separate $3,373,241 adjustment for fees collected by cities in the preceding fiscal year is excluded. The accounting change affects comparisons with the prior year.",
+        "names": [
+          "County of Stanislaus"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Stockton city",
         "county": "San Joaquin",
         "status": "collections",
@@ -59248,6 +59364,16 @@
         "detail": "Park fee ledger • includes reversals and adjustments",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Vacaville city",
+        "county": "Solano",
+        "status": "collections",
+        "detail": "FY 2025–26 annual statements, pages 53–60 and 85–86. The ten fee measures exclude interest, loans and other revenue. The annual police fee and interest split differs from the five-year table, with the same total.",
+        "names": [
+          "City of Vacaville"
+        ],
+        "ledger": false
       },
       {
         "agency": "Vallejo city",
