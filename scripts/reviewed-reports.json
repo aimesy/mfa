@@ -1,5 +1,5 @@
 {
-  "commit": "aa8e8aeecd8e2f06ba7f395c4172b5c47a1a60b9",
+  "commit": "7d817e715e029f4c0c59107c49c74de345217873",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57052,9 +57052,11 @@
       {
         "agency": "Anderson city",
         "county": "Shasta",
-        "status": "ledger",
-        "detail": "Parks improvement payments",
-        "names": [],
+        "status": "collections",
+        "detail": "December 15 meeting packet, pp. 43–49. Seven fee lines total $174,422. Fund 111 has an unexplained $760,000 balance difference. Fund 113 does not separately quantify the Shasta County program.",
+        "names": [
+          "City of Anderson"
+        ],
         "ledger": true
       },
       {
@@ -57200,9 +57202,11 @@
       {
         "agency": "Burlingame city",
         "county": "San Mateo",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
+        "status": "collections",
+        "detail": "December 7 report, pp. 3, 5, 8, 10 and 11. Net fees are $2,997,789. Page 8 expressly states that the city collected no residential fees. The negative $6,465 entry is preserved.",
+        "names": [
+          "City of Burlingame"
+        ],
         "ledger": true
       },
       {
@@ -57892,9 +57896,11 @@
       {
         "agency": "Marina city",
         "county": "Monterey",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
+        "status": "collections",
+        "detail": "December 1 agenda, pp. 278–279. The five year-end fee lines total $6,705,363. Excludes interest and the $800,000 park transfer.",
+        "names": [
+          "City of Marina"
+        ],
         "ledger": true
       },
       {
@@ -58698,9 +58704,11 @@
       {
         "agency": "Sunnyvale city",
         "county": "Santa Clara",
-        "status": "ledger",
-        "detail": "Posted development water fees • excludes investment earnings",
-        "names": [],
+        "status": "collections",
+        "detail": "Attachment 1, pp. 2 and 14. Two printed collections total $170,967. Park Dedication and Sense of Place have no collections line, so neither is entered as zero.",
+        "names": [
+          "City of Sunnyvale"
+        ],
         "ledger": true
       },
       {

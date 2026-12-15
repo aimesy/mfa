@@ -230,6 +230,11 @@ City of Alpha,apartment,total,,,,465.75,yes
     assert.ok(problems({...pct,rate_as_printed:"$25"}).includes("rate does not match rate_as_printed"));
   }
   assert.equal(displayRate({basis:"percent_of_valuation",rate:"7",rate_as_printed:"7",unit_as_printed:""}),"7%");
+  const value = row({basis:"land_value_per_acre", unit_as_printed:"per acre", rate:"2500000", rate_as_printed:"$2.5 million", row_as_printed:"$2.5 million per acre"});
+  assert.deepEqual(rowProblems(value), []);
+  assert.equal(displayRate(value), "$2.5 million");
+  for (const patch of [{basis:"per_acre"}, {rate:"2.5"}, {rate_as_printed:"$25 million"}])
+    assert.ok(rowProblems({...value, ...patch}).includes("rate does not match rate_as_printed"));
   assert.equal(displayRate({basis:"per_dwelling_unit",rate:"7",rate_as_printed:"$7",unit_as_printed:"each"}),"$7");
   for (const [text, amount] of [["one thousand nine hundred ninety three dollars and six cents", "1993.06"],
     ["three thousand seven hundred twenty-four dollars and fourteen cents", "3724.14"],
@@ -872,6 +877,7 @@ console.log("schedules tests passed");
     subtotal_components: "3", subtotal_printed_usd: "0.807",
   }));
   const [check] = scheduleSubtotals(rows);
+  assert.deepEqual(scheduleSubtotals(rows.map(r => ({...r, basis:"land_value_per_acre"}))), []);
   assert.equal(check.calculated, "0.806");
   assert.equal(check.difference, "-0.001");
   assert.equal(check.result, "Consistent with rounding");
@@ -891,6 +897,11 @@ console.log("schedules tests passed");
   const rate = {agency:"City of Orange", county:"Orange", entity_type:"city",
     review_status:"verified", rate_status:"adopted", rate:"0", source_sha256:"a",
     effective_date:"2026-07-01", end_date:""};
+  const amador = scheduleCoverage([
+    {...city, county:"Amador", name:"Amador City city"},
+    {...city, county:"Amador", name:"Amador County", type:"county"}
+  ], [{...rate, county:"Amador", agency:"City of Amador City"}], "2026-12-15");
+  assert.deepEqual(amador.records.map(r => r.rates), [1,0]);
   const archived = { ...rate, source_id:"city-schedule", source_sha256:"c".repeat(64),
     official_source_url:"https://example.org/schedule.pdf", effective_date:"2021-01-01" };
   const listing = { jurisdiction:archived.agency, source_id:archived.source_id, source_sha256:archived.source_sha256,
