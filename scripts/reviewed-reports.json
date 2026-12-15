@@ -1,5 +1,5 @@
 {
-  "commit": "c01a14da4888e5815397df2579d08c39db9b13c8",
+  "commit": "29e95437d129ea04d818bec7a6f03621429c4d15",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57806,7 +57806,7 @@
         "agency": "Irwindale city",
         "county": "Los Angeles",
         "status": "collections",
-        "detail": "The draft supplied by Irwindale shows $82,958.47 for seven facilities accounts. Interest is separate.",
+        "detail": "The draft lists $82,958.47 in collections on page 5. Each account balance on page 4 increases by the fee shown. The sentence on page 4 saying no fees were collected as of July 1 refers to the opening date and cannot describe the entire year.",
         "names": [
           "City of Irwindale"
         ],
