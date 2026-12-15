@@ -1,5 +1,5 @@
 {
-  "commit": "bbd96f764034d733910f397028851b9287592f94",
+  "commit": "046abdfefd7b080d5701629f217b33f895d32f03",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -13248,17 +13248,22 @@
       "group": "special",
       "processed": [
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Ukiah Valley Fire Protection District"
       ],
       "accountReports": {
-        "label": "Mitigation fees • draft",
+        "label": "Fire mitigation fees • FY 2022–23 draft, FY 2024–25 unaudited",
         "pages": {
           "2022-23": [
             "annual-330a0b2265d3ee393d",
             13
+          ],
+          "2024-25": [
+            "annual-f2c7aeb4d371421528",
+            2
           ]
         }
       }

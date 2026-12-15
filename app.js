@@ -1673,16 +1673,20 @@ function attachCollectionScope(head, name, missing = false) {
       const url = dataUrl(r.outlined_figure_pdf);
       const report = dataUrl(r.source_pdf);
       const label = r.beneficiary || "Broader financial statement total";
+      const authority = r.authority ? " (" + r.authority + ")" : "";
       return el("li", {},
         "FY " + fmtFy(r.fiscal_year) + " · " + r.fee_program + " · ",
-        el("strong", { text:fmtUsd(Number(r.value_usd)) }), " · " + label + " · ",
+        el("strong", { text:fmtUsd(Number(r.value_usd)) }), " · " + label + authority + " · ",
         url ? el("a", { href:url, target:"_blank", rel:"noopener", text:"Highlighted amount" }) : null,
         report ? el("a", { href:report + "#page=" + Number(r.physical_pdf_page), target:"_blank", rel:"noopener", text:"Report" }) : null);
     });
+    const sources = (entry.references || []).map(r => el("li", {},
+      el("a", {href:dataUrl(r.pdf), target:"_blank", rel:"noopener", text:r.title})));
     const kind = entry.rows[0].entity_type === "county" ? "county" : "city";
     const details = el("details", { class:"year-guide collection-scope" },
       el("summary", { text:"Reported amounts excluded from the " + kind + " sum (" + links.length + ")" }),
-      el("p", { text:entry.detail }), el("ul", {}, links));
+      el("p", { text:entry.detail }), el("ul", {}, links),
+      sources.length ? el("ul", {}, sources) : null);
     if (missing) details.open = true;
     head.querySelector(".dossier-actions").before(details);
   }).catch(() => { collectionScope = null; });
