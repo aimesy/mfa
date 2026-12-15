@@ -1,5 +1,5 @@
 {
-  "commit": "b231b5bc0fd1560d3b5dbf952390141dea935515",
+  "commit": "e24910a64f77094d58bda8f6fc3908302b528680",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57466,6 +57466,16 @@
         "ledger": true
       },
       {
+        "agency": "Humboldt County",
+        "county": "Humboldt",
+        "status": "other fund figures",
+        "detail": "Mill Creek Marketplace Fund 3703 balance only. Receipts are cumulative.",
+        "names": [
+          "County of Humboldt"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Huntington Beach city",
         "county": "Orange",
         "status": "collections",
@@ -57784,6 +57794,16 @@
         "ledger": false
       },
       {
+        "agency": "Napa city",
+        "county": "Napa",
+        "status": "collections",
+        "detail": "22 gross fee lines. The separate $40,120 refund appears under fund figures.",
+        "names": [
+          "City of Napa"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "National City city",
         "county": "San Diego",
         "status": "other fund figures",
@@ -58028,6 +58048,26 @@
         "detail": "Reported collections",
         "names": [
           "Town of Ross"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Sacramento city",
+        "county": "Sacramento",
+        "status": "collections",
+        "detail": "Citywide transportation and park impact reports only. Park figures are in thousands of dollars.",
+        "names": [
+          "City of Sacramento"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "San Bernardino County",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "County transportation programs only. The city names describe geographic areas.",
+        "names": [
+          "County of San Bernardino"
         ],
         "ledger": false
       },
@@ -58436,6 +58476,16 @@
         "detail": "Park in-lieu developer account",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Yreka city",
+        "county": "Siskiyou",
+        "status": "other fund figures",
+        "detail": "Four nonzero beginning and ending balances. The collections column is blank.",
+        "names": [
+          "City of Yreka"
+        ],
+        "ledger": false
       },
       {
         "agency": "Yucaipa city",
