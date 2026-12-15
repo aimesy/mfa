@@ -1,5 +1,5 @@
 {
-  "commit": "20a01321a705b220c1580945f479444bc30c5514",
+  "commit": "18f892319a04caac7da4ec5a4eef73647f389a19",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16564,6 +16564,15 @@
       "2024-25"
     ],
     "Cotati city": [
+      "2024-25"
+    ],
+    "San Luis Obispo County": [
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
       "2024-25"
     ]
   },
@@ -55353,6 +55362,14 @@
       "source": "On December 14, 2026, the city clerk reported no responsive documents for the payment and refund follow-up. The explanation concerns refund and audit requests and cites annual reports only through FY 2024–25. It does not establish FY 2025–26 receipts or zero collections.",
       "label": "City of Stanton website",
       "url": "https://www.stantonca.gov"
+    },
+    {
+      "agency": "Perris city",
+      "county": "Riverside",
+      "year": "2025-26",
+      "source": "The city said on December 14, 2026 that it was still searching for records under PRA 26-734 and expected to respond by December 28. The extension makes no finding about online posting.",
+      "label": "City of Perris website",
+      "url": "https://www.cityofperris.org"
     }
   ],
   "schoolLapses": [
@@ -57436,6 +57453,16 @@
         "ledger": true
       },
       {
+        "agency": "Richmond city",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "Nine local fee amounts • excludes WCCTAC pass-through",
+        "names": [
+          "City of Richmond"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Ripon city",
         "county": "San Joaquin",
         "status": "collections",
@@ -57492,6 +57519,14 @@
           "City of San Leandro"
         ],
         "ledger": false
+      },
+      {
+        "agency": "San Luis Obispo County",
+        "county": "San Luis Obispo",
+        "status": "ledger",
+        "detail": "Los Osos wastewater invoices • not a cash collection total",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "San Luis Obispo city",

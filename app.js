@@ -2909,7 +2909,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, monthly, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, serviceAreas, serviceAreaNote, monthly, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -2982,9 +2982,26 @@ async function showFeeActivity(box, agency, years, coverageYears) {
           el("td", { class: "num", text: money.format(row.cents / 100) }),
           el("td", { text: row.file + ", p. " + row.page }),
           el("td", { text: row.ledgerReference || "Later invoice • receipt unconfirmed" }))))))) : null;
+    const areaPanels = [];
+    if (serviceAreas) {
+      const areas = el("details", { class: "service-areas" },
+        el("summary", { text: "Separate county service area records" }),
+        el("p", { text: serviceAreaNote }));
+      for (const id of new Set(serviceAreas.map(r => r[0]))) {
+        const rows = serviceAreas.filter(r => r[0] === id);
+        const panel = el("details", {}, el("summary", { text: "CSA " + id + " • " + rows[0][1] + " • " + fmtInt(rows.length) + " entries across all supplied years" }));
+        panel.append(el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list" },
+          el("thead", {}, el("tr", {}, ["Update date", "Signed amount", "Source", "Page"].map(text => el("th", { scope: "col", text })))),
+          el("tbody", {}, rows.map(([, , date, amount, file, page]) => el("tr", {},
+            el("td", { text: date }), el("td", { class: "num", text: money.format(amount / 100) }),
+            el("td", { text: file }), el("td", { text: String(page) })))))));
+        areas.append(panel);
+      }
+      areaPanels.push(areas);
+    }
     content.replaceChildren(el("p", { text: note }),
       el("p", { class: "note", text: fmtInt(list.length) + " entries in the selected years. These entries are separate from annual report totals. Payer details are omitted." }),
-      ...panels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), ...(invoices ? [invoices] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
+      ...panels, ...areaPanels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), ...(invoices ? [invoices] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
         el("ol", {}, files.map(file => el("li", {}, file, el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[file] }))))));
     if (panels.length) panels[0].open = true;
   } catch (err) {
