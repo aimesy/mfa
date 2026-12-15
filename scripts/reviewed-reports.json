@@ -1,5 +1,5 @@
 {
-  "commit": "e492a57bd282f80a3f726ad9ba6a343fedb95673",
+  "commit": "baa80d894a0c0661e1e38fd296e84efab0868ffb",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15817,6 +15817,19 @@
           ]
         }
       }
+    },
+    {
+      "agency": "Taft city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Taft"
+      ]
     }
   ],
   "nonposting": [
@@ -57333,6 +57346,16 @@
         "ledger": false
       },
       {
+        "agency": "Benicia city",
+        "county": "Solano",
+        "status": "collections",
+        "detail": "FY 2025–26 Fees columns for five programs, PDF pages 14, 16, 18, 20 and 22. The five amounts total $175,362. The library fee and interest sum to $1 more than the printed revenue total.",
+        "names": [
+          "City of Benicia"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Berkeley city",
         "county": "Alameda",
         "status": "collections",
@@ -57431,6 +57454,16 @@
         "detail": "Three numeric city fee lines • Excludes the separate sanitary district",
         "names": [
           "City of Camarillo"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Campbell city",
+        "county": "Santa Clara",
+        "status": "collections",
+        "detail": "Exhibits 1–3 show three fee receipts totaling $2,739,670 for the year ended June 30, 2026. Interest is separate.",
+        "names": [
+          "City of Campbell"
         ],
         "ledger": false
       },
@@ -57861,6 +57894,16 @@
         "detail": "Reported collections",
         "names": [
           "City of Goleta"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Guadalupe city",
+        "county": "Santa Barbara",
+        "status": "collections",
+        "detail": "Unaudited FY 2025–26 activity by revenue account. The city ran the report at 2:31 p.m. on June 30, 2026. Later adjustments may be missing. This is budget evidence and does not establish posting of an annual fee report.",
+        "names": [
+          "City of Guadalupe"
         ],
         "ledger": false
       },
@@ -58977,6 +59020,16 @@
         "detail": "Development impact fee postings • ten funds",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Shasta Lake city",
+        "county": "Shasta",
+        "status": "collections",
+        "detail": "Page 44 gives water, wastewater and park fees with separate interest. The traffic account combines collections and any interest, so its amount appears only in fund revenue. A dash for electric fees is left unquantified.",
+        "names": [
+          "City of Shasta Lake"
+        ],
+        "ledger": false
       },
       {
         "agency": "Sierra County",
