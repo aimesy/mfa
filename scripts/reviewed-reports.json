@@ -1,5 +1,5 @@
 {
-  "commit": "db43e3181fb142f9456035061ef808b8ef2b37e6",
+  "commit": "578961ff0433151c79a49bff48078a77dcebbb73",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57659,6 +57659,16 @@
         "ledger": false
       },
       {
+        "agency": "Glendale city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "December 15 council packet, p. 416. The Parks and Library mitigation fee lines total $673,656. The Quimby and Housing columns show dashes. The Parks ending balance differs by $1 from the sum of the printed components.",
+        "names": [
+          "City of Glendale"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Goleta city",
         "county": "Santa Barbara",
         "status": "collections",
@@ -57823,6 +57833,16 @@
         "detail": "Eleven selected accounts • excludes habitat and regional TUMF",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Laguna Beach city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Draft, financial summary p. 7. Library, art in-lieu and sewer connection fees total $125,397.38. Four other columns show dashes. Interest and five-year totals are excluded.",
+        "names": [
+          "City of Laguna Beach"
+        ],
+        "ledger": false
       },
       {
         "agency": "Laguna Hills city",
@@ -59152,6 +59172,16 @@
       "url": "https://www.plumascounty.us/DocumentCenter/View/54321",
       "source_id": "plumas-county-964790865650",
       "source_sha256": "964790865650535aa8f9c9bc76c889ad6ccfd13f94316e1621d2254cbc254c46"
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "label": "December 10, 2024 · Code compilation lists sewer impact and extension charges",
+      "detail": "Municipal Code §§ 13.10.030–040, PDF p. 4. Section 13.10.030 lists $4,400 per equivalent single-family dwelling for a use without existing sewer service. Section 13.10.040 lists an additional $2,000 per parcel served by the Uptown extension. The $4,400 rate matches the amount of sewer connection revenue the State Controller lists in each of 2016–17 and 2020–21. Those totals do not identify individual charges. The city reported no development impact fee or capacity charge collections on November 18, 2026. The historical code does not establish ongoing collections.",
+      "checked": "2026-12-15",
+      "url": "https://ecode360.com/42539690",
+      "source_id": "point-arena-0816812723ff",
+      "source_sha256": "0816812723ffabc0e54c38bca4c2633a64b19f52c3302e997ba571072bb087c3"
     },
     {
       "agency": "Point Arena city",
