@@ -1,5 +1,5 @@
 {
-  "commit": "8d7c65524f198685ad79a07fefa0a7ad415f4b52",
+  "commit": "f563334f1e20c06e94199441932e9968d34f3a9e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -1578,7 +1578,9 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Hesperia"
@@ -1904,7 +1906,9 @@
       "group": "municipal",
       "processed": [
         "2017-18",
-        "2019-20"
+        "2019-20",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Plymouth city"
@@ -2546,7 +2550,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2024-25"
       ],
       "names": [
         "City of Escalon"
@@ -4312,7 +4317,10 @@
         "2014-15",
         "2015-16",
         "2019-20",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Sacramento"
@@ -4494,7 +4502,8 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of National City"
@@ -4943,6 +4952,7 @@
       "agency": "San Diego city",
       "group": "municipal",
       "processed": [
+        "2019-20",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -5852,6 +5862,8 @@
       "group": "municipal",
       "processed": [
         "2017-18",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -7617,6 +7629,7 @@
         "2016-17",
         "2017-18",
         "2018-19",
+        "2020-21",
         "2021-22",
         "2022-23"
       ],
@@ -14466,7 +14479,8 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2023-24"
       ],
       "names": [
         "City of Jackson"
@@ -14494,7 +14508,9 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "Amador City city"
@@ -14990,10 +15006,14 @@
       "county": "Kings",
       "group": "municipal",
       "processed": [
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23"
       ],
       "names": [
-        "City of Lemoore"
+        "City of Lemoore",
+        "Lemoore city"
       ],
       "accountReports": {
         "label": "Water connection and development fees",
@@ -15923,6 +15943,89 @@
       "names": [
         "County of San Bernardino"
       ]
+    },
+    {
+      "agency": "Lompoc city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Lompoc"
+      ]
+    },
+    {
+      "agency": "Santa Ana city",
+      "group": "municipal",
+      "processed": [
+        "2023-24"
+      ],
+      "names": [
+        "City of Santa Ana"
+      ]
+    },
+    {
+      "agency": "Wasco city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Wasco"
+      ]
+    },
+    {
+      "agency": "Dos Palos city",
+      "group": "municipal",
+      "processed": [
+        "2018-19"
+      ],
+      "names": [
+        "City of Dos Palos"
+      ]
+    },
+    {
+      "agency": "Hughson city",
+      "group": "municipal",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "Hughson city"
+      ]
+    },
+    {
+      "agency": "Ione city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Ione city"
+      ]
+    },
+    {
+      "agency": "Shafter city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Shafter city"
+      ]
     }
   ],
   "nonposting": [
@@ -16837,6 +16940,14 @@
       "2020-21",
       "2021-22",
       "2022-23"
+    ],
+    "Atascadero city": [
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
     ]
   },
   "controllerYears": {
@@ -57298,6 +57409,16 @@
         "ledger": false
       },
       {
+        "agency": "Albany city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Table 3 separates interest from fee receipts. Only the three explicit fee receipts count. The four ending balances are separate account figures.",
+        "names": [
+          "City of Albany"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Alhambra city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -57882,6 +58003,16 @@
         "ledger": true
       },
       {
+        "agency": "Escalon city",
+        "county": "San Joaquin",
+        "status": "other fund figures",
+        "detail": "The June 2026 treasurer’s report gives seven cash balances. The permit schedule gives issue dates and does not establish when amounts were paid.",
+        "names": [
+          "City of Escalon"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Escondido city",
         "county": "San Diego",
         "status": "collections",
@@ -58318,12 +58449,32 @@
         "ledger": false
       },
       {
+        "agency": "Livermore city",
+        "county": "Alameda",
+        "status": "other fund figures",
+        "detail": "Exhibit A, Table 9 of the year-end budget report gives ending balances only. These amounts do not establish fee receipts.",
+        "names": [
+          "City of Livermore"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Lodi city",
         "county": "San Joaquin",
         "status": "collections",
         "detail": "Regional transportation fees collected locally",
         "names": [
           "City of Lodi"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Los Altos Hills town",
+        "county": "Santa Clara",
+        "status": "collections",
+        "detail": "The FY 2025–26 Sewer Enterprise Fund reports $175,291 in connection fees. The same amount appears three times in the financial statements and counts once.",
+        "names": [
+          "Town of Los Altos Hills"
         ],
         "ledger": false
       },
@@ -58478,9 +58629,11 @@
       {
         "agency": "Morgan Hill city",
         "county": "Santa Clara",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
+        "status": "collections",
+        "detail": "The city’s annual report separates fee receipts, interest and other income for ten programs.",
+        "names": [
+          "City of Morgan Hill"
+        ],
         "ledger": true
       },
       {
@@ -58818,6 +58971,16 @@
         "ledger": false
       },
       {
+        "agency": "Riverside County",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Development impact fees and road and bridge benefit district fees are reported separately. Only the component funds are counted.",
+        "names": [
+          "Riverside County"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Riverside city",
         "county": "Riverside",
         "status": "collections",
@@ -58904,6 +59067,16 @@
           "City of San Clemente"
         ],
         "ledger": true
+      },
+      {
+        "agency": "San Diego County",
+        "county": "San Diego",
+        "status": "collections",
+        "detail": "The report gives county TIF and RTCIP collections. The TIF trust account detail is included in the county subtotal.",
+        "names": [
+          "County of San Diego"
+        ],
+        "ledger": false
       },
       {
         "agency": "San Gabriel city",
@@ -59737,6 +59910,16 @@
       "url": "https://stgenpln.blob.core.windows.net/document/2023-2031_HousingElementUpdate_Final.pdf",
       "source_id": "santa-clara-county-523ba2580b63",
       "source_sha256": "523ba2580b634b3491231ee447f49c4d9a9441246b437caa352b8bce6ba3223e"
+    },
+    {
+      "agency": "Shasta County",
+      "county": "Shasta",
+      "label": "Public facility and traffic impact fee suspensions",
+      "detail": "FY 2023–24 annual report, PDF p. 5 (printed p. 2). The Board suspended collection of new public facility impact fees by Ordinance 665-4 on January 23, 2024 and traffic impact fees by Ordinance 645-1 on June 11, 2024, each effective 30 days after passage. See also the FY 2026–27 adopted budget, PDF pp. 151–152, https://www.shastacounty.gov/media/87266. The suspension concerns these two programs only. The FY 2024–25 annual report, PDF p. 20, still shows $1,669 in administration fee revenue. No annual zero inferred.",
+      "checked": "2026-12-15",
+      "url": "https://www.shastacounty.gov/media/63591",
+      "source_id": "annual-fees-b34-2dcd9072a2adbca2",
+      "source_sha256": "2dcd9072a2adbca250421e710a70269ce78e1ba4932547623b8cb5e0082503ad"
     },
     {
       "agency": "Sierra County",
