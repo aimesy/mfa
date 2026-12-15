@@ -248,6 +248,11 @@ City of Alpha,apartment,total,,,,465.75,yes
     rate_as_printed:".005", row_as_printed:".005 × land value per acre × projected population"};
   assert.deepEqual(problems(acreage), []);
   assert.equal(displayRate(acreage), ".005");
+  const perGrossAcre = {basis:"square_feet_per_gross_acre", unit_as_printed:"sq ft per gross acre",
+    rate:"1250", rate_as_printed:"1,250", row_as_printed:"1,250 sq ft per gross acre"};
+  assert.deepEqual(problems(perGrossAcre), []);
+  assert.equal(displayRate(perGrossAcre), "1,250");
+  assert.ok(problems({...perGrossAcre, rate_as_printed:"$1,250", row_as_printed:"$1,250 per gross acre"}).includes("rate does not match rate_as_printed"));
   const perHome = {basis:"acres_per_dwelling_unit", unit_as_printed:"per dwelling unit", rate:"0.0298",
     rate_as_printed:".0298", row_as_printed:"Single family .0298"};
   assert.deepEqual(problems(perHome), []);
@@ -931,7 +936,7 @@ console.log("schedules tests passed");
   const rate = {agency:"City of Orange", county:"Orange", entity_type:"city",
     review_status:"verified", rate_status:"adopted", rate:"0", source_sha256:"a",
     effective_date:"2026-07-01", end_date:""};
-  for (const basis of ["acres_per_1000_residents", "acres_per_dwelling_unit", "acres_per_resident"]) {
+  for (const basis of ["acres_per_1000_residents", "acres_per_dwelling_unit", "acres_per_resident", "square_feet_per_gross_acre"]) {
     const factor = {...rate, rate:"0.005", basis, end_date:"2027-06-30"};
     const one = scheduleCoverage([city], [factor], "2026-12-15").records[0];
     assert.equal(one.parklandFactors, 1);
