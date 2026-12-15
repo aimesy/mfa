@@ -229,6 +229,19 @@ City of Alpha,apartment,total,,,,465.75,yes
     assert.ok(problems({...pct,rate:"0.25"}).includes("rate does not match rate_as_printed"));
     assert.ok(problems({...pct,rate_as_printed:"$25"}).includes("rate does not match rate_as_printed"));
   }
+  for (const [printed, rate] of [["1/4%","0.25"],["1/2%","0.5"],["one percent","1"],["seventy-five percent","75"],
+      ["ninety percent","90"],["sixty percent","60"],["fifty percent","50"]]) {
+    const entry = {basis:"percent_of_fee", unit_as_printed:"of base rate", rate, rate_as_printed:printed,
+      row_as_printed:printed + " of base rate"};
+    assert.deepEqual(problems(entry), []);
+    assert.equal(displayRate(entry), printed);
+    assert.ok(problems({...entry, rate:"0.01"}).includes("rate does not match rate_as_printed"));
+    assert.ok(problems({...entry, basis:"per_acre", unit_as_printed:"per acre"}).includes("rate does not match rate_as_printed"));
+  }
+  for (const printed of ["1/4","1/0%","half percent","ninety ten percent","1/4% plus surcharge"]) {
+    assert.ok(problems({basis:"percent_of_valuation", rate:"0.25", rate_as_printed:printed, row_as_printed:printed})
+      .includes("rate does not match rate_as_printed"));
+  }
   assert.equal(displayRate({basis:"percent_of_valuation",rate:"7",rate_as_printed:"7",unit_as_printed:""}),"7%");
   const value = row({basis:"land_value_per_acre", unit_as_printed:"per acre", rate:"2500000", rate_as_printed:"$2.5 million", row_as_printed:"$2.5 million per acre"});
   assert.deepEqual(rowProblems(value), []);

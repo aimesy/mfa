@@ -1,5 +1,5 @@
 {
-  "commit": "debea913bcb470eb9fb96753a21f4d084cda4af6",
+  "commit": "7b9933ceffb08618d011adfaed5e43fa0a32b5e9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15674,6 +15674,17 @@
       ],
       "names": [
         "Estero Municipal Improvement District"
+      ]
+    },
+    {
+      "agency": "East Palo Alto Sanitary District (San Mateo)",
+      "group": "special",
+      "county": "San Mateo",
+      "processed": [
+        "2025-26"
+      ],
+      "names": [
+        "East Palo Alto Sanitary District"
       ]
     }
   ],
@@ -57176,6 +57187,16 @@
         "ledger": false
       },
       {
+        "agency": "Big Bear Lake city",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "December 9 council packet, pp. 55–56. Six fee amounts total $64,747.60. Separate balances, interest and the $200,000 drainage expenditure are excluded.",
+        "names": [
+          "City of Big Bear Lake"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Bishop city",
         "county": "Inyo",
         "status": "ledger",
@@ -57482,6 +57503,16 @@
         "ledger": false
       },
       {
+        "agency": "East Palo Alto city",
+        "county": "San Mateo",
+        "status": "collections",
+        "detail": "Six city fee lines total $144,746. The Sanitary District’s $127,207 sewer fee is credited to the district. Dashes for drainage inside the Ravenswood Business District and commercial linkage are left blank.",
+        "names": [
+          "City of East Palo Alto"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "El Centro city",
         "county": "Imperial",
         "status": "ledger",
@@ -57753,7 +57784,7 @@
         "agency": "Kern County",
         "county": "Kern",
         "status": "collections",
-        "detail": "Reported collections",
+        "detail": "The county’s Metropolitan Bakersfield, Tehachapi and Rosamond reports cover separate transportation fee areas. Rosamond adds $105,531.92. Its narrative differs from the monthly table by one cent.",
         "names": [
           "County of Kern"
         ],
@@ -58156,6 +58187,16 @@
         "detail": "Six county road fee programs. Includes one printed zero and excludes interest and balances.",
         "names": [
           "County of Orange"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Orinda city",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "December 15 council meeting, Exhibit A, p. 5. Three fees total $45,168. Excludes interest and $1,530 of other drainage revenue. The five-year findings repeat these amounts.",
+        "names": [
+          "City of Orinda"
         ],
         "ledger": false
       },
