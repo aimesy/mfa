@@ -1,5 +1,5 @@
 {
-  "commit": "7ec21093c79672051f69da2979b961542560c121",
+  "commit": "1b264a63c00773b76233dae8130d153068393577",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -57023,6 +57023,16 @@
         "detail": "The transportation report explicitly shows $0 collected. Interest is separate.",
         "names": [
           "City of Agoura Hills"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Alameda County",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "County park in-lieu deposits of $668,850 for four service areas. The county collects these fees for use by local park providers. Interest and refunds are reported separately.",
+        "names": [
+          "Alameda County"
         ],
         "ledger": false
       },
