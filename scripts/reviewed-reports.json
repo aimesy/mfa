@@ -1,5 +1,5 @@
 {
-  "commit": "0df598644c38a5fede1f6c632da278c351c3e4c8",
+  "commit": "76c2f80f2dc7abf3620f44bdbd99d5da673b49cb",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58258,6 +58258,16 @@
         "ledger": false
       },
       {
+        "agency": "San Juan Capistrano city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Drainage and circulation fees only. The park and housing fee cells contain dashes.",
+        "names": [
+          "City of San Juan Capistrano"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "San Leandro city",
         "county": "Alameda",
         "status": "collections",
@@ -58460,6 +58470,16 @@
         "ledger": true
       },
       {
+        "agency": "Susanville city",
+        "county": "Lassen",
+        "status": "collections",
+        "detail": "Six explicit zero receipts. The public facilities fee moratorium began February 5, 2025. Interest is separate.",
+        "names": [
+          "City of Susanville"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Sutter Creek city",
         "county": "Amador",
         "status": "collections",
@@ -58512,6 +58532,16 @@
         "detail": "Signed impact fee activity • includes administration",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Tustin city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Two numeric fee receipts. Fund 187 covers the former air station area in Tustin and Irvine. Interest and reimbursements are excluded.",
+        "names": [
+          "City of Tustin"
+        ],
+        "ledger": false
       },
       {
         "agency": "Twentynine Palms city",
