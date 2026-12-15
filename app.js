@@ -2954,18 +2954,19 @@ function coverageYearCells(d, a, m) {
 // The release keeps ledger payments separate from amounts printed in annual reports.
 let feeActivity;
 async function showFeeActivity(box, agency, years, coverageYears) {
+  const permitOnly = agency === "Waterford city";
   const section = el("section", { class: "dossier-permits", tabIndex: -1 });
   const close = el("button", { class: "btn", type: "button", text: "Close ledger",
     onclick: () => { box.replaceChildren(); trigger?.focus(); } });
   const trigger = document.activeElement;
   const content = el("div", { role: "status", text: "Loading fee entries…" });
-  section.append(el("h3", { class: "section-label", text: agency + " • PRA ledger" }), close, content);
+  section.append(el("h3", { class: "section-label", text: agency + (permitOnly ? " • Permit charges by issue date" : " • PRA ledger") }), close, content);
   box.replaceChildren(section);
   section.focus({ preventScroll: true });
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, serviceAreas, serviceAreaNote, monthly, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, serviceAreas, serviceAreaNote, monthly, permitFiles, permitRecords, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -3009,7 +3010,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       if (comparison) details.append(el("p", { class: "note", text: `Impact fee payments ${money.format(comparison.paid / 100)}. Permit export total ${money.format(comparison.printed / 100)}. Ledger cash receipts ${money.format(comparison.receipts / 100)}. Net ledger credits after debits ${money.format(comparison.posted / 100)}. These amounts overlap.` }));
       const columns = monthly
         ? ["Month", "Account", "Activity", "Debits", "Credits", "Credits less debits", "Source"]
-        : ["Date", "Fee or account", "Status", "Amount", "Refund", "Source"];
+        : [permitOnly ? "Permit issue date" : "Date", "Fee or account", "Status", permitOnly ? "Charge" : "Amount", "Refund", "Source"];
       details.addEventListener("toggle", () => {
         if (!details.open || details.querySelector("table")) return;
         const valueCell = cents => el("td", { class: "num", text: cents == null ? "—" : money.format(cents / 100) });
@@ -3027,6 +3028,33 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       if (prior.includes(fy)) earlier.append(details);
       else if (extra.includes(fy)) later.append(details);
       else panels.push(details);
+    }
+    const permitPanel = permitFiles?.length ? el("details", { class: "permit-export" },
+      el("summary", { text: "Permit details • " + fmtInt(permitRecords.length) + " permits across both systems" }),
+      el("p", { class: "note", text: "Sorted by issue date. Fees can post in a later fiscal year. The amounts below are separate from the ledger and annual totals." })) : null;
+    if (permitPanel) {
+      for (const [i, file] of permitFiles.entries()) {
+        const ref = "[" + (files.indexOf(file.source) + 1) + "] ";
+        const records = permitRecords.filter(r => r[13] === i).sort((a,b) => a[1].localeCompare(b[1]));
+        const panel = el("details", {}, el("summary", { text: file.source + " • " + fmtInt(records.length) + " permits" }),
+          el("p", { class: "note", text: file.note }));
+        panel.addEventListener("toggle", () => {
+          if (!panel.open || panel.querySelector("table")) return;
+          const amount = n => n == null ? "—" : money.format(n / 100);
+          const count = n => n == null ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: 6 });
+          const body = records.map(([, date, type, sewer, water, units, space, commercial, industrial, land, acres, deferred, source]) => {
+            const cells = [date, type, amount(sewer), amount(water), count(units), count(space),
+              ...(i === 0 ? [count(commercial), count(industrial)] : [count(land), count(acres), deferred ? "Deferred" : "No deferral label"]),
+              ref + source];
+            return el("tr", {}, cells.map((text, col) => el(col === 0 ? "th" : "td",
+              { ...(col === 0 ? { scope: "row" } : {}), class: col >= 2 && col < 8 ? "num" : "", text })));
+          });
+          panel.append(el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list" },
+            el("thead", {}, el("tr", {}, file.columns.map(text => el("th", { scope: "col", text })))),
+            el("tbody", {}, body))));
+        });
+        permitPanel.append(panel);
+      }
     }
     const invoices = invoiceEvidence?.length ? el("details", { class: "invoice-evidence" },
       el("summary", { text: "Park in-lieu invoices • PRA 26-671" }),
@@ -3057,7 +3085,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
     }
     content.replaceChildren(el("p", { text: note }),
       el("p", { class: "note", text: fmtInt(list.length) + " entries in the selected years. These entries are separate from annual report totals. Payer details are omitted." }),
-      ...panels, ...areaPanels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), ...(invoices ? [invoices] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
+      ...(permitPanel ? [permitPanel] : []), ...panels, ...areaPanels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), ...(invoices ? [invoices] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
         el("ol", {}, files.map(file => el("li", {}, file, el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[file] }))))));
     if (panels.length) panels[0].open = true;
   } catch (err) {
@@ -3243,8 +3271,8 @@ function coverageList(d, m) {
               return href ? el("div", {}, el("a", { href, text: label, target: "_blank", rel: "noopener noreferrer" })) : null;
             })) : null,
       a.cls === "municipal" && d.ledgerYears?.[a.name]?.some(fy => counted.includes(fy))
-        ? [el("br"), el("button", { type: "button", class: "btn", text: "PRA ledger",
-            "aria-label": "PRA ledger for " + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted, d.years) })] : null,
+        ? [el("br"), el("button", { type: "button", class: "btn", text: a.name === "Waterford city" ? "Permit charges" : "PRA ledger",
+            "aria-label": (a.name === "Waterford city" ? "Permit charges for " : "PRA ledger for ") + a.name, onclick: () => showFeeActivity(ledgerBox, a.name, counted, d.years) })] : null,
       a.filing?.mask & m
         ? [el("br"), el("button", { type: "button", class: "btn", text: "State filings",
             "aria-label": "State filings for " + a.name, onclick: () => showDistrictFilings(ledgerBox, a, counted) })] : null,
@@ -3403,7 +3431,7 @@ function fillCoverage(view, d) {
       "The State filings button shows the Controller’s reported fee amounts and exact workbook cells. A year can be supported by a water or sewer connection fee alone. State filings do not establish §66006 posting. ",
       "For schools, State filings shows the California Department of Education’s mitigation and developer fee entries and related Fund 25 balances. A year can be supported by a beginning balance alone. State-only years are identified in the table and year tooltips. A shared school filing covers both member districts. Each member counts for coverage, and the financial data record each amount once. ",
       "CDE reorganization notices exclude years before formation or after closure. For lapsed school agencies, we count through the last fiscal year in the state finance register. Select All years to see agencies that lapsed before the recent period. ",
-      "A PRA ledger button opens the payment records for the selected years. Ledger entries alone do not establish annual disclosure posting. ",
+      "The PRA buttons open the underlying fee records for the selected years. Permit issue dates do not establish payment dates. Ledger entries alone do not establish annual disclosure posting. ",
       "We exclude full fiscal years before a verified incorporation date. Mountain House incorporated July 1, 2024, according to city PRA response #26-10. ",
       "Purple counts the years when an agency charged no such fees toward the filled percentage. Gray means we have no matching report."),
     el("p", {},

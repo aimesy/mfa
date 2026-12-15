@@ -248,6 +248,14 @@ City of Alpha,apartment,total,,,,465.75,yes
     rate_as_printed:".005", row_as_printed:".005 × land value per acre × projected population"};
   assert.deepEqual(problems(acreage), []);
   assert.equal(displayRate(acreage), ".005");
+  const factor = {basis:"multiplier_of_valuation", rate:"0.0085", rate_as_printed:"0.0085",
+    unit_as_printed:"X construction cost valuation", row_as_printed:"0.0085 X construction cost valuation"};
+  assert.deepEqual(problems(factor), []);
+  assert.equal(displayRate(factor), "0.0085");
+  for (const printed of ["$0.0085", "0.0085%"]) {
+    assert.ok(problems({...factor, rate_as_printed:printed, row_as_printed:printed + " X construction cost valuation"})
+      .includes("rate does not match rate_as_printed"));
+  }
   const perGrossAcre = {basis:"square_feet_per_gross_acre", unit_as_printed:"sq ft per gross acre",
     rate:"1250", rate_as_printed:"1,250", row_as_printed:"1,250 sq ft per gross acre"};
   assert.deepEqual(problems(perGrossAcre), []);
@@ -917,6 +925,7 @@ console.log("schedules tests passed");
   const [check] = scheduleSubtotals(rows);
   assert.deepEqual(scheduleSubtotals(rows.map(r => ({...r, basis:"land_value_per_acre"}))), []);
   assert.deepEqual(scheduleSubtotals(rows.map(r => ({...r, basis:"acres_per_resident"}))), []);
+  assert.deepEqual(scheduleSubtotals(rows.map(r => ({...r, basis:"multiplier_of_valuation"}))), []);
   assert.equal(check.calculated, "0.806");
   assert.equal(check.difference, "-0.001");
   assert.equal(check.result, "Consistent with rounding");

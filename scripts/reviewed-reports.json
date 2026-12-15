@@ -1,5 +1,5 @@
 {
-  "commit": "1b264a63c00773b76233dae8130d153068393577",
+  "commit": "6af834a23993fd2b5e6df5bde1b9498dbf61eac0",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16586,6 +16586,14 @@
     ],
     "Upland city": [
       "2023-24"
+    ],
+    "Ripon city": [
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
     ]
   },
   "controllerYears": {
@@ -57227,6 +57235,16 @@
         "ledger": true
       },
       {
+        "agency": "Brea city",
+        "county": "Orange",
+        "status": "collections",
+        "detail": "Brea’s five numeric receipts total $500,731. Storm drainage reports no fees. Interest and $18,545 of miscellaneous traffic revenue are excluded.",
+        "names": [
+          "City of Brea"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Brentwood city",
         "county": "Contra Costa",
         "status": "collections",
@@ -57815,6 +57833,16 @@
         "detail": "Six impact fee accounts • receipts only",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Indian Wells city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "The seven amounts in the Collected column total $92,360. Spending of $76,769 and investment earnings are excluded. Storm Drain Facilities prints zero, confirmed in the narrative on page 50.",
+        "names": [
+          "City of Indian Wells"
+        ],
+        "ledger": false
       },
       {
         "agency": "Ione city",
@@ -58482,7 +58510,7 @@
         "names": [
           "City of Ripon"
         ],
-        "ledger": false
+        "ledger": true
       },
       {
         "agency": "Riverbank city",
