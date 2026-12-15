@@ -1,5 +1,5 @@
 {
-  "commit": "a2dfc76811cfeece877c2f6d1a21511fb3ee010e",
+  "commit": "0e46f4bf22084f0b3e583f60439183d32b68378b",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16590,6 +16590,15 @@
     ],
     "Grand Terrace city": [
       "2019-20"
+    ],
+    "Galt city": [
+      "2020-21",
+      "2021-22",
+      "2023-24",
+      "2024-25"
+    ],
+    "Upland city": [
+      "2023-24"
     ]
   },
   "controllerYears": {
@@ -57215,6 +57224,14 @@
         "ledger": true
       },
       {
+        "agency": "Fresno County",
+        "county": "Fresno",
+        "status": "ledger",
+        "detail": "Fund 0088 journals • includes transfers and allocations, not a fee total",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Fullerton city",
         "county": "Orange",
         "status": "collections",
@@ -57223,6 +57240,14 @@
           "City of Fullerton"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Galt city",
+        "county": "Sacramento",
+        "status": "ledger",
+        "detail": "Quimby payments • excludes map fees and deposits",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Gilroy city",
@@ -57305,6 +57330,16 @@
         "detail": "Reported collections",
         "names": [
           "County of Kern"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Kingsburg city",
+        "county": "Fresno",
+        "status": "collections",
+        "detail": "Annual report • sewer figure differs from five-year summary by $450",
+        "names": [
+          "City of Kingsburg"
         ],
         "ledger": false
       },
@@ -57435,9 +57470,11 @@
       {
         "agency": "Modesto city",
         "county": "Stanislaus",
-        "status": "ledger",
-        "detail": "PRA ledger entries",
-        "names": [],
+        "status": "collections",
+        "detail": "Eight fee lines • PRA ledger overlaps",
+        "names": [
+          "City of Modesto"
+        ],
         "ledger": true
       },
       {
@@ -57877,6 +57914,14 @@
         "ledger": false
       },
       {
+        "agency": "Truckee town",
+        "county": "Nevada",
+        "status": "ledger",
+        "detail": "Signed impact fee activity • includes administration",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Twentynine Palms city",
         "county": "San Bernardino",
         "status": "collections",
@@ -57885,6 +57930,14 @@
           "Twentynine Palms city"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Upland city",
+        "county": "San Bernardino",
+        "status": "ledger",
+        "detail": "Park fee ledger • includes reversals and adjustments",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Visalia city",
