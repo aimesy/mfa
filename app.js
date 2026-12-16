@@ -2983,7 +2983,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, serviceAreas, serviceAreaNote, monthly, postDateLedger, permitFiles, permitRecords, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, serviceAreas, serviceAreaNote, monthly, postDateLedger, permitFiles, permitRecords, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, dateConflicts = [], possibleDates = [], inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -3036,7 +3036,14 @@ async function showFeeActivity(box, agency, years, coverageYears) {
         const body = rows.map(([, fee, file, ref, date, status, amount, refund, debit, credit]) => {
           const label = "[" + (files.indexOf(file) + 1) + "] " + ref;
           const href = officialUrl(urls?.[file], /^PDF page (\d+)$/.exec(ref)?.[1]);
-          return el("tr", {}, el("td", { text: date }), el("th", { scope: "row", text: fee }), el("td", { text: status }),
+          const conflicting = dateConflicts.find(([src, row]) => src === file && row === ref);
+          const uncertain = possibleDates.find(([src, row]) => src === file && row === ref);
+          const displayedDate = uncertain ? date + " or " + uncertain[3] : date;
+          const dateNote = conflicting
+            ? "Export [" + (files.indexOf(conflicting[3]) + 1) + "] " + conflicting[4] + " gives " + conflicting[5] + "."
+            : uncertain ? "Month and day may be reversed." : "";
+          return el("tr", {}, el("td", {}, displayedDate, dateNote ? el("div", { class: "note", text: dateNote }) : null),
+            el("th", { scope: "row", text: fee }), el("td", { text: status }),
             ...((postDateLedger || monthly) ? [valueCell(debit), valueCell(credit), valueCell(amount)] : permitOnly ? [valueCell(amount)] : [valueCell(amount), valueCell(refund)]),
             el("td", { title: file }, href ? el("a", { href, target: "_blank", rel: "noopener", text: label }) : label));
         });

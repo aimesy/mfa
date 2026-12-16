@@ -1,5 +1,5 @@
 {
-  "commit": "5a1671a8c8b33625a6c2e73df2f28e03c8000725",
+  "commit": "6bf59ce9e03527afe0689b6038e3b1dbd7bd45b3",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16132,6 +16132,21 @@
       "names": [
         "City of Inglewood"
       ]
+    },
+    {
+      "agency": "Corcoran city",
+      "group": "municipal",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Corcoran"
+      ]
     }
   ],
   "nonposting": [
@@ -17054,6 +17069,20 @@
       "2022-23",
       "2023-24",
       "2024-25"
+    ],
+    "Palm Desert city": [
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Seaside city": [
+      "2021-22",
+      "2022-23"
     ]
   },
   "controllerYears": {
@@ -55970,6 +55999,102 @@
       "source": "San Joaquin Hills Transportation Corridor Agency lists $13,000 from City of Laguna Woods in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
       "label": "San Joaquin Hills Transportation Corridor Agency · Note 3",
       "url": "https://ocauditor.gov/wp-content/uploads/2026/03/San-Joaquin-Hills-Transportation-Corridor-Agency.pdf"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2021-22",
+      "source": "General Fund account 101-100-90772 shows $28,006 as Elk Valley Rancheria impact fees. These county agreement payments match the amounts in the federal decision on property tax replacement. Excluded from development fee receipts.",
+      "label": "County budget, Schedule 9, PDF p. 84",
+      "url": "https://drive.google.com/file/d/15x5TIdsyQj9TGcWLuK2ipAhxE91pJNhG/view#page=84"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2021-22",
+      "source": "Section 8.5 identifies the county agreement payments as property tax replacements. The agreement calls for $3,006 on commencement plus $25,000 annually in years 1–3.",
+      "label": "Bureau of Indian Affairs, Elk Valley decision, PDF pp. 44–45",
+      "url": "https://www.bia.gov/sites/default/files/media_document/508_compliant_2008.01.04_elk_valley_rancheria_record_of_decision_rod%29.pdf#page=44"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2021-22",
+      "source": "The Stimson Mitigation Fund arose from public acquisitions of private timberland. Its proceeds offset tax losses and support economic development. It is excluded from development fee accounts.",
+      "label": "County Resolution 2006-050, May 12, 2026 packet, PDF pp. 43–44",
+      "url": "https://twistcms-shared.s3.us-west-2.amazonaws.com/meetings/117/agendas/05cfd6964e8949ac9a0f5fce5e32a79a.pdf#page=43"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2022-23",
+      "source": "General Fund account 101-100-90772 shows $25,000 as Elk Valley Rancheria impact fees. These county agreement payments match the amounts in the federal decision on property tax replacement. Excluded from development fee receipts.",
+      "label": "County budget, Schedule 9, PDF p. 95",
+      "url": "https://drive.google.com/file/d/1l15MSkMWPgjUcnhB39sEdmjZ9pXZJ42l/view#page=95"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2022-23",
+      "source": "Section 8.5 identifies the county agreement payments as property tax replacements. The agreement calls for $3,006 on commencement plus $25,000 annually in years 1–3.",
+      "label": "Bureau of Indian Affairs, Elk Valley decision, PDF pp. 44–45",
+      "url": "https://www.bia.gov/sites/default/files/media_document/508_compliant_2008.01.04_elk_valley_rancheria_record_of_decision_rod%29.pdf#page=44"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2022-23",
+      "source": "The Stimson Mitigation Fund arose from public acquisitions of private timberland. Its proceeds offset tax losses and support economic development. It is excluded from development fee accounts.",
+      "label": "County Resolution 2006-050, May 12, 2026 packet, PDF pp. 43–44",
+      "url": "https://twistcms-shared.s3.us-west-2.amazonaws.com/meetings/117/agendas/05cfd6964e8949ac9a0f5fce5e32a79a.pdf#page=43"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2023-24",
+      "source": "General Fund account 101-100-90772 shows $25,000 as Elk Valley Rancheria impact fees. These county agreement payments match the amounts in the federal decision on property tax replacement. Excluded from development fee receipts.",
+      "label": "County budget, Schedule 9, PDF p. 71",
+      "url": "https://drive.google.com/file/d/1qsMaLN-_1UYA9jA6gPyCubh3v86ai61i/view#page=71"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2023-24",
+      "source": "Section 8.5 identifies the county agreement payments as property tax replacements. The agreement calls for $3,006 on commencement plus $25,000 annually in years 1–3.",
+      "label": "Bureau of Indian Affairs, Elk Valley decision, PDF pp. 44–45",
+      "url": "https://www.bia.gov/sites/default/files/media_document/508_compliant_2008.01.04_elk_valley_rancheria_record_of_decision_rod%29.pdf#page=44"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2023-24",
+      "source": "The Stimson Mitigation Fund arose from public acquisitions of private timberland. Its proceeds offset tax losses and support economic development. It is excluded from development fee accounts.",
+      "label": "County Resolution 2006-050, May 12, 2026 packet, PDF pp. 43–44",
+      "url": "https://twistcms-shared.s3.us-west-2.amazonaws.com/meetings/117/agendas/05cfd6964e8949ac9a0f5fce5e32a79a.pdf#page=43"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2024-25",
+      "source": "General Fund account 101-100-90772 shows $25,000 as Elk Valley Rancheria impact fees. These county agreement payments match the amounts in the federal decision on property tax replacement. Excluded from development fee receipts.",
+      "label": "County budget, Schedule 9, PDF p. 71",
+      "url": "https://drive.google.com/file/d/1qsMaLN-_1UYA9jA6gPyCubh3v86ai61i/view#page=71"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2024-25",
+      "source": "Section 8.5 identifies the county agreement payments as property tax replacements. The agreement calls for $3,006 on commencement plus $25,000 annually in years 1–3.",
+      "label": "Bureau of Indian Affairs, Elk Valley decision, PDF pp. 44–45",
+      "url": "https://www.bia.gov/sites/default/files/media_document/508_compliant_2008.01.04_elk_valley_rancheria_record_of_decision_rod%29.pdf#page=44"
+    },
+    {
+      "agency": "Del Norte County",
+      "county": "Del Norte",
+      "year": "2024-25",
+      "source": "The Stimson Mitigation Fund arose from public acquisitions of private timberland. Its proceeds offset tax losses and support economic development. It is excluded from development fee accounts.",
+      "label": "County Resolution 2006-050, May 12, 2026 packet, PDF pp. 43–44",
+      "url": "https://twistcms-shared.s3.us-west-2.amazonaws.com/meetings/117/agendas/05cfd6964e8949ac9a0f5fce5e32a79a.pdf#page=43"
     }
   ],
   "schoolLapses": [
@@ -57715,6 +57840,14 @@
         "ledger": true
       },
       {
+        "agency": "Blythe city",
+        "county": "Riverside",
+        "status": "ledger",
+        "detail": "Five payments for art, water and treatment plant capacity total $20,988.52.",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Brea city",
         "county": "Orange",
         "status": "collections",
@@ -58005,10 +58138,26 @@
         "ledger": false
       },
       {
+        "agency": "Danville town",
+        "county": "Contra Costa",
+        "status": "ledger",
+        "detail": "Eight park dedication credits and three refunds. Net $917,172 by journal effective date.",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Davis city",
         "county": "Yolo",
         "status": "ledger",
         "detail": "Selected impact fee accounts • repeated worksheet block removed",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Del Rey Oaks city",
+        "county": "Monterey",
+        "status": "ledger",
+        "detail": "Seaside distributed $22,181.41 to Del Rey Oaks for sewer impacts. A distribution can cover multiple periods.",
         "names": [],
         "ledger": true
       },
@@ -58461,6 +58610,14 @@
         "ledger": true
       },
       {
+        "agency": "La Puente city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "A $32,950 receipt posted to Sewer Impact Fee account 500-47400.",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "La Quinta city",
         "county": "Riverside",
         "status": "ledger",
@@ -58907,6 +59064,14 @@
         "ledger": false
       },
       {
+        "agency": "Palm Desert city",
+        "county": "Riverside",
+        "status": "ledger",
+        "detail": "Two child care payments total $8,816.75. The export has a third payment that cannot be assigned to a fiscal year.",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Palm Springs city",
         "county": "Riverside",
         "status": "collections",
@@ -59193,6 +59358,14 @@
         "ledger": false
       },
       {
+        "agency": "San Dimas city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "City receipts show $12,126.96 in parks and sewer payments. Only the selected lines on each receipt count.",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "San Gabriel city",
         "county": "Los Angeles",
         "status": "collections",
@@ -59297,6 +59470,14 @@
           "City of San Mateo"
         ],
         "ledger": false
+      },
+      {
+        "agency": "San Pablo city",
+        "county": "Contra Costa",
+        "status": "ledger",
+        "detail": "The city recorded a $6,908 payment for WCCTAC through December 2025. This is a regional program.",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Santa Ana city",
