@@ -1198,7 +1198,8 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .sched-coverage .link-button { color: var(--link); font: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 .sched-cov-controls { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin: .7rem 0; }
 .sched-cov-controls > * { max-width: 100%; }
-.sched-coverage .cov-more .table-scroll { max-height: 26rem; }
+.sched-coverage .cov-more .table-scroll { max-height: 26rem; overflow: auto; }
+.sched-cov-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .45rem; }
 .sched-coverage .cov-more thead th { position: sticky; top: 0; }
 @media (max-width: 700px) {
   .sched-coverage > .table-scroll > table,
