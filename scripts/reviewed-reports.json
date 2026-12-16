@@ -1,5 +1,5 @@
 {
-  "commit": "6bf59ce9e03527afe0689b6038e3b1dbd7bd45b3",
+  "commit": "c574f18d5057befe18e2fceb896ce363f2f41a96",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3106,7 +3106,8 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23"
       ],
       "names": [
         "County of Nevada",
@@ -4682,7 +4683,8 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2023-24"
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Sanger"
@@ -15464,6 +15466,7 @@
       "group": "special",
       "processed": [
         "2021-22",
+        "2022-23",
         "2023-24",
         "2024-25"
       ],
@@ -15484,6 +15487,10 @@
           "2023-24": [
             "annual-1e48099ec2bebe45f7",
             28
+          ],
+          "2022-23": [
+            "nevada-county-rtmf-2022-23",
+            6
           ]
         }
       }
@@ -56095,6 +56102,22 @@
       "source": "The Stimson Mitigation Fund arose from public acquisitions of private timberland. Its proceeds offset tax losses and support economic development. It is excluded from development fee accounts.",
       "label": "County Resolution 2006-050, May 12, 2026 packet, PDF pp. 43–44",
       "url": "https://twistcms-shared.s3.us-west-2.amazonaws.com/meetings/117/agendas/05cfd6964e8949ac9a0f5fce5e32a79a.pdf#page=43"
+    },
+    {
+      "agency": "Grass Valley city",
+      "county": "Nevada",
+      "year": "2025-26",
+      "source": "The regional transportation fund reports receiving $177,317.26 from this city. The amount the city collected before expenses and interest remains unverified.",
+      "label": "Nevada County Transportation Commission, Exhibit 4, PDF p. 22",
+      "url": "https://d16k74nzx9emoe.cloudfront.net/d0485afd-e5fb-435c-888c-c20dfd1f9bf1/AGENDA%20PACKET%20%20%20Nov%2018%202026.pdf#page=22"
+    },
+    {
+      "agency": "Nevada City city",
+      "county": "Nevada",
+      "year": "2025-26",
+      "source": "The regional transportation fund reports receiving $8,988.00 from this city. The amount the city collected before expenses and interest remains unverified.",
+      "label": "Nevada County Transportation Commission, Exhibit 4, PDF p. 22",
+      "url": "https://d16k74nzx9emoe.cloudfront.net/d0485afd-e5fb-435c-888c-c20dfd1f9bf1/AGENDA%20PACKET%20%20%20Nov%2018%202026.pdf#page=22"
     }
   ],
   "schoolLapses": [
@@ -59752,9 +59775,11 @@
       {
         "agency": "Thousand Oaks city",
         "county": "Ventura",
-        "status": "ledger",
-        "detail": "Eight city accounts • includes water and wastewater charges",
-        "names": [],
+        "status": "collections",
+        "detail": "City fire protection facilities fees and a ledger covering eight accounts, including water and wastewater charges.",
+        "names": [
+          "City of Thousand Oaks"
+        ],
         "ledger": true
       },
       {
@@ -59850,6 +59875,16 @@
         "detail": "Two developer fee lines • Fund 211 reports only interest and other revenue",
         "names": [
           "City of Vallejo"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Ventura County",
+        "county": "Ventura",
+        "status": "collections",
+        "detail": "Traffic mitigation and sheriff facilities fees. Fire district and Thousand Oaks receipts are separate.",
+        "names": [
+          "County of Ventura"
         ],
         "ledger": false
       },

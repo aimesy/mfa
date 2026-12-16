@@ -361,9 +361,27 @@ const fundYear = (funds, agency, fund, fy) => funds.agencyByName.get(agency).fun
   assert.equal(y.check.status, "none");
   assert.deepEqual(statewideEnding(records), []);
 }
+{
+  const remittance = row({ measure: "regional_receipt", value_usd: "201511.73" });
+  const records = buildFunds([remittance]);
+  const y = records.agencies[0].funds[0].years[0];
+  assert.equal(y.cells.regional_receipt.value, 20151173);
+  assert.equal(y.cells.total_fees_collected, undefined);
+  assert.equal(y.cells.total_revenue, undefined);
+  assert.equal(y.check.status, "none");
+  assert.deepEqual(statewideEnding(records), []);
+  const combined = buildFunds([remittance,
+    row({ measure: "beginning_balance", value_usd: "30" }),
+    row({ measure: "total_fees_collected", value_usd: "200255" }),
+    row({ measure: "ending_balance", value_usd: "200285" })]);
+  const same = combined.agencies[0].funds[0].years[0];
+  assert.equal(same.cells.total_fees_collected.value, 20025500);
+  assert.equal(same.check.status, "closes");
+}
+
 assert.deepEqual(FUND_MEASURES.map((m) => m.key), [
   "beginning_balance", "total_fees_collected", "interest_earned", "other_revenue", "total_revenue",
-  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "balance_date_uncertain", "cumulative_fees_paid", "encumbrances",
+  "expenditures", "transfers_in", "transfers_out", "refunds", "ending_balance", "balance_date_uncertain", "cumulative_fees_paid", "encumbrances", "regional_receipt",
 ]);
 
 {
