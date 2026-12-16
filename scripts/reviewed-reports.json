@@ -1,5 +1,5 @@
 {
-  "commit": "f563334f1e20c06e94199441932e9968d34f3a9e",
+  "commit": "5a1671a8c8b33625a6c2e73df2f28e03c8000725",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -26,6 +26,7 @@
       "group": "municipal",
       "processed": [
         "2020-21",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -2243,7 +2244,8 @@
         "2016-17",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2022-23"
       ],
       "names": [
         "City of Rialto",
@@ -3860,7 +3862,10 @@
         "2016-17",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Lakeport"
@@ -4603,7 +4608,12 @@
       "agency": "Ceres city",
       "group": "municipal",
       "processed": [
-        "2017-18"
+        "2017-18",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Ceres"
@@ -4682,8 +4692,17 @@
       "agency": "Arvin city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Arvin"
@@ -4764,7 +4783,11 @@
       "agency": "Fowler city",
       "group": "municipal",
       "processed": [
-        "2020-21"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Fowler"
@@ -5013,7 +5036,9 @@
         "2017-18",
         "2018-19",
         "2020-21",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of El Centro"
@@ -5581,7 +5606,8 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Orland"
@@ -5818,7 +5844,9 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Mendota"
@@ -6837,7 +6865,9 @@
       "processed": [
         "2014-15",
         "2015-16",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Hermosa Beach"
@@ -7872,7 +7902,10 @@
         "2018-19",
         "2019-20",
         "2020-21",
-        "2021-22"
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Belvedere"
@@ -13954,7 +13987,10 @@
         "2017-18",
         "2018-19",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Lakeport Municipal Sewer District"
@@ -13991,7 +14027,19 @@
             1
           ]
         }
-      }
+      },
+      "ledgerYears": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
     },
     {
       "agency": "Silverado - Modjeska Recreation and Park District",
@@ -16025,6 +16073,64 @@
       ],
       "names": [
         "Shafter city"
+      ]
+    },
+    {
+      "agency": "Chino Hills city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Chino Hills"
+      ]
+    },
+    {
+      "agency": "Colusa city",
+      "group": "municipal",
+      "processed": [
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Colusa"
+      ]
+    },
+    {
+      "agency": "Greenfield city",
+      "group": "municipal",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Greenfield"
+      ]
+    },
+    {
+      "agency": "Compton city",
+      "group": "municipal",
+      "processed": [
+        "2022-23"
+      ],
+      "names": [
+        "City of Compton"
+      ]
+    },
+    {
+      "agency": "Inglewood city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Inglewood"
       ]
     }
   ],
@@ -58405,6 +58511,14 @@
         "county": "Orange",
         "status": "open",
         "detail": "Development agreements • separate from section 66006 fees",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Lakeport city",
+        "county": "Lake",
+        "status": "ledger",
+        "detail": "Lakeport reports 11 FY 2025–26 credits for storm drainage and water expansion. Sewer district entries are separate.",
         "names": [],
         "ledger": true
       },

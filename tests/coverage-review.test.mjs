@@ -56,6 +56,20 @@ for(const invalid of [{type:"unknown"},{county:"Orange"},{years:["2024-25"]},{ye
 }
 const specialRoster = () => ({...schoolRoster(), classes:[{key:"special"}], types:["special_district","authority"]});
 const specialFiler = {...filer, type:"special_district"};
+{
+  const record = {agency:"Example", group:"special", county:"Kern", ledgerYears:["2023-24"]};
+  const run = (agencies, r) => applyReviewed({...specialRoster(), agencies}, {reports:[r], nonposting:[]});
+  const [row] = specialRoster().agencies;
+  const d = run([row], record);
+  assert.deepEqual(d.agencies[0].slice(4,6), [3,3]);
+  assert.deepEqual(d.ledgerYears, {});
+  assert.deepEqual(d.districtLedgerYears, {Example:["2023-24"]});
+  assert.throws(() => run(specialRoster().agencies, record));
+  for (const ledgerYears of [[], ["1900-01"], ["2023-24","2023-24"]]) {
+    assert.throws(() => run([row], {...record, ledgerYears}));
+  }
+  assert.throws(() => run([row], {...record, county:undefined}));
+}
 const applySpecial = entry => applyReviewed(specialRoster(), {reports:[], nonposting:[], districtFilings:entry});
 const district = applySpecial({"2132-2023":specialFiler});
 assert.deepEqual(district.districtFilings[0],{code:"2132-2023",mask:3,only:2});

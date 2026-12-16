@@ -78,6 +78,21 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
     const a = find(r.agency, "municipal");
     if (!a[4] && !a[5] && r.source && d.years.every(y => y >= "2014-15" && y <= "2024-25")) a[6] = 1;
   }
+  d.districtLedgerYears = {};
+  for (const {agency, group, county, ledgerYears} of review.reports) {
+    if (ledgerYears === undefined) continue;
+    const row = find(agency, group, county);
+    if (group !== "special" || !county || row[6] || !Array.isArray(ledgerYears) || !ledgerYears.length ||
+        new Set(ledgerYears).size !== ledgerYears.length || Object.hasOwn(d.districtLedgerYears, agency) ||
+        d.agencies.filter(a => a[0] === agency && d.classes[a[1]].key === group).length !== 1) {
+      throw Error("Invalid district ledger for " + agency);
+    }
+    for (const fy of ledgerYears) {
+      row[4] |= bit(fy);
+      row[5] |= bit(fy);
+    }
+    d.districtLedgerYears[agency] = ledgerYears;
+  }
   d.ledgerYears = {};
   for (const [agency, years] of Object.entries(review.ledgerYears || {})) {
     const a = find(agency, "municipal");

@@ -252,6 +252,10 @@ City of Alpha,apartment,total,,,,465.75,yes
     unit_as_printed:"X construction cost valuation", row_as_printed:"0.0085 X construction cost valuation"};
   assert.deepEqual(problems(factor), []);
   assert.equal(displayRate(factor), "0.0085");
+  const belvedere = {...factor, rate:"0.0075", rate_as_printed:".0075",
+    unit_as_printed:"of total valuation", row_as_printed:"6 Road Impact Fee .0075 of total valuation N"};
+  assert.deepEqual(problems(belvedere), []);
+  assert.equal(displayRate(belvedere), ".0075");
   for (const printed of ["$0.0085", "0.0085%"]) {
     assert.ok(problems({...factor, rate_as_printed:printed, row_as_printed:printed + " X construction cost valuation"})
       .includes("rate does not match rate_as_printed"));
