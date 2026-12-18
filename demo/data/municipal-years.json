@@ -1,0 +1,139 @@
+{
+  "City of Juniper Basin": {
+    "names": [
+      "City of Juniper Basin"
+    ],
+    "years": {
+      "2022-23": [
+        [
+          "City of Juniper Basin"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ],
+      "2023-24": [
+        [],
+        [],
+        [],
+        "",
+        false,
+        "open"
+      ],
+      "2024-25": [
+        [
+          "City of Juniper Basin"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ],
+      "2025-26": [
+        [
+          "City of Juniper Basin"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ]
+    }
+  },
+  "City of Cobalt Marsh": {
+    "names": [
+      "City of Cobalt Marsh"
+    ],
+    "years": {
+      "2022-23": [
+        [
+          "City of Cobalt Marsh"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ],
+      "2023-24": [
+        [
+          "City of Cobalt Marsh"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ],
+      "2024-25": [
+        [
+          "City of Cobalt Marsh"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ],
+      "2025-26": [
+        [
+          "City of Cobalt Marsh"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ]
+    }
+  },
+  "County of Tern Mesa": {
+    "names": [
+      "County of Tern Mesa"
+    ],
+    "years": {
+      "2022-23": [
+        [
+          "County of Tern Mesa"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ],
+      "2023-24": [
+        [],
+        [],
+        [],
+        "",
+        false,
+        "open"
+      ],
+      "2024-25": [
+        [
+          "County of Tern Mesa"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ],
+      "2025-26": [
+        [
+          "County of Tern Mesa"
+        ],
+        [],
+        [],
+        "",
+        false,
+        "annual"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+agency,fiscal_year,development_type,types_as_printed,measure,permits,median_usd,p25_usd,p75_usd,min_usd,max_usd,fees_counted,date_basis,date_field
+City of Juniper Basin,2025-26,Single family,New detached dwelling,charged,4,1420,1320,1570,1220,1670,Park Facilities Fee,charge_date,Assessment date
+City of Juniper Basin,2025-26,Nonresidential,Retail tenant improvement,charged,5,9100,9000,9250,8900,9350,Park Facilities Fee,charge_date,Assessment date
+City of Cobalt Marsh,2025-26,Single family,New detached dwelling,charged,4,1640,1540,1790,1440,1890,Transportation Impact Fee,charge_date,Assessment date
+City of Cobalt Marsh,2025-26,Nonresidential,Retail tenant improvement,charged,5,9700,9600,9850,9500,9950,Transportation Impact Fee,charge_date,Assessment date
+Sunspoke Water District,2025-26,Single family,New detached dwelling,charged,4,1860,1760,2010,1660,2110,Water Capacity Charge,charge_date,Assessment date
+Sunspoke Water District,2025-26,Nonresidential,Retail tenant improvement,charged,5,10300,10200,10450,10100,10550,Water Capacity Charge,charge_date,Assessment date
+County of Tern Mesa,2025-26,Single family,New detached dwelling,charged,4,2080,1980,2230,1880,2330,Drainage Impact Fee,charge_date,Assessment date
+County of Tern Mesa,2025-26,Nonresidential,Retail tenant improvement,charged,5,10900,10800,11050,10700,11150,Drainage Impact Fee,charge_date,Assessment date

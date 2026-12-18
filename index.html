@@ -1,33 +1,21 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-5hqN8SY03DRRapxPUzWNBDRAnCESv2zuP81LQnDMDl0=' https://aimesy.github.io https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://aimesy.github.io; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self' https://mfa-data.amyc.us; img-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-5hqN8SY03DRRapxPUzWNBDRAnCESv2zuP81LQnDMDl0=' https://aimesy.github.io https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://aimesy.github.io; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
-    <title>California Mitigation Fee Database: Impact Fee Collections</title>
+    <title>Prototype · California Mitigation Fee Database: Impact Fee Collections</title>
     <meta name="description" content="Impact fee collections reported by California cities, counties and districts, each figure shown on the page of the report it was read from." />
-    <link rel="canonical" href="https://mfa.amyc.us/" />
+    <link rel="canonical" href="https://newmfa.amyc.us/" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mfa.amyc.us/" />
+    <meta property="og:url" content="https://newmfa.amyc.us/" />
     <meta property="og:title" content="California Mitigation Fee Database" />
     <meta property="og:description" content="Impact fee collections reported by California cities, counties and districts, each figure shown on the page of the report it was read from." />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": "California Mitigation Fee Database",
-        "alternateName": "California Impact Fee Collections",
-        "description": "Impact fee collections reported by California cities, counties and districts. Every published figure was read from the original report, outlined on the page it sits on, checked against the source’s own arithmetic, and reviewed twice before release.",
-        "url": "https://mfa.amyc.us/",
-        "keywords": ["mitigation fee", "impact fee", "development impact fee", "AB 1600", "California"],
-        "spatialCoverage": { "@type": "Place", "name": "California" },
-        "isAccessibleForFree": true,
-        "license": "https://amyc.us/terms"
-      }
-    </script>
+
     <meta name="theme-color" content="#24211d" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="vendor/noto-emoji/noto-emoji.css" />
@@ -36,11 +24,12 @@
     <link rel="stylesheet" href="https://aimesy.github.io/themes/src/theme-bar.css" />
     <link rel="stylesheet" href="https://aimesy.github.io/themes/src/bug-report.css" />
     <script src="https://aimesy.github.io/themes/src/theme.js" defer></script>
-    <script src="https://aimesy.github.io/themes/src/bug-report.js" defer></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
+
   </head>
   <body>
     <div class="app" id="app">
+      <aside aria-label="Preview notice" style="padding:10px 16px;background:#4b331b;color:#fff4d6;font-weight:700">Prototype · Fictional sample data. No figures or agencies on this preview are real.</aside>
       <header class="hdr">
         <div class="status-strip amyc-theme-bar">
           <strong>MFA</strong>
@@ -50,19 +39,7 @@
           <span class="hide-narrow">California</span>
           <span class="grow"></span>
           <a class="live" id="release-label">release</a>
-          <button class="bug-report-trigger" type="button" data-bug-report data-bug-report-app="MFA" data-bug-report-repo="aimesy/mfa" data-bug-report-labels="bug,site-report" aria-label="Report a bug" title="Report a bug">
-            <svg class="bug-report-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 8h8v8.5a4 4 0 0 1-8 0V8Z"></path>
-              <path d="M9 8V6.8a3 3 0 0 1 6 0V8"></path>
-              <path d="M12 8v12"></path>
-              <path d="M4 13h4"></path>
-              <path d="M16 13h4"></path>
-              <path d="M5 19l3-2"></path>
-              <path d="M19 19l-3-2"></path>
-              <path d="M7 3l2 2"></path>
-              <path d="M17 3l-2 2"></path>
-            </svg>
-          </button>
+
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme spectrum" title="Theme spectrum">
             <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3a9 9 0 0 0 0 18h1.2a1.9 1.9 0 0 0 1.4-3.2 1.9 1.9 0 0 1 1.4-3.2h1.1A4.9 4.9 0 0 0 21 9.8C21 6 17 3 12 3Z"></path>
@@ -81,7 +58,7 @@
           <div class="hdr-right">
             <button class="hbtn" id="export-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="Download this view: CSV or HTML report" hidden>Download ▾</button>
             <a class="hbtn" id="repo-link" href="https://github.com/aimesy/mfa" target="_blank" rel="noopener">GitHub</a>
-            <a class="hbtn" id="about-link" href="/about/">About</a>
+
             <a class="hbtn" id="terms-link" href="https://amyc.us/terms" target="_blank" rel="noopener">T&amp;Cs</a>
           </div>
         </div>

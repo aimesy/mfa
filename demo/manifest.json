@@ -1,0 +1,208 @@
+{
+  "release": "SYNTHETIC PROTOTYPE",
+  "built_utc": "2026-12-18T00:00:00Z",
+  "files": [
+    {
+      "path": "data/capital-spending.csv",
+      "bytes": 10,
+      "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+    },
+    {
+      "path": "data/cohort-accounting.json",
+      "bytes": 158,
+      "sha256": "80656f307159e4e1d252973e1654fbfda8d3d3eabd7c4785e8ed1529879168f5"
+    },
+    {
+      "path": "data/fee-account-figures.csv",
+      "bytes": 11517,
+      "sha256": "b23f4511829e7f190c29d94b377a34d38992c562574370a4bc6d776f8b14e065"
+    },
+    {
+      "path": "data/fee-assessment-land-use-tags-ventura.json",
+      "bytes": 4436,
+      "sha256": "fcc95ce07d54ef2d57fd363e94a0a1fa366933a231e68f787765e14c9dae24be"
+    },
+    {
+      "path": "data/fee-assessment-land-use-tags.json",
+      "bytes": 4368,
+      "sha256": "c5de981ce1452fd46bc1d56970ad6ed114ff6eb6a57ca2934a628d595cc3e5c4"
+    },
+    {
+      "path": "data/fee-schedule-confirmations.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "data/fee-schedule-examples.csv",
+      "bytes": 1708,
+      "sha256": "dc670cc6c6b84a618845bd85a24702c4ab2d89d5a0f497d17a00218fb108fd32"
+    },
+    {
+      "path": "data/fee-schedules.csv",
+      "bytes": 9766,
+      "sha256": "4a02cf0fd8aab50e500c81dbee41aba1e61d9ad7b85017fc8b5e36b0519b0751"
+    },
+    {
+      "path": "data/fees-charged-per-permit.csv",
+      "bytes": 1383,
+      "sha256": "f86a1287176e7f4f80bd50db40688f8f9d403a5ba295ff9d54a6b407c55b372c"
+    },
+    {
+      "path": "data/municipal-years.json",
+      "bytes": 2027,
+      "sha256": "897b0c7fa6fe15cf2ee069a4f972e950795a1cc460d865acf4974498a1f33711"
+    },
+    {
+      "path": "data/refusals-by-reason.csv",
+      "bytes": 77,
+      "sha256": "4d69a4a46682dcff3257214b7559f7742a0f4d454b5118e694e218218d7db8f5"
+    },
+    {
+      "path": "data/regional-schedules.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "data/reported-fee-collections.csv",
+      "bytes": 4142,
+      "sha256": "30e3d6abfe8bc4cca12131edcc9c7696b6c44d4d78f98b93b7e0fb532958e1c9"
+    },
+    {
+      "path": "data/residential-cash-receipts.csv",
+      "bytes": 10,
+      "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+    },
+    {
+      "path": "data/residential-funded-shares.csv",
+      "bytes": 10,
+      "sha256": "f6db5247aff1b01ec5aa88f24c7204a524a23efcdf81fb1bd13ca234533c090f"
+    },
+    {
+      "path": "docs/coverage.md",
+      "bytes": 134,
+      "sha256": "35da9d4aef6f5bbf9947a32b30811bcda34d27d23aff3cf7d673c904c08b8e41"
+    },
+    {
+      "path": "docs/data-dictionary.md",
+      "bytes": 134,
+      "sha256": "35da9d4aef6f5bbf9947a32b30811bcda34d27d23aff3cf7d673c904c08b8e41"
+    },
+    {
+      "path": "docs/methodology.md",
+      "bytes": 134,
+      "sha256": "35da9d4aef6f5bbf9947a32b30811bcda34d27d23aff3cf7d673c904c08b8e41"
+    },
+    {
+      "path": "evidence/index.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "sources/demo-a1-fy2020.pdf",
+      "bytes": 796,
+      "sha256": "16d4e45acf8eff537cf3858ecc104581cc5eec2a8b12b32840df21ff5a326fd2"
+    },
+    {
+      "path": "sources/demo-a1-fy2022.pdf",
+      "bytes": 796,
+      "sha256": "02724b1d799f79fcb48446345ff48ef3d5103dcd01879791d5e7026f86121261"
+    },
+    {
+      "path": "sources/demo-a1-fy2024.pdf",
+      "bytes": 796,
+      "sha256": "a3cdf34f9f6683295ced943b427e1cde834804c96913dcb982ae37310bb5a104"
+    },
+    {
+      "path": "sources/demo-a1-fy2025.pdf",
+      "bytes": 796,
+      "sha256": "6ce91484b8fbdbaf4337a08eb0d320d19731776862793a08652216f1d5fcef33"
+    },
+    {
+      "path": "sources/demo-a1-schedule.pdf",
+      "bytes": 925,
+      "sha256": "e3571b6e149f38716bffb4bca38bfbbe7d2534f12b171d2210a45e755b37e435"
+    },
+    {
+      "path": "sources/demo-a2-fy2022.pdf",
+      "bytes": 801,
+      "sha256": "c20f36fb0b10b7a896e274f36369c21c768c20cdc4759b17694813a199fd745b"
+    },
+    {
+      "path": "sources/demo-a2-fy2023.pdf",
+      "bytes": 801,
+      "sha256": "c94e18128eb3e6470af291ab8e70d3cb1880e45a63d394560f9342d1d7291211"
+    },
+    {
+      "path": "sources/demo-a2-fy2024.pdf",
+      "bytes": 801,
+      "sha256": "517aeb5b1121a2c7b78d0658693513f384ff481cf55d1914ba7c04a0868e665f"
+    },
+    {
+      "path": "sources/demo-a2-fy2025.pdf",
+      "bytes": 801,
+      "sha256": "bd8a6f85e1cb4e70bd8450277324b9ccc2f30f2852ccc1219311fd038ac7cb99"
+    },
+    {
+      "path": "sources/demo-a2-schedule.pdf",
+      "bytes": 941,
+      "sha256": "bfc5729d14705a7d31e4e62c87295de5f1ec68404b647b62f1bcc066f0a3cc18"
+    },
+    {
+      "path": "sources/demo-a3-fy2022.pdf",
+      "bytes": 800,
+      "sha256": "a80fd5500542f22b8b59773103325be3e5ab4bd4d60a327fba68f428b77fa146"
+    },
+    {
+      "path": "sources/demo-a3-fy2023.pdf",
+      "bytes": 795,
+      "sha256": "89869f4828ae024b2bdaa93e386fba98a7efc23630f8ea1058260be2d81f68f3"
+    },
+    {
+      "path": "sources/demo-a3-fy2024.pdf",
+      "bytes": 800,
+      "sha256": "b500c0f4c1a3ecf024337b47557aba97cad36392e81cba80807c52d52ee28ac4"
+    },
+    {
+      "path": "sources/demo-a3-schedule.pdf",
+      "bytes": 940,
+      "sha256": "388c6a2d1e414e32389bf10a6f8abe7c8e3581b984d05e5e112805f5d64fa093"
+    },
+    {
+      "path": "sources/demo-a4-fy2022.pdf",
+      "bytes": 794,
+      "sha256": "2ee5a6dbca83c9d0c91b6cd7a2de87701ddf52b473c2ddd8aa083f0ad8b3e093"
+    },
+    {
+      "path": "sources/demo-a4-fy2024.pdf",
+      "bytes": 794,
+      "sha256": "5e528dfb52286b0a2a2b6e0612d4680aa9719a9a92771f0cf8b38f9cbf783969"
+    },
+    {
+      "path": "sources/demo-a4-fy2025.pdf",
+      "bytes": 794,
+      "sha256": "c44d15116fca4982fe76b1775a532472dbf22427e9bb475779278ebb3babe00e"
+    },
+    {
+      "path": "sources/demo-a4-schedule.pdf",
+      "bytes": 934,
+      "sha256": "10374a8a7676e52fb95e6b0032756b233b8d1be5736a5884ed5e3ec0797ac010"
+    },
+    {
+      "path": "sources/demo-permit-assessment-1.pdf",
+      "bytes": 1347,
+      "sha256": "221b4af55a2ad60a957358d5d8ad0b7758d20ddcaf16ab32a79b6f607de8f513"
+    },
+    {
+      "path": "sources/demo-permit-assessment-2.pdf",
+      "bytes": 1379,
+      "sha256": "556881bd77f94a9600f4ec7ad9004c93b56fab24d051e33ad1478db277765344"
+    },
+    {
+      "path": "sources/index.csv",
+      "bytes": 4518,
+      "sha256": "dec3d5e50d582121975517e2699c0b800aab283b90c8314515e557f5deacfdc6"
+    }
+  ],
+  "file_count": 40,
+  "total_bytes": 62172
+}

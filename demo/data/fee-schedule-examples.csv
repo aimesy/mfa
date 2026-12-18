@@ -1,0 +1,25 @@
+agency,example,row_type,fee_program,schedule_row_id,amount,total,complete
+City of Juniper Basin,detached_house,line,Park Facilities Fee,demo-a1-schedule-1,1420,,
+City of Juniper Basin,detached_house,total,,,,1420,yes
+City of Juniper Basin,townhome,line,Park Facilities Fee,demo-a1-schedule-2,950,,
+City of Juniper Basin,townhome,total,,,,950,no
+City of Juniper Basin,apartment,line,Park Facilities Fee,demo-a1-schedule-2,950,,
+City of Juniper Basin,apartment,total,,,,950,no
+City of Cobalt Marsh,detached_house,line,Transportation Impact Fee,demo-a2-schedule-1,1640,,
+City of Cobalt Marsh,detached_house,total,,,,1640,yes
+City of Cobalt Marsh,townhome,line,Transportation Impact Fee,demo-a2-schedule-2,1050,,
+City of Cobalt Marsh,townhome,total,,,,1050,no
+City of Cobalt Marsh,apartment,line,Transportation Impact Fee,demo-a2-schedule-2,1050,,
+City of Cobalt Marsh,apartment,total,,,,1050,no
+Sunspoke Water District,detached_house,line,Water Capacity Charge,demo-a3-schedule-1,1860,,
+Sunspoke Water District,detached_house,total,,,,1860,yes
+Sunspoke Water District,townhome,line,Water Capacity Charge,demo-a3-schedule-2,1150,,
+Sunspoke Water District,townhome,total,,,,1150,no
+Sunspoke Water District,apartment,line,Water Capacity Charge,demo-a3-schedule-2,1150,,
+Sunspoke Water District,apartment,total,,,,1150,no
+County of Tern Mesa,detached_house,line,Drainage Impact Fee,demo-a4-schedule-1,2080,,
+County of Tern Mesa,detached_house,total,,,,2080,yes
+County of Tern Mesa,townhome,line,Drainage Impact Fee,demo-a4-schedule-2,1250,,
+County of Tern Mesa,townhome,total,,,,1250,no
+County of Tern Mesa,apartment,line,Drainage Impact Fee,demo-a4-schedule-2,1250,,
+County of Tern Mesa,apartment,total,,,,1250,no
