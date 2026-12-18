@@ -13,7 +13,8 @@
 import { parseCsvObjects } from "./lib/csv.js";
 import {
   buildModel, filterFigures, sortFigures, summarize, entityMatrix, statsSeries, statsPeriodKind, statsPeriodMatches, STATS_FIRST_FY,
-  fmtUsd, fmtSum, fmtInt, fmtBytes, fmtFy, fyRanges, humanize, scopeLabel, scopeKey, scopeSymbol, entityTypeLabel,
+  fmtUsd, fmtSum, fmtInt, fmtBytes, fmtFy, fyRanges, humanize, scopeSymbol, entityTypeLabel,
+  figureLandUse, landUseParam, landUseTree, landUseFilterLabel, matchesLandUse,
   basisLabel, grossNetLabel, roleLabel, statusLabel, publicationTypeLabel,
   splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, splitChoice, SEP, SORT_COLUMNS, feeKey, fyStartYear, searchTerms,
 } from "./lib/model.js";
@@ -39,7 +40,8 @@ import { renderFunds, exportFunds } from "./lib/funds-view.js";
 import { renderEntityPayments, renderRioDellLedger, renderSantaCruzLedger } from "./lib/payments.js";
 import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELECTION_PARTS as SCHEDULE_PARTS } from "./lib/schedules-view.js";
 
-import { renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
+import { scheduleLandUseParam } from "./lib/schedules.js";
+import { assessedLandUseTag, renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
 import { renderFeeSummaryTables } from "./lib/fee-summary.js";
 import { captureSharedScope, decodeSharedScope, applySharedScope, putSharedScope, unsupportedSharedScope, dropUnavailableSharedScope } from "./lib/shared-scope.js";
 
@@ -440,7 +442,7 @@ function readState() {
     cat: cleanChoice(p.get("cat"), undefined, categoryParam),
     law: cleanChoice(p.get("law")),
     area: cleanChoice(p.get("area")),
-    scope: cleanChoice(p.get("scope"), undefined, scopeKey),
+    scope: cleanChoice(p.get("scope"), (v) => Boolean(landUseParam(v)), landUseParam),
     fy: cleanChoice(p.get("fy"), fyPart),
     arith: cleanArith(p.get("arith")),
     entity: cleanChoice(p.get("entity")),
@@ -504,7 +506,7 @@ function readState() {
   // Schedules' box filters take "|" lists; the rest are single values.
   state.sc = Object.fromEntries(SCHEDULE_KEYS.map((k) => {
     const raw = p.get(`sc${k}`) || "";
-    return [k, SCHEDULE_PARTS[k] ? cleanChoice(raw, SCHEDULE_PARTS[k]) : raw];
+    return [k, SCHEDULE_PARTS[k] ? cleanChoice(raw, SCHEDULE_PARTS[k], k === "scope" ? scheduleLandUseParam : undefined) : raw];
   }));
   // In place: the Permits toolbar keeps a reference to this object.
   Object.assign(state.permits, readPermitsState(p));
@@ -897,7 +899,9 @@ const TABS = {
       area: { label: "Area", value: (f) => f.area, text: noneText(areaLabel, NOT_CLASSIFIED) },
       type: { label: "Type", value: (f) => f.primary.entity_type, text: noneText(entityTypeLabel) },
       county: { label: "County", value: (f) => f.primary.county, text: noneText((c) => c) },
-      scope: { label: "Land use", value: (f) => scopeKey(f.primary.land_use_scope), text: noneText(scopeLabel) },
+      scope: { label: "Land use", tree:true, sort:"given", preserveParentSelection:true, text:landUseFilterLabel,
+        note:"Land use stated for the reported figure. Combined or unallocated amounts are not assigned to a subtype.",
+        options: rows => landUseTree(rows, f => f.landUse, state.filters.scope, {supported:model.figures}) },
       fy: { label: "Fiscal year", sort: "num", value: (f) => f.fy, text: noneText(fmtFy) },
       arith: { label: "Arithmetic", value: (f) => (f.arith ? "yes" : "no"), text: (v) => (v === "yes" ? "Checked" : "Not checked") },
       entity: { label: "Jurisdiction", many: true, value: (f) => f.entity, text: (v) => v },
@@ -1054,6 +1058,7 @@ function makeSpec(key, def, { filter, rows, apply, needs }) {
     text: def.text,
     many: def.many,
     tree: def.tree,
+    preserveParentSelection: def.preserveParentSelection,
     sort: def.sort,
     placeholder: def.placeholder,
     hint: def.hint,
@@ -1486,12 +1491,13 @@ function entityCellClick(ev) {
 }
 
 function scopeTag(code, named = false) {
-  const key = scopeKey(code);
-  const sym = scopeSymbol(code);
-  if (!sym) return null;
-  const name = scopeLabel(code);
-  return tagLink({ scope: key }, `Land use: ${name}`, `b-scope scope-${key}${named ? "" : " one"}`,
-    symbol(sym), named ? el("span", { class: "t", text: name }) : null);
+  if (!code && !named) return null;
+  const leaf = figureLandUse({land_use_scope:code});
+  const key = leaf.split("/")[0], styleKey = key === "unknown" ? "not_split" : key;
+  const name = landUseFilterLabel(leaf);
+  const source = code && code !== name ? " · " + code : "";
+  return tagLink({ scope: leaf }, `Land use: ${name}${source}`, `b-scope scope-${styleKey}${named ? "" : " one"}`,
+    symbol(scopeSymbol(styleKey)), named ? el("span", { class: "t", text: name }) : null);
 }
 
 function regionalName(text) {
@@ -2303,7 +2309,7 @@ function assessedStatsTable() {
       if(f.type && !matchesChoice(f.type,r.entityType))return false;
       if(f.county && !matchesChoice(f.county,where[1]?.county || ""))return false;
       if(inDistricts && !inDistricts(...where))return false;
-      if(f.scope && !matchesChoice(f.scope,r.parent==="unknown"?"not_split":r.parent))return false;
+      if(f.scope && !matchesLandUse(f.scope,assessedLandUseTag(r)))return false;
       if(!statsPeriodMatches(r.fy,f.fy,state.statsYears==="all"))return false;
       const hay=[r.entity,r.program,r.label,r.group,r.tag,r.fy,r.id].join(" ").toLowerCase();
       return tests.every(t=>hay.includes(t));
@@ -2339,7 +2345,7 @@ function renderStatsView(content) {
         statsBlock("Area", breakdownTable("Area", figs, (f) => f.area, areaLabel, (v) => ({ area: v || NONE })))),
       el("div", { class: "stats-col" },
         statsBlock("Jurisdiction type", breakdownTable("Type", figs, (f) => f.primary.entity_type, entityTypeLabel, (v) => ({ type: v || NONE }))),
-        statsBlock("Land use", breakdownTable("Land use", figs, (f) => scopeKey(f.primary.land_use_scope), scopeLabel, (v) => ({ scope: v || NONE }))),
+        statsBlock("Land use", breakdownTable("Land use", figs, (f) => f.landUse.split("/")[0], landUseFilterLabel, (v) => ({ scope: v }))),
         statsBlock("Figures", shareTable(figs, [
           ["Arithmetic check", (f) => f.arith, { arith: "yes" }],
           ["Accounting basis stated", basisStated],
@@ -4444,7 +4450,8 @@ function figureDetails(fig) {
   const mono = (t) => el("code", { class: "wrap", text: t });
   return el("div", { class: "details" },
     el("section", { class: "detail" }, dl([
-      ["Land use", scopeTag(p.land_use_scope, true) || scopeLabel(p.land_use_scope)],
+      ["Land use", scopeTag(p.land_use_scope, true)],
+      ["Land use label in data", p.land_use_scope],
       ["Basis", basisLabel(p.accounting_basis_source_read)],
       ["Gross/net", grossNetLabel(p.gross_or_net_source_read)],
       ["Fiscal year", el("span", { title: humanize(p.fiscal_year_basis), text: `${fmtFy(fig.fy)} · ${p.fiscal_year_start} to ${p.fiscal_year_end}` })],
