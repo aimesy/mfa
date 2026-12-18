@@ -18,13 +18,17 @@
   "classes": [
     {
       "key": "municipal",
-      "label": "Municipal"
+      "label": "Municipal",
+      "left_out": []
     },
     {
       "key": "special",
-      "label": "Special districts"
+      "label": "Special districts",
+      "left_out": []
     }
   ],
+  "inventory_utc": "2026-12-18T00:00:00Z",
+  "release_commit": "synthetic",
   "types": [
     "city",
     "county",

@@ -40,7 +40,7 @@
     {
       "path": "data/fee-schedules.csv",
       "bytes": 9766,
-      "sha256": "4a02cf0fd8aab50e500c81dbee41aba1e61d9ad7b85017fc8b5e36b0519b0751"
+      "sha256": "6437cf3da750a71241a0a31d7ee2c881173008c418530ae8cd2bb2dc0df2cc0c"
     },
     {
       "path": "data/fees-charged-per-permit.csv",
@@ -119,8 +119,8 @@
     },
     {
       "path": "sources/demo-a1-schedule.pdf",
-      "bytes": 925,
-      "sha256": "e3571b6e149f38716bffb4bca38bfbbe7d2534f12b171d2210a45e755b37e435"
+      "bytes": 990,
+      "sha256": "ad75dd53327498ec0999578fe4bf299378b5ea3743f8a5119da0d43b7fb1673b"
     },
     {
       "path": "sources/demo-a2-fy2022.pdf",
@@ -144,8 +144,8 @@
     },
     {
       "path": "sources/demo-a2-schedule.pdf",
-      "bytes": 941,
-      "sha256": "bfc5729d14705a7d31e4e62c87295de5f1ec68404b647b62f1bcc066f0a3cc18"
+      "bytes": 1006,
+      "sha256": "fa63c1b77993d018679cdc4777d50a903ffdf6cd4022fab1ea50a5cee7ac512f"
     },
     {
       "path": "sources/demo-a3-fy2022.pdf",
@@ -164,8 +164,8 @@
     },
     {
       "path": "sources/demo-a3-schedule.pdf",
-      "bytes": 940,
-      "sha256": "388c6a2d1e414e32389bf10a6f8abe7c8e3581b984d05e5e112805f5d64fa093"
+      "bytes": 1005,
+      "sha256": "2b0a4cdd3e45910fb3a7e3314bd46ee12f12d01706d087f7c70ad5631954f300"
     },
     {
       "path": "sources/demo-a4-fy2022.pdf",
@@ -184,8 +184,8 @@
     },
     {
       "path": "sources/demo-a4-schedule.pdf",
-      "bytes": 934,
-      "sha256": "10374a8a7676e52fb95e6b0032756b233b8d1be5736a5884ed5e3ec0797ac010"
+      "bytes": 999,
+      "sha256": "2246c9cc0b966c215f051bcbeab5ae47e7643aaaaa32143f98440a117703ea74"
     },
     {
       "path": "sources/demo-permit-assessment-1.pdf",
@@ -199,10 +199,10 @@
     },
     {
       "path": "sources/index.csv",
-      "bytes": 4518,
-      "sha256": "dec3d5e50d582121975517e2699c0b800aab283b90c8314515e557f5deacfdc6"
+      "bytes": 4520,
+      "sha256": "ce5fe76f13a78879fadb5521442c93799dad8cf681124b2ea41b8bce52f54cbe"
     }
   ],
   "file_count": 40,
-  "total_bytes": 62172
+  "total_bytes": 62434
 }
