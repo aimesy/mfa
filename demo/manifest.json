@@ -14,8 +14,8 @@
     },
     {
       "path": "data/fee-account-figures.csv",
-      "bytes": 11517,
-      "sha256": "b23f4511829e7f190c29d94b377a34d38992c562574370a4bc6d776f8b14e065"
+      "bytes": 15602,
+      "sha256": "e21a73b6eb8a1f130a87946ccb17cb4929386a69f4279d9939565fae2d7ea644"
     },
     {
       "path": "data/fee-assessment-land-use-tags-ventura.json",
@@ -64,8 +64,8 @@
     },
     {
       "path": "data/reported-fee-collections.csv",
-      "bytes": 4142,
-      "sha256": "30e3d6abfe8bc4cca12131edcc9c7696b6c44d4d78f98b93b7e0fb532958e1c9"
+      "bytes": 5627,
+      "sha256": "e232be730e57b1e1faa2ad0b8044576c9a14b2af67fcadb7eb3b29e5510440ea"
     },
     {
       "path": "data/residential-cash-receipts.csv",
@@ -99,23 +99,23 @@
     },
     {
       "path": "sources/demo-a1-fy2020.pdf",
-      "bytes": 796,
-      "sha256": "16d4e45acf8eff537cf3858ecc104581cc5eec2a8b12b32840df21ff5a326fd2"
+      "bytes": 861,
+      "sha256": "b5ad440d246ec38fab0ba9ad13a1658194382850a15951de6a9d3b9e32246bae"
     },
     {
       "path": "sources/demo-a1-fy2022.pdf",
-      "bytes": 796,
-      "sha256": "02724b1d799f79fcb48446345ff48ef3d5103dcd01879791d5e7026f86121261"
+      "bytes": 861,
+      "sha256": "aef420fb0112cae94e3b3b918dfe50d43783d0e0027fc49f48921eb449242012"
     },
     {
       "path": "sources/demo-a1-fy2024.pdf",
-      "bytes": 796,
-      "sha256": "a3cdf34f9f6683295ced943b427e1cde834804c96913dcb982ae37310bb5a104"
+      "bytes": 861,
+      "sha256": "f0156d26dd6773e409af4f3803627e9c1c03bd4aa191bca5b5e9d5630424ff2b"
     },
     {
       "path": "sources/demo-a1-fy2025.pdf",
-      "bytes": 796,
-      "sha256": "6ce91484b8fbdbaf4337a08eb0d320d19731776862793a08652216f1d5fcef33"
+      "bytes": 861,
+      "sha256": "d5ff5daec82181a9f4658d61adcc5e52727fef08bb4639a522da42870d5ffef4"
     },
     {
       "path": "sources/demo-a1-schedule.pdf",
@@ -124,23 +124,23 @@
     },
     {
       "path": "sources/demo-a2-fy2022.pdf",
-      "bytes": 801,
-      "sha256": "c20f36fb0b10b7a896e274f36369c21c768c20cdc4759b17694813a199fd745b"
+      "bytes": 866,
+      "sha256": "e90a230922c92fb6a4174831c452a572f18213fbee621c3c80f4ed6fd7c2f1eb"
     },
     {
       "path": "sources/demo-a2-fy2023.pdf",
-      "bytes": 801,
-      "sha256": "c94e18128eb3e6470af291ab8e70d3cb1880e45a63d394560f9342d1d7291211"
+      "bytes": 866,
+      "sha256": "a72e69486f615369724b439142449c8fd8dfe03632d3a69db3c6ac7c144658f1"
     },
     {
       "path": "sources/demo-a2-fy2024.pdf",
-      "bytes": 801,
-      "sha256": "517aeb5b1121a2c7b78d0658693513f384ff481cf55d1914ba7c04a0868e665f"
+      "bytes": 866,
+      "sha256": "56efd18a4482bc4f6e5b6e48989ceb70590fa111e398b3e919fa186d9bd5096f"
     },
     {
       "path": "sources/demo-a2-fy2025.pdf",
-      "bytes": 801,
-      "sha256": "bd8a6f85e1cb4e70bd8450277324b9ccc2f30f2852ccc1219311fd038ac7cb99"
+      "bytes": 866,
+      "sha256": "602db703c47944cd845b6b8349e6f44b7fea1ea1c6f250cd1434dd386c754ba2"
     },
     {
       "path": "sources/demo-a2-schedule.pdf",
@@ -149,18 +149,18 @@
     },
     {
       "path": "sources/demo-a3-fy2022.pdf",
-      "bytes": 800,
-      "sha256": "a80fd5500542f22b8b59773103325be3e5ab4bd4d60a327fba68f428b77fa146"
+      "bytes": 865,
+      "sha256": "5bde3a38b5ad83177b99ba25888de8771920f92bbc4a815747966cef0cbf7d60"
     },
     {
       "path": "sources/demo-a3-fy2023.pdf",
-      "bytes": 795,
-      "sha256": "89869f4828ae024b2bdaa93e386fba98a7efc23630f8ea1058260be2d81f68f3"
+      "bytes": 860,
+      "sha256": "1ec84fd0e178d31d3da1c8aa0200643ef846d6da9da8985b2339487a35c4bd1e"
     },
     {
       "path": "sources/demo-a3-fy2024.pdf",
-      "bytes": 800,
-      "sha256": "b500c0f4c1a3ecf024337b47557aba97cad36392e81cba80807c52d52ee28ac4"
+      "bytes": 865,
+      "sha256": "beca7ae559338f3ca711fadbca99bc5887eb8dd27ef501ae0071ccc6003dfb61"
     },
     {
       "path": "sources/demo-a3-schedule.pdf",
@@ -169,18 +169,18 @@
     },
     {
       "path": "sources/demo-a4-fy2022.pdf",
-      "bytes": 794,
-      "sha256": "2ee5a6dbca83c9d0c91b6cd7a2de87701ddf52b473c2ddd8aa083f0ad8b3e093"
+      "bytes": 859,
+      "sha256": "89529ef4b17acb4a7820bf7c046c628c248af2703f485eaf19496b5f632ae4b5"
     },
     {
       "path": "sources/demo-a4-fy2024.pdf",
-      "bytes": 794,
-      "sha256": "5e528dfb52286b0a2a2b6e0612d4680aa9719a9a92771f0cf8b38f9cbf783969"
+      "bytes": 859,
+      "sha256": "01c240251ebb7d9f54cf168ce7d8b550a6b5ab77367f190364a73e943100554e"
     },
     {
       "path": "sources/demo-a4-fy2025.pdf",
-      "bytes": 794,
-      "sha256": "c44d15116fca4982fe76b1775a532472dbf22427e9bb475779278ebb3babe00e"
+      "bytes": 859,
+      "sha256": "9adf7725ab812ed99c8bc7c0cf317d45b4413a80019c6a0cb27b8f70aae7bb3c"
     },
     {
       "path": "sources/demo-a4-schedule.pdf",
@@ -199,10 +199,10 @@
     },
     {
       "path": "sources/index.csv",
-      "bytes": 4520,
-      "sha256": "ce5fe76f13a78879fadb5521442c93799dad8cf681124b2ea41b8bce52f54cbe"
+      "bytes": 4660,
+      "sha256": "cf800acd3d04a5de4240984ea1f7b2da3ca011cdb733fe9759d222f1543ca7bb"
     }
   ],
   "file_count": 40,
-  "total_bytes": 62434
+  "total_bytes": 69054
 }
