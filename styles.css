@@ -1194,26 +1194,44 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .year-source { display: block; font-size: .88em; margin-top: .18rem; white-space: normal; }
 .entities-grid .col-years { min-width: 15rem; }
 
-.sched-coverage { margin: 1rem 0; }
-.sched-coverage .link-button { color: var(--link); font: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
-.sched-cov-controls { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin: .7rem 0; }
-.sched-cov-controls > * { max-width: 100%; }
-.sched-coverage .cov-more .table-scroll { max-height: 26rem; overflow: auto; }
+/* Use the same grid, toolbar and pager as the other tabs. The roster
+   owns its own bounded scroll area; sticky headers never overlay examples. */
+.sched-coverage { margin: 1rem 0; min-width: 0; }
+.sched-roster-scope { margin-bottom: .5rem; }
+.sched-coverage .toolbar, .sched-all-fees .toolbar { flex-wrap: wrap; }
+.sched-coverage .chip, .sched-all-fees .chip { max-width: 100%; min-width: 0; }
+.sched-all-fees select, .sched-coverage select { max-width: min(100%, 31rem); }
+.sched-roster-table { max-height: min(58vh, 40rem); max-width: 100%; min-width: 0; overflow: auto; }
+.sched-roster-table .cov-grid thead th { position: sticky; top: 0; z-index: 1; background: var(--paper-2, var(--paper)); }
+.sched-roster-table .cov-grid tbody th { white-space: normal; overflow-wrap: anywhere; }
+.sched-roster-table .cov-grid td { overflow-wrap: anywhere; white-space: normal; }
+.sched-roster-table .cov-grid .schedule-listing { margin-top: .15rem; }
 .sched-cov-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .45rem; }
-.sched-coverage .cov-more thead th { position: sticky; top: 0; }
+.sched-cov-actions [hidden] { display: none; }
+.schedules-column-menu { position: relative; }
+.schedules-column-menu > summary { cursor: pointer; list-style: none; }
+.schedules-column-menu > summary::-webkit-details-marker { display: none; }
+.sched-column-options { padding: .4rem; background: var(--paper); border: 1px solid var(--rule); }
+.sched-ex-nav { margin: .7rem 0; }
+.schedules-grid [hidden] { display: none !important; }
+.scope-carried-note { margin: .45rem 0; }
 @media (max-width: 700px) {
-  .sched-coverage > .table-scroll > table,
-  .sched-coverage > .table-scroll > table > tbody { display: block; min-width: 0; }
-  .sched-coverage > .table-scroll > table > thead { position: absolute; clip-path: inset(50%); }
-  .sched-coverage > .table-scroll > table > tbody > tr {
-    display: grid; grid-template-columns: minmax(0,1fr) auto;
+  .schedules-view { min-width: 0; max-width: 100%; }
+  .sched-roster-table { max-height: none; }
+  .sched-roster-table > .cov-grid,
+  .sched-roster-table > .cov-grid > thead,
+  .sched-roster-table > .cov-grid > tbody { display: block; min-width: 0; }
+  .sched-roster-table > .cov-grid > thead > tr { display: flex; flex-wrap: wrap; }
+  .sched-roster-table .cov-grid thead th { position: static; min-width: 0; }
+  .sched-roster-table > .cov-grid > tbody > tr {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-bottom: 1px solid var(--rule);
   }
-  .sched-coverage > .table-scroll > table > tbody > tr > .cov-bar-cell {
-    grid-column: 1 / -1; min-width: 0; display: grid;
-    grid-template-columns: 7rem minmax(0,1fr); align-items: center;
+  .sched-roster-table > .cov-grid .sched-roster-name { grid-column: 1/-1; }
+  .sched-roster-table > .cov-grid td { min-width: 0; text-align: left; }
+  .sched-roster-table > .cov-grid td[data-heading]::before {
+    display: block; content: attr(data-heading); color: var(--ink-2); font-size: .72rem;
   }
-  .sched-coverage > .table-scroll .cov-bar { grid-template-columns: minmax(2rem,1fr) 3.2rem 5.6rem; }
-  .sched-coverage > .table-scroll .cov-bar-cell::before { content: attr(data-heading); font-size: .76rem; }
+  .sched-roster-table > .cov-grid td[data-heading="Schedule status"] { grid-column: 1/-1; }
 }
 
 .collection-scope summary { cursor: pointer; color: var(--ink); }

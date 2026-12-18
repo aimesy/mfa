@@ -12,7 +12,7 @@
 
 import { parseCsvObjects } from "./lib/csv.js";
 import {
-  buildModel, filterFigures, sortFigures, summarize, entityMatrix, coverageByYear,
+  buildModel, filterFigures, sortFigures, summarize, entityMatrix, statsSeries, statsPeriodKind, statsPeriodMatches, STATS_FIRST_FY,
   fmtUsd, fmtSum, fmtInt, fmtBytes, fmtFy, fyRanges, humanize, scopeLabel, scopeKey, scopeSymbol, entityTypeLabel,
   basisLabel, grossNetLabel, roleLabel, statusLabel, publicationTypeLabel,
   splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, splitChoice, SEP, SORT_COLUMNS, feeKey, fyStartYear, searchTerms,
@@ -30,6 +30,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
+import { sourceFigureOccurrences } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -37,6 +38,10 @@ import {
 import { renderFunds, exportFunds } from "./lib/funds-view.js";
 import { renderEntityPayments, renderRioDellLedger, renderSantaCruzLedger } from "./lib/payments.js";
 import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELECTION_PARTS as SCHEDULE_PARTS } from "./lib/schedules-view.js";
+
+import { renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
+import { renderFeeSummaryTables } from "./lib/fee-summary.js";
+import { captureSharedScope, decodeSharedScope, applySharedScope, putSharedScope, unsupportedSharedScope, dropUnavailableSharedScope } from "./lib/shared-scope.js";
 
 // ============================================================ CONFIG
 
@@ -284,6 +289,7 @@ function hrefWith(params) {
   const p = new URLSearchParams();
   if (cfg.local) p.set("data", cfg.param.data);
   else if (cfg.pinned) p.set("ref", cfg.ref);
+  putSharedScope(sharedScope,(k,v)=>p.set(k,v));
   for (const [k, v] of Object.entries({ view: "", ad: state.ad, sd: state.sd, ...params })) if (v && !(k === "view" && v === DEFAULT_VIEW)) p.set(k, v);
   const qs = p.toString();
   return `${location.pathname}${qs ? `?${qs}` : ""}`;
@@ -318,9 +324,9 @@ const state = {
   // Assembly and Senate districts, one filter for every tab.
   ad: "", sd: "",
   entity: "",
-  eq: "", etype: "", ecounty: "",
+  eq: "", eagency: "", etype: "", ecounty: "",
   esort: { ...DEFAULT_ENTITY_SORT },
-  sq: "", sentity: "", stype: "", sfy: "",
+  sq: "", sentity: "", sagencytype: "", scounty: "", stype: "", sfy: "",
   ssort: { ...DEFAULT_SOURCE_SORT },
   dch: "ad", dn: "",
   dsort: { ...DEFAULT_DISTRICT_SORT },
@@ -328,7 +334,8 @@ const state = {
   fee: "",
   fq: "", fcat: "", ftype: "", fcounty: "", fentity: "",
   fsort: { ...DEFAULT_FEE_SORT },
-  cyr: "", ccls: "", ctype: "", ccounty: "", cq: "", cstat: "",
+  statsYears: "",
+  cyr: "", ccls: "", ctype: "", cagency: "", ccounty: "", cq: "", cstat: "",
   csort: { col: "name", dir: "asc" },
   cpage: 1,
   fa: "", faq: "", facounty: "", fatype: "",
@@ -341,6 +348,21 @@ const state = {
 };
 
 let model = null;
+let sharedScope = {};
+const commonEntityTypes = () => [...new Set([
+  "city","town","county","city_and_county","school_district","unified_school_district",
+  "elementary_school_district","high_school_district","special_district","joint_powers_authority",
+  ...(model?.entities || []).map(e=>e.type).filter(Boolean),
+])];
+const captureScope = () => {sharedScope = captureSharedScope(state.view,state,sharedScope,{types:commonEntityTypes()});};
+function sharedNote() {
+  const inactive = unsupportedSharedScope(state.view,sharedScope);
+  if(!inactive.length)return null;
+  return el("p",{class:"muted scope-carried-note"},
+    "Kept for other tabs, not applied here: ", inactive.map(([,label])=>label).join(", "), ". ",
+    el("button",{type:"button",class:"btn",text:"Drop these filters",onclick:()=>{sharedScope=dropUnavailableSharedScope(state.view,sharedScope);update();}}));
+}
+
 let columns = [];
 let manifestPromise = null;
 let evidenceHashPromise = null;
@@ -424,6 +446,7 @@ function readState() {
     entity: cleanChoice(p.get("entity")),
     source: p.get("source") || "",
   };
+  state.statsYears = p.get("statsYears") === "all" ? "all" : "";
   legacyFy = null;
   if (!state.filters.fy) {
     const from = FY_PART.test(p.get("from") || "") ? p.get("from") : "";
@@ -441,11 +464,14 @@ function readState() {
   state.pageSize = PAGE_SIZES.includes(size) ? size : 100;
   state.entity = p.get("e") || "";
   state.eq = p.get("eq") || "";
+  state.eagency = cleanChoice(p.get("eagency"));
   state.etype = cleanChoice(p.get("etype"));
   state.ecounty = cleanChoice(p.get("ecounty"));
   state.esort = parseSort(p.get("esort"), DEFAULT_ENTITY_SORT, ENTITY_SORTS);
   state.sq = p.get("sq") || "";
   state.sentity = cleanChoice(p.get("sentity"));
+  state.sagencytype = cleanChoice(p.get("sagencytype"));
+  state.scounty = cleanChoice(p.get("scounty"));
   state.stype = cleanChoice(p.get("stype"), undefined, sourceTypeNorm);
   state.sfy = cleanChoice(p.get("sfy"), fyPart);
   state.ssort = parseSort(p.get("ssort"), DEFAULT_SOURCE_SORT, SOURCE_SORTS);
@@ -466,6 +492,7 @@ function readState() {
   // qualified by its class ("school:unified_school_district").
   state.ctype = cleanChoice(p.get("ctype"), (v) => v.length <= 300 && (!v.includes(":") || COVERAGE_CLASSES.includes(v.slice(0, v.indexOf(":")))));
   state.ccounty = cleanChoice(p.get("ccounty"));
+  state.cagency = cleanChoice(p.get("cagency"));
   state.cq = p.get("cq") || "";
   state.cstat = cleanChoice(p.get("cstat"), (v) => COVERAGE_STATUSES.some(([k]) => k && k === v));
   state.csort = parseSort(p.get("csort"), DEFAULT_COVERAGE_SORT, COVERAGE_SORTS);
@@ -485,6 +512,9 @@ function readState() {
   state.doc = state.figure ? "" : p.get("doc") || "";
   state.tab = p.get("tab") === "original" ? "original" : "outlined";
   state.pg = Number.parseInt(p.get("pg"), 10) || null;
+  sharedScope=Object.fromEntries(Object.entries(decodeSharedScope(p)).filter(([,v])=>v));
+  applySharedScope(state.view,state,sharedScope,{types:commonEntityTypes(),params:p});
+  captureScope();
 }
 
 function stateParams({ pinRef = false } = {}) {
@@ -494,18 +524,21 @@ function stateParams({ pinRef = false } = {}) {
   if (state.view !== DEFAULT_VIEW) p.set("view", state.view);
   const f = state.filters;
   const put = (k, v) => { if (v) p.set(k, v); };
+  putSharedScope(sharedScope,put);
   put("ad", state.ad);
   put("sd", state.sd);
-  if (state.view === "figures") {
+  if (state.view === "figures" || state.view === "stats") {
     put("q", f.q); put("type", f.type); put("county", f.county); put("cat", f.cat); put("law", f.law); put("area", f.area); put("scope", f.scope);
     put("fy", f.fy); put("arith", f.arith); put("entity", f.entity); put("source", f.source);
-    put("sort", sortParam(state.sort, DEFAULT_SORT));
-    if (state.page > 1) p.set("page", state.page);
-    if (state.pageSize !== 100) p.set("size", state.pageSize);
+    if (state.view === "figures") {
+      put("sort", sortParam(state.sort, DEFAULT_SORT));
+      if (state.page > 1) p.set("page", state.page);
+      if (state.pageSize !== 100) p.set("size", state.pageSize);
+    } else put("statsYears", state.statsYears);
   } else if (state.view === "entities") {
     put("e", state.entity);
     if (!state.entity) {
-      put("eq", state.eq); put("etype", state.etype); put("ecounty", state.ecounty);
+      put("eq", state.eq); put("eagency",state.eagency); put("etype", state.etype); put("ecounty", state.ecounty);
       put("esort", sortParam(state.esort, DEFAULT_ENTITY_SORT));
     }
   } else if (state.view === "fees") {
@@ -517,15 +550,16 @@ function stateParams({ pinRef = false } = {}) {
       put("fsort", sortParam(state.fsort, DEFAULT_FEE_SORT));
     }
   } else if (state.view === "sources") {
-    put("sq", state.sq); put("sentity", state.sentity); put("stype", state.stype); put("sfy", state.sfy);
+    put("sq", state.sq); put("sentity", state.sentity); put("sagencytype",state.sagencytype); put("scounty",state.scounty); put("stype", state.stype); put("sfy", state.sfy);
     put("ssort", sortParam(state.ssort, DEFAULT_SOURCE_SORT));
   } else if (state.view === "districts") {
+    put("q",f.q); put("type",f.type); put("county",f.county); put("cat",f.cat); put("scope",f.scope); put("fy",f.fy); put("entity",f.entity);
     if (state.dch !== "ad") p.set("dch", state.dch);
     put("dn", state.dn);
     if (state.dn) put("dpsort", sortParam(state.dpsort, DEFAULT_DISTRICT_PAGE_SORT));
     else put("dsort", sortParam(state.dsort, DEFAULT_DISTRICT_SORT));
   } else if (state.view === "coverage") {
-    put("cyr", state.cyr); put("ccls", state.ccls); put("ctype", state.ctype); put("ccounty", state.ccounty); put("cq", state.cq); put("cstat", state.cstat);
+    put("cyr", state.cyr); put("ccls", state.ccls); put("ctype", state.ctype); put("ccounty", state.ccounty); put("cagency",state.cagency); put("cq", state.cq); put("cstat", state.cstat);
     put("csort", sortParam(state.csort, DEFAULT_COVERAGE_SORT));
     if (state.cpage > 1) p.set("cpage", state.cpage);
   } else if (state.view === "funds") {
@@ -560,6 +594,7 @@ function urlFor(opts) {
 }
 
 function writeUrl(push = false) {
+  captureScope();
   const url = urlFor();
   if (url === `${location.pathname}${location.search}`) return;
   history[push ? "pushState" : "replaceState"](null, "", url);
@@ -870,14 +905,15 @@ const TABS = {
   },
   entities: {
     label: "Jurisdictions",
-    filter: () => ({ eq: state.eq, etype: state.etype, ecounty: state.ecounty, ad: state.ad, sd: state.sd }),
+    filter: () => ({ eq: state.eq, eagency:state.eagency, etype: state.etype, ecounty: state.ecounty, ad: state.ad, sd: state.sd }),
     rows: (f) => entityMatches(f),
     set: (k, v) => { state[k] = v; },
-    clear: () => { state.eq = ""; state.etype = ""; state.ecounty = ""; },
+    clear: () => { state.eq = ""; state.eagency=""; state.etype = ""; state.ecounty = ""; },
     agency: (e) => releaseWhere(e.name),
-    boxes: ["etype", "ecounty"],
-    tags: ["etype", "ecounty"],
+    boxes: ["eagency","etype","ecounty"],
+    tags: ["eagency","etype","ecounty"],
     defs: {
+      eagency: {label:"Jurisdiction",many:true,value:e=>e.name,text:v=>v},
       etype: { label: "Type", value: (e) => e.type, text: noneText(entityTypeLabel) },
       ecounty: { label: "County", value: (e) => e.county, text: noneText((c) => c) },
     },
@@ -900,39 +936,65 @@ const TABS = {
   },
   sources: {
     label: "Sources",
-    filter: () => ({ sq: state.sq, sentity: state.sentity, stype: state.stype, sfy: state.sfy, ad: state.ad, sd: state.sd }),
+    filter: () => ({ sq: state.sq, sentity: state.sentity, sagencytype:state.sagencytype, scounty:state.scounty, stype: state.stype, sfy: state.sfy, ad: state.ad, sd: state.sd }),
     rows: (f) => sourceMatches(f),
     set: (k, v) => { state[k] = v; },
-    clear: () => { state.sq = ""; state.sentity = ""; state.stype = ""; state.sfy = ""; },
+    clear: () => { state.sq = ""; state.sentity = ""; state.sagencytype=""; state.scounty=""; state.stype = ""; state.sfy = ""; },
     agency: (s) => releaseWhere(s.receiving_entity),
-    boxes: ["stype", "sfy"],
-    tags: ["sentity", "stype", "sfy"],
+    boxes: ["sentity","sagencytype","scounty","stype","sfy"],
+    tags: ["sentity","sagencytype","scounty","stype","sfy"],
     defs: {
-      sentity: { label: "Agency", many: true, value: (s) => s.receiving_entity, text: (v) => v },
+      sagencytype:{label:"Entity type",value:s=>releaseWhere(s.receiving_entity)[1]?.type,text:noneText(entityTypeLabel)},
+      scounty:{label:"County",value:s=>releaseWhere(s.receiving_entity)[1]?.county,text:noneText(v=>v)},
+      sentity: { label: "Jurisdiction", many: true, value: (s) => s.receiving_entity, text: (v) => v },
       stype: { label: "Publication type", value: sourceType, text: noneText((v) => v) },
       sfy: { label: "Covers", sort: "num", value: (s) => coversYears(s), text: noneText(fmtFy, "(no year named)") },
     },
   },
   coverage: {
     label: "Coverage",
-    filter: () => ({ ccls: state.ccls, ctype: state.ctype, ccounty: state.ccounty, cq: state.cq, cstat: state.cstat, ad: state.ad, sd: state.sd }),
+    filter: () => ({ ccls: state.ccls, ctype: state.ctype, ccounty: state.ccounty, cagency:state.cagency, cq: state.cq, cstat: state.cstat, ad: state.ad, sd: state.sd }),
     rows: (f) => (coverageData ? coverageMatches(coverageData, f) : []),
     set: (k, v) => { state[k] = v; },
-    clear: () => { state.ccls = ""; state.ctype = ""; state.ccounty = ""; state.cq = ""; state.cstat = ""; },
+    clear: () => { state.ccls = ""; state.ctype = ""; state.ccounty = ""; state.cagency=""; state.cq = ""; state.cstat = ""; },
     agency: (a) => [a.name, { type: a.type, county: a.county }],
     needs: () => loadCoverage(),
-    boxes: ["ctype", "ccounty", "cstat"],
-    tags: ["ctype", "ccounty", "cstat"],
+    boxes: ["cagency","ctype","ccounty","cstat"],
+    tags: ["cagency","ctype","ccounty","cstat"],
     defs: {
       // One tree for class (parents) and type (children); see coverageTypeTest.
       ctype: {
         label: "Type", tree: true, sort: "given", clear: { ccls: "" },
         text: coverageTypeText, options: coverageTypeOptions, get: coverageTypeRaw, apply: (v) => setCoverageTypes(v),
       },
+      cagency:{label:"Jurisdiction",many:true,value:a=>a.name,text:v=>v},
       ccounty: { label: "County", value: (a) => a.county, text: noneText((c) => c) },
       cstat: { label: "Status", sort: "given", text: (v) => COVERAGE_STATUS_LABEL.get(v) || v, options: coverageStatusOptions },
     },
   },
+};
+
+// Stats uses the same figures and filter semantics as the Figures tab. Its
+// default year window is applied to its aggregates, not silently globally.
+TABS.stats = {
+  ...TABS.figures,
+  label: "Stats",
+  rows: (f) => statsRows(f),
+  clear: () => { TABS.figures.clear(); state.statsYears = ""; },
+  defs: {
+    ...TABS.figures.defs,
+    fy: { ...TABS.figures.defs.fy, label: "Reporting period", text: noneText(statsPeriodLabel) },
+  },
+};
+
+// Chamber geography and issuer/figure scope are different axes. The same
+// Figures selectors narrow the evidence, not the district boundaries.
+TABS.districts = {
+  ...TABS.figures, label: "Districts",
+  filter: () => ({...state.filters,ad:"",sd:""}),
+  boxes: ["entity","type","county","fy","cat","scope"],
+  tags: ["entity","type","county","fy","cat","scope"],
+  rows: (f) => figureRows({...f,ad:"",sd:""}),
 };
 
 // Pages reset when a filter changes, and the district filter reaches every tab.
@@ -1039,12 +1101,12 @@ function filtersToggle(bar) {
 }
 
 // Search, then the boxes (folded behind Filters on a phone), then Clear.
-function filterToolbar(bar, view, search, after = []) {
+function filterToolbar(bar, view, search, after = [], { chambers=true } = {}) {
   const tab = TABS[view];
   bar.append(
     search,
     filtersToggle(bar),
-    el("span", { class: "filters-more", id: "filters-more" }, [...tab.boxes, ...CHAMBERS].map((k) => filterBoxButton(boxSpec(view, k)))),
+    el("span", { class: "filters-more", id: "filters-more" }, [...tab.boxes, ...(chambers ? CHAMBERS : [])].map((k) => filterBoxButton(boxSpec(view, k)))),
     el("button", { class: "btn", type: "button", text: "Clear", onclick: () => { toolbarView = ""; clearTab(view); } }),
     ...after,
   );
@@ -1063,11 +1125,12 @@ function renderToolbar() {
   toolbarView = key;
   bar.replaceChildren();
   // Funds and Schedules draw their own controls above their tables.
-  bar.hidden = key === "stats" || key === "dossier" || key === "funds" || key === "schedules";
+  bar.hidden = key === "dossier" || key === "funds" || key === "schedules";
   const sep = () => el("span", { class: "sep" });
-  if (key === "figures") {
+  if (key === "figures" || key === "stats") {
     const setQ = (v) => { state.filters.q = v; state.page = 1; update(); };
-    filterToolbar(bar, "figures", chip("Search", searchInput("q", state.filters.q, "jurisdiction, fee, label…", setQ)), [sep(), copyLinkButton()]);
+    filterToolbar(bar, key, chip("Search", searchInput("q", state.filters.q, "jurisdiction, fee, label…", setQ)),
+      [sep(), copyLinkButton(), ...(key === "stats" ? [statsYearsToggle()] : [])]);
   } else if (key === "entities") {
     filterToolbar(bar, "entities", chip("Search", searchInput("eq", state.eq, "jurisdiction or county", (v) => { state.eq = v; update(); })));
   } else if (key === "fees") {
@@ -1078,7 +1141,8 @@ function renderToolbar() {
     filterToolbar(bar, "coverage", chip("Search", searchInput("cq", state.cq, "jurisdiction or county", (v) => { state.cq = v; state.cpage = 1; update(); })),
       [sep(), copyLinkButton(), coverageYearsToggle()]);
   } else if (key === "districts") {
-    bar.append(chamberSwitch(), sep(), copyLinkButton());
+    filterToolbar(bar, "districts", chip("Search", searchInput("q", state.filters.q, "jurisdiction, fee or source label",
+      (v)=>{state.filters.q=v;update();})), [chamberSwitch(), sep(), copyLinkButton()], {chambers:false});
   } else if (key === "permits") {
     bar.append(...permitsToolbar(permitsCtx()));
   }
@@ -1093,6 +1157,8 @@ function syncToolbar() {
   set("cq", state.cq);
   refreshFilterBoxes();
   for (const b of document.querySelectorAll(".cov-years-toggle [data-cyr]")) b.setAttribute("aria-pressed", b.dataset.cyr === state.cyr ? "true" : "false");
+  for (const b of document.querySelectorAll("[data-stats-years]")) b.setAttribute("aria-pressed",
+    !state.filters.fy && b.dataset.statsYears === state.statsYears ? "true" : "false");
   for (const b of document.querySelectorAll(".chamber-switch [data-dch]")) b.setAttribute("aria-pressed", b.dataset.dch === state.dch ? "true" : "false");
   syncPermitsToolbar(state);
 }
@@ -1114,11 +1180,11 @@ function renderAll() {
   renderTabs();
   renderToolbar();
   const ck = JSON.stringify([state.view, state.filters, state.sort, state.page, state.pageSize, state.entity, state.ad, state.sd, Boolean(districts),
-    state.eq, state.etype, state.ecounty, state.esort, state.sq, state.sentity, state.stype, state.sfy, state.ssort,
+    state.eq, state.eagency, state.etype, state.ecounty, state.esort, state.sq, state.sentity, state.sagencytype,state.scounty,state.stype, state.sfy, state.ssort,
     state.fee, state.fq, state.fcat, state.ftype, state.fcounty, state.fentity, state.fsort,
-    state.cyr, state.ccls, state.ctype, state.ccounty, state.cq, state.cstat, state.csort, state.cpage,
+    state.statsYears, state.cyr, state.ccls, state.ctype, state.ccounty, state.cagency, state.cq, state.cstat, state.csort, state.cpage,
     state.dch, state.dn, state.dsort, state.dpsort,
-    state.fa, state.facounty, state.fatype, state.sc, permitsKey(state.permits)]);
+    state.fa, state.facounty, state.fatype, state.sc, permitsKey(state.permits), sharedScope]);
   if (ck !== contentKey) {
     contentKey = ck;
     renderContent();
@@ -1131,6 +1197,7 @@ function renderContent() {
   const content = $("content");
   content.replaceChildren();
   if (districtGate(content)) return;
+  const inactive=sharedNote(); if(inactive)content.append(inactive);
   if (state.view === "figures") renderFigures(content);
   else if (state.view === "entities") {
     if (state.entity) renderEntityDossier(content);
@@ -1556,6 +1623,7 @@ function entityMatches(f) {
   const q = (f.eq || "").trim().toLowerCase();
   const inDistricts = districtTest(f);
   return model.entities.filter((e) => {
+    if (f.eagency && !matchesChoice(f.eagency,e.name)) return false;
     if (f.etype && !matchesChoice(f.etype, e.type)) return false;
     if (f.ecounty && !matchesChoice(f.ecounty, e.county)) return false;
     if (q && !`${e.name}\n${e.county}`.toLowerCase().includes(q)) return false;
@@ -2100,6 +2168,8 @@ function sourceMatches(f) {
   const q = (f.sq || "").trim().toLowerCase();
   const inDistricts = districtTest(f);
   return model.sources.filter((s) => (!f.sentity || matchesChoice(f.sentity, s.receiving_entity)) &&
+    (!f.sagencytype || matchesChoice(f.sagencytype, releaseWhere(s.receiving_entity)[1]?.type || "")) &&
+    (!f.scounty || matchesChoice(f.scounty, releaseWhere(s.receiving_entity)[1]?.county || "")) &&
     (!f.stype || matchesChoice(f.stype, sourceType(s))) &&
     (!f.sfy || coversMatch(f.sfy, s)) &&
     (!q || s._search.includes(q)) &&
@@ -2191,22 +2261,77 @@ function renderSources(content) {
 
 let statsData = null;
 
+function statsPeriodLabel(period) {
+  return statsPeriodKind(period) === "calendar" ? `Calendar ${period}` : fmtFy(period);
+}
+
+function statsRows(filters) {
+  return figureRows(filters).filter(f => statsPeriodMatches(f.fy, filters.fy, state.statsYears === "all"));
+}
+
+function statsYearsToggle() {
+  const option = (key, text) => el("button", {
+    class: "btn", type: "button", "data-stats-years": key,
+    "aria-pressed": !state.filters.fy && state.statsYears === key ? "true" : "false", text,
+    onclick: () => {
+      if (!state.filters.fy && state.statsYears === key) return;
+      state.statsYears = key;
+      state.filters.fy = "";
+      update();
+    },
+  });
+  return el("span", { class: "cov-years-toggle", role: "group", "aria-label": "Stats year range" },
+    option("", `FY ${fmtFy(STATS_FIRST_FY)} onward`), option("all", "All years"));
+}
+
+function assessedStatsTable() {
+  const f=TABS.stats.filter();
+  const descriptors=[];
+  if(f.cat)descriptors.push("reported fee categories");
+  if(f.law)descriptors.push("reported statutes");
+  if(f.area)descriptors.push("reported service areas");
+  if(f.arith)descriptors.push("report arithmetic checks");
+  if(f.source)descriptors.push("report publication");
+  if(f.fy && splitChoice(f.fy).some(y=>statsPeriodKind(y)!=="fiscal"))descriptors.push("non-fiscal reporting periods");
+  const tests=searchTerms(f.q);
+  const inDistricts=districtTest(f);
+  return renderAssessedSummaryTable({fetchText,
+    unavailable:descriptors.length ? "The reviewed assessments cannot be matched to these report filters: "+descriptors.join(", ")+". Clear those filters to see the assessment table." : "",
+    selectRow:r=>{
+      const where=releaseWhere(r.entity);
+      if(f.entity && !matchesChoice(f.entity,r.entity))return false;
+      if(f.type && !matchesChoice(f.type,r.entityType))return false;
+      if(f.county && !matchesChoice(f.county,where[1]?.county || ""))return false;
+      if(inDistricts && !inDistricts(...where))return false;
+      if(f.scope && !matchesChoice(f.scope,r.parent==="unknown"?"not_split":r.parent))return false;
+      if(!statsPeriodMatches(r.fy,f.fy,state.statsYears==="all"))return false;
+      const hay=[r.entity,r.program,r.label,r.group,r.tag,r.fy,r.id].join(" ").toLowerCase();
+      return tests.every(t=>hay.includes(t));
+    }});
+}
 function renderStatsView(content) {
-  const figs = model.figures;
-  const firstFy = model.years[0];
-  const lastFy = model.years[model.years.length - 1];
+  const figs = TABS.stats.rows(TABS.stats.filter());
+  const { fiscal, calendar, other } = statsSeries(figs, model.years, state.filters.fy, state.statsYears === "all");
+  const shownFiscal = fiscal.filter(r => r.figures > 0);
   const basisStated = (f) => !["", "Not stated"].includes(basisLabel(f.primary.accounting_basis_source_read));
   content.append(el("div", { class: "stats-view" },
-    districtElsewhereNote("Stats cover the whole release, and their links open the other tabs under the filter."),
+    el("div", { class: "result-bar" },
+      el("span", { class: "active-filters" }, searchTag(state.filters.q, () => setFilter("stats", "q", "")), boxTags("stats")),
+      districtNote()),
     el("div", { class: "tiles" },
       tile("Printed figures", fmtInt(figs.length)),
-      tile("Data rows", fmtInt(model.rows.length)),
-      tile("Jurisdictions", fmtInt(model.entities.length)),
-      tile("Fees", fmtInt(model.fees.length)),
-      tile("Source publications", fmtInt(model.sources.length)),
-      tile("Fiscal years", fmtInt(model.years.length), `${fmtFy(firstFy)} to ${fmtFy(lastFy)}`)),
+      tile("Data rows", fmtInt(figs.reduce((sum, f) => sum + f.rows.length, 0))),
+      tile("Jurisdictions", fmtInt(new Set(figs.map(f => f.entity)).size)),
+      tile("Fees", fmtInt(new Set(figs.map(f => f.fee).filter(Boolean)).size)),
+      tile("Source publications", fmtInt(new Set(figs.map(f => f.sourceId).filter(Boolean)).size)),
+      tile("Fiscal years with figures", fmtInt(shownFiscal.length),
+        shownFiscal.length ? fyRanges(shownFiscal.map(r => r.fy)) : "")),
     el("h3", { class: "section-label", text: "Figures by fiscal year" }),
-    coverageChart(coverageByYear(figs)),
+    shownFiscal.length ? coverageChart(fiscal) : el("p", { class: "muted", text: "No fiscal-year figures match these filters." }),
+    calendar.length ? statsBlock("Calendar-year reports", statsPeriodsTable(calendar, "Calendar year")) : null,
+    other.length ? statsBlock("Other reporting periods", statsPeriodsTable(other, "Reporting period")) : null,
+    renderFeeSummaryTables(figs, {overlapReference: model.figures}),
+    assessedStatsTable(),
     el("div", { class: "stats-cols" },
       el("div", { class: "stats-col" },
         statsBlock("Fee category", breakdownTable("Category", figs, (f) => (f.cat || "").split("/")[0], namespaceLabel, (v) => ({ cat: v || NONE }))),
@@ -2251,9 +2376,18 @@ function statsTable(heads, rows) {
 
 // A name in a stats table that lists the figures it counts.
 function filterLink(text, filters) {
+  // A breakdown link must open exactly the figures it just counted, including
+  // Stats' implicit recent-period scope when no explicit year was selected.
+  const implicitYears = model.years.filter(fy => statsPeriodMatches(fy, "", false)).join(SEP);
+  const scope = { ...state.filters,
+    fy: state.filters.fy || (state.statsYears === "all" ? "" : implicitYears), ...filters };
+  if (filters.cat && state.filters.cat) {
+    const sameGroup = splitChoice(state.filters.cat).filter(cat => cat.split("/")[0] === filters.cat);
+    if (sameGroup.length) scope.cat = sameGroup.join(SEP);
+  }
   return el("a", {
-    href: figuresHref(filters), text,
-    onclick: (ev) => { ev.preventDefault(); showFiltered(filters); },
+    href: figuresHref(scope), text,
+    onclick: (ev) => { ev.preventDefault(); showFiltered(scope); },
   });
 }
 
@@ -2263,10 +2397,10 @@ function breakdownTable(head, figs, key, label, filters) {
   for (const f of figs) {
     const k = key(f) || "";
     let g = groups.get(k);
-    if (!g) groups.set(k, (g = { k, figures: 0, entities: new Set(), sum: 0 }));
+    if (!g) groups.set(k, (g = { k, figures: 0, entities: new Set(), sum: null }));
     g.figures += 1;
     g.entities.add(f.entity);
-    if (f.primary._primary && Number.isFinite(f.value)) g.sum += f.value;
+    if (f.primary._primary && Number.isFinite(f.value)) g.sum = (g.sum ?? 0) + f.value;
   }
   const name = (k) => (k ? label(k) : "Not recorded");
   const rows = [...groups.values()]
@@ -2275,7 +2409,7 @@ function breakdownTable(head, figs, key, label, filters) {
       el("td", {}, filterLink(name(g.k), filters(g.k))),
       el("td", { class: "num", text: fmtInt(g.figures) }),
       el("td", { class: "num", text: fmtInt(g.entities.size) }),
-      el("td", { class: "num", text: fmtSum(g.sum) })));
+      el("td", { class: "num", text: fmtSum(g.sum) || "—" })));
   return statsTable([head, "Figures", "Jurisdictions", "Sum"], rows);
 }
 
@@ -2285,7 +2419,7 @@ function shareTable(figs, tests) {
     return el("tr", {},
       el("td", {}, filters ? filterLink(text, filters) : text),
       el("td", { class: "num", text: fmtInt(n) }),
-      el("td", { class: "num", text: `${Math.round((100 * n) / figs.length)}%` }));
+      el("td", { class: "num", text: figs.length ? `${Math.round((100 * n) / figs.length)}%` : "—" }));
   }));
 }
 
@@ -2314,7 +2448,8 @@ function fillStats() {
   const kv = (k, v) => el("tr", {}, el("th", { scope: "row", text: k }), el("td", { class: "num", text: v }));
   const links = (k, ...items) => el("tr", {}, el("th", { scope: "row", text: k }),
     el("td", {}, items.flatMap((a, i) => (i ? [" · ", a] : [a]))));
-  slot.replaceChildren(el("div", { class: "stats-cols" },
+  slot.replaceChildren(el("h3", { class: "section-label", text: "Whole release" }),
+    el("div", { class: "stats-cols" },
     el("div", { class: "stats-col" },
       el("section", { class: "stats-block" },
         el("h3", { class: "section-label", text: "Review" }),
@@ -2377,14 +2512,16 @@ function coverageChart(data) {
     const bar = svg("path", { class: "bar", d: path });
     const hit = svg("rect", {
       class: "hit", x: m.left + i * band, y: m.top, width: band, height: ih, tabindex: 0,
-      "aria-label": `FY ${fmtFy(d.fy)}: ${d.figures} figures from ${d.entities} jurisdictions`,
+      "aria-label": `FY ${fmtFy(d.fy)}: ${d.figures ? `${d.figures} figures from ${d.entities} jurisdictions` : d.missingPeriod ? "no figures in the release" : "no matching figures"}`,
     });
     const show = (ev) => {
       bar.classList.add("on");
       showTooltip(ev, [
         el("strong", { text: `${fmtInt(d.figures)} figure${d.figures === 1 ? "" : "s"}` }),
         el("div", { text: `FY ${fmtFy(d.fy)}` }),
-        el("div", { class: "muted", text: `${fmtInt(d.entities)} jurisdiction${d.entities === 1 ? "" : "s"} · sum ${fmtSum(d.sum)}` }),
+        el("div", { class: "muted", text: d.figures
+          ? `${fmtInt(d.entities)} jurisdiction${d.entities === 1 ? "" : "s"} · sum ${fmtSum(d.sum) || "not recorded"}`
+          : d.missingPeriod ? "No figures in the release" : "No matching figures" }),
       ]);
     };
     const hide = () => { bar.classList.remove("on"); hideTooltip(); };
@@ -2394,19 +2531,23 @@ function coverageChart(data) {
     hit.addEventListener("blur", hide);
     root.append(bar, hit);
     const start = Number(d.fy.slice(0, 4));
-    if (start % 5 === 0 || i === data.length - 1) {
+    if (data.length <= 7 || start % 5 === 0 || i === 0 || (i === data.length - 1 && start % 5 > 1)) {
       root.append(svg("text", { class: "tick", x: m.left + i * band + band / 2, y: H - 8, "text-anchor": "middle", text: fmtFy(d.fy) }));
     }
   });
   root.append(svg("line", { class: "axis", x1: m.left, x2: W - m.right, y1: m.top + ih, y2: m.top + ih }));
   const table = el("details", { class: "chart-table" },
     el("summary", { text: "Show as a table" }),
-    el("table", { class: "grid" },
-      el("thead", {}, el("tr", {}, ["Fiscal year", "Figures", "Jurisdictions", "Sum of figures"].map((h, i) => el("th", { scope: "col", class: i ? "num" : "", text: h })))),
-      el("tbody", {}, data.map((d) => el("tr", {},
-        el("td", { text: fmtFy(d.fy) }), el("td", { class: "num", text: fmtInt(d.figures) }),
-        el("td", { class: "num", text: fmtInt(d.entities) }), el("td", { class: "num", text: fmtSum(d.sum) }))))));
+    statsPeriodsTable(data, "Fiscal year"));
   return el("figure", { class: "chart-wrap" }, root, table);
+}
+
+function statsPeriodsTable(rows, heading) {
+  return statsTable([heading, "Figures", "Jurisdictions", "Sum of figures"], rows.map(d => el("tr", {},
+    el("th", { scope: "row" }, d.figures ? filterLink(fmtFy(d.fy), { fy: d.fy }) : fmtFy(d.fy)),
+    el("td", { class: "num", text: d.figures ? fmtInt(d.figures) : d.missingPeriod ? "No figures in the release" : "No matching figures" }),
+    el("td", { class: "num", text: d.figures ? fmtInt(d.entities) : "—" }),
+    el("td", { class: "num", text: fmtSum(d.sum) || "—" }))));
 }
 
 function niceStep(x) {
@@ -2690,7 +2831,7 @@ function coverageScope(d, f = TABS.coverage.filter()) {
   const typeOk = coverageTypeTest(f);
   const inDistricts = districtTest(f);
   const m = coverageMask(d);
-  return d.agencies.filter((a) => (m & ~a.excluded) && (!typeOk || typeOk(a)) && (!f.ccounty || matchesChoice(f.ccounty, a.county)) &&
+  return d.agencies.filter((a) => (!f.cagency || [a.name,...(a.names || []),...(a.aliases || [])].some(n=>matchesChoice(f.cagency,n))) && (m & ~a.excluded) && (!typeOk || typeOk(a)) && (!f.ccounty || matchesChoice(f.ccounty, a.county)) &&
     (!inDistricts || inDistricts(a.name, { type: a.type, county: a.county })));
 }
 
@@ -2875,7 +3016,7 @@ function setCoverage(params, push = true) {
 
 function coverageLink(text, params) {
   return el("a", {
-    href: hrefWith({ view: "coverage", cyr: state.cyr, ccls: state.ccls, ctype: state.ctype, ccounty: state.ccounty, cq: state.cq, cstat: state.cstat, ...params }), text,
+    href: hrefWith({ view: "coverage", cyr: state.cyr, ccls: state.ccls, ctype: state.ctype, ccounty: state.ccounty, cagency:state.cagency, cq: state.cq, cstat: state.cstat, ...params }), text,
     onclick: (ev) => { ev.preventDefault(); setCoverage(params); },
   });
 }
@@ -3570,7 +3711,7 @@ function unmappedRosterText(cov) {
 function districtGate(content) {
   if (districts) return false;
   const page = (state.view === "entities" && state.entity) || (state.view === "fees" && state.fee);
-  const needs = state.view === "districts" || ((state.ad || state.sd) && !page && state.view !== "stats");
+  const needs = state.view === "districts" || ((state.ad || state.sd) && !page);
   if (!needs) return false;
   const msg = el("p", { class: "muted", text: "Loading legislative districts…" });
   content.append(msg);
@@ -3640,9 +3781,11 @@ function districtLines(name, opts) {
   return box;
 }
 
-// Opens a tab with only the one district as its filter.
+// Opens a tab scoped to one district and the carried issuer/evidence filters.
 function openFiltered(view, ch, n) {
+  captureScope();
   TABS[view].clear();
+  applySharedScope(view,state,sharedScope,{types:commonEntityTypes()});
   state.ad = ch === "ad" ? String(n) : "";
   state.sd = ch === "sd" ? String(n) : "";
   state.view = view;
@@ -3683,9 +3826,19 @@ function chamberSwitch() {
 let districtAgg = null;
 
 function districtAggregates() {
-  if (districtAgg?.districts === districts && districtAgg.model === model) return districtAgg;
+  const filters=TABS.districts.filter();
+  const key=JSON.stringify(filters);
+  if (districtAgg?.districts === districts && districtAgg.model === model && districtAgg.key === key) return districtAgg;
   const byRecord = new Map();
-  for (const e of model.entities) {
+  const figuresByEntity = new Map();
+  for(const fig of TABS.districts.rows(filters)){
+    if(!figuresByEntity.has(fig.entity)) figuresByEntity.set(fig.entity,[]);
+    figuresByEntity.get(fig.entity).push(fig);
+  }
+  for (const original of model.entities) {
+    const figures=figuresByEntity.get(original.name);
+    if(!figures?.length)continue;
+    const e={...original,figures,sum:summarize(figures).sum,years:new Set(figures.map(f=>f.fy))};
     const rec = districts.lookup(...releaseWhere(e.name));
     if (!rec) continue;
     if (!byRecord.has(rec.key)) byRecord.set(rec.key, []);
@@ -3707,12 +3860,16 @@ function districtAggregates() {
     const names = [...list].sort((a, b) => b.figures.length - a.figures.length || a.name.localeCompare(b.name));
     published.set(key, { main: names[0], names, figures, sum, years: [...years].sort() });
   }
-  const out = { districts, model, published };
+  const out = { districts, model, published, key };
+  const selectedIssuer = new Set(splitChoice(filters.entity).map(n=>districts.lookup(...releaseWhere(n))?.key).filter(Boolean));
   for (const ch of CHAMBERS) {
     const rows = districts.chambers[ch].map((c) => ({
       n: c.n, label: c.label, counties: c.counties, agencies: [], muni: 0, muniFig: 0, school: 0, special: 0, figures: 0, sum: 0, withFigures: 0,
     }));
     for (const rec of districts.agencies()) {
+      if(filters.entity&&!selectedIssuer.has(rec.key))continue;
+      if(filters.type&&!matchesChoice(filters.type,rec.type || ""))continue;
+      if(filters.county&&!matchesChoice(filters.county,rec.county || ""))continue;
       const pub = published.get(rec.key) || null;
       for (const d of rec[ch]) {
         const row = rows[d.n - 1];
@@ -3755,7 +3912,9 @@ function renderDistricts(content) {
   const ch = state.dch;
   const row = state.dn ? agg[ch][Number(state.dn) - 1] : null;
   content.append(el("div", { class: "districts-view" }, districtCallout(),
-    districtElsewhereNote(row ? `This page lists every agency touching ${row.label}.` : "This tab lists every district."),
+    el("div",{class:"active-filters"},boxTags("districts")),
+    el("p",{class:"muted",text:"Jurisdiction, entity type and county narrow the mapped agencies. Year, category, land use and figure search narrow the reported figures, not the boundaries."}),
+    districtElsewhereNote(row ? `This page lists mapped agencies in scope touching ${row.label}.` : "This tab lists every district."),
     row ? districtPage(agg, ch, row) : districtList(agg, ch)));
 }
 
@@ -3763,10 +3922,14 @@ function districtRows(agg, ch) {
   const s = state.dsort;
   const val = {
     n: (r) => r.n, counties: (r) => r.counties.length, muni: (r) => r.muni, muniFig: (r) => r.muniFig,
-    school: (r) => r.school, special: (r) => r.special, figures: (r) => r.figures, sum: (r) => (r.withFigures ? r.sum : -Infinity),
+    school: (r) => r.school, special: (r) => r.special, figures: (r) => r.figures, sum: (r) => (r.withFigures ? r.sum : null),
   }[s.col];
   const sign = s.dir === "asc" ? 1 : -1;
-  return [...agg[ch]].sort((a, b) => sign * (val(a) - val(b)) || a.n - b.n);
+  return [...agg[ch]].sort((a, b) => {
+    const x = val(a), y = val(b);
+    if(x==null||y==null)return x===y?a.n-b.n:x==null?1:-1;
+    return sign * (x-y) || a.n-b.n;
+  });
 }
 
 function openDistrict(ch, n) {
@@ -3819,7 +3982,7 @@ function districtPageRows(row) {
   const val = {
     name: (x) => x.rec.name, type: (x) => humanize(x.rec.type), county: (x) => x.rec.county,
     share: (x) => x.d.share ?? -1, figures: (x) => x.pub?.figures ?? 0, latest: (x) => x.pub?.years.at(-1) || "",
-    sum: (x) => (x.pub ? x.pub.sum : -Infinity),
+    sum: (x) => (x.pub ? x.pub.sum : null),
   }[s.col];
   const sign = s.dir === "asc" ? 1 : -1;
   return items.sort((a, b) => {
@@ -4173,21 +4336,20 @@ async function showFigureEvidence(fig) {
 
 // Confirms a figure's recorded rectangle against the outline drawn in its own
 // evidence file before the viewer draws a box from it (see checkOutline).
-function verifyOutline(fig) {
-  const p = fig.primary;
+function verifyOutline(p) {
   return ensureFileMeta().then((meta) => {
     const m = meta(p.outlined_figure_pdf);
     return checkOutline(dataUrl(p.outlined_figure_pdf), p._rects, { sha256: m?.sha256, bytes: m?.bytes });
   });
 }
 
-function figureBox(f, current) {
+function figureBox(f, current, row = f.primary) {
   return {
-    rects: f.primary._rects,
+    rects: row._rects,
     id: f.id,
     current,
-    label: `${f.program} · FY ${fmtFy(f.fy)} · ${f.label}: ${f.primary.source_value_text}`,
-    verify: () => verifyOutline(f),
+    label: `${row.fee_program || f.program} · FY ${fmtFy(row.fiscal_year || f.fy)} · ${row.measure_as_printed || f.label}: ${row.source_value_text}`,
+    verify: () => verifyOutline(row),
   };
 }
 
@@ -4337,11 +4499,15 @@ function citation(fig) {
 }
 
 function renderDocPanel(panel, src) {
-  const figs = [...(model.figures.filter((f) => f.rows.some((r) => r.source_id === src.source_id)))]
-    .sort((a, b) => (a.page || 0) - (b.page || 0) || a.program.localeCompare(b.program));
-  const off = officialUrl(src.official_source_url, state.pg || undefined);
+  const { occurrences, onPage, page, resolvePage } = sourceFigureOccurrences(model.figures, src, state.pg);
+  const canonical = [...new Set(occurrences.map(({ figure }) => figure.id))];
+  const off = officialUrl(src.official_source_url, page);
   panel.replaceChildren(
-    panelTop([copyButton("Copy link", () => new URL(urlFor(), location.href).href)]),
+    panelTop([copyButton("Copy link", () => {
+      const link = new URL(urlFor({ pinRef: true }), location.href);
+      link.searchParams.set("pg", String(resolvePage(state.pg)));
+      return link.href;
+    })]),
     el("div", { class: "panel-head" },
       el("div", { class: "kicker", text: `${publicationTypeLabel(src.publication_type)} · FY ${fmtFy(src.covers_fiscal_year)}` }),
       el("h2", { text: src.publication_title }),
@@ -4355,14 +4521,21 @@ function renderDocPanel(panel, src) {
       fileLink(src.source_pdf, "Original report"),
       off ? el("a", { href: off, target: "_blank", rel: "noopener", text: "Official source ↗" }) : null),
     el("div", { class: "details" },
-      section(`Figures (${figs.length})`,
-        figs.length ? el("table", { class: "grid rows" },
+      section(`Figure records (${occurrences.length})`,
+        occurrences.length ? el("table", { class: "grid rows" },
           el("thead", {}, el("tr", {}, ["Page", "FY", "Fee program", "Amount"].map((h, i) => el("th", { scope: "col", class: i === 3 ? "num" : "", text: h })))),
-          el("tbody", {}, figs.map((f) => el("tr", { onclick: () => openFigure(f.id, { list: figs, tab: "original" }) },
-            el("td", {}, el("button", { class: "pdf-btn", type: "button", text: `p.${f.page}`, onclick: (ev) => { ev.stopPropagation(); viewer.goToPage(f.page); state.pg = f.page; writeUrl(false); } })),
-            el("td", { text: fmtFy(f.fy) }),
-            el("td", { text: f.program }),
-            el("td", { class: "num", text: fmtUsd(f.value) }))))) : para("", "None.")),
+          el("tbody", {}, occurrences.map(({ figure, row, page: targetPage }) => el("tr", {},
+            el("td", {}, targetPage ? el("button", {
+              class: "pdf-btn", type: "button", text: `p.${targetPage}`,
+              onclick: () => { viewer.goToPage(targetPage); state.pg = targetPage; writeUrl(false); },
+            }) : "—"),
+            el("td", { text: fmtFy(row.fiscal_year || figure.fy) }),
+            el("td", {}, el("button", {
+              class: "btn", type: "button", text: row.fee_program || figure.program,
+              title: "Open the canonical figure and its evidence",
+              onclick: () => openFigure(figure.id, { list: canonical, tab: "original" }),
+            })),
+            el("td", { class: "num", text: row.source_value_text || fmtUsd(row._value) }))))) : para("", "None.")),
       section("Source", el("dl", { class: "kv-list" },
         el("dt", { text: "Source id" }), el("dd", {}, el("code", { class: "wrap", text: src.source_id })),
         el("dt", { text: "SHA-256" }), el("dd", {}, el("code", { class: "wrap", text: src.source_sha256 })),
@@ -4376,10 +4549,10 @@ function renderDocPanel(panel, src) {
       url: dataUrl(src.source_pdf),
       sha256: src.source_sha256 || m?.sha256 || "",
       bytes: m?.bytes || src._bytes || 0,
-      page: state.pg || figs[0]?.page || 1,
+      page: resolvePage(state.pg),
       paging: true,
       outlineInFile: false,
-      boxesForPage: (n) => figuresOnPage(src.source_pdf, n).map((f) => figureBox(f, false)),
+      boxesForPage: (n) => onPage(n).map(({ figure, row }) => figureBox(figure, false, row)),
     });
   });
 }
@@ -5250,7 +5423,10 @@ function libCtx() {
 // ============================================================ WIRING
 
 function openView(view) {
+  captureScope();
   state.view = view;
+  applySharedScope(view,state,sharedScope,{types:commonEntityTypes()});
+  resetPages();
   state.entity = "";
   state.fee = "";
   state.fa = "";

@@ -331,3 +331,31 @@ console.log("model tests passed");
   assert.deepEqual(tree[0].children.map((c) => c.value), ["water/wastewater", "water/"]);
   assert.deepEqual(tree[1].children, [], "a namespace with no subcategories has no children");
 }
+
+
+const { statsPeriodKind, statsPeriodMatches, statsSeries } = await import("../lib/model.js");
+const sampleFigure = (fy, value) => ({ fy, value, entity: "City", primary: { _primary: true } });
+const sourcePeriods = ["2021-22", "2022", "2022-23", "2023", "2023-24", "2024-25", "2025-26", "2026-27"];
+assert.equal(statsPeriodKind("2022"), "calendar");
+assert.equal(statsPeriodKind("2022-23"), "fiscal");
+assert.equal(statsPeriodKind("2022-24"), "other");
+assert.equal(statsPeriodKind("1999-00"), "fiscal");
+assert.equal(statsPeriodMatches("2021-22", "", false), false);
+assert.equal(statsPeriodMatches("2021-22", "2021-22", false), true);
+assert.equal(statsPeriodMatches("2021-22", "", true), true);
+assert.equal(statsPeriodMatches("2023", "2023-24", true), false);
+const sourceFigures = [sampleFigure("2022-23", 0), sampleFigure("2023", 240),
+  sampleFigure("2023-24", null), sampleFigure("2025-26", 10)];
+const periods = statsSeries(sourceFigures, sourcePeriods);
+assert.deepEqual(periods.fiscal.map(r => [r.fy,r.figures,r.sum]), [
+  ["2022-23",1,0], ["2023-24",1,null], ["2024-25",0,null], ["2025-26",1,10], ["2026-27",0,null],
+]);
+assert.deepEqual(periods.calendar.map(r => [r.fy,r.sum]), [["2023",240]]);
+assert.deepEqual(statsSeries([], sourcePeriods, "2021-22").fiscal.map(r => r.fy), ["2021-22"]);
+const missingYear = statsSeries(sourceFigures, ["2022-23", "2024-25"]);
+assert.deepEqual(missingYear.fiscal.map(r => r.fy), ["2022-23", "2023-24", "2024-25"]);
+const noSource = statsSeries([], ["2022-23", "2024-25"]).fiscal[1];
+assert.equal(noSource.missingPeriod, true);
+assert.equal(noSource.sum, null);
+assert.deepEqual(statsSeries([], ["2022-23", "2024-25"], "2022-23|2024-25").fiscal.map(r => r.fy), ["2022-23", "2024-25"]);
+console.log("Stats reporting-period checks passed.");

@@ -1,0 +1,93 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { buildModel, summarize } from "../lib/model.js";
+import { sourceFigureOccurrences } from "../lib/source-figures.js";
+
+const fixture = {
+  receiving_entity: "City of Example", entity_type: "city", county: "Alpha",
+  fee_program: "Parks", fee_category: "parks", fiscal_year: "2024-25",
+  measure_as_printed: "Fees Charged", figure_group_id: "canonical-fee",
+  source_value_text: "$100", value_usd: "100",
+};
+const record = (source_id, physical_pdf_page, attrs = {}) => ({
+  ...fixture, source_id, source_pdf: source_id + ".pdf", physical_pdf_page,
+  record_id: source_id + "-record", outlined_figure_pdf: source_id + "-outlined.pdf",
+  outline_rect_pdf_points: "[[10,20,30,40]]", ...attrs,
+});
+const source = {
+  source_id: "B", source_pdf: "B.pdf", publication_title: "Report B",
+  covers_fiscal_year: "2024-25", physical_page_count: "30",
+};
+const model = buildModel([
+  record("A", "3", { is_primary_in_figure_group: "true" }),
+  record("B", "17", { source_value_text: "100.00", outline_rect_pdf_points: "[[50,60,70,80]]" }),
+  record("B", "24", { record_id: "B-second", outline_rect_pdf_points: "[[90,100,110,120]]" }),
+  record("B", "31", { record_id: "B-outside" }),
+], [source]);
+const src = model.sourceById.get("B");
+const doc = sourceFigureOccurrences(model.figures, src);
+assert.equal(doc.page, 17);
+assert.deepEqual(doc.occurrences.map((x) => x.page), [17, 24, null]);
+assert.deepEqual(doc.onPage(3), []);
+assert.equal(doc.onPage(17)[0].row.record_id, "B-record");
+assert.equal(doc.resolvePage(8), 8);
+assert.equal(doc.resolvePage(31), 17);
+assert.equal(summarize(model.figures).count, 1);
+assert.equal(summarize(model.figures).sum, 100);
+
+// Run the actual app's drawer and outline function with a small simulated
+// DOM/PDF viewer so the page controls and evidence selection are exercised.
+const app = readFileSync(process.env.MFA_TEST_APP || new URL("../app.js", import.meta.url), "utf8");
+const declared = (name, after) => app.slice(app.indexOf("function " + name + "("), app.indexOf(after, app.indexOf("function " + name + "(")));
+let shown, nodes, clicked, written, checked;
+const state = { doc: "B", view: "sources", pg: null };
+const ctx = {
+  model, state, sourceFigureOccurrences, URL, location: { href: "https://example.test/" },
+  el: (tag, props, ...children) => ({ tag, props, children }),
+  panelTop: (buttons) => ({ tag: "top", children: buttons }),
+  copyButton: (label, handler) => ({ tag: "copy", props: { label, handler } }),
+  urlFor: ({ pinRef } = {}) => "?doc=B" + (pinRef ? "&ref=pinned" : ""),
+  officialUrl: (_source, page) => "/official#page=" + page,
+  publicationTypeLabel: () => "Report",
+  fmtFy: (v) => v, fmtInt: String, fmtBytes: String, fmtUsd: String,
+  entityFilterLink: () => "", fileLink: () => "", ensureViewer: () => ({}),
+  viewerRoot: null, section: (_title, ...children) => ({ tag: "section", children }),
+  para: () => null, ensureManifest: async () => null,
+  ensureFileMeta: async () => (path) => ({ sha256: path + "-hash", bytes: 50 }),
+  checkOutline: (...args) => { checked = args; return true; },
+  dataUrl: (path) => "/files/" + path,
+  writeUrl: (push) => { written = push; },
+  openFigure: (id, opts) => { clicked = { id, opts }; },
+  viewer: { show: (opts) => { shown = opts; }, goToPage: (p) => { clicked = p; } },
+};
+const runDrawer = runInNewContext(
+  declared("verifyOutline", "\nfunction section(") +
+  declared("renderDocPanel", "\n// ============================================================ DOWNLOADS") +
+  "\nrenderDocPanel", ctx);
+runDrawer({ replaceChildren: (...children) => { nodes = children; } }, src);
+await new Promise((resolve) => setImmediate(resolve));
+assert.equal(shown.url, "/files/B.pdf");
+assert.equal(shown.page, 17);
+assert.equal(shown.boxesForPage(3).length, 0);
+const [box] = shown.boxesForPage(17);
+assert.equal(box.id, "canonical-fee");
+assert.deepEqual(box.rects, [[50, 60, 70, 80]]);
+assert.match(box.label, /100\.00/);
+assert.equal(await box.verify(), true);
+assert.equal(checked[0], "/files/B-outlined.pdf");
+const all = (items) => Array.from(items).flatMap((x) => Array.isArray(x) ? all(x) :
+  x && typeof x === "object" ? [x, ...all(x.children || [])] : []);
+const pageBtn = all(nodes).find((n) => n.props?.class === "pdf-btn" && n.props.text === "p.24");
+pageBtn.props.onclick();
+assert.equal(clicked, 24);
+assert.equal(state.pg, 24);
+assert.equal(written, false);
+const link = new URL(all(nodes).find((n) => n.tag === "copy").props.handler());
+assert.equal(link.searchParams.get("pg"), "24");
+assert.equal(link.searchParams.get("ref"), "pinned");
+const canonicalBtn = all(nodes).find((n) => n.props?.title?.startsWith("Open the canonical"));
+canonicalBtn.props.onclick();
+assert.equal(clicked.id, "canonical-fee");
+assert.equal(clicked.opts.list.length, 1);
+console.log("matched document page, live drawer callback, independent outline, pinned copy link, and canonical dedupe passed");

@@ -654,8 +654,9 @@ const fetchOk = (text) => async (p) => {
   const spec = (key) => calls.boxes.filter((b) => b.key === key).at(-1);
   const opts = async (key) => (await spec(key).options()).map((o) => [o.value, o.label, o.count]).sort((a, b) => a[0].localeCompare(b[0]));
   const countText = () => byClass(content, "count")[0].textContent;
+  const rawBody = () => byClass(content, "sched-rate-rows")[0];
   assert.deepEqual([...new Set(calls.boxes.map((b) => b.key))].sort(),
-    ["scagencies", "scbasis", "sccategory", "sccounty", "scpurpose", "scstatus", "sctype"]);
+    ["scagencies", "scbasis", "sccategory", "sccounty", "scentity", "scfy", "scpurpose", "scscope", "scstatus", "sctype"]);
   for (const key of ["scagencies", "scbasis", "scstatus"]) assert.ok(calls.cols.some((b) => b.key === key), key);
   assert.equal(spec("scagencies").many, true, "agencies are a long list to search");
   assert.equal(byId(content, "sched-filters").classes.includes("filters-more"), true);
@@ -672,14 +673,14 @@ const fetchOk = (text) => async (p) => {
   spec("scbasis").apply(NO_BASIS);
   assert.equal(countText(), "1 row · 1 agency");
   assert.equal(spec("scbasis").get(), NO_BASIS);
-  assert.deepEqual(texts(byTag(content, "tbody")[0].children.map((tr) => tr.children[1])), ["Traffic Fee"]);
+  assert.deepEqual(texts(rawBody().children.map((tr) => tr.children[1])), ["Traffic Fee"]);
   assert.deepEqual(texts(byClass(content, "filter-tag")), ["Basis: Basis not printed"]);
   // Each box counts against the other filters, never its own.
   assert.deepEqual(await opts("sctype"), [["development_impact_fee", "Development impact fee", 1]]);
   assert.equal((await opts("scbasis")).length, 5);
   spec("sctype").apply("capacity_charge");
-  assert.equal(byTag(content, "tbody")[0].textContent, "No rate matches these filters.");
-  assert.equal(byTag(content, "tbody")[0].children[0].children[0].getAttribute("colspan"), "11");
+  assert.equal(rawBody().textContent, "No rate matches these filters.");
+  assert.equal(rawBody().children[0].children[0].getAttribute("colspan"), "11");
   // A tag removes its filter.
   byClass(content, "filter-tag").find((t) => t.textContent.startsWith("Fee type")).fire("click");
   assert.equal(countText(), "1 row · 1 agency");
@@ -709,14 +710,10 @@ const fetchOk = (text) => async (p) => {
   assert.equal(csv.length, 6, "header, four rows and the closing line break");
   spec("sccounty").apply("");
 
-  // Sorting by rate puts the largest first and the unpriced cell last.
+  // Unscoped raw rates of unlike units are not given a numeric rank.
   const rateTh = byTag(content, "th").find((th) => th.textContent === "Rate");
-  byTag(rateTh, "button")[0].fire("click");
-  const rateCol = () => texts(byTag(content, "tbody")[0].children.map((tr) => tr.children[4]));
-  assert.deepEqual(rateCol(), ["$1,200.50", "$300", "$5.17", "$0", "N/A"]);
-  assert.equal(byTag(content, "th").find((th) => th.textContent === "Rate").getAttribute("aria-sort"), "descending");
-  byTag(byTag(content, "th").find((th) => th.textContent === "Rate"), "button")[0].fire("click");
-  assert.deepEqual(rateCol(), ["$0", "$5.17", "$300", "$1,200.50", "N/A"]);
+  assert.equal(byTag(rateTh, "button").length, 0);
+  assert.equal(byId(content, "sched-compare").tagName, "SELECT");
 
   // Search waits for typing to pause, then keeps the box focused.
   const q = byId(content, "sched-q");
@@ -750,7 +747,11 @@ const fetchOk = (text) => async (p) => {
   const categoryBox = () => calls.boxes.filter((b) => b.key === "sccategory").at(-1);
   const printedRows = () => byTag(byClass(content, "schedules-grid")[0], "tbody")[0].children;
   const screenPrograms = () => printedRows().map((tr) => tr.children[1].textContent);
-  const summary = () => byTag(byClass(content, "sched-ex-summary")[0], "tbody")[0].children[0];
+  const summary = () => {
+    const panel = byClass(content, "sched-ex-nav")[0];
+    if (!byClass(panel, "sched-ex-summary").length) { panel.open = true; panel.ontoggle(); }
+    return byTag(byClass(panel, "sched-ex-summary")[0], "tbody")[0].children[0];
+  };
   const displayedTotals = () => byTag(summary(), "td").slice(1).map((td) => td.textContent.match(/\$[\d,.]+/)?.[0]);
   const download = () => exportSchedules(ctx, { page: true });
   const screenAgreesWithDownload = async (expectedIds) => {
@@ -837,7 +838,7 @@ const fetchOk = (text) => async (p) => {
   assert.equal(seen.length, 1);
   assert.deepEqual(Object.keys(seen[0]), SELECTION_KEYS);
   for (const k of ["agency", "agencies", "category", "county", "type", "basis", "purpose", "status"]) assert.ok(SELECTION_KEYS.includes(k), k);
-  assert.deepEqual(Object.keys(SELECTION_PARTS).sort(), ["agencies", "basis", "category", "county", "purpose", "status", "type"]);
+  assert.deepEqual(Object.keys(SELECTION_PARTS).sort(), ["agencies", "basis", "category", "county", "entity", "fy", "purpose", "scope", "status", "type"]);
   assert.equal(SELECTION_PARTS.type("capacity_charge"), true);
   assert.equal(SELECTION_PARTS.type("nonsense"), false);
   assert.equal(SELECTION_PARTS.basis(NO_BASIS), true);
@@ -862,12 +863,13 @@ const fetchOk = (text) => async (p) => {
   renderSchedules(content, ctx);
   assert.equal(byClass(content, "count")[0].textContent, "2 rows · 2 agencies");
   sel.type = "";
-  // An agency the file does not name falls back to the statewide view, with a notice.
+  // Unknown and roster-only deep links retain the jurisdiction header.
   sel.agency = "Nowhere";
   content.replaceChildren();
   renderSchedules(content, ctx);
-  assert.equal(byTag(content, "h2").length, 0);
-  assert.ok(byClass(content, "muted").some((n) => n.textContent === "No agency named Nowhere has fee schedules."));
+  await settle();
+  assert.equal(byTag(content, "h2")[0].textContent, "Nowhere");
+  assert.ok(byClass(content, "muted").some((n) => n.textContent === "No matching jurisdiction or published schedule was found."));
 }
 
 // More rows than one page: a pager, and the page number stays inside the range.
@@ -1103,4 +1105,24 @@ console.log("schedules tests passed");
   assert.equal(dated({...printed, effective_date:"2026-10-01",end_date:"2026-10-31"}).dated,0);
   assert.equal(dated({...printed, applicability_conditions:"Regional program • Another district"}).rates,0);
   assert.equal(dated({...printed, rate_status:"reported"}).dated,0);
+}
+
+{
+ const {scheduleComparisonKey, scheduleYearEvidence, filterSchedules, sortSchedules} = await import("../lib/schedules.js");
+ const {sortExampleRows,sortRosterRows} = await import("../lib/schedules-view.js");
+ const basis={basis:"per_square_foot", unit_as_printed:"per sq. ft.", rate_status:"adopted", effective_date:"2026-07-01", entity_type:"city"};
+ const charged={...basis,rate:"10",agency:"B"}, zero={...basis,rate:"0",agency:"A"},
+   blank={...basis,rate:"",agency:"C"}, percent={...basis,rate:"6",basis:"percent",agency:"Z"};
+ const key=scheduleComparisonKey(charged);
+ assert.equal(scheduleComparisonKey(blank),key);
+ assert.notEqual(scheduleComparisonKey(percent),key);
+ const comparable=filterSchedules([charged,zero,blank,percent],{compare:key,entity:"municipal:city",fy:"2026-27"});
+ assert.deepEqual(sortSchedules(comparable,{col:"rate",dir:"asc"}).map(r=>r.rate),["0","10",""]);
+ assert.deepEqual(sortSchedules(comparable,{col:"rate",dir:"desc"}).map(r=>r.rate),["10","0",""]);
+ assert.deepEqual(scheduleYearEvidence({...basis,date_as_printed:"FY 2023-24",effective_date:"2022-07-01"}),["2023-24"]);
+ assert.deepEqual(filterSchedules([charged],{entity:"school"}),[]);
+ const scenario=(n)=>new Map([["flat",{total:n}]]);
+ assert.deepEqual(sortExampleRows([["Z",scenario(null)],["B",scenario(0)],["A",scenario(1)]],"flat","desc").map(r=>r[0]),["A","B","Z"]);
+ assert.deepEqual(sortExampleRows([["Z",scenario(null)],["B",scenario(0)],["A",scenario(1)]],"flat","asc").map(r=>r[0]),["B","A","Z"]);
+ assert.deepEqual(sortRosterRows([{name:"Z",rates:0},{name:"B",rates:5},{name:"A",rates:5}],"rates","desc").map(r=>r.name),["A","B","Z"]);
 }
