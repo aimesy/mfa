@@ -83,8 +83,9 @@ test("explicit-year filter allows the exact preceding approved period only, with
 });
 test("the primary table puts exact dollars beside estimates and the plotted series uses separate dotted segments",()=>{
   class Node {
-    constructor(tag){this.tag=tag;this.a={};this.c=[];}
+    constructor(tag){this.tag=tag;this.a={};this.c=[];this.dataset={};this.classList={toggle(){},contains(){return false;}};}
     setAttribute(k,v){this.a[k]=String(v);}
+    removeAttribute(k){delete this.a[k];}
     append(...v){this.c.push(...v);}
     addEventListener(){}
     replaceChildren(...v){this.c=[...v];}
@@ -99,6 +100,8 @@ test("the primary table puts exact dollars beside estimates and the plotted seri
   const strings=nodes.map(n=>n.textContent).filter(Boolean);
   assert.equal(strings[0],"Fee collection totals by fiscal year");
   for(const value of ["$80.00","$22.00","$102.00","Not available"]) assert.ok(strings.includes(value),value);
+  assert.ok(!nodes.some(n=>n.tag==="select"));
+  assert.ok(nodes.some(n=>n.tag==="button"&&n.dataset.key==="stats-reporting-scope"&&n.a["aria-haspopup"]==="dialog"));
   assert.ok(nodes.some(n=>n.tag==="line"&&n.a.class==="fiscal-reported"));
   assert.ok(nodes.some(n=>n.tag==="line"&&n.a.class==="fiscal-estimate"));
   assert.ok(nodes.some(n=>n.tag==="circle"&&n.a.class==="fiscal-estimate"));

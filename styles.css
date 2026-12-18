@@ -1246,7 +1246,6 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .fiscal-fee-totals .grid .num { white-space: nowrap; }
 .fiscal-fee-totals .grid td:nth-child(2) { font-weight: 650; }
 .fiscal-fee-totals .grid td:nth-child(3) { color: var(--ink-2); }
-.fiscal-fee-totals > label select { max-width: 100%; margin-bottom: 0.4rem; }
 .fiscal-chart-wrap { max-width: 800px; margin: 0.85rem 0; }
 .fiscal-chart-wrap label { font-size: 0.8rem; }
 .fiscal-fee-chart { display: block; width: 100%; height: auto; }
@@ -1258,3 +1257,18 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .fiscal-estimate[cx] { fill: var(--plain); stroke-dasharray: 1 2; }
 .stats-coverage-detail { margin: 0.8rem 0; }
 .stats-coverage-detail > summary { cursor: pointer; color: var(--link); }
+
+/* Stats selection controls reuse the table filter surface. */
+.stats-controls { display:flex; gap:.55rem 1rem; flex-wrap:wrap; align-items:center; margin:.55rem 0; }
+.stats-controls .stats-choice { max-width:100%; min-width:0; }
+.stats-controls .stats-choice button { max-width:100%; min-height:44px; padding:.35rem .65rem; white-space:normal; text-align:left; font-size:.78rem; }
+.stats-choice-empty, .stats-group-label { color:var(--ink-2); font-size:.75rem; }
+.stats-group-control { display:flex; flex-wrap:wrap; gap:.22rem; align-items:center; max-width:100%; }
+.stats-group-label { margin-right:.2rem; }
+.stats-group-btn { min-height:44px; padding:.3rem .55rem; font-size:.75rem; }
+.stats-group-btn[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); background:var(--paper-2); text-decoration:underline; text-underline-offset:.16em; }
+.col-filter-pop button.cf-choice { display:flex; width:100%; min-height:44px; text-align:left; border:0; background:transparent; color:inherit; font-family:inherit; }
+.col-filter-pop button.cf-choice:hover, .col-filter-pop button.cf-choice[aria-pressed="true"] { background:var(--paper-2); }
+.col-filter-pop button.cf-choice:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.col-filter-pop button.cf-choice .cf-label { white-space:normal; overflow-wrap:anywhere; }
+.cf-choice-mark { flex:0 0 1em; color:var(--accent); }
