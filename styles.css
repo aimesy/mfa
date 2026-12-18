@@ -1238,3 +1238,23 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .collection-scope ul { padding-left: 1.25rem; }
 .collection-scope li { margin: .4rem 0; overflow-wrap: anywhere; }
 .collection-scope li a + a { margin-left: .65rem; }
+
+/* Lead Stats view: dollars first. Coverage counts are a separate disclosure. */
+.fiscal-fee-totals { margin: 0.65rem 0 1.1rem; }
+.fiscal-fee-totals .table-scroll { overflow-x: auto; }
+.fiscal-fee-totals .grid th:first-child { min-width: 6rem; }
+.fiscal-fee-totals .grid .num { white-space: nowrap; }
+.fiscal-fee-totals .grid td:nth-child(2) { font-weight: 650; }
+.fiscal-fee-totals .grid td:nth-child(3) { color: var(--ink-2); }
+.fiscal-fee-totals > label select { max-width: 100%; margin-bottom: 0.4rem; }
+.fiscal-chart-wrap { max-width: 800px; margin: 0.85rem 0; }
+.fiscal-chart-wrap label { font-size: 0.8rem; }
+.fiscal-fee-chart { display: block; width: 100%; height: auto; }
+.fiscal-fee-chart text { fill: var(--ink-2); font: 11px var(--font-mono); }
+.fiscal-rule { stroke: var(--rule-2); }
+.fiscal-reported, .fiscal-estimate { stroke: var(--link); stroke-width: 2; }
+.fiscal-reported { fill: var(--link); }
+.fiscal-estimate { fill: var(--plain); stroke-dasharray: 1 5; stroke-linecap: round; }
+.fiscal-estimate[cx] { fill: var(--plain); stroke-dasharray: 1 2; }
+.stats-coverage-detail { margin: 0.8rem 0; }
+.stats-coverage-detail > summary { cursor: pointer; color: var(--link); }

@@ -43,6 +43,7 @@ import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELE
 import { scheduleLandUseParam } from "./lib/schedules.js";
 import { assessedLandUseTag, renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
 import { renderFeeSummaryTables } from "./lib/fee-summary.js";
+import { fiscalFeeTotals, renderFiscalFeeTotals } from "./lib/fiscal-fee-totals.js";
 import { captureSharedScope, decodeSharedScope, applySharedScope, putSharedScope, unsupportedSharedScope, dropUnavailableSharedScope } from "./lib/shared-scope.js";
 
 // ============================================================ CONFIG
@@ -2315,8 +2316,46 @@ function assessedStatsTable() {
       return tests.every(t=>hay.includes(t));
     }});
 }
+function fiscalEstimateBlocker(coverage, filters) {
+  // A publication filter selects a real document, which an imputation lacks.
+  if (!coverage || filters.source || filters.arith) return () => true;
+  const name = v => String(v || "").trim().toLowerCase();
+  const byName=new Map();
+  const yearBit=new Map(coverage.years.map((fy,i)=>[fy,1<<i]));
+  for(const a of coverage.agencies) for(const raw of [a.name,...a.names,...a.aliases]){
+    if(typeof raw!=="string"||!name(raw)) continue;
+    const key=name(raw);
+    if(!byName.has(key)) byName.set(key,new Set());
+    byName.get(key).add(a);
+  }
+  return (f,fy)=>{
+    const bit=yearBit.get(fy);
+    if(!bit) return true;
+    const municipal=municipalYears.get(f.entity)?.years[fy];
+    if(municipal&&["no fees","before"].includes(municipal[5])) return true;
+    const candidates=[...(byName.get(name(f.entity))||[])];
+    // An unmatched/ambiguous issuer could hide a no-fee finding.
+    if(candidates.length!==1) return true;
+    const a=candidates[0];
+    return Boolean((a.noFeeMask|a.excluded|(a.outsideInventory||0))&bit);
+  };
+}
+
+function fiscalTotalsPanel(figs, fiscal, filters) {
+  const shell=el("div");
+  const prior = figureRows({...filters,fy:""});
+  const render=(coverage, checked) => shell.replaceChildren(renderFiscalFeeTotals(
+    fiscalFeeTotals(figs,{reference:model.figures,priorFigures:prior,years:fiscal.map(v=>v.fy),
+      blocksEstimate:fiscalEstimateBlocker(coverage,filters)}),{ready:checked}));
+  render(coverageData,Boolean(coverageData));
+  if(!coverageData) loadCoverage().then(d=>{if(shell.isConnected)render(d,true);})
+    .catch(()=>{if(shell.isConnected) render(null,true);});
+  return shell;
+}
+
 function renderStatsView(content) {
-  const figs = TABS.stats.rows(TABS.stats.filter());
+  const filters=TABS.stats.filter();
+  const figs = TABS.stats.rows(filters);
   const { fiscal, calendar, other } = statsSeries(figs, model.years, state.filters.fy, state.statsYears === "all");
   const shownFiscal = fiscal.filter(r => r.figures > 0);
   const basisStated = (f) => !["", "Not stated"].includes(basisLabel(f.primary.accounting_basis_source_read));
@@ -2324,6 +2363,10 @@ function renderStatsView(content) {
     el("div", { class: "result-bar" },
       el("span", { class: "active-filters" }, searchTag(state.filters.q, () => setFilter("stats", "q", "")), boxTags("stats")),
       districtNote()),
+    fiscalTotalsPanel(figs, fiscal, filters),
+    assessedStatsTable(),
+    renderFeeSummaryTables(figs, {overlapReference:model.figures}),
+    el("details", {class:"stats-coverage-detail"},el("summary",{text:"Source coverage and record counts"}),
     el("div", { class: "tiles" },
       tile("Printed figures", fmtInt(figs.length)),
       tile("Data rows", fmtInt(figs.reduce((sum, f) => sum + f.rows.length, 0))),
@@ -2332,12 +2375,9 @@ function renderStatsView(content) {
       tile("Source publications", fmtInt(new Set(figs.map(f => f.sourceId).filter(Boolean)).size)),
       tile("Fiscal years with figures", fmtInt(shownFiscal.length),
         shownFiscal.length ? fyRanges(shownFiscal.map(r => r.fy)) : "")),
-    el("h3", { class: "section-label", text: "Figures by fiscal year" }),
     shownFiscal.length ? coverageChart(fiscal) : el("p", { class: "muted", text: "No fiscal-year figures match these filters." }),
     calendar.length ? statsBlock("Calendar-year reports", statsPeriodsTable(calendar, "Calendar year")) : null,
-    other.length ? statsBlock("Other reporting periods", statsPeriodsTable(other, "Reporting period")) : null,
-    renderFeeSummaryTables(figs, {overlapReference: model.figures}),
-    assessedStatsTable(),
+    other.length ? statsBlock("Other reporting periods", statsPeriodsTable(other, "Reporting period")) : null),
     el("div", { class: "stats-cols" },
       el("div", { class: "stats-col" },
         statsBlock("Fee category", breakdownTable("Category", figs, (f) => (f.cat || "").split("/")[0], namespaceLabel, (v) => ({ cat: v || NONE }))),
@@ -2397,16 +2437,15 @@ function filterLink(text, filters) {
   });
 }
 
-// Figures, jurisdictions and sum for each value of key, most figures first.
+// Counts only: mixing reported measures, basis and overlaps would overstate fees.
 function breakdownTable(head, figs, key, label, filters) {
   const groups = new Map();
   for (const f of figs) {
     const k = key(f) || "";
     let g = groups.get(k);
-    if (!g) groups.set(k, (g = { k, figures: 0, entities: new Set(), sum: null }));
+    if (!g) groups.set(k, (g = { k, figures: 0, entities: new Set() }));
     g.figures += 1;
     g.entities.add(f.entity);
-    if (f.primary._primary && Number.isFinite(f.value)) g.sum = (g.sum ?? 0) + f.value;
   }
   const name = (k) => (k ? label(k) : "Not recorded");
   const rows = [...groups.values()]
@@ -2414,9 +2453,8 @@ function breakdownTable(head, figs, key, label, filters) {
     .map((g) => el("tr", {},
       el("td", {}, filterLink(name(g.k), filters(g.k))),
       el("td", { class: "num", text: fmtInt(g.figures) }),
-      el("td", { class: "num", text: fmtInt(g.entities.size) }),
-      el("td", { class: "num", text: fmtSum(g.sum) || "—" })));
-  return statsTable([head, "Figures", "Jurisdictions", "Sum"], rows);
+      el("td", { class: "num", text: fmtInt(g.entities.size) })));
+  return statsTable([head, "Figures", "Jurisdictions"], rows);
 }
 
 function shareTable(figs, tests) {
@@ -2526,7 +2564,7 @@ function coverageChart(data) {
         el("strong", { text: `${fmtInt(d.figures)} figure${d.figures === 1 ? "" : "s"}` }),
         el("div", { text: `FY ${fmtFy(d.fy)}` }),
         el("div", { class: "muted", text: d.figures
-          ? `${fmtInt(d.entities)} jurisdiction${d.entities === 1 ? "" : "s"} · sum ${fmtSum(d.sum) || "not recorded"}`
+          ? `${fmtInt(d.entities)} jurisdiction${d.entities === 1 ? "" : "s"}`
           : d.missingPeriod ? "No figures in the release" : "No matching figures" }),
       ]);
     };
@@ -2549,11 +2587,10 @@ function coverageChart(data) {
 }
 
 function statsPeriodsTable(rows, heading) {
-  return statsTable([heading, "Figures", "Jurisdictions", "Sum of figures"], rows.map(d => el("tr", {},
+  return statsTable([heading, "Figures", "Jurisdictions"], rows.map(d => el("tr", {},
     el("th", { scope: "row" }, d.figures ? filterLink(fmtFy(d.fy), { fy: d.fy }) : fmtFy(d.fy)),
     el("td", { class: "num", text: d.figures ? fmtInt(d.figures) : d.missingPeriod ? "No figures in the release" : "No matching figures" }),
-    el("td", { class: "num", text: d.figures ? fmtInt(d.entities) : "—" }),
-    el("td", { class: "num", text: fmtSum(d.sum) || "—" }))));
+    el("td", { class: "num", text: d.figures ? fmtInt(d.entities) : "—" }))));
 }
 
 function niceStep(x) {
