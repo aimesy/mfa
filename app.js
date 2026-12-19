@@ -16,7 +16,7 @@ import {
   fmtUsd, fmtSum, fmtInt, fmtBytes, fmtFy, fyRanges, humanize, scopeSymbol, entityTypeLabel,
   figureLandUse, landUseParam, landUseTree, landUseFilterLabel, matchesLandUse,
   basisLabel, grossNetLabel, roleLabel, statusLabel, publicationTypeLabel,
-  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, splitChoice, SEP, SORT_COLUMNS, feeKey, fyStartYear, searchTerms,
+  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, scopedEntityCategory, comparePresent, splitChoice, SEP, SORT_COLUMNS, feeKey, fyStartYear, searchTerms,
 } from "./lib/model.js";
 import {
   categoryLabel, categoryParam, categoryTree, lawLabel, areaLabel, namespaceLabel, NOT_CLASSIFIED,
@@ -24,7 +24,7 @@ import {
 import {
   filterBoxButton, colFilterButton, closeFilterBox, refreshFilterBoxes, facetOptions, boxSummary,
 } from "./lib/filter-box.js";
-import { loadDistricts } from "./lib/districts.js";
+import { loadDistricts, legislativeChoice, legislativeLabel, legislativeTree, matchesLegislative } from "./lib/districts.js";
 import { csvText, downloadText, exportFilename, reportHtml } from "./lib/export.js";
 import { readArithmetic } from "./lib/arith.js";
 import { PdfViewer } from "./lib/viewer.js";
@@ -327,7 +327,7 @@ const state = {
   // Assembly and Senate districts, one filter for every tab.
   ad: "", sd: "",
   entity: "",
-  eq: "", eagency: "", etype: "", ecounty: "",
+  eq: "", eagency: "", ecat: "", etype: "", ecounty: "",
   esort: { ...DEFAULT_ENTITY_SORT },
   sq: "", sentity: "", sagencytype: "", scounty: "", stype: "", sfy: "",
   ssort: { ...DEFAULT_SOURCE_SORT },
@@ -459,8 +459,8 @@ function readState() {
       else legacyFy = { from, to };
     }
   }
-  state.ad = cleanChoice(p.get("ad"), seatPart(80), seatNorm);
-  state.sd = cleanChoice(p.get("sd"), seatPart(40), seatNorm);
+  state.ad = p.get("ad")?.startsWith("tree:") ? (legislativeChoice(p.get("ad").slice(5)) ? "tree:"+legislativeChoice(p.get("ad").slice(5)) : "") : cleanChoice(p.get("ad"), seatPart(80), seatNorm);
+  state.sd = state.ad.startsWith("tree:") ? "" : cleanChoice(p.get("sd"), seatPart(40), seatNorm);
   state.sort = parseSort(p.get("sort"), DEFAULT_SORT, SORT_COLUMNS);
   state.page = Math.max(1, Number.parseInt(p.get("page"), 10) || 1);
   const size = Number.parseInt(p.get("size"), 10);
@@ -468,6 +468,7 @@ function readState() {
   state.entity = p.get("e") || "";
   state.eq = p.get("eq") || "";
   state.eagency = cleanChoice(p.get("eagency"));
+  state.ecat = cleanChoice(p.get("ecat"), undefined, categoryParam);
   state.etype = cleanChoice(p.get("etype"));
   state.ecounty = cleanChoice(p.get("ecounty"));
   state.esort = parseSort(p.get("esort"), DEFAULT_ENTITY_SORT, ENTITY_SORTS);
@@ -541,7 +542,7 @@ function stateParams({ pinRef = false } = {}) {
   } else if (state.view === "entities") {
     put("e", state.entity);
     if (!state.entity) {
-      put("eq", state.eq); put("eagency",state.eagency); put("etype", state.etype); put("ecounty", state.ecounty);
+      put("eq", state.eq); put("eagency",state.eagency); put("ecat",state.ecat); put("etype", state.etype); put("ecounty", state.ecounty);
       put("esort", sortParam(state.esort, DEFAULT_ENTITY_SORT));
     }
   } else if (state.view === "fees") {
@@ -871,10 +872,17 @@ const DISTRICT_CAVEAT = "Each agency is listed under every Assembly and Senate d
 const districtCaveat = () => districts?.meta.caveat || DISTRICT_CAVEAT;
 const districtLabel = (ch, v) => (v === NONE ? "(not mapped)" : `${CHAMBER[ch].short} ${v}`);
 
-function categoryOptions(cats) {
-  const counts = new Map();
-  for (const c of cats) counts.set(c || "", (counts.get(c || "") || 0) + 1);
-  return categoryTree(counts);
+// The same tree and option semantics apply whether a row is a figure or an
+// aggregate with several joined categories. A row counts once per parent.
+function categoryDef(value) {
+  return { label:"Category", tree:true, sort:"given", preserveParentSelection:true,
+    text:catText, options: rows => {
+      const counts = new Map();
+      const cats = rows.map(row => [...new Set([value(row)].flat().map(c => c || ""))]);
+      for (const group of cats) for (const cat of group) counts.set(cat, (counts.get(cat)||0)+1);
+      return categoryTree(counts).map(({value,...node})=>({value,...node,
+        count:cats.filter(group=>group.some(cat=>matchesCategory(value,cat))).length}));
+    } };
 }
 
 const latestPrimary = (fee) => fee.figures[fee.figures.length - 1].primary;
@@ -895,7 +903,7 @@ const TABS = {
     boxes: ["cat", "law", "area", "type", "county", "scope", "fy", "arith"],
     tags: ["entity", "cat", "law", "area", "type", "county", "scope", "fy", "arith"],
     defs: {
-      cat: { label: "Category", tree: true, sort: "given", text: catText, options: (rows) => categoryOptions(rows.map((f) => f.cat)) },
+      cat: categoryDef(f=>f.cat),
       law: { label: "Law", value: (f) => f.law, text: noneText(lawLabel, NOT_CLASSIFIED) },
       area: { label: "Area", value: (f) => f.area, text: noneText(areaLabel, NOT_CLASSIFIED) },
       type: { label: "Type", value: (f) => f.primary.entity_type, text: noneText(entityTypeLabel) },
@@ -910,15 +918,16 @@ const TABS = {
   },
   entities: {
     label: "Jurisdictions",
-    filter: () => ({ eq: state.eq, eagency:state.eagency, etype: state.etype, ecounty: state.ecounty, ad: state.ad, sd: state.sd }),
+    filter: () => ({ eq: state.eq, eagency:state.eagency, ecat:state.ecat, etype: state.etype, ecounty: state.ecounty, ad: state.ad, sd: state.sd }),
     rows: (f) => entityMatches(f),
     set: (k, v) => { state[k] = v; },
-    clear: () => { state.eq = ""; state.eagency=""; state.etype = ""; state.ecounty = ""; },
+    clear: () => { state.eq = ""; state.eagency=""; state.ecat=""; state.etype = ""; state.ecounty = ""; },
     agency: (e) => releaseWhere(e.name),
-    boxes: ["eagency","etype","ecounty"],
-    tags: ["eagency","etype","ecounty"],
+    boxes: ["eagency","etype","ecounty","ecat"],
+    tags: ["eagency","etype","ecounty","ecat"],
     defs: {
       eagency: {label:"Jurisdiction",many:true,value:e=>e.name,text:v=>v},
+      ecat: categoryDef(e=>e.figures.map(f=>f.cat)),
       etype: { label: "Type", value: (e) => e.type, text: noneText(entityTypeLabel) },
       ecounty: { label: "County", value: (e) => e.county, text: noneText((c) => c) },
     },
@@ -934,7 +943,7 @@ const TABS = {
     tags: ["fentity", "fcat", "ftype", "fcounty"],
     defs: {
       fentity: { label: "Jurisdiction", many: true, value: (fee) => fee.entity, text: (v) => v },
-      fcat: { label: "Category", tree: true, sort: "given", text: catText, options: (rows) => categoryOptions(rows.map((fee) => fee.cat)) },
+      fcat: categoryDef(fee=>fee.cat),
       ftype: { label: "Type", value: (fee) => latestPrimary(fee).entity_type, text: noneText(entityTypeLabel) },
       fcounty: { label: "County", value: (fee) => latestPrimary(fee).county, text: noneText((c) => c) },
     },
@@ -1009,7 +1018,8 @@ function resetPages() {
 }
 
 function setFilter(view, key, value) {
-  if (key === "ad" || key === "sd") state[key] = value;
+  if (key === "ld") { state.ad = value ? "tree:"+legislativeChoice(value) : ""; state.sd = ""; }
+  else if (key === "ad" || key === "sd") state[key] = value;
   else TABS[view].set(key, value);
   resetPages();
   update();
@@ -1046,6 +1056,22 @@ function districtDef(ch, agency) {
     note: districtCaveat, needs: ensureDistricts,
     text: (v) => districtLabel(ch, v),
     value: (row) => chamberValues(agency(row), ch),
+  };
+}
+
+function districtRaw(f) {
+  if (f.ad?.startsWith("tree:")) return f.ad.slice(5);
+  return [...new Set(CHAMBERS.flatMap(ch=>splitChoice(f[ch]).map(n=>n===NONE?NONE:ch+"/"+n)))].join("|");
+}
+
+function legislativeDef(agency, filter, apply) {
+  return { label:"Legislative districts", tree:true, sort:"given", preserveParentSelection:true,
+    note:districtCaveat, needs:ensureDistricts, text:legislativeLabel, clear:{ad:"",sd:""},
+    get:()=>districtRaw(filter()), apply,
+    options: rows => legislativeTree(rows, row=>{
+      const where=agency(row);
+      return agencyDistricts(...(Array.isArray(where)?where:[where]));
+    }),
   };
 }
 
@@ -1086,7 +1112,7 @@ function boxSpec(view, key) {
   const id = `${view}:${key}`;
   if (!specCache.has(id)) {
     const tab = TABS[view];
-    const def = key === "ad" || key === "sd" ? districtDef(key, tab.agency) : tab.defs[key];
+    const def = key === "ld" ? legislativeDef(tab.agency,tab.filter,v=>setFilter(view,"ld",v)) : key === "ad" || key === "sd" ? districtDef(key, tab.agency) : tab.defs[key];
     if (!def) return null;
     specCache.set(id, makeSpec(key, def, {
       filter: tab.filter, rows: tab.rows, needs: tab.needs, apply: (k, v) => setFilter(view, k, v),
@@ -1112,7 +1138,7 @@ function filterToolbar(bar, view, search, after = [], { chambers=true } = {}) {
   bar.append(
     search,
     filtersToggle(bar),
-    el("span", { class: "filters-more", id: "filters-more" }, [...tab.boxes, ...(chambers ? CHAMBERS : [])].map((k) => filterBoxButton(boxSpec(view, k)))),
+    el("span", { class: "filters-more", id: "filters-more" }, [...tab.boxes, ...(chambers ? ["ld"] : [])].map((k) => filterBoxButton(boxSpec(view, k)))),
     el("button", { class: "btn", type: "button", text: "Clear", onclick: () => { toolbarView = ""; clearTab(view); } }),
     ...after,
   );
@@ -1186,7 +1212,7 @@ function renderAll() {
   renderTabs();
   renderToolbar();
   const ck = JSON.stringify([state.view, state.filters, state.sort, state.page, state.pageSize, state.entity, state.ad, state.sd, Boolean(districts),
-    state.eq, state.eagency, state.etype, state.ecounty, state.esort, state.sq, state.sentity, state.sagencytype,state.scounty,state.stype, state.sfy, state.ssort,
+    state.eq, state.eagency, state.ecat, state.etype, state.ecounty, state.esort, state.sq, state.sentity, state.sagencytype,state.scounty,state.stype, state.sfy, state.ssort,
     state.fee, state.fq, state.fcat, state.ftype, state.fcounty, state.fentity, state.fsort,
     state.statsYears, state.cyr, state.ccls, state.ctype, state.ccounty, state.cagency, state.cq, state.cstat, state.csort, state.cpage,
     state.dch, state.dn, state.dsort, state.dpsort,
@@ -1251,9 +1277,7 @@ function boxTags(view) {
     const raw = spec.get();
     if (raw) tags.push(filterTag(`${spec.label}: ${boxSummary(spec, raw)}`, () => spec.apply("")));
   }
-  for (const ch of CHAMBERS) {
-    if (f[ch]) tags.push(filterTag(`${CHAMBER[ch].box}: ${boxSummary(boxSpec(view, ch), f[ch])}`, () => setFilter(view, ch, "")));
-  }
+  if (f.ad || f.sd) tags.push(...districtTags());
   return tags;
 }
 
@@ -1629,13 +1653,14 @@ function yearText(e) {
 function entityMatches(f) {
   const q = (f.eq || "").trim().toLowerCase();
   const inDistricts = districtTest(f);
-  return model.entities.filter((e) => {
+  const eligible = model.entities.filter((e) => {
     if (f.eagency && !matchesChoice(f.eagency,e.name)) return false;
     if (f.etype && !matchesChoice(f.etype, e.type)) return false;
     if (f.ecounty && !matchesChoice(f.ecounty, e.county)) return false;
     if (q && !`${e.name}\n${e.county}`.toLowerCase().includes(q)) return false;
     return !inDistricts || inDistricts(...releaseWhere(e.name));
   });
+  return f.ecat ? eligible.map(e=>scopedEntityCategory(e,f.ecat)).filter(Boolean) : eligible;
 }
 
 function entityRows(f = TABS.entities.filter()) {
@@ -1643,15 +1668,14 @@ function entityRows(f = TABS.entities.filter()) {
   const { col, dir } = state.esort;
   const d = dir === "asc" ? 1 : -1;
   const key = {
-    name: (e) => e.name, type: (e) => entityTypeLabel(e.type), county: (e) => e.county || "~",
+    name: (e) => e.name, type: (e) => entityTypeLabel(e.type), county: (e) => e.county || null,
     years: (e) => e.years.size, figures: (e) => e.figures.length, fees: (e) => e.fees.size,
-    sources: (e) => e.sources.size, sum: (e) => e.sum,
+    sources: (e) => e.sources.size, sum: (e) => e.figures.some(f=>f.primary._primary&&Number.isFinite(f.value))?e.sum:null,
   }[col];
   list = [...list].sort((a, b) => {
     const x = key(a);
     const y = key(b);
-    const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
-    return c * d || a.name.localeCompare(b.name);
+    return comparePresent(x, y, d) || a.name.localeCompare(b.name);
   });
   return list;
 }
@@ -1673,7 +1697,7 @@ function renderEntities(content) {
       el("td", { class: "num", text: fmtInt(e.figures.length) }),
       el("td", { class: "num", text: fmtInt(e.fees.size) }),
       el("td", { class: "num", text: fmtInt(e.sources.size) }),
-      el("td", { class: "num" }, fmtSum(e.sum),
+      el("td", { class: "num" }, e.figures.some(f=>f.primary._primary&&Number.isFinite(f.value))?fmtSum(e.sum):"",
         e.name === "City of Merced" ? badge("Possible overlap", MERCED_NOTE, "b-restated") : null),
     ));
   }
@@ -3630,7 +3654,7 @@ function fillCoverage(view, d) {
   const asOf = new Date(d.inventory_utc);
   const when = Number.isNaN(asOf.getTime()) ? d.inventory_utc
     : `${asOf.toLocaleString("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" })} PT`;
-  const narrowed = ["ctype", "ccounty", "ad", "sd"].map((k) => {
+  const narrowed = ["ctype", "ccounty", "ld"].map((k) => {
     const spec = boxSpec("coverage", k);
     const raw = spec.get();
     return raw ? `${spec.label.toLowerCase()} ${boxSummary(spec, raw)}` : "";
@@ -3710,6 +3734,7 @@ function agencyDistricts(name, opts) {
 // A row passes when its agency touches a ticked district in each chamber
 // filtered; an agency not mapped passes only "(not mapped)".
 function districtTest(f) {
+  if (f.ad?.startsWith("tree:")) return (name,opts)=>matchesLegislative(f.ad.slice(5),agencyDistricts(name,opts));
   const want = CHAMBERS.filter((ch) => f[ch]).map((ch) => [ch, new Set(splitChoice(f[ch]))]);
   if (!want.length) return null;
   return (name, opts) => {
@@ -3739,6 +3764,7 @@ function unmappedRoster(cov) {
 // Whether a district filter passes only mapped agencies: one with no boundary
 // passes only when every chamber filtered ticks "(not mapped)".
 function districtMappedOnly(df) {
+  if (df.ad?.startsWith("tree:")) return !splitChoice(df.ad.slice(5)).includes(NONE);
   const on = CHAMBERS.filter((ch) => df[ch]);
   return on.length > 0 && !on.every((ch) => splitChoice(df[ch]).includes(NONE));
 }
@@ -4688,6 +4714,7 @@ function tabFilterWords(view) {
 }
 
 function districtFilterWords() {
+  if (state.ad.startsWith("tree:")) return [{label:"Legislative districts",value:splitChoice(state.ad.slice(5)).map(legislativeLabel).join(" or ")}];
   return CHAMBERS.filter((ch) => state[ch])
     .map((ch) => ({ label: CHAMBER[ch].box, value: splitChoice(state[ch]).map((v) => (v === NONE ? "not mapped" : districtLabel(ch, v))).join(" or ") }));
 }
@@ -5423,20 +5450,14 @@ function districtSpecs(rowsFn, agencyFn) {
     const a = agencyFn(row);
     return Array.isArray(a) ? a : [a];
   };
-  return CHAMBERS.map((ch) => makeSpec(ch, districtDef(ch, agency), {
-    filter: () => ({ ad: state.ad, sd: state.sd }),
-    rows: (f) => {
-      const list = rowsFn() || [];
-      const test = districtTest(f);
-      return test ? list.filter((r) => test(...agency(r))) : list;
-    },
-    apply: (k, v) => setFilter(state.view, k, v),
-  }));
+  const filter = () => ({ad:state.ad,sd:state.sd});
+  const apply = (v) => setFilter(state.view,"ld",v);
+  return [makeSpec("ld", legislativeDef(agency,filter,apply), { filter, rows:rowsFn, apply })];
 }
 
 function districtTags() {
-  return CHAMBERS.filter((ch) => state[ch]).map((ch) => filterTag(`${CHAMBER[ch].box}: ${splitChoice(state[ch]).map((v) => districtLabel(ch, v)).join(" or ")}`,
-    () => setFilter(state.view, ch, "")));
+  const words=districtFilterWords();
+  return words.map(({label,value})=>filterTag(label+": "+value,()=>setFilter(state.view,"ld","")));
 }
 
 function libCtx() {
