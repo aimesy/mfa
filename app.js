@@ -1697,7 +1697,7 @@ function renderEntities(content) {
       el("td", { class: "num", text: fmtInt(e.figures.length) }),
       el("td", { class: "num", text: fmtInt(e.fees.size) }),
       el("td", { class: "num", text: fmtInt(e.sources.size) }),
-      el("td", { class: "num" }, e.figures.some(f=>f.primary._primary&&Number.isFinite(f.value))?fmtSum(e.sum):"",
+      el("td", { class: "num" }, e.figures.some(f=>f.primary._primary&&Number.isFinite(f.value))?fmtSum(e.sum):"\u2014",
         e.name === "City of Merced" ? badge("Possible overlap", MERCED_NOTE, "b-restated") : null),
     ));
   }
