@@ -1,5 +1,5 @@
 {
-  "commit": "5fa0e294ae6a445542b6558f5fc163c920ce9875",
+  "commit": "3b6edbe5f1a76aaa24231ef8edee8dc539c259b5",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4977,6 +4977,7 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -4990,11 +4991,15 @@
       ],
       "county": "Merced",
       "accountReports": {
-        "label": "Road and Fire Control account revenue",
+        "label": "Impact fee reports and Road and Fire Control revenue",
         "pages": {
+          "2016-17": [
+            "annual-89222f7c8c3d4196c6",
+            6
+          ],
           "2017-18": [
-            "annual-c673193b8a082d271a",
-            41
+            "annual-146a33ba016ecd2242",
+            11
           ],
           "2022-23": [
             "annual-c6bc6320d0736bc81a",
@@ -16430,6 +16435,46 @@
       "names": [
         "City of Bellflower"
       ]
+    },
+    {
+      "agency": "Merced County Association of Governments",
+      "group": "special",
+      "county": "",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19"
+      ],
+      "names": [
+        "Merced County Association of Governments"
+      ],
+      "accountReports": {
+        "label": "Regional transportation impact fees by remitting jurisdiction",
+        "pages": {
+          "2014-15": [
+            "annual-a0a33d16ab0c0b95ba",
+            58
+          ],
+          "2015-16": [
+            "5742f9272c344eb9",
+            58
+          ],
+          "2016-17": [
+            "annual-6bd8982d25d2dab078",
+            58
+          ],
+          "2017-18": [
+            "annual-e1d840394ee54972d1",
+            61
+          ],
+          "2018-19": [
+            "annual-3f0f7ed96fa68ce836",
+            25
+          ]
+        }
+      }
     }
   ],
   "nonposting": [
@@ -59895,6 +59940,16 @@
         "detail": "Six accounts • includes adjustments and connection charges",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Pleasant Hill city",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "Pleasant Hill reports $31,705 in traffic mitigation fees. Interest of $19,273 is separate.",
+        "names": [
+          "City of Pleasant Hill"
+        ],
+        "ledger": false
       },
       {
         "agency": "Plymouth city",

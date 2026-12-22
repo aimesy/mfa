@@ -1258,8 +1258,27 @@ function update({ push = false } = {}) {
 let contentKey = "";
 let panelKey = "";
 
+// A former budget-only listing used the county's short name. Route
+// old dossier links only when both publications identify this county.
+function resolveMercedDossier(model, state) {
+  if (state.view !== "entities" || state.entity !== "Merced County" ||
+      model.entityByName.has(state.entity)) return false;
+  const county = model.entityByName.get("County of Merced");
+  const budget = model.sourceById.get("annual-c673193b8a082d271a");
+  if (!county || county.type !== "county" || county.county !== "Merced" ||
+      budget?.receiving_entity !== state.entity ||
+      budget.source_sha256 !== "c673193b8a082d271a71d0d6dcdc1e61c2be2e7a1287685d5abaa4102937c4ca" ||
+      !county.figures.some(({primary: row}) =>
+        row.receiving_entity === county.name && row.entity_type === "county" && row.county === "Merced" &&
+        row.fiscal_year === "2017-18" && row.source_id === "annual-146a33ba016ecd2242" &&
+        row.source_sha256 === "146a33ba016ecd2242d8265bc4fa7edf996d78ea6063adb46c08b5b113b3f937")) return false;
+  state.entity = county.name;
+  return true;
+}
+
 function renderAll() {
   if (!model) return;
+  if (resolveMercedDossier(model, state)) writeUrl();
   // A render redraws what an open box counts and where it sits.
   closeFilterBox({ focus: false });
   renderTabs();
@@ -2186,11 +2205,61 @@ function joinedCell(join) {
   return el("td", { class: "col-joined" }, el("span", { "data-tip": tip, tabindex: "0", text: detail ? `${label} ${detail}` : label }));
 }
 
+// A former program URL can outlive the last amount in the collections table.
+// Reuse the same document and issuer checks as a saved figure link.
+function formerFeeEvidence(model, entries, issuer, program) {
+  if (!issuer || !program || !entries || model.feeByKey.has(feeKey(issuer, program))) return null;
+  const links = [];
+  let name;
+  for (const [agency, entry] of Object.entries(entries)) {
+    if (!Array.isArray(entry?.rows)) continue;
+    for (const row of entry.rows) {
+      if (!row || row.fee_program !== program) continue;
+      if (agency !== issuer && (row.receiving_entity !== issuer ||
+          row.source_jurisdiction !== issuer || model.entityByName.has(issuer))) continue;
+      const hit = supportingEvidence(model, entries, row.record_id);
+      if (!hit || hit.row !== row || hit.agency !== agency ||
+          (agency !== issuer && hit.doc.receiving_entity !== issuer) ||
+          (name && name !== agency) || model.figureById.has(row.figure_group_id)) return null;
+      name = agency;
+      links.push(hit);
+    }
+  }
+  return name ? {name, detail:entries[name].detail, links} : null;
+}
+
+async function showFormerFee(target, back, issuer, program) {
+  const edition = model;
+  let archive, failed;
+  try {
+    archive = formerFeeEvidence(edition, await readCollectionScope(), issuer, program);
+  } catch {
+    failed = true;
+  }
+  if (!target.isConnected || model !== edition || state.view !== "fees" ||
+      state.entity !== issuer || state.fee !== program || currentFee()) return;
+  if (!archive) {
+    target.replaceChildren(`No fee named “${program}” at ${issuer || "this jurisdiction"}. `,
+      failed ? "Archived evidence could not be loaded. " : "", back);
+    return;
+  }
+  const list = archive.links.map(({row}) => el("li", {},
+    el("a", {href:figuresHref({f:row.record_id}),
+      text:`FY ${fmtFy(row.fiscal_year)} · ${fmtUsd(Number(row.value_usd))} · View evidence`})));
+  target.className = "dossier-head";
+  target.replaceChildren(back, el("h2", {text:program}),
+    el("a", {href:entityHref(archive.name), text:archive.name}),
+    el("p", {class:"note", text:"Supporting evidence · Excluded from collections"}),
+    el("p", {class:"note", text:archive.detail}), el("ul", {}, list));
+}
+
 function renderFeePage(content) {
   const fee = currentFee();
   const back = el("a", { class: "back", href: hrefWith({ view: "fees" }), onclick: (ev) => { ev.preventDefault(); state.fee = ""; state.entity = ""; update({ push: true }); }, text: "← All fees" });
   if (!fee) {
-    content.append(el("div", { class: "empty-state" }, `No fee named “${state.fee}” at ${state.entity || "this jurisdiction"}. `, back));
+    const target = el("div", { class:"empty-state" }, "Checking archived program records… ", back);
+    content.append(target);
+    showFormerFee(target, back, state.entity, state.fee);
     return;
   }
   const order = fee.figures.map((f) => f.id);
