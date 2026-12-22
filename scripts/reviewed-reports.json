@@ -1,5 +1,5 @@
 {
-  "commit": "dee4edd2579d687fadf25f40e1c42b6cfe5d8fec",
+  "commit": "b13e60246b4f53a9a308cb54b2815d29b2818072",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5129,7 +5129,11 @@
       "group": "municipal",
       "processed": [
         "2018-19",
+        "2019-20",
         "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -56239,6 +56243,14 @@
       "source": "The three rate options use different projections for new water hookups in the year ending June 2025. None reports actual receipts for the full year.",
       "label": "July 2024 water rate study, pp. 15, 21, 23 and 25",
       "url": "https://www.trinidad.ca.gov/DocumentCenter/View/1109/Water-Rate-Analysis---Final-07-09-2024#page=21"
+    },
+    {
+      "agency": "Delano city",
+      "county": "Kern",
+      "year": "2025-26",
+      "source": "The city posted its FY 2025–26 development impact fee report in the December 21, 2026 council packet. All eight fund statements label the fee amounts “Estimated.” We exclude those estimates from collections.",
+      "label": "City of Delano annual report, PDF pp. 170–178",
+      "url": "https://www.cityofdelano.org/Archive.aspx?ADID=3165#page=170"
     }
   ],
   "schoolLapses": [
@@ -58328,6 +58340,14 @@
         "ledger": true
       },
       {
+        "agency": "Delano city",
+        "county": "Kern",
+        "status": "open",
+        "detail": "Delano posted the annual report. The eight funds list estimates only. Actual fee receipts remain open.",
+        "names": [],
+        "ledger": false
+      },
+      {
         "agency": "Desert Hot Springs city",
         "county": "Riverside",
         "status": "collections",
@@ -58962,6 +58982,16 @@
         "ledger": false
       },
       {
+        "agency": "Los Angeles city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Ten City Controller revenue entries total $33,630,359.83. The five transportation fund cash balances are separate. Several changes in cumulative transportation receipts differ from the annual revenue figures.",
+        "names": [
+          "City of Los Angeles"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Malibu city",
         "county": "Los Angeles",
         "status": "ledger",
@@ -59236,6 +59266,16 @@
         "detail": "Reported collections",
         "names": [
           "City of Newport Beach"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Norco city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "Twelve fee lines total $3,195,382. The city reports $0 in fee-funded project costs even though fund balances reflect the full $3,340,152 spent. The project funding split remains unresolved.",
+        "names": [
+          "City of Norco"
         ],
         "ledger": false
       },
