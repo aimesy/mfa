@@ -1,5 +1,5 @@
 {
-  "commit": "710d743f05af02ef4e859e485d3fe0a4c7cff48f",
+  "commit": "dee4edd2579d687fadf25f40e1c42b6cfe5d8fec",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16174,6 +16174,26 @@
       ],
       "names": [
         "City of Corcoran"
+      ]
+    },
+    {
+      "agency": "Victorville Water District",
+      "group": "special",
+      "county": "San Bernardino",
+      "processed": [
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
+        "2025-26"
+      ],
+      "names": [
+        "Victorville Water District"
       ]
     }
   ],
@@ -56195,6 +56215,30 @@
       "source": "The regional transportation fund reports receiving $8,988.00 from this city. The amount the city collected before expenses and interest remains unverified.",
       "label": "Nevada County Transportation Commission, Exhibit 4, PDF p. 22",
       "url": "https://d16k74nzx9emoe.cloudfront.net/d0485afd-e5fb-435c-888c-c20dfd1f9bf1/AGENDA%20PACKET%20%20%20Nov%2018%202026.pdf#page=22"
+    },
+    {
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2024-25",
+      "source": "Villa Park says it charges for new or expanded sewer connections under Municipal Code § 18-2 to fund wastewater capacity. The study gives no amount collected in FY 2024–25.",
+      "label": "January 2025 draft initial study, p. 131 (PDF p. 137)",
+      "url": "https://files.ceqanet.lci.ca.gov/311683-1/attachment/TKexM4RvSN6WzMtBUFyyos0GxTkjQm14J1ememB8-isB_lNaO53dw6izzZbyTdTdiUV-3s8mHQo6OAws0#page=137"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "La Mirada reports no city impact fees on new residential development. School districts charge their own fees. The statement does not cover all development or establish annual receipts.",
+      "label": "June 2023 draft housing element, § 3.2.10 (PDF p. 196)",
+      "url": "https://www.hcd.ca.gov/housing-elements/docs/la-mirada-6th-draft-063023.pdf#page=196"
+    },
+    {
+      "agency": "Trinidad city",
+      "county": "Humboldt",
+      "year": "2024-25",
+      "source": "The three rate options use different projections for new water hookups in the year ending June 2025. None reports actual receipts for the full year.",
+      "label": "July 2024 water rate study, pp. 15, 21, 23 and 25",
+      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/1109/Water-Rate-Analysis---Final-07-09-2024#page=21"
     }
   ],
   "schoolLapses": [
@@ -58092,6 +58136,16 @@
         "ledger": false
       },
       {
+        "agency": "City and County of San Francisco",
+        "county": "San Francisco",
+        "status": "collections",
+        "detail": "The 27 programs report $14,433,531 in fees, one dollar below the printed summary. The city and county report includes programs outside the Mitigation Fee Act. Interest, other revenues and spending are excluded.",
+        "names": [
+          "City and County of San Francisco"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Clearlake city",
         "county": "Lake",
         "status": "ledger",
@@ -59774,6 +59828,16 @@
         "ledger": false
       },
       {
+        "agency": "Seaside city",
+        "county": "Monterey",
+        "status": "collections",
+        "detail": "Seaside collected $12,672.02 in water capacity fees and zero Fair Share fees. The $290,387 Fair Share refund is separate.",
+        "names": [
+          "City of Seaside"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Sebastopol city",
         "county": "Sonoma",
         "status": "other fund figures",
@@ -59790,6 +59854,16 @@
         "detail": "Development impact fee postings • ten funds",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Shasta County",
+        "county": "Shasta",
+        "status": "other fund figures",
+        "names": [
+          "County of Shasta"
+        ],
+        "ledger": false,
+        "detail": "Shasta County reports nine opening and closing balances and $187,285 in interest. Eight fee rows show dashes during the suspension. Administrative revenue has no separate interest line. No fee amount is counted."
       },
       {
         "agency": "Shasta Lake city",
@@ -60068,6 +60142,16 @@
         "detail": "Traffic mitigation and sheriff facilities fees. Fire district and Thousand Oaks receipts are separate.",
         "names": [
           "County of Ventura"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Victorville city",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "Eight city entries total $4,742,431, including the $761,925 city sewer charge in Fund 428. Water and industrial wastewater charges of $2,180,498 belong to the separate Victorville Water District.",
+        "names": [
+          "City of Victorville"
         ],
         "ledger": false
       },
