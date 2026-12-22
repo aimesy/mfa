@@ -447,3 +447,31 @@ if (existsSync(releaseCsv)) {
   for (const k of ["closes", "rounding", "incomplete", "differs", "none"]) assert.equal(all.checks[k], c[k], k);
 }
 console.log("funds tests passed");
+
+// The former Hayward account link must select the same two statements
+// without creating a second city in searches, totals or exports.
+{
+  const source = "pra-20261120g-hayward-city-2024-25-98392f67a6fe";
+  const statement = (suffix, fee_program, value_usd) => row({
+    record_id: source + "-" + suffix, source_id: source, receiving_entity: "City of Hayward",
+    source_sha256: "98392f67a6fe4dfd73edd8df6839850fcd0248595917a0d1f692a8c4613c95cf",
+    county: "Alameda", entity_type: "city", fiscal_year: "2024-25", fee_program, value_usd,
+  });
+  const water = statement("water-system-facilities-fee-fees", "Water System Facilities Fee", "4052197.00");
+  const sewer = statement("sewer-system-connection-charges-and-fees-fees", "Sewer System Connection Charges and Fees", "3182987.00");
+  const model = buildFunds([water, sewer]);
+  const old = "Hayward city";
+  assert.equal(model.agencies.length, 1);
+  assert.equal(model.stats.agencies, 1);
+  assert.equal(model.agencyByName.get(old), model.agencyByName.get("City of Hayward"));
+  assert.equal(model.agencyByName.get(old).funds.length, 2);
+  assert.equal(searchAgencies(model, old).length, 1);
+  assert(!buildFunds([water]).agencyByName.has(old));
+  for (const wrong of [{ county: "Kings" }, { source_sha256: "" }, { entity_type: "special_district" },
+    { fiscal_year: "2023-24" }, { source_id: "other" }, { record_id: "other" }]) {
+    assert(!buildFunds([water, { ...sewer, ...wrong }]).agencyByName.has(old));
+  }
+  const separate = buildFunds([water, sewer, row({ receiving_entity: old })]);
+  assert.equal(separate.agencyByName.get(old).name, old);
+  assert.notEqual(separate.agencyByName.get(old), separate.agencyByName.get("City of Hayward"));
+}

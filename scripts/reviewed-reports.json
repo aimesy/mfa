@@ -1,5 +1,5 @@
 {
-  "commit": "931b189a409a31f4f15b761e78df8880a95c8f29",
+  "commit": "d4870883c79e98df8536507595db14cf25912676",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16490,6 +16490,31 @@
       "names": [
         "Sonoma County Fire District"
       ]
+    },
+    {
+      "agency": "South Yuba Transportation Improvement Authority",
+      "group": "special",
+      "county": "Yuba",
+      "processed": [
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "South Yuba Transportation Improvement Authority"
+      ],
+      "accountReports": {
+        "label": "SYTIA traffic fee account",
+        "pages": {
+          "2020-21": [
+            "source-85bf47b3c556daa3",
+            5
+          ]
+        }
+      }
     }
   ],
   "nonposting": [
@@ -59578,7 +59603,7 @@
           "City of Merced"
         ],
         "ledger": false,
-        "detail": "City Council file 26-945 contains 23 signed fee entries across 22 funds. The amount includes seven negative entries and excludes interest, transfers, grants, deposits and the refuse equipment schedule."
+        "detail": "City Council file 26-945 reports 27 fee entries in 23 funds, including seven negative entries and the recurring refuse surcharge on new commercial and industrial buildings. Interest, transfers, grants and deposits are excluded."
       },
       {
         "agency": "Milpitas city",
@@ -59945,6 +59970,16 @@
         "detail": "Six fee lines • Excludes Water Tax Fund • Sum is $1 below the printed total",
         "names": [
           "City of Pismo Beach"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Pittsburg city",
+        "county": "Contra Costa",
+        "status": "collections",
+        "detail": "The City’s FY 2025–26 AB 1600 report lists ten traffic, water and sewer fees totaling $896,484. Investment income, transfers and a reversal of earlier project receivables are separate.",
+        "names": [
+          "City of Pittsburg"
         ],
         "ledger": false
       },

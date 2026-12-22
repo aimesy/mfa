@@ -669,6 +669,9 @@ SPECIAL = [
     _sp(["East Contra Costa Regional Fee and Financing Authority"], "approximate",
         [("place", "Antioch"), ("place", "Brentwood"), ("place", "Oakley"), ("place", "Pittsburg")],
         "Union of member cities; the unincorporated county areas it covers are not mapped."),
+    _sp(["South Yuba Transportation Improvement Authority"], "approximate",
+        [("county", "Yuba")],
+        "The whole county is in Assembly 3 and Senate 1. SYTIA Resolution 2021-01, p. 3, covers Wheatland and unincorporated Yuba south of the Yuba River. The county is used only to identify those legislative districts."),
     _sp(["South Placer Regional Transportation Authority"], "approximate",
         [("place", "Roseville"), ("place", "Rocklin"), ("place", "Lincoln")],
         "Union of member cities; the unincorporated Placer County area it covers is not mapped."),
@@ -994,7 +997,7 @@ def coverage_agencies(repo):
         r = dict(zip(cols, a))
         out.append({"name": r["name"], "class": d["classes"][r["class"]]["key"], "type": d["types"][r["type"]],
                     "county": d["counties"][r["county"]], "release_names": r.get("release_names") or []})
-    return out, {"written_utc": d.get("written_utc"), "release_commit": d.get("release_commit")}
+    return out, {"written_utc": d.get("written_utc"), "release_commit": d.get("release_commit"), "reviewed_release": d.get("reviewed_release")}
 
 
 def other_names(root):
@@ -2021,6 +2024,7 @@ def write_outputs(a, g, records, aliases, roster, release, release_link, tally, 
         "plan": PLAN, "plan_note": PLAN_NOTE, "source": SOURCE, "method": METHOD, "caveat": CAVEAT,
         "built_utc": "", "vintage": "TIGER/Line 2026 boundaries; 2020 census population",
         "coverage_written_utc": cov_meta.get("written_utc"), "release_commit": cov_meta.get("release_commit"),
+        "reviewed_release": cov_meta.get("reviewed_release"),
         "counts": counts,
     }
     payload = {
