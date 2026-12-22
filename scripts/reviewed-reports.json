@@ -1,5 +1,5 @@
 {
-  "commit": "932c7d80e1ddc9a0e2a1a66d8ddf43d698cb6c21",
+  "commit": "78e7e5bd8e7d491f3d562eb940ff7954da1bd80e",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3321,7 +3321,10 @@
       "agency": "Stanislaus County",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -16378,6 +16381,17 @@
         "La Habra city"
       ],
       "county": "Orange"
+    },
+    {
+      "agency": "Trinidad city",
+      "group": "municipal",
+      "county": "Humboldt",
+      "processed": [
+        "2024-25"
+      ],
+      "names": [
+        "City of Trinidad"
+      ]
     }
   ],
   "nonposting": [
@@ -56018,14 +56032,6 @@
       "url": "https://www.trinidad.ca.gov/DocumentCenter/View/271/2023-2024-FY24-Budget#page=9"
     },
     {
-      "agency": "Trinidad city",
-      "county": "Humboldt",
-      "year": "2024-25",
-      "source": "The Water Fund shows a dash for new water hookups in account 57300 through March 27, 2025. The fiscal year continued through June, so the entry cannot establish an annual amount.",
-      "label": "City budget, PDF p. 15",
-      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/275/2025-2026-FY26-Budget#page=15"
-    },
-    {
       "agency": "Truckee Sanitary District (Nevada)",
       "county": "Nevada",
       "year": "2014-15",
@@ -56166,14 +56172,6 @@
       "source": "The Fund 220 workbook lists only interest of $2,133.77 for FY 2025–26. This does not establish a fee receipt or a zero.",
       "label": "Park fund summary",
       "url": "https://github.com/aimesy/mfa-data/blob/main/docs/pra-fee-activity.md#rancho-santa-margarita-park-fund"
-    },
-    {
-      "agency": "Trinidad city",
-      "county": "Humboldt",
-      "year": "2025-26",
-      "source": "Water Fund 601, account 57300, reports $4,500 for new hookups through March 31, 2026. The $37,500 in the next column is a budget estimate for FY 2026–27. Neither gives full-year receipts for FY 2025–26.",
-      "label": "Draft city budget, PDF p. 18",
-      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/270/2026-2027-FY27-Budget#page=18"
     },
     {
       "agency": "Tustin city",
@@ -56398,14 +56396,6 @@
       "source": "La Mirada reports no city impact fees on new residential development. School districts charge their own fees. The statement does not cover all development or establish annual receipts.",
       "label": "June 2023 draft housing element, § 3.2.10 (PDF p. 196)",
       "url": "https://www.hcd.ca.gov/housing-elements/docs/la-mirada-6th-draft-063023.pdf#page=196"
-    },
-    {
-      "agency": "Trinidad city",
-      "county": "Humboldt",
-      "year": "2024-25",
-      "source": "The three rate options use different projections for new water hookups in the year ending June 2025. None reports actual receipts for the full year.",
-      "label": "July 2024 water rate study, pp. 15, 21, 23 and 25",
-      "url": "https://www.trinidad.ca.gov/DocumentCenter/View/1109/Water-Rate-Analysis---Final-07-09-2024#page=21"
     },
     {
       "agency": "Delano city",
@@ -60591,6 +60581,16 @@
         "detail": "Reported collections",
         "names": [
           "City of Tracy"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Trinidad city",
+        "county": "Humboldt",
+        "status": "collections",
+        "detail": "The Water Fund reports $18,938.25 for new hookups in account 57300 through June 30. The earlier budget worksheet and March statement disagree. The $28,876.49 for water line hookups is an expense.",
+        "names": [
+          "City of Trinidad"
         ],
         "ledger": false
       },
