@@ -1,5 +1,5 @@
 {
-  "commit": "32e9a0fa71b40b54fe4b61b12f88f9707448d1ee",
+  "commit": "1121bec5df3343475dd2d15b1a282946588a93ff",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15281,7 +15281,8 @@
       "group": "municipal",
       "processed": [
         "2017-18",
-        "2019-20"
+        "2019-20",
+        "2021-22"
       ],
       "names": [
         "City of Port Hueneme"
@@ -15296,6 +15297,10 @@
           "2019-20": [
             "annual-1353c8abbd2d7364d0",
             35
+          ],
+          "2021-22": [
+            "annual-e8bf7bd7508d8ff0ac",
+            104
           ]
         }
       }
@@ -59514,6 +59519,16 @@
         "detail": "Ten DIF accounts • excludes interest",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Monterey city",
+        "county": "Monterey",
+        "status": "other fund figures",
+        "names": [
+          "City of Monterey"
+        ],
+        "ledger": false,
+        "detail": "The preliminary June 30, 2026 treasury report lists $705.18 in Park Dedication cash and $353.76 for the discontinued construction truck fee. The budget reports $21 in actual Park Dedication interest. Fee collections remain unconfirmed."
       },
       {
         "agency": "Moorpark city",

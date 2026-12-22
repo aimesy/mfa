@@ -1162,6 +1162,13 @@ console.log("schedules tests passed");
    "Per set (annual table prints “per acre”)");
  assert.equal(scheduleDisplayUnit({...discrepancy,basis:"per_acre"}),"per acre");
  assert.equal(discrepancy.unit_as_printed,"per acre");
+ const business = {...charged,basis:"per_other_unit",unit_as_printed:"per 1,000 sq.ft.",
+   applicability_conditions:"Conflicting sources • The adopted schedule specifies per business. Footnote 1."};
+ assert.equal(scheduleComparisonKey(business),"");
+ assert.equal(scheduleDisplayUnit(business),"Per business (annual table prints “per 1,000 sq.ft.”)");
+ assert.equal(scheduleDisplayUnit({...business,applicability_conditions:"Conflicting sources • Earlier amount."}),"per 1,000 sq.ft.");
+ assert.equal(scheduleDisplayUnit({...business,applicability_conditions:"per business"}),"per 1,000 sq.ft.");
+ assert.equal(scheduleDisplayUnit({...business,basis:"per_square_foot"}),"per 1,000 sq.ft.");
  assert.equal(scheduleDisplayUnit(charged),"per sq. ft.");
  const comparable=filterSchedules([charged,zero,blank,percent],{compare:key,entity:"municipal:city",fy:"2026-27"});
  assert.deepEqual(sortSchedules(comparable,{col:"rate",dir:"asc"}).map(r=>r.rate),["0","10",""]);
