@@ -92,6 +92,12 @@ layers supply geography only. They contain no fee amounts in this build.
   omit the unincorporated part of Orange County. Other member-area
   approximations include [Victor Valley](https://www.vvwraca.gov/home/showpublisheddocument/1220/639089243117070000#page=29)
   and the [Bizz Johnson interchange](https://roseville.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=18125&ItemID=7147#page=16).
+- Industry Public Utilities Commission uses the water purveyor area
+  called `CITY OF INDUSTRY` in [Los Angeles County Public Works
+  layer 9](https://dpw.gis.lacounty.gov/dpw/rest/services/GIS_Web_Services/MapServer/9).
+  The [operator’s coverage map](https://lapuentewater.com/water-service/water-service-coverage-area/)
+  distinguishes that system from La Puente Valley County Water District’s
+  own water service. The City of Industry retains its municipal boundary.
 - The Tahoe Regional Planning Agency boundary is clipped to California.
   A member-area approximation, including [Monterey One Water](https://www.montereyonewater.org/266/Service-Area),
   is identified as `approximate` with its omissions. A legislative district

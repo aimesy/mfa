@@ -144,6 +144,12 @@ LAYERS = {
         "id": "OBJECTID", "name": "Name", "fields": ["OBJECTID", "Name", "Label"],
         "label": "Marin County, sanitary service providers",
     },
+    "ipu": {
+        "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/GIS_Web_Services/MapServer/9",
+        "id": "OBJECTID", "name": "NAME1", "fields": ["OBJECTID", "NAME1"],
+        "where": "NAME1 = 'CITY OF INDUSTRY'",
+        "label": "Los Angeles County Public Works, water purveyor service areas",
+    },
     "newhall": {
         "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/GIS_Web_Services/MapServer/9",
         "id": "OBJECTID", "name": "NAME1", "fields": ["OBJECTID", "NAME1"],
@@ -432,6 +438,8 @@ SPECIAL = [
     _sp(["Silverado-Modjeska Recreation and Parks District"], "district_boundary", [(CS, "Silverado-Modjeska Parks and Recreation District")]),
     _sp(["Western Gateway Regional Recreation and Park District"], "district_boundary", [(CS, "Western Gateway Recreation and Park District")]),
     _sp(["Hesperia Water District"], "district_boundary", [(DW, "Hesperia Water District")]),
+    _sp(["Industry Public Utilities Commission"], "district_boundary", [("ipu", "CITY OF INDUSTRY")],
+        "Los Angeles County maps the City of Industry Waterworks System separately from its operator, La Puente Valley County Water District."),
     _sp(["Newhall County Water District"], "district_boundary", [("newhall", "NEWHALL COUNTY W DIST")],
         "Los Angeles County water purveyor service areas carrying the former Newhall district name."),
     _sp(["Phelan Pinon Hills Community Services District", "Phelan Piñon Hills Community Services District"],

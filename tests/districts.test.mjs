@@ -304,6 +304,17 @@ const edges = (l) => nums(l.filter((x) => x.edge));
     assert.ok(d.districtKeys(a) && d.districtKeys(b));
     assert.notEqual(d.lookup(a), d.lookup(b));
   }
+  const ipu = d.lookup("Industry Public Utilities Commission");
+  assert.equal(ipu.county, "Los Angeles");
+  assert.equal(ipu.class, "special");
+  assert.equal(ipu.basis, "district_boundary");
+  assert.ok(d.districtKeys(ipu.name));
+  const industry = d.lookup("Industry city");
+  const operator = d.lookup("La Puente Valley County Water District");
+  assert.equal(industry.basis, "boundary");
+  assert.equal(operator.basis, "district_boundary");
+  assert.notEqual(ipu, industry);
+  assert.notEqual(ipu, operator);
   assert.equal(d.lookup("TRPA").name, "Tahoe Regional Planning Agency");
   const shared = "Mosquito Fire Protection District; Pioneer Fire Protection District";
   assert.equal(d.lookup(shared).class, "document");
