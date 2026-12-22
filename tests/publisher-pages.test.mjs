@@ -1,0 +1,100 @@
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseCsvObjects } from "../lib/csv.js";
+import { buildModel } from "../lib/model.js";
+import { attachPublisherPages, publisherPage } from "../lib/source-figures.js";
+
+const paths = ["sources/index.csv", "data/reported-fee-collections.csv",
+  "data/fee-account-figures.csv", "data/collection-scope.json"];
+const inputs = Object.fromEntries(paths.map((path, i) => [path, String(i).repeat(64)]));
+const files = new Map(paths.map(path => [path, { sha256: inputs[path] }]));
+const id = "shared", receivers = ["Agency One", "Agency Two"];
+const report = {
+  source_sha256: "a".repeat(64), source_pdf: "release/short.pdf",
+  official_source_url: "https://example.gov/report.pdf?item=123",
+};
+const publications = receivers.map(receiving_entity => ({
+  ...report, receiving_entity, source_id: id, physical_page_count: "4",
+}));
+const unrelated = { ...publications[0], source_id: "other", publication_title: "Meeting / pages 1, 13, 24, 29" };
+const model = buildModel([], [...publications, unrelated]);
+const index = { version: 1, inputs, documents: {
+  [id]: { ...report, receivers, original_sha256: "b".repeat(64), pages: [null, 43, 44, 68] },
+} };
+const whole = model.sourceById.get(id);
+const [first, second, other] = model.sources;
+assert.equal(attachPublisherPages(model, index, files), true);
+for (const s of [first, second, whole]) {
+  assert.deepEqual([0, 1, 2, 3, 4, 5, "2.5"].map(page => publisherPage(s, page)),
+    [null, null, 43, 44, 68, null, null]);
+}
+assert.equal(publisherPage(other, 2), 13);
+assert.equal(publisherPage(first, 2, publications[0]), 43);
+assert.equal(publisherPage(first, 2, publications[1]), null);
+assert.equal(publisherPage(whole, 2, publications[1]), 43);
+assert.equal(publisherPage(null, 2, publications[1]), null);
+for (const wrong of [
+  { receiving_entity: "Agency Three" }, { source_id: "other" },
+  { source_sha256: "f".repeat(64) }, { source_pdf: "release/other.pdf" },
+  { official_source_url: report.official_source_url + "&rev=2" }, { physical_pdf_page: 3 },
+]) {
+  assert.equal(publisherPage(first, 2, { ...publications[0], ...wrong }), null);
+  if (!wrong.physical_pdf_page) assert.equal(publisherPage({ ...first, ...wrong }, 2), null);
+}
+
+for (const edit of [
+  i => { i.version = 2; },
+  i => { i.documents = {}; },
+  i => { i.documents.missing = i.documents[id]; },
+  i => { i.documents[id].receivers = ["Agency One", "Agency One"]; },
+  i => { i.documents[id].receivers = ["Agency One", "Agency Three"]; },
+  i => { i.documents[id].source_sha256 = "0".repeat(64); },
+  i => { i.documents[id].original_sha256 = report.source_sha256; },
+  i => { i.documents[id].source_pdf = "other.pdf"; },
+  i => { i.documents[id].official_source_url = "https://example.gov/report.pdf"; },
+  ...paths.map(p => i => { i.inputs[p] = "f".repeat(64); }),
+  ...[[1, 2], [null, null, null, null], [0, 2, 3, 4], [1, 2, 3, "4"],
+    [1, 3, null, 2], [1, 3, 3, 4], [1, 2, 3, 4.5]].map(p => i => { i.documents[id].pages = p; }),
+]) {
+  const copy = structuredClone(index);
+  edit(copy);
+  assert.equal(attachPublisherPages(model, copy, files), false);
+  for (const s of model.sourceById.values()) assert.equal(publisherPage(s, 2), null);
+  assert.equal(attachPublisherPages(model, index, files), true);
+  assert.equal(publisherPage(first, 2), 43);
+  assert.equal(publisherPage(other, 2), 13);
+}
+
+const root = resolve(process.env.MFA_DATA_ROOT || fileURLToPath(new URL("../../mfa-data", import.meta.url)));
+const directory = resolve(root, "sources/publisher-pages.json");
+if (existsSync(directory)) {
+  const data = JSON.parse(readFileSync(directory));
+  const manifest = new Map(JSON.parse(readFileSync(resolve(root, "manifest.json"))).files.map(f => [f.path, f]));
+  for (const p of [...paths, "sources/publisher-pages.json"]) {
+    const bytes = readFileSync(resolve(root, p));
+    assert.equal(manifest.get(p).bytes, bytes.length, p);
+    assert.equal(manifest.get(p).sha256, createHash("sha256").update(bytes).digest("hex"), p);
+  }
+  const rows = parseCsvObjects(readFileSync(resolve(root, paths[0]), "utf8")).rows;
+  const actual = buildModel([], rows);
+  assert.equal(attachPublisherPages(actual, data, manifest), true);
+  let verified = 0, missing = 0;
+  for (const [sid, record] of Object.entries(data.documents)) {
+    const group = actual.sourceById.get(sid);
+    for (const name of record.receivers) {
+      const doc = record.receivers.length === 1 ? group : actual.sourceById.get(sid + "~" + name);
+      const row = { ...record, receiving_entity: name, source_id: sid };
+      for (const [i, value] of record.pages.entries()) {
+        assert.equal(publisherPage(doc, i + 1, row), value, sid);
+        assert.equal(publisherPage(group, i + 1, row), value, sid);
+        if (value === null) missing++;
+        else verified++;
+      }
+    }
+  }
+  console.log(verified, "verified and", missing, "unassigned page references across recipient records");
+}
+console.log("Publisher pages, shared documents, changed copies and missing citations passed.");

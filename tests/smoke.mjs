@@ -75,11 +75,95 @@ function mostCommon(values) {
   }
   return best;
 }
+const rawEntityFigures = new Map();
+for (const r of figures) {
+  if (!rawEntityFigures.has(r.receiving_entity)) rawEntityFigures.set(r.receiving_entity, []);
+  rawEntityFigures.get(r.receiving_entity).push(r);
+}
+// The original captions remain on each figure. Independently group only the
+// reviewed primary figure IDs for the Jurisdictions tab. An additional caption
+// or a changed agency, county or ID needs a new review.
+const manifest = JSON.parse(readFileSync(path.join(root, "manifest.json"), "utf8"));
+assert.equal(rawEntityFigures.size, manifest.receiving_entities, "all printed captions");
+const captionGroups = [
+  ["CAMERON PARK COMMUNITY SERVICE DISTRICT", "Cameron Park Community Services District", "El Dorado", [
+    "cameron-park-community-service-2024-25-p2-19819-38",
+    "cameron-park-community-service-2024-25-p8-66450-0",
+  ]],
+  ["Cameron Park Community Services District (Fire Protection)", "Cameron Park Community Services District", "El Dorado", [
+    "eldorado-p2-total_fees_collected-2023-24",
+  ]],
+  ["Cameron Park Community Services District (Parks & Recreation)", "Cameron Park Community Services District", "El Dorado", [
+    "eldorado-p4-total_fees_collected-2023-24",
+  ]],
+  ["DIAMOND SPRINGS – EL DORADO FIRE PROTECTION DISTRICT", "Diamond Springs/El Dorado Fire Protection District", "El Dorado", [
+    "diamond-springs-el-dorado-fire-2024-25-p15-173826-81",
+  ]],
+  ["Diamond Springs / El Dorado Fire Protection District", "Diamond Springs/El Dorado Fire Protection District", "El Dorado", [
+    "90ffc9d2d8b4fd55-DIA16-P005-R02-C01",
+    "90ffc9d2d8b4fd55-DIA16-P005-R02-C02",
+    "90ffc9d2d8b4fd55-DIA16-P005-R02-C03",
+    "90ffc9d2d8b4fd55-DIA16-P005-R02-C04",
+    "90ffc9d2d8b4fd55-DIA16-P005-R02-C05",
+  ]],
+  ["Diamond Springs-El Dorado Fire Protection District", "Diamond Springs/El Dorado Fire Protection District", "El Dorado", [
+    "eldorado-p6-total_fees_collected-2023-24",
+  ]],
+  ["EL DORADO HILLS COMMUNITY SERVICE DISTRICT", "El Dorado Hills Community Services District", "El Dorado", [
+    "el-dorado-hills-community-serv-2024-25-p27-2129526-0",
+  ]],
+  ["North County Fire Protection District", "North County Fire Protection District (San Diego)", "San Diego", [
+    "s3r268-sandiego-2021-22-p16-annual-fees",
+  ]],
+  ["El Dorado Hills County Water District (El Dorado Hills Fire)", "El Dorado Hills County Water District", "El Dorado", [
+    "eldorado-p12-total_fees_collected-2023-24",
+  ]],
+  ["North of the River Recreation and Parks", "North of the River Recreation and Park District", "Kern", [
+    "s6-f75d9f6b640efd13-nor-fees",
+  ]],
+  ["San Luis Obispo County / County Service Area 7-A", "San Luis Obispo County / County Service Area 7A", "San Luis Obispo", [
+    "s6-ebe4724462571fbf-fee-csa7a-2012-13",
+    "s6-ebe4724462571fbf-fee-csa7a-2013-14",
+  ]],
+  ["Ventura Fire Protection District", "Ventura County Fire Protection District", "Ventura", [
+    "annual-074b6697f1bf6aad52-730cacce298c99",
+    "annual-2025-26-dea801c7049641f",
+    "annual-3aac9c78cbd69ac804-de729103d326ce",
+    "annual-3eb672d0c67d9ce57c-824ccf99a2e293",
+    "annual-40c159b76944c5c331-187016af4f08f6",
+    "annual-4afd59565544950d8c-19f0a964d9c3fc",
+    "annual-7ec61fa14da3442132-4817ac789ead06",
+    "annual-bb7093a5516409e6bd-7bf04c2086cafb",
+    "annual-bf86dbe8c69d1db88e-11bb0e46bcbf93",
+    "annual-d7f7e6e8bc1c7451d8-3130a3096e4edf",
+  ]],
+];
+const captionById = new Map();
+const reviewedCaptions = new Set(captionGroups.map(([caption]) => caption));
+const grouped = new Set(captionGroups.map(([, name]) => name));
+assert.equal(reviewedCaptions.size, 12);
+assert.equal(grouped.size, 8);
+for (const [caption, name, county, ids] of captionGroups) {
+  assert.ok(rawEntityFigures.has(name), name);
+  const raw = rawEntityFigures.get(caption);
+  assert.deepEqual(raw?.map(r => r.figure_group_id).sort(), ids, caption);
+  for (const r of raw) {
+    assert.equal(r.county, county);
+    assert.equal(r.is_primary_in_figure_group, "true");
+    assert.ok(sources.some(s => s.source_id === r.source_id && s.source_sha256 === r.source_sha256));
+    assert.ok(!captionById.has(r.figure_group_id));
+    captionById.set(r.figure_group_id, name);
+  }
+}
+assert.equal(captionById.size, 27);
 const entityFigures = new Map();
 for (const r of figures) {
-  if (!entityFigures.has(r.receiving_entity)) entityFigures.set(r.receiving_entity, []);
-  entityFigures.get(r.receiving_entity).push(r);
+  const name = captionById.get(r.figure_group_id) ?? r.receiving_entity;
+  if (!entityFigures.has(name)) entityFigures.set(name, []);
+  entityFigures.get(name).push(r);
 }
+assert.equal(entityFigures.size, rawEntityFigures.size - 12);
+assert.deepEqual(new Set([...rawEntityFigures.keys()].filter(n => !entityFigures.has(n))), reviewedCaptions);
 const entities = [...entityFigures].map(([name, list]) => ({ name, type: mostCommon(list.map((r) => r.entity_type)), figures: list }));
 const inDistrict = (ch, n) => (name, opts) => (districts.districtKeys(name, opts)?.[ch] || []).includes(String(n));
 const sharePct = (share) => `${+(share * 100).toFixed(1)}%`;
@@ -298,6 +382,35 @@ try {
     await page.waitForFunction((p) => document.querySelector(".pv-page")?.innerText === p, onPage);
     const [, current, count] = onPage.match(/^Page (\d+) of (\d+)$/).map(Number);
     if (count > 1) {
+      const link = page.locator("#panel .ev-files a.issuer-page");
+      const start = await link.count() ? await link.getAttribute("href") : "";
+      const direction = current < count ? 1 : -1;
+      const turn = async d => page.locator(d === 1 ? 'button[title="Next page"]' : 'button[title="Previous page"]').click();
+      await turn(direction);
+      const nextNumber = current + direction;
+      await page.waitForFunction(n => document.querySelector(".pv-page")?.innerText.startsWith("Page " + n + " of "), nextNumber);
+      assert.equal(new URL(page.url()).searchParams.get("pg"), String(nextNumber));
+      const src = sources.find(s => new URL(page.url()).searchParams.get("doc")?.split("~")[0] === s.source_id);
+      const directory = path.join(root, "sources/publisher-pages.json");
+      const item = src && existsSync(directory) && JSON.parse(readFileSync(directory)).documents[src.source_id];
+      if (item) {
+        assert.equal(item.source_sha256, src.source_sha256);
+        assert.equal(item.official_source_url, src.official_source_url);
+        const expected = number => {
+          const url = new URL(src.official_source_url);
+          if (item.pages[number - 1]) url.hash = "page=" + item.pages[number - 1];
+          return url.href;
+        };
+        assert.equal(start, expected(current));
+        assert.equal(await link.getAttribute("href"), expected(nextNumber));
+      } else if (start && new URL(start).hash === "#page=" + current) {
+        if (src && !new URL(src.official_source_url).hash && !src.publication_title.includes(" / packet page")) {
+          assert.equal(new URL(await link.getAttribute("href")).hash, "#page=" + nextNumber);
+        }
+      }
+      await turn(-direction);
+      await page.waitForFunction(p => document.querySelector(".pv-page")?.innerText === p, onPage);
+      if (start) assert.equal(await link.getAttribute("href"), start);
       const other = current === 1 ? 2 : 1;
       await page.evaluate((pg) => {
         const url = new URL(location.href);
@@ -795,6 +908,42 @@ try {
   await waitCount(fb, entities.length);
   assert.equal(param(fb, "ad"), null, "the tag's × drops the district");
   assert.equal(await fb.locator(".result-bar .district-caveat").count(), 0, "no caveat without a district filter");
+
+  // Reconcile both the ungrouped captions and every agency total against
+  // the full Jurisdictions export, independently of the display model.
+  const allAgencies = await downloadCsv(fb);
+  const names = new Set(allAgencies.rows.map(r => r.jurisdiction));
+  assert.equal(allAgencies.rows.length, entityFigures.size);
+  assert.deepEqual(names, new Set(entityFigures.keys()));
+  assert.deepEqual(new Set([...names, ...reviewedCaptions]), new Set(rawEntityFigures.keys()));
+  assert.equal(names.size + 12, rawEntityFigures.size);
+  for (const r of allAgencies.rows) {
+    const list = entityFigures.get(r.jurisdiction);
+    assert.equal(Number(r.figures), list.length, r.jurisdiction);
+    assert.equal(r.county, mostCommon(list.map(x => x.county)), r.jurisdiction);
+    assert.equal(Math.round(Number(r.sum_of_primary_rows_usd) * 100), Math.round(sumOf(list) * 100), r.jurisdiction);
+  }
+  // Existing links to old labels remain usable. A bare name for either of
+  // the North County districts must never route to the other one.
+  const visit = async (e) => fb.evaluate((href) => {
+    history.pushState(null, "", href);
+    dispatchEvent(new PopStateEvent("popstate"));
+  }, base + "&view=entities" + (e ? "&e=" + encodeURIComponent(e) : ""));
+  for (const [caption, name, county] of captionGroups) {
+    await visit(caption);
+    if (caption === "North County Fire Protection District") {
+      assert.match(await fb.locator(".empty-state").first().innerText(), /No jurisdiction named/);
+      assert.equal(await fb.locator(".dossier-head h2").count(), 0);
+      assert.equal(districts.lookup(caption), null);
+      assert.equal(districts.lookup(caption, { county: "Monterey" }).county, "Monterey");
+      await visit(name);
+    }
+    assert.equal(await fb.locator(".dossier-head h2").innerText(), name);
+    const rawDistrict = districts.lookup(caption, { county });
+    assert.equal(rawDistrict?.key, districts.lookup(name, { county })?.key);
+  }
+  await visit("");
+  await waitCount(fb, entities.length);
 
   // Districts tab: AD 18 lists Oakland and Alameda County with their shares.
   await fb.click('.view-tab[data-view="districts"]');

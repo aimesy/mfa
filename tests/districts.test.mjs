@@ -367,7 +367,13 @@ if (existsSync(releaseCsv)) {
       assert.ok(d.districtKeys(...documentDistrictAgency(s, e)), s.receiving_entity);
     }
     if (d.lookup(s.receiving_entity)) continue;
-    if (s.receiving_entity === "Montezuma Fire Protection District") {
+    if (s.receiving_entity === "North County Fire Protection District") {
+      assert.equal(s.source_id, "s3-f2a5d1a3d131c79b");
+      assert.equal(s.source_sha256, "f2a5d1a3d131c79b19a9eabd44c7c6535bf07bf666977e4240efde4b71a6dce8");
+      assert.equal(record.county, "San Diego");
+      assert.equal(record.class, "special");
+      assert.equal(record.basis, "district_boundary");
+    } else if (s.receiving_entity === "Montezuma Fire Protection District") {
       assert.equal(record.county, "San Joaquin");
       assert.equal(record.class, "special");
       assert.equal(record.basis, "district_boundary");

@@ -17,6 +17,7 @@ const record = (source_id, physical_pdf_page, attrs = {}) => ({
 });
 const source = {
   source_id: "B", source_pdf: "B.pdf", publication_title: "Report B",
+  official_source_url: "https://example.test/report-b.pdf",
   covers_fiscal_year: "2024-25", physical_page_count: "30",
 };
 const model = buildModel([
@@ -51,7 +52,10 @@ const ctx = {
   panelTop: (buttons) => ({ tag: "top", children: buttons }),
   copyButton: (label, handler) => ({ tag: "copy", props: { label, handler } }),
   urlFor: ({ pinRef } = {}) => "?doc=B" + (pinRef ? "&ref=pinned" : ""),
-  officialUrl: (_source, page) => "/official#page=" + page,
+  $: () => ({ querySelector: (selector) => {
+    assert.equal(selector, ".ev-files .issuer-page");
+    return all(nodes).find(n => n.props?.class === "issuer-page")?.props;
+  } }),
   publicationTypeLabel: () => "Report",
   fmtFy: (v) => v, fmtInt: String, fmtBytes: String, fmtUsd: String,
   entityFilterLink: () => "", fileLink: (href, label) => ({ tag: "assetlink", props: { href, label } }), ensureViewer: () => ({}),
@@ -65,6 +69,8 @@ const ctx = {
   viewer: { show: (opts) => { shown = opts; }, goToPage: (p) => { clicked = p; } },
 };
 const runDrawer = runInNewContext(
+  declared("officialUrl", "\n// ============================================================ STATE") +
+  declared("evidencePageChanged", "\nfunction ensureViewer(") +
   declared("verifyOutline", "\nfunction section(") +
   declared("renderDocPanel", "\n// ============================================================ DOWNLOADS") +
   "\nrenderDocPanel", ctx);
@@ -82,7 +88,10 @@ assert.equal(checked[0], "/files/B-outlined.pdf");
 const all = (items) => Array.from(items).flatMap((x) => Array.isArray(x) ? all(x) :
   x && typeof x === "object" ? [x, ...all(x.children || [])] : []);
 const pageBtn = all(nodes).find((n) => n.props?.class === "pdf-btn" && n.props.text === "p.24");
+const currentLink = () => all(nodes).find(n => n.props?.class === "issuer-page").props.href;
+assert.equal(currentLink(), source.official_source_url + "#page=17");
 pageBtn.props.onclick();
+assert.equal(currentLink(), source.official_source_url + "#page=24");
 assert.equal(clicked, 24);
 assert.equal(state.pg, 24);
 assert.equal(written, false);
@@ -116,3 +125,88 @@ assert.equal(publisherPage(packet("0–2", 3), 1), null);
 assert.equal(publisherPage(packet("40–42", 3), null), null);
 assert.equal(publisherPage(packet("40–42#page=1", 3), 2), null);
 assert.equal(publisherPage({publication_title:"Report / packet page 54", _pages:1}, 1), 54);
+
+// The issuer link follows the occurrence in B rather than the primary in A.
+// Changing publisher numbering must never reuse a stale page or overwrite
+// an existing publisher fragment.
+const otherFile = { ...model.figures[0].rows[1], source_pdf: "different.pdf" };
+const mismatched = sourceFigureOccurrences([{ ...model.figures[0], rows: [otherFile] }], src);
+assert.equal(mismatched.occurrences[0].page, null);
+assert.deepEqual(mismatched.onPage(17), []);
+for (const [pages, fragment, expected] of [
+  ["101–130", "", "#page=124"],
+  ["101–129", "", ""],
+  ["101–130", "#publisher", "#publisher"],
+]) {
+  const report = { ...src, ...packet(pages, 30), official_source_url: source.official_source_url + fragment };
+  state.pg = null;
+  model.sourceById.set("B", report);
+  runDrawer({ replaceChildren: (...children) => { nodes = children; } }, report);
+  await new Promise(resolve => setImmediate(resolve));
+  all(nodes).find(n => n.props?.class === "pdf-btn" && n.props.text === "p.24").props.onclick();
+  assert.equal(currentLink(), source.official_source_url + expected);
+  assert.equal(state.pg, 24);
+  assert.equal(shown.boxesForPage(24)[0].id, "canonical-fee");
+}
+
+for (const title of ["Annual Report / print copy of the county web report",
+    "Park Fees (MFA extract of official webpage; original HTML SHA-256 abc)"]) {
+  const web = { ...src, publication_title: title, official_source_url: "https://example.test/web" };
+  assert.equal(publisherPage(web, 17), null);
+  state.pg = null;
+  model.sourceById.set("B", web);
+  runDrawer({ replaceChildren: (...children) => { nodes = children; } }, web);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(currentLink(), web.official_source_url);
+  all(nodes).find(n => n.props?.class === "pdf-btn" && n.props.text === "p.24").props.onclick();
+  assert.equal(currentLink(), web.official_source_url);
+  assert.equal(state.pg, 24);
+}
+
+for (const title of [
+  "Impact fees (MFA print extract)",
+  "Impact fees • MFA print extract of county HTML. Original HTML SHA-256 abc",
+  "Rates (MFA text print of official web page, 2026-12-14)",
+  "Rate sheet (MFA transcription of selected Excel cells)",
+  "Traffic report / DOCX rendering / FY 2024-25",
+  "Annual report / XLSX rendering",
+  "City revenue / CSV rendering",
+]) assert.equal(publisherPage({ publication_title: title }, 2), null, title);
+for (const path of ["fees.html?ref=2026", "rates.csv", "report.DOCX#section", "fees.xlsx"]) {
+  assert.equal(publisherPage({ official_source_url: "https://example.test/" + path }, 2), null, path);
+}
+assert.equal(publisherPage({ publication_title: "Audit of the city website", official_source_url: "https://example.test/report.pdf?ref=fees.html" }, 2), 2);
+assert.equal(publisherPage({ publication_title: "Office building fee report", official_source_url: "https://example.test/DocumentCenter/View/2025" }, 2), 2);
+
+const originals = (title, count) => ({ publication_title: title, physical_page_count: String(count) });
+const fresno = originals("City of Fresno Impact Fee Annual Report / packet page 27 / FY 2014-15", 1);
+const sunnyvale = originals("City of Sunnyvale Development Fee Report FY 2018-19 / pages 1, 5, 15, 18, 19", 5);
+assert.equal(publisherPage(fresno, 1), 27);
+assert.equal(publisherPage(fresno, 2), null);
+assert.deepEqual([1, 2, 3, 4, 5].map(n => publisherPage(sunnyvale, n)), [1, 5, 15, 18, 19]);
+assert.equal(publisherPage(originals("Budget / pages 9", 1), 1), 9);
+assert.equal(publisherPage(originals("Report / packet page 27 / FY 2014", 1), 1), null);
+assert.equal(publisherPage(originals("Report / pages 1, 1", 2), 1), null);
+assert.equal(publisherPage(originals("Report / pages 1, 7", 3), 1), null);
+assert.equal(publisherPage({ ...sunnyvale, official_source_url: "https://example.test/unpaginated.doc" }, 2), null);
+
+// Imperial County's nine-page extract starts with a cover, a fund definition
+// and seven budget pages. The issuer link uses the county's original page.
+// The drawer and its pinned link retain the local page.
+const imperialPages = [1, 301, 317, 318, 319, 320, 321, 322, 323];
+const imperial = {
+  ...src, ...originals("Imperial County / FY 2026–27 Adopted Budget, Volume 2, governmental funds budget detail / packet pages 1, 301, 317, 318, 319, 320, 321, 322, 323", 9),
+  _pages: 9,
+};
+model.sourceById.set("B", imperial);
+for (const [i, publisher] of imperialPages.entries()) {
+  state.pg = i + 1;
+  runDrawer({ replaceChildren: (...children) => { nodes = children; } }, imperial);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(shown.page, i + 1);
+  assert.equal(currentLink(), source.official_source_url + "#page=" + publisher);
+  const copied = new URL(all(nodes).find(n => n.tag === "copy").props.handler());
+  assert.equal(copied.searchParams.get("pg"), String(i + 1));
+}
+assert.equal(publisherPage(imperial, 10), null);
+assert.equal(publisherPage({ ...imperial, _pages: 8 }, 2), null);

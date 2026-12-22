@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, publisherPage, attachAccountSources, sourceInventory } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, publisherPage, attachPublisherPages, attachAccountSources, sourceInventory } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -677,8 +677,7 @@ function ensureFileMeta() {
 
 // The compact page directory avoids having to load the entire fund CSV.
 // Historic releases may omit it.
-async function accountSourceDirectory() {
-  const path = "sources/fund-references.json";
+async function verifiedSourceDirectory(path) {
   const { files } = await ensureManifest();
   const entry = files.get(path);
   if (!entry) return null;
@@ -686,8 +685,8 @@ async function accountSourceDirectory() {
   const body = new TextEncoder().encode(text);
   const digest = await crypto.subtle.digest("SHA-256", body);
   const sha = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
-  if (sha !== entry.sha256 || body.byteLength !== entry.bytes) throw Error("Unverified account directory");
-  return [JSON.parse(text), files.get("data/fee-account-figures.csv")?.sha256];
+  if (sha !== entry.sha256 || body.byteLength !== entry.bytes) throw Error("Unverified directory " + path);
+  return [JSON.parse(text), files];
 }
 
 async function boot() {
@@ -702,18 +701,24 @@ async function boot() {
     await resolveRef();
     renderReleaseLabel();
     showLoading("Loading", "Reading release.");
-    const [feeText, sourceText, municipalIndex, accountIndex] = await Promise.all([
+    const [feeText, sourceText, municipalIndex, accountIndex, publisherIndex] = await Promise.all([
       fetchText("data/reported-fee-collections.csv"),
       fetchText("sources/index.csv"),
       fetchJson("data/municipal-years.json").catch(err => { console.warn(err); return null; }),
-      accountSourceDirectory().catch(err => { console.warn(err); return null; }),
+      verifiedSourceDirectory("sources/fund-references.json").catch(err => { console.warn(err); return null; }),
+      verifiedSourceDirectory("sources/publisher-pages.json").catch(err => { console.warn(err); return []; }),
     ]);
     const fees = parseCsvObjects(feeText);
     const sources = parseCsvObjects(sourceText);
     indexMunicipalYears(municipalIndex);
     columns = fees.columns;
     model = buildModel(fees.rows, sources.rows);
-    model.accountSources = Boolean(accountIndex && attachAccountSources(model, ...accountIndex));
+    model.accountSources = Boolean(accountIndex && attachAccountSources(model, accountIndex[0],
+      accountIndex[1].get("data/fee-account-figures.csv")?.sha256));
+    // Older releases have no page directory. A failed check on a declared
+    // directory leaves the links usable without unverified page fragments.
+    if (publisherIndex && !attachPublisherPages(model, ...publisherIndex))
+      console.warn("Publisher page references could not be verified.");
     if (model.problems.length) console.warn("Figure groups without exactly one primary row:", model.problems);
     indexPages();
     const given = new URLSearchParams(location.search);
@@ -1612,7 +1617,7 @@ function figureBadges(fig) {
 
 function evidenceCell(fig, list) {
   const p = fig.primary;
-  const originalPage = publisherPage(model.sourceById.get(p.source_id), fig.page);
+  const originalPage = publisherPage(model.sourceById.get(p._docKey || p.source_id), fig.page, p);
   const off = officialUrl(p.official_source_url, originalPage);
   return el("td", { class: "col-evidence" },
     el("span", { class: "ev-links" },
@@ -4304,6 +4309,7 @@ function fundsCtx() {
   return {
     ...libCtx(),
     fetchText, dataUrl, officialUrl,
+    sourceById: model.sourceById,
     collections: model.rows,
     entityLink: (name) => entityFilterLink(name),
     agencyHref: (name) => hrefWith({ view: "funds", fa: name }),
@@ -4402,12 +4408,30 @@ function panelContextList() {
   return [];
 }
 
+// Both the toolbar and the account and figure buttons change the page.
+// The original issuer may use packet numbering that differs from the extract.
+function evidencePageChanged(page) {
+  state.pg = page;
+  writeUrl(false);
+  if (state.figure) {
+    const tab = $("panel").querySelector(".ev-tab.active");
+    if (state.tab === "original" && tab) tab.textContent = `Original report · p.${page}`;
+    return;
+  }
+  const src = model.sourceById.get(state.doc);
+  const link = $("panel").querySelector(".ev-files .issuer-page");
+  if (src && link) {
+    const href = officialUrl(src.official_source_url, publisherPage(src, page));
+    if (href) link.href = href;
+  }
+}
+
 function ensureViewer() {
   if (!viewer) {
     viewerRoot = el("div", { class: "viewer-root" });
     viewer = new PdfViewer(viewerRoot, {
       onBoxClick: (id) => openFigure(id, { tab: "original" }),
-      onPageChange: (page) => { state.pg = page; writeUrl(false); },
+      onPageChange: evidencePageChanged,
     });
   }
   return viewer;
@@ -4461,7 +4485,7 @@ function renderFigurePanel(panel, fig, list) {
     evTab("original", `Original report · p.${state.tab === "original" && state.pg ? state.pg : fig.page}`, "Full report"),
   );
 
-  const originalPage = publisherPage(model.sourceById.get(p.source_id), fig.page);
+  const originalPage = publisherPage(model.sourceById.get(p._docKey || p.source_id), fig.page, p);
   const off = officialUrl(p.official_source_url, originalPage);
   const links = el("div", { class: "ev-files" },
     fileLink(p.outlined_figure_pdf, "Outlined PDF"),
@@ -4730,7 +4754,7 @@ function renderDocPanel(panel, src) {
     el("div", { class: "ev-files" },
       fileLink(src.source_pdf, src.source_pdf === ELK_GROVE_ISSUER_URL ? "Verified issuer PDF" : "Original report"),
       src.source_pdf === ELK_GROVE_ISSUER_URL ? el("small", { text: "Official Elk Grove copy, checked against the recorded SHA-256." }) : null,
-      off ? el("a", { href: off, target: "_blank", rel: "noopener", text: "Official source ↗" }) : null),
+      off ? el("a", { class: "issuer-page", href: off, target: "_blank", rel: "noopener", text: "Official source ↗" }) : null),
     el("div", { class: "details" },
       src._accounts ? section("Fund records (" + fmtInt(src._fundRows) + ")",
         ...src._accounts.map(account => el("p", { class: "note" },
@@ -4738,7 +4762,7 @@ function renderDocPanel(panel, src) {
           " • " + fmtInt(account.primary) + " primary of " + fmtInt(account.records) + " rows ",
           ...account.pages.map(n => el("button", {
             class: "pdf-btn", type: "button", text: "p." + n,
-            onclick: () => { viewer.goToPage(n); state.pg = n; writeUrl(false); },
+            onclick: () => { viewer.goToPage(n); evidencePageChanged(n); },
           }))))) : null,
       section(`Figure records (${occurrences.length})`,
         occurrences.length ? el("table", { class: "grid rows" },
@@ -4746,7 +4770,7 @@ function renderDocPanel(panel, src) {
           el("tbody", {}, occurrences.map(({ figure, row, page: targetPage }) => el("tr", {},
             el("td", {}, targetPage ? el("button", {
               class: "pdf-btn", type: "button", text: `p.${targetPage}`,
-              onclick: () => { viewer.goToPage(targetPage); state.pg = targetPage; writeUrl(false); },
+              onclick: () => { viewer.goToPage(targetPage); evidencePageChanged(targetPage); },
             }) : "—"),
             el("td", { text: fmtFy(row.fiscal_year || figure.fy) }),
             el("td", {}, el("button", {
@@ -4891,7 +4915,7 @@ const FIGURE_REPORT_COLUMNS = [
   { key: "label", label: "Printed label", value: (f) => f.label },
   { key: "value", label: "Amount", kind: "usd", value: (f) => f.value },
   { key: "figure", label: "Figure", kind: "link", value: (f) => siteLink(`page ${f.primary.printed_page || f.page || ""}`.trim(), { view: "figures", f: f.id }) },
-  { key: "official", label: "Publisher's copy", kind: "link", value: (f) => officialLink(f.primary.publication_title || "report", f.primary.official_source_url, publisherPage(model.sourceById.get(f.primary.source_id), f.page)) },
+  { key: "official", label: "Publisher's copy", kind: "link", value: (f) => officialLink(f.primary.publication_title || "report", f.primary.official_source_url, publisherPage(model.sourceById.get(f.primary._docKey || f.primary.source_id), f.page, f.primary)) },
 ];
 
 function noFeeSummary(a, d, m) {
