@@ -1,5 +1,5 @@
 {
-  "commit": "8abc46c4f216f2f4f9ef1ce150002be4532cf424",
+  "commit": "021a1b39d66bbb19cdfa93e2c2d2f663ba2bb488",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -4341,7 +4341,16 @@
       "agency": "Clovis city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
         "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -4996,7 +5005,12 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "County of Sacramento",
@@ -56272,6 +56286,118 @@
       "source": "The city posted its FY 2025–26 development impact fee report in the December 21, 2026 council packet. All eight fund statements label the fee amounts “Estimated.” We exclude those estimates from collections.",
       "label": "City of Delano annual report, PDF pp. 170–178",
       "url": "https://www.cityofdelano.org/Archive.aspx?ADID=3165#page=170"
+    },
+    {
+      "agency": "Laguna Woods city",
+      "county": "Orange",
+      "year": "2024-25",
+      "source": "The city says it stopped collecting parkland dedication fees under its Quimby Act ordinance. The statement does not address other fees or establish what the city collected for the year.",
+      "label": "August 2024 final environmental report, § 3.2, PDF p. 241",
+      "url": "https://www.lagunawoods.gov/wp-content/uploads/2024/08/0-CC-Agenda-08-21-2024.pdf#page=241"
+    },
+    {
+      "agency": "Hidden Hills city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "The General Fund shows the same $9,930.21 parkland liability at the beginning and end of the period. An unchanged balance does not establish annual receipts.",
+      "label": "June 2023 General Fund balance sheet, PDF p. 4",
+      "url": "https://legistarweb-production.s3.amazonaws.com/uploads/attachment/pdf/2136963/6D_-_8-28-23.pdf#page=4"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The Sewer Fund actuals show $73,161 in transfers and $4 in interest. The schedule gives no amount for new sewer connections.",
+      "label": "2026–27 city budget, Sewer Fund, PDF p. 3",
+      "url": "https://www.bradburyca.gov/FY%202026_27%20Budget.pdf?t=202607071321020#page=3"
+    },
+    {
+      "agency": "Bradbury city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The Sewer Fund actuals show $3 in interest. The schedule gives no amount for new sewer connections.",
+      "label": "2026–27 city budget, Sewer Fund, PDF p. 3",
+      "url": "https://www.bradburyca.gov/FY%202026_27%20Budget.pdf?t=202607071321020#page=3"
+    },
+    {
+      "agency": "Hawaiian Gardens city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The city budgeted $70,000 for Growth Capital Fees in General Fund account 3319. A dash in the unaudited estimate at June 30, 2025 does not establish final receipts.",
+      "label": "2025–27 approved budget, PDF p. 13",
+      "url": "https://www.hgcity.org/home/showpublisheddocument/4250/638866431494370000#page=13"
+    },
+    {
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2023-24",
+      "source": "The Sewer Improvement Fund lists $409,415 in special assessments and reports investment and rental income separately. The city describes a sewer user charge but gives no separate amount for new connections.",
+      "label": "2026–27 budget, Sewer Improvement Fund, PDF pp. 55–56",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202026-27/FY26-27%20Budget-Final%20Adoptedv1.pdf#page=55"
+    },
+    {
+      "agency": "Villa Park city",
+      "county": "Orange",
+      "year": "2024-25",
+      "source": "The Sewer Improvement Fund lists $410,643 in special assessments and reports investment and rental income separately. The city describes a sewer user charge but gives no separate amount for new connections.",
+      "label": "2026–27 budget, Sewer Improvement Fund, PDF pp. 55–56",
+      "url": "https://villapark.org/Portals/0/Documents/Departments/Finance/Budgets/FY%202026-27/FY26-27%20Budget-Final%20Adoptedv1.pdf#page=55"
+    },
+    {
+      "agency": "La Mirada city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The audit reports a restricted construction and maintenance balance of $11,328,709. The balance does not show annual developer fees or establish payment under Agreement 19.",
+      "label": "2024–25 financial report, notes 14–15, PDF pp. 94–95",
+      "url": "https://www.lamirada.gov/ACFR%20202425.pdf?t=202605231844280#page=94"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2022-23",
+      "source": "The Sewer Assessment fund reports $285,339 in charges for services. The schedule does not identify how much came from new connections.",
+      "label": "2022–23 financial report, PDF p. 58",
+      "url": "https://www.cityofmaywood.com/DocumentCenter/View/3109#page=58"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The Sewer Assessment fund reports $372,950 in charges for services. The schedule does not identify how much came from new connections.",
+      "label": "2023–24 financial report, PDF p. 58",
+      "url": "https://www.cityofmaywood.com/DocumentCenter/View/3310#page=58"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The Sewer Assessment fund reports $372,317 in charges for services. The schedule does not identify how much came from new connections.",
+      "label": "2024–25 financial report, PDF p. 58",
+      "url": "https://www.cityofmaywood.com/DocumentCenter/View/3530#page=58"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2023-24",
+      "source": "The subsequent budget lists $372,949 in actual sewer district assessments. The audit shows $372,950 in charges for services. Neither amount isolates connection fees.",
+      "label": "2025–26 budget, Sewer Fund, PDF p. 87",
+      "url": "https://www.cityofmaywood.com/DocumentCenter/View/3331#page=87"
+    },
+    {
+      "agency": "Maywood city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The subsequent budget lists $372,949 in actual sewer district assessments. The audit shows $372,317 in charges for services. Neither amount isolates connection fees. The city describes connection and service charges together on PDF p. 128.",
+      "label": "2026–27 budget, Sewer Fund, PDF p. 92",
+      "url": "https://www.cityofmaywood.com/DocumentCenter/View/4168/11-Budget-Book-FY26-27#page=92"
+    },
+    {
+      "agency": "Industry city",
+      "county": "Los Angeles",
+      "year": "2024-25",
+      "source": "The city audit identifies the Industry Public Utilities Commission as a legally separate blended component unit. Its developer and water capacity charges are recorded under the commission. The city’s own fee receipts remain unresolved.",
+      "label": "2024–25 financial report, reporting entity, PDF p. 36",
+      "url": "https://www.cityofindustry.org/Archive.aspx?ADID=92#page=36"
     }
   ],
   "schoolLapses": [
@@ -58197,6 +58323,16 @@
         "ledger": false
       },
       {
+        "agency": "Clovis city",
+        "county": "Fresno",
+        "status": "collections",
+        "detail": "Audited actual charges of $1,255,669 for parks and $359,857 for refuse equipment total $1,615,526. Other revenue and grants are excluded.",
+        "names": [
+          "City of Clovis"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Coachella city",
         "county": "Riverside",
         "status": "collections",
@@ -58445,6 +58581,16 @@
           "City of El Monte"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Elk Grove city",
+        "county": "Sacramento",
+        "status": "other fund figures",
+        "names": [
+          "City of Elk Grove"
+        ],
+        "ledger": false,
+        "detail": "The city reports $13,542,961 in Roadway Fee Fund revenue, $5,581,455 in expenses including transfers and $78,194,061 in available balance. Expense components total one dollar less. No separate fee receipt amount is printed."
       },
       {
         "agency": "Emeryville city",
@@ -59611,6 +59757,16 @@
         "ledger": false
       },
       {
+        "agency": "Sacramento County",
+        "county": "Sacramento",
+        "status": "collections",
+        "detail": "Four county transportation accounts total $18,650,528.36. The county separately collected $2,058,449.48 for Sacramento Regional Transit District. The roadway report has a $30,000 balance discrepancy.",
+        "names": [
+          "Sacramento County"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Sacramento city",
         "county": "Sacramento",
         "status": "collections",
@@ -59807,6 +59963,16 @@
         "detail": "County program fees • excludes fire accounts",
         "names": [
           "County of Santa Barbara"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Santa Clara city",
+        "county": "Santa Clara",
+        "status": "collections",
+        "detail": "The city’s DRAFT report shows $22,550,400 across seven programs. The statements about affordable housing and Patrick Henry Drive are separate. Final adoption is unconfirmed.",
+        "names": [
+          "City of Santa Clara"
         ],
         "ledger": false
       },

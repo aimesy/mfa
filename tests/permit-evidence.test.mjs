@@ -82,3 +82,27 @@ test("program statements stay outside numeric collections", withRelease, () => {
   }
   assert.ok(statements.some(r => r.disposition === "hold_period_scope_unresolved"));
 });
+
+test("Santa Clara draft distinguishes printed fees from two program statements", withRelease, () => {
+  const agency = "City of Santa Clara";
+  const source = "annual-e5eb05a083d234370e";
+  const forYear = r => r.receiving_entity === agency && r.fiscal_year === "2025-26";
+  const records = JSON.parse(read("data/reported-fee-collections.json")).filter(forYear);
+  const notes = JSON.parse(read("data/reported-no-receipts.json")).filter(forYear);
+  assert.equal(records.length, 7);
+  assert.deepEqual(records.map(r => Number(r.physical_pdf_page)).sort((a,b) => a-b), [9,10,11,12,13,14,15]);
+  assert.equal(records.reduce((n,r) => n+Number(r.value_usd), 0), 22550400);
+  assert.ok(records.every(r => r.source_id === source && r.is_primary_in_figure_group === "true" &&
+    r.measure === "total_fees_collected" && Number(r.value_usd) > 0 && r.source_limitations.includes("DRAFT")));
+  assert.equal(notes.length, 2);
+  assert.equal(new Set(notes.map(r => r.record_id)).size, 2);
+  assert.equal(new Set(notes.map(r => r.page_extract_pdf)).size, 1);
+  assert.equal(new Set(notes.map(r => r.outlined_figure_pdf)).size, 2);
+  assert.ok(notes.every(r => r.source_id === source && r.physical_pdf_page === "8" &&
+    r.scope_note.includes("DRAFT") && r.numeric_amount === null &&
+    !records.some(f => f.fee_program === r.fee_program)));
+  assert.deepEqual(Object.fromEntries(notes.map(r => [r.fee_program, [r.disposition,r.excerpt]])), {
+    "Affordable Housing Fee (Fund 565)": ["explicit_no_collections", "the City did not collect any developer fees"],
+    "Patrick Henry Drive Infrastructure Impact Fee": ["explicit_no_receipts", "no revenue and incurred no expenditures"]
+  });
+});
