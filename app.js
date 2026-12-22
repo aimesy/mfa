@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, publisherPage, attachPublisherPages, attachAccountSources, sourceInventory } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, sourceInventory } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -1809,12 +1809,57 @@ function entityFigureOrder(entity) {
 // These reports also contain amounts that would overlap a district
 // or a more specific annual report. Keep their highlighted evidence accessible.
 let collectionScope;
-function attachCollectionScope(head, name, missing = false) {
+function readCollectionScope() {
   if (!collectionScope) {
-    const path = "data/collection-scope.json";
-    collectionScope = ensureManifest().then(m => m.files.has(path) ? fetchJson(path) : {});
+    collectionScope = verifiedSourceDirectory("data/collection-scope.json")
+      .then(index => index?.[0] || {})
+      .catch(error => { collectionScope = null; throw error; });
   }
-  collectionScope.then(entries => {
+  return collectionScope;
+}
+
+async function showSupportingEvidence(panel, id, tab, page) {
+  try {
+    const match = supportingEvidence(model, await readCollectionScope(), id);
+    if (!match || state.figure !== id || state.tab !== tab || state.pg !== page) return;
+    const {agency, row, detail, doc} = match;
+    const outlined = tab === "outlined";
+    const file = outlined ? row.outlined_figure_pdf : row.source_pdf;
+    const url = dataUrl(file);
+    const hash = outlined ? row.outlined_figure_sha256 : row.source_sha256;
+    if (!url || !/^[0-9a-f]{64}$/.test(hash)) return;
+    const key = JSON.stringify(["support", id, tab, page]);
+    if (panelKey === key && !panel.hidden) return;
+    const original = publisherPage(doc, match.page);
+    const official = officialUrl(row.official_source_url, original);
+    const v = ensureViewer();
+    panelKey = key;
+    panel.hidden = false;
+    $("workspace").classList.add("with-panel");
+    panel.replaceChildren(
+      panelTop([copyButton("Copy link", () => new URL(urlFor({ pinRef: false }), location.href).href)]),
+      el("div", { class:"panel-head" },
+        el("div", { class:"kicker", text:"Supporting evidence · Excluded from collections" }),
+        el("h2", {}, el("a", { href:entityHref(agency), text:agency })),
+        el("div", { class:"sub", text:"FY " + fmtFy(row.fiscal_year) + " · " + row.fee_program }),
+        el("div", { class:"amount-line" }, el("span", { class:"amount", text:fmtUsd(Number(row.value_usd)) })),
+        el("p", { class:"note", text:detail })),
+      el("div", { class:"ev-tabs", role:"tablist", "aria-label":"Evidence file" },
+        evTab("outlined", "Outlined page · p." + match.page, "The reported amount, outlined"),
+        evTab("original", "Original report · p." + (page || match.page), "Full report")),
+      viewerRoot,
+      el("div", { class:"ev-files" }, fileLink(row.outlined_figure_pdf, "Outlined PDF"),
+        fileLink(row.source_pdf, "Original report"),
+        official ? el("a", { href:official, target:"_blank", rel:"noopener", text:"Official source ↗" }) : null));
+    v.show({ url, sha256:hash, bytes:outlined ? 0 : doc._bytes, page:outlined ? 1 : (page || match.page),
+      paging:!outlined, outlineInFile:outlined, goToDocument:() => openDoc(doc._docKey, page || match.page) });
+  } catch (error) {
+    console.warn("Supporting evidence could not be opened.", error);
+  }
+}
+
+function attachCollectionScope(head, name, missing = false) {
+  readCollectionScope().then(entries => {
     const entry = entries[name];
     if (!entry?.rows?.length || !head.isConnected) return;
     const district = entry.rows[0].entity_type === "special_district";
@@ -4448,10 +4493,13 @@ function renderPanel() {
   const src = !fig && state.doc ? model.sourceById.get(state.doc) : null;
   document.querySelectorAll("tr.selected-row, .mx-cell.selected").forEach((n) => n.classList.remove("selected-row", "selected"));
   if (!fig && !src) {
+    const requested = state.figure;
+    if (requested && panelKey === JSON.stringify(["support", requested, state.tab, state.pg])) return;
     panel.hidden = true;
     panelKey = "";
     $("workspace").classList.remove("with-panel");
     viewer?.clear();
+    if (requested) showSupportingEvidence(panel, requested, state.tab, state.pg);
     return;
   }
   panel.hidden = false;

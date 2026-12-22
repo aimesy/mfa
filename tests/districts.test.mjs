@@ -304,6 +304,34 @@ const edges = (l) => nums(l.filter((x) => x.edge));
     assert.ok(d.districtKeys(a) && d.districtKeys(b));
     assert.notEqual(d.lookup(a), d.lookup(b));
   }
+  for (const [name, county] of [
+    ["Gateway of the Americas County Service Area", "Imperial"],
+    ["County Service Area No. 1 (Tulare)", "Tulare"],
+  ]) {
+    const agency = d.lookup(name);
+    assert.equal(agency.class, "special");
+    assert.equal(agency.basis, "approximate");
+    assert.equal(agency.county, county);
+    assert.ok(d.districtKeys(name));
+    assert.notEqual(agency, d.lookup(county + " County"));
+    assert.equal(d.lookup(name, { county:"Del Norte" }), null);
+  }
+  for (const [name, county, type, source_id, source_sha256] of [
+    ["County Service Area No. 1 (Tulare)", "Tulare", "special_district",
+      "tulare-county-5340d260e313", "5340d260e31341c00d4899e27c51448ea6a5dece2eeb555bceaa370687ea8679"],
+    ["Gateway of the Americas County Service Area", "Imperial", "county_service_area",
+      "imperial-county-a5a66ede902a", "a5a66ede902a356f23157421d2df43c845b4eb5b4779daa5d53ed318ac8d18db"],
+    ["City of Lakeport Municipal Sewer District", "Lake", "special_district",
+      "lakeport-dc1d5f6eb955", "dc1d5f6eb955876b5a1d15207ce7890765abe02ace58f21c1149f4a9be01081d"],
+  ]) {
+    const row = {receiving_entity:name, source_id, source_sha256};
+    assert.deepEqual(documentDistrictAgency(row), [name, {type, county}]);
+    for (const delta of [{source_sha256:"1".repeat(64)}, {source_id:"other"}, {_whole:true}]) {
+      const opts = documentDistrictAgency({...row, ...delta})[1];
+      assert.equal(opts.county, "");
+      assert.equal(opts.type, undefined);
+    }
+  }
   const csa = d.lookup("Mariposa County Service Area 1-M");
   const west = d.lookup("Yosemite West Maintenance District");
   for (const district of [csa, west]) {

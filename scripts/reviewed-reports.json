@@ -1,5 +1,5 @@
 {
-  "commit": "3745cdeff0cce49aec2813eae03e0845862e2765",
+  "commit": "35d82137c954d3329fcbd15cc86cd2b94f7d2aa9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3949,7 +3949,9 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "County of Sutter",
@@ -3957,11 +3959,11 @@
       ],
       "county": "Sutter",
       "accountReports": {
-        "label": "Animal Control • development impact fees",
+        "label": "Development impact fees • SR County Fees and Taxes",
         "pages": {
           "2022-23": [
-            "annual-de5ceb7fed92180cad",
-            104
+            "annual-c462588e84c609a941",
+            9
           ]
         }
       }
@@ -6900,7 +6902,10 @@
         "2014-15",
         "2015-16",
         "2019-20",
-        "2020-21"
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
       ],
       "names": [
         "City of Fountain Valley"
@@ -16320,6 +16325,18 @@
       "names": [
         "City of Pleasanton"
       ]
+    },
+    {
+      "agency": "Lake Forest city",
+      "group": "municipal",
+      "processed": [
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "Lake Forest city"
+      ],
+      "county": "Orange"
     }
   ],
   "nonposting": [
@@ -56110,14 +56127,6 @@
       "url": "https://github.com/aimesy/mfa-data/blob/main/docs/pra-fee-activity.md#rancho-santa-margarita-park-fund"
     },
     {
-      "agency": "Lake Forest city",
-      "county": "Orange",
-      "year": "2025-26",
-      "source": "The city states that it imposes no fees subject to section 66006. Its development-agreement receipts are separate. The response does not specify the fiscal years of that statement.",
-      "label": "City response R004855-110326",
-      "url": "https://github.com/aimesy/mfa-data/blob/main/docs/pra-fee-activity.md#lake-forest-agreements"
-    },
-    {
       "agency": "Trinidad city",
       "county": "Humboldt",
       "year": "2025-26",
@@ -59241,9 +59250,11 @@
       {
         "agency": "Lake Forest city",
         "county": "Orange",
-        "status": "open",
-        "detail": "Development agreements • separate from section 66006 fees",
-        "names": [],
+        "status": "collections",
+        "detail": "The City reports $276,323 for transportation mitigation on p. 114. City response R004855-110326 says it imposes no fees subject to section 66006. The response does not specify fiscal years. Negotiated agreement receipts are separate.",
+        "names": [
+          "Lake Forest city"
+        ],
         "ledger": true
       },
       {
@@ -59423,9 +59434,11 @@
       {
         "agency": "Mission Viejo city",
         "county": "Orange",
-        "status": "ledger",
-        "detail": "Park development fund • zero activity in the reported account",
-        "names": [],
+        "status": "other fund figures",
+        "detail": "The Developer Fees Fund reports $299 of investment earnings as all revenue and a $388,317 closing deficit on p. 160. Actual developer fees have a dash. The park development ledger shows zero activity in that account only.",
+        "names": [
+          "City of Mission Viejo"
+        ],
         "ledger": true
       },
       {
@@ -60459,6 +60472,16 @@
         "detail": "Six explicit zero receipts. The public facilities fee moratorium began February 5, 2025. Interest is separate.",
         "names": [
           "City of Susanville"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Sutter County",
+        "county": "Sutter",
+        "status": "collections",
+        "detail": "The county’s Schedule 6 reports $174,885 in development impact fees. Investment and intergovernmental revenue are separate. This budget does not establish whether the county posted an annual fee report.",
+        "names": [
+          "County of Sutter"
         ],
         "ledger": false
       },

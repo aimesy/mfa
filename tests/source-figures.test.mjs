@@ -210,3 +210,48 @@ for (const [i, publisher] of imperialPages.entries()) {
 }
 assert.equal(publisherPage(imperial, 10), null);
 assert.equal(publisherPage({ ...imperial, _pages: 8 }, 2), null);
+
+// A supporting total keeps its old citation, including an exact receiver
+// when several jurisdictions share one source. Never count it as a receipt.
+{
+  const {supportingEvidence} = await import("../lib/source-figures.js");
+  const name = "Example County";
+  const total = {record_id:"old", figure_group_id:"old-group", included_in_totals:false, receiving_entity:name,
+    source_id:"older", source_sha256:"b".repeat(64), source_pdf:"old.pdf", physical_pdf_page:"3",
+    official_source_url:"https://example.org/old.pdf", value_usd:"42.45", outlined_figure_pdf:"mark.pdf",
+    outlined_figure_sha256:"f".repeat(64)};
+  const reference = {...total, physical_page_count:"4"};
+  const rows = [reference, {...reference, receiving_entity:"Sewer District"}];
+  const example = buildModel([], rows, []);
+  const info = (...values) => ({[name]:{detail:"Covers additional accounts.",rows:values}});
+  const pick = (id, ...values) => supportingEvidence(example, info(...values), id);
+  assert.equal(pick("old",total).doc.receiving_entity,name);
+  assert.equal(pick("old-group",total).page,3);
+  assert.equal(pick("old-group",total,{...total,record_id:"second"}),null);
+  assert.equal(pick("missing",total),null);
+  for (const edit of [{source_id:"other"}, {source_pdf:"other.pdf"}, {source_sha256:"1".repeat(64)},
+    {physical_pdf_page:"5"}, {physical_pdf_page:"0"}, {official_source_url:"https://other.example"},
+    {receiving_entity:"unknown"}, {value_usd:""}, {included_in_totals:true}, {outlined_figure_sha256:"x"}])
+    assert.equal(pick("old",{...total,...edit}),null);
+  assert.equal(example.figures.length,0);
+  assert.equal(example.figureById.size,0);
+  example.figureById.set("old", {id:"old"});
+  assert.equal(pick("old",total),null);
+}
+
+{
+  const {supportingEvidence} = await import("../lib/source-figures.js");
+  const tracy = {record_id:"county", included_in_totals:false, source_jurisdiction:"City of Tracy",
+    receiving_entity:"San Joaquin County", county:"San Joaquin", entity_type:"city", physical_pdf_page:"4",
+    source_id:"source-de77eeea2d362099", source_pdf:"city.pdf", official_source_url:"https://example.org/city.pdf",
+    source_sha256:"de77eeea2d3620997e3a50a4f7acd24c90cf092b46a02ca250feb434634e1d40",
+    outlined_figure_pdf:"fees.pdf", outlined_figure_sha256:"c".repeat(64), value_usd:"100"};
+  const pick = (changes) => {
+    const item = {...tracy,...changes};
+    const model = buildModel([], [{...item, receiving_entity:"Tracy city", physical_page_count:"4"}], []);
+    return supportingEvidence(model, {"City of Tracy":{detail:"Collected for another agency.", rows:[item]}}, "county");
+  };
+  assert.equal(pick({}).row.receiving_entity,"San Joaquin County");
+  for (const changes of [{source_id:"unknown"}, {county:"other"}, {source_sha256:"d".repeat(64)},
+    {source_jurisdiction:"Tracy city"}, {entity_type:"county"}]) assert.equal(pick(changes),null);
+}

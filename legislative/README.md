@@ -103,6 +103,15 @@ layers supply geography only. They contain no fee amounts in this build.
   in Sewer Zone 1 (0020) are among those four. Mariposa Pines (0022) adds
   one area. Yosemite West Maintenance District (0009) has its own boundary.
   Individual services and charges vary within 1-M.
+- The [Tulare 2026 roll](https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Tulare_2026_Roll_Year/FeatureServer)
+  identifies County Service Area No. 1 as district 0217. Of its 525 entries,
+  521 have matching polygons. Codes 124019, 153005 and 153054 have none.
+  One entry has no code. The map uses those 521 polygons as an approximation.
+  The El Rancho sewer charge applies only in that community.
+- For Gateway of the Americas in Imperial County the map uses
+  [DWR’s water service area](https://gis.water.ca.gov/arcgis/rest/services/Boundaries/i03_WaterDistricts/FeatureServer/0)
+  (object 1555) as an approximation. The [county’s service area plan](https://publicworks.imperialcounty.org/wp-content/uploads/2021/04/Final-Draft-Gateway-CSA-SAP-Update.pdf)
+  describes the district and its services east of Calexico.
 - The Tahoe Regional Planning Agency boundary is clipped to California.
   A member-area approximation, including [Monterey One Water](https://www.montereyonewater.org/266/Service-Area),
   is identified as `approximate` with its omissions. A legislative district

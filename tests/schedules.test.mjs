@@ -1211,3 +1211,33 @@ console.log("schedules tests passed");
   const table=scheduleCoverage([city,district],[base,{...base,agency:"City of Example",entity_type:"city"}],"2026-12-22");
   assert.deepEqual(table.records.map(r=>[r.rates,r.dated]),[[0,0],[1,1]]);
 }
+
+// These secondary publications identify a district by its short name
+// or a service county. They do not establish a charge for a host city.
+{
+  const {scheduleCoverage} = await import("../lib/schedules.js");
+  for (const [agency, county, name, source_id, source_sha256] of [
+    ["Hesperia Water District", "San Bernardino", "Hesperia County Water District",
+      "hesperia-c440b65fb3c4", "c440b65fb3c4f992db80637ee958dbc433b5ce788ac12288ee137e8013957133"],
+    ["Yucaipa Valley Water District", "Riverside", "Yucaipa Valley Water District",
+      "calimesa-116463060452", "1164630604522f61bc5e533fbc554a5fe75583bdb0b339c67ea1eca1a81d501b"]
+  ]) {
+    const district = {name, county:"San Bernardino", type:"special_district", cls:"special"};
+    const city = {name:agency, county, type:"city", cls:"municipal"};
+    const row = Object.freeze({agency, county, entity_type:"special_district", rate:"87.50", basis:"per_unit",
+      review_status:"verified", rate_status:"adopted", source_id, source_sha256, effective_date:"2020-07-01",
+      end_date:"2021-06-30", applicability_conditions:"District program • " + agency + ". Residential"});
+    const get = (edit = {}, authority = district) =>
+      scheduleCoverage([authority, city], [{...row,...edit}], "2026-12-22");
+    const ok = get();
+    assert.deepEqual(ok.records.map(v => [v.rates, v.dated]), [[1,0],[0,0]]);
+    assert.deepEqual([...ok.records[0].publishers],[agency]);
+    assert.equal(ok.extra.length,0);
+    for (const mismatch of [{county:"Orange"}, {source_id:"other"}, {source_sha256:"0".repeat(64)},
+      {agency:agency + " Financing Authority"}, {entity_type:"city"}, {entity_type:"county_service_area"}])
+      assert.equal(get(mismatch).records[0].rates,0);
+    assert.equal(get({}, {...district, name:name+" Financing Authority", aliases:[name]}).records[0].rates,0);
+    assert.equal(get({}, {...district, county:"Orange"}).records[0].rates,0);
+    assert.equal(scheduleCoverage([district,{...district}], [row], "2026-12-22").records[0].rates,0);
+  }
+}

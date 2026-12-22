@@ -57,6 +57,45 @@ class TaxAreas(unittest.TestCase):
             gis.fetch_features(self, self.layer)
 
 
+class TulareServiceArea(unittest.TestCase):
+    def setUp(self):
+        self.layer = gis.LAYERS["tulare1"]
+        self.unmapped = {"124019", "153005", "153054"}
+        codes = [f"{i:06d}" for i in range(521)] + sorted(self.unmapped) + [None]
+        self.members = [{"attributes": {**self.layer["district"], "TRA": code}} for code in codes]
+        self.skip = self.unmapped.copy()
+
+    def query(self, url, params):
+        if url == self.layer["table"]:
+            self.assertEqual(params["where"], "D_CODE='0217'")
+            self.assertEqual(params["returnGeometry"], "false")
+            return {"features": self.members}
+        self.assertEqual(url, self.layer["url"])
+        self.assertEqual(params["outFields"], "OBJECTID,TRA")
+        codes = params["where"].removeprefix("TRA IN (").removesuffix(")").replace("'", "").split(",")
+        return {"features": [
+            {"properties": {"TRA": code, "OBJECTID": int(code)}, "geometry": {"type": "Polygon"}}
+            for code in codes if code not in self.skip]}
+
+    def test_known_gaps(self):
+        self.assertEqual(len(gis.fetch_features(self, self.layer)), 521)
+        for missing in [self.unmapped | {"000014"}, self.unmapped - {"153054"}]:
+            self.skip = missing
+            with self.assertRaises(SystemExit):
+                gis.fetch_features(self, self.layer)
+
+    def test_changed_roster(self):
+        for key, value in [("D_CODE", "0218"), ("TRA", "000001"), ("CO", "13"), ("TRA", None)]:
+            first = self.members[0]["attributes"]
+            old, first[key] = first[key], value
+            with self.assertRaises(SystemExit):
+                gis.fetch_features(self, self.layer)
+            first[key] = old
+        self.members.pop()
+        with self.assertRaises(SystemExit):
+            gis.fetch_features(self, self.layer)
+
+
 class Identities(unittest.TestCase):
     def test_source_identity_needs_the_right_recipient_and_document(self):
         name = "Washington Unified"

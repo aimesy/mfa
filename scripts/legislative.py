@@ -98,6 +98,7 @@ def tax_area_queries(net, lay, base):
 # release agency names or a roster name matches.
 LAYERS = {
     "lakesan": boe_layer("Lake", "17", "0053", "SANITATION", "LAKE COUNTY", 491),
+    "tulare1": boe_layer("Tulare", "54", "0217", "COUNTY SERVICE", "AREA NO. 1", 521),
     "mariposa1m": boe_layer("Mariposa", "22", "0019", "COUNTY SERVICE", "AREA NO. 01-M", 4),
     "mariposapines": boe_layer("Mariposa", "22", "0022", "COUNTY SERVICE", "AREA NO. 01-M - MARIPOSA PINES", 1),
     "yosemitewest": boe_layer("Mariposa", "22", "0009", "MISC. MAINT.", "YOSEMITE WEST UNIT NO. 01", 1),
@@ -644,6 +645,11 @@ SPECIAL = [
         "City of Davis as a superset of the former redevelopment project area (dissolved 2012)."),
     _sp(["Riverside County Habitat Conservation Agency"], "approximate", [("mshcp", None)],
         "The western Riverside County MSHCP plan area as a superset of the agency's habitat plan area."),
+    _sp(["County Service Area No. 1 (Tulare)"], "approximate", [("tulare1", None)],
+        "The 2026 roll maps 521 tax areas for the district. Three codes lack polygons and one row lacks a code. The sewer rate shown applies only to El Rancho.",
+        roster="County Service Area No. 1 (Tulare)"),
+    _sp(["Gateway of the Americas County Service Area"], "approximate", [(DW, "Gateway Of The Americas")],
+        "DWR’s water service area near the Calexico East border crossing approximates the district. Individual charges depend on the service."),
     _sp(["Mariposa County Service Area 1-M"], "district_boundary", [("mariposa1m", None), ("mariposapines", None)],
         "Four tax areas for 1-M plus Mariposa Pines. Sewer Zone 1 is already within 1-M. The rate depends on the service area."),
     _sp(["Yosemite West Maintenance District"], "district_boundary", [("yosemitewest", None)],
@@ -798,13 +804,46 @@ def write_geojson(path, feats):
     write_atomic(path, gzip.compress(json.dumps(d, separators=(",", ":")).encode("utf-8"), mtime=0))
 
 
+def tulare_service_area(net, base):
+    """Tulare CSA 1 has three unmapped codes and one unnumbered entry.
+    Verify the full table and the exact gaps before using this approximation.
+    Keep the standard complete tax-area join for all other districts.
+    """
+    lay = LAYERS["tulare1"]
+    reply = net.query(lay["table"], {"where": "D_CODE='0217'", "returnGeometry": "false",
+                                    "outFields": "CO,TRA,DISTRICT,DIST_CAT,D_CODE", "f": "json"})
+    rows = [item["attributes"] for item in reply.get("features", [])]
+    if (len(rows) != 525 or reply.get("exceededTransferLimit") or
+            any(any(r.get(k) != v for k, v in lay["district"].items()) for r in rows)):
+        raise SystemExit("Tulare CSA 1: incomplete or changed membership")
+    codes = [r["TRA"] for r in rows]
+    if codes.count(None) != 1:
+        raise SystemExit("Tulare CSA 1: expected one unnumbered row")
+    codes.remove(None)
+    missing = {"124019", "153005", "153054"}
+    if (len(set(codes)) != 524 or not missing.issubset(codes) or
+            not all(isinstance(code, str) and re.fullmatch("[0-9]{6}", code) for code in codes)):
+        raise SystemExit("Tulare CSA 1: changed tax codes")
+    codes.sort()
+    for i in range(0, len(codes), 60):
+        group = codes[i:i + 60]
+        where = "TRA IN (" + ",".join(f"'{code}'" for code in group) + ")"
+        chunk = net.query(lay["url"], {**base, "where": where})
+        returned = [f["properties"]["TRA"] for f in chunk.get("features", [])]
+        if len(set(returned)) != len(returned) or set(returned) != set(group) - missing:
+            raise SystemExit("Tulare CSA 1: polygon coverage has changed")
+        yield chunk
+
+
 def fetch_features(net, lay, ids=None):
     """Features as GeoJSON in WGS84 (by object id when ids is given), keyed by
     object id. Contact columns are never requested."""
     out = {}
     base = {"outFields": ",".join(lay["fields"]), "returnGeometry": "true", "outSR": 4326,
             "geometryPrecision": 6, "f": "geojson"}
-    if lay.get("district"):
+    if lay is LAYERS["tulare1"]:
+        chunks = tulare_service_area(net, base)
+    elif lay.get("district"):
         chunks = tax_area_queries(net, lay, base)
     elif ids is None:
         d = net.query(lay["url"], {**base, "where": lay.get("where", "1=1")})
@@ -1748,13 +1787,14 @@ def cmd_build(a):
         else:
             report["release_unmapped_no_entry"].append(f'{name} [{e["type"]}; {e["county"]}]')
 
-    for o in extra:
-        if o["view"] == "sources" and o["name"] in SHARED_PUBLICATIONS:
-            name = o["name"]
-            if name in release_link or any(a["name"] == name for a in roster):
-                raise SystemExit(f"Expected a multi-agency publication label, found an agency: {name}")
-            add_record(rkey(name, "multi_agency_document", ""), name, "multi_agency_document", "", "document",
-                       "unmapped", "This document names several recipients. No single boundary applies.", [], "blocks", False)
+    # Earlier editions indexed a joint report under one shared title.
+    # Its historical label must still resolve without claiming any one
+    # recipient’s boundary, even after the source index lists each separately.
+    for name in sorted(SHARED_PUBLICATIONS):
+        if name in release_link or any(a["name"] == name for a in roster):
+            raise SystemExit(f"Expected a multi-agency publication label, found an agency: {name}")
+        add_record(rkey(name, "multi_agency_document", ""), name, "multi_agency_document", "", "document",
+                   "unmapped", "This document names several recipients. No single boundary applies.", [], "blocks", False)
 
     # --- link release names; other names the tabs use
     for name, k in release_link.items():
