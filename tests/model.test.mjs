@@ -279,6 +279,22 @@ if (existsSync(releaseCsv)) {
   const sources = parseCsvObjects(readFileSync(path.join(releaseRoot, "sources/index.csv"), "utf8"));
   const m = buildModel(fees.rows, sources.rows);
   assert.deepEqual(m.problems, [], "every figure group has exactly one primary row");
+  // Each IDIF account keeps its own annual figures. A dash in the
+  // 2019–20 schedule does not supply a zero or a second fee series.
+  const audit = m.figures.filter(f => f.entity === "City of Carson" && f.fy === "2022-23");
+  assert.equal(audit.length, 1);
+  assert.equal(audit[0].primary.source_sha256, "d3e65e67444fc34d9ab1d6eaa5ac960729c864920cf7eef2db0556585c19c79a");
+  assert.equal(Number(audit[0].primary.value_usd), 2671516);
+  const carson = m.fees.filter(f => f.entity === "City of Carson" && /\(494[0-6]\)$/.test(f.label));
+  assert.equal(carson.length, 7);
+  assert.equal(carson.flatMap(f => f.figures).length, 37);
+  for (const fee of carson) {
+    const code = fee.label.match(/494[0-6]/)[0];
+    assert.equal(fee.years.size, ["4940", "4945"].includes(code) ? 6 : 5);
+    assert.equal(fee.years.size, fee.figures.length);
+    assert.ok(!fee.years.has("2022-23"));
+    assert.ok(fee.names.every(v => !/494\d/.test(v) || v.includes(code)));
+  }
   const groups = new Set(fees.rows.map((r) => r.figure_group_id));
   assert.equal(m.figures.length, groups.size);
   const primarySum = fees.rows.filter((r) => r.is_primary_in_figure_group === "true").reduce((s, r) => s + Number(r.value_usd), 0);
@@ -324,6 +340,22 @@ console.log("model tests passed");
   assert.equal(classifyRow({ fee_program: "Spark Development" }).cat, "");
   assert.deepEqual(classifyRow({ fee_category: "unknown", fee_program: "Library Facilities Development Fund" }), { cat: "civic/libraries", catInferred: true, law: "", area: "", areaName: "" });
   assert.equal(classifyRow({ fee_category: "", fee_program: "Downtown Impact Fee Fund" }).cat, "");
+  for (const [fee_program, cat] of [["IDIF Program Administration", "admin/program"],
+    ["Utilities & Sustainability Fee (4946)", "utilities/"], ["Beautification Fee (Fund 4943)", "civic/beautification"]]) {
+    const inferred = classifyRow({ fee_category: "unknown", fee_program });
+    assert.equal(inferred.cat, cat);
+    assert.equal(inferred.catInferred, true);
+    assert.equal(classifyRow({ fee_category: "parks", fee_program }).cat, "parks/");
+  }
+  const justice = classifyRow({ fee_category: "criminal_justice", fee_program: "Criminal Justice (183)" });
+  assert.equal(justice.cat, "safety/justice");
+  assert.equal(justice.catInferred, false);
+  assert.equal(categoryLabel(justice.cat), "Public safety › Criminal justice");
+  assert.equal(categoryParam("criminal_justice"), justice.cat);
+  assert.ok(categoryMatches(new Set(["safety"]), justice.cat));
+  assert.ok(!categoryMatches(new Set(["safety/police"]), justice.cat));
+  assert.equal(classifyRow({ fee_category: "public_safety" }).cat, "safety/");
+  assert.equal(classifyRow({ fee_category: "police" }).cat, "safety/police");
   const tagged = classifyRow({ fee_category: "parks", fee_namespace: "parks", fee_subcategory: "land", fee_law: "quimby", geographic_scope: "area", area_name: "North Natomas" });
   assert.deepEqual(tagged, { cat: "parks/land", catInferred: false, law: "quimby", area: "area", areaName: "North Natomas" });
   assert.equal(classifyRow({ fee_category: "water", fee_namespace: "nonsense" }).cat, "water/supply", "an unknown namespace falls back to the category code");

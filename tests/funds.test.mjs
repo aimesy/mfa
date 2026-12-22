@@ -417,6 +417,21 @@ if (existsSync(releaseCsv)) {
   const collectionsCsv = path.join(releaseRoot, "data/reported-fee-collections.csv");
   const collections = existsSync(collectionsCsv) ? parseCsvObjects(readFileSync(collectionsCsv, "utf8")).rows : [];
   const funds = buildFunds(fees.rows, collections);
+  const carson = funds.agencyByName.get("City of Carson");
+  assert.ok(carson);
+  assert.equal(funds.agencyByName.get("Carson city"), carson);
+  assert.equal(funds.agencies.filter(a => a.name === "Carson city").length, 0);
+  const reports = fees.rows.filter(r => r.receiving_entity === carson.name && r.source_id.startsWith("source-") &&
+    ["2018-19", "2019-20", "2024-25"].includes(r.fiscal_year));
+  assert.equal(reports.length, 39);
+  assert.equal(buildFunds(reports).agencyByName.get("Carson city")?.name, carson.name);
+  assert(!buildFunds(reports.slice(1)).agencyByName.has("Carson city"));
+  for (const wrong of [{ source_id: "other" }, { source_sha256: "" }, { county: "Orange" },
+    { entity_type: "special_district" }, { fiscal_year: "2016-17" }]) {
+    assert(!buildFunds([{ ...reports[0], ...wrong }, ...reports.slice(1)]).agencyByName.has("Carson city"));
+  }
+  const separate = buildFunds([...reports, row({ receiving_entity: "Carson city" })]);
+  assert.notEqual(separate.agencyByName.get("Carson city"), separate.agencyByName.get(carson.name));
   const s = funds.stats;
   const used = new Set();
   for (const a of funds.agencies) for (const f of a.funds) for (const y of f.years) {

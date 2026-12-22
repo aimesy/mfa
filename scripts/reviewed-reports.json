@@ -1,5 +1,5 @@
 {
-  "commit": "c1027414f222a75cf1635cfb7858ef1c5c2362eb",
+  "commit": "e9d4a314a788140cd7e267a6092425ada014ee9d",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58606,6 +58606,16 @@
         "ledger": false
       },
       {
+        "agency": "Chico city",
+        "county": "Butte",
+        "status": "collections",
+        "names": [
+          "City of Chico"
+        ],
+        "ledger": false,
+        "detail": "The September 2026 budget monitor shows 13 development fees in the FY 2025–26 Actual column. The June 30 report agrees. Fee reimbursements are separate. These are selected accounts. A section 66006 filing has not been verified."
+      },
+      {
         "agency": "Chino Hills city",
         "county": "San Bernardino",
         "status": "ledger",
@@ -59496,6 +59506,16 @@
         "detail": "Regional transportation fees collected locally",
         "names": [
           "City of Lodi"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Loomis town",
+        "county": "Placer",
+        "status": "collections",
+        "detail": "The Town reports seven FY 2025–26 fee amounts totaling $440,593. Investments and a loan repayment are separate. The FY 2023–24 housing fee comparison conflicts with the earlier filing and is excluded.",
+        "names": [
+          "Town of Loomis"
         ],
         "ledger": false
       },
