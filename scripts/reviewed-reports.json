@@ -1,5 +1,5 @@
 {
-  "commit": "6b8db06878ba340651c70bc58144232d45c903f9",
+  "commit": "b0a93a259defb69e1ad069ac56c511dcaedc9bc6",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -15880,7 +15880,8 @@
         "2020-21",
         "2021-22",
         "2022-23",
-        "2024-25"
+        "2024-25",
+        "2025-26"
       ],
       "names": [
         "Estero Municipal Improvement District"
@@ -58808,6 +58809,16 @@
         "ledger": true
       },
       {
+        "agency": "Foster City city",
+        "county": "San Mateo",
+        "status": "collections",
+        "names": [
+          "City of Foster City"
+        ],
+        "ledger": false,
+        "detail": "Foster City reports four impact fees totaling $5,631,841. The separate Estero Municipal Improvement District reports water and sewer connection fees in the same document."
+      },
+      {
         "agency": "Fountain Valley city",
         "county": "Orange",
         "status": "ledger",
@@ -59732,6 +59743,16 @@
         "ledger": true
       },
       {
+        "agency": "Pomona city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "names": [
+          "City of Pomona"
+        ],
+        "ledger": false,
+        "detail": "Pomona reports $1,871,498 in fees across nine accounts. The audit was pending and one recorded balance differs by one dollar from the sum of its components."
+      },
+      {
         "agency": "Port Hueneme city",
         "county": "Ventura",
         "status": "open",
@@ -60648,6 +60669,16 @@
         "detail": "Road impact payments • hauling excluded",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Yolo County",
+        "county": "Yolo",
+        "status": "collections",
+        "names": [
+          "County of Yolo"
+        ],
+        "ledger": false,
+        "detail": "The nine fee entries in Fund 1101 total $863,077.73. The health and sheriff amounts follow the fund statement on PDF p. 13. The narrative on p. 7 conflicts with both entries."
       },
       {
         "agency": "Yorba Linda city",
