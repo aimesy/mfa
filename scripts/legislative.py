@@ -56,10 +56,146 @@ DOWNLOADS = {
     "swdb2021/2021_SD_Final_equiv.zip": "https://statewidedatabase.org/pub/data/D20/FINAL_MAPS/2021_SD_Final_equiv.zip",
 }
 
+def boe_layer(county, co, d_code, category, district, areas, service=None):
+    """Board of Equalization roll-year geometry and its district table."""
+    service = service or f"{county.replace(' ', '_')}_2026_Roll_Year"
+    year = re.search(r"_([0-9]{4})_Roll_Year", service)[1]
+    base = f"https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/{service}/FeatureServer"
+    return {"url": base + "/1", "table": base + "/2", "id": "OBJECTID", "name": None,
+            "areas": areas, "fields": ["OBJECTID", "TRA"], "label": f"California Board of Equalization, {county} {year} tax rate areas",
+            "district": {"CO": co, "D_CODE": d_code, "DIST_CAT": category, "DISTRICT": district}}
+
+
+def tax_area_queries(net, lay, base):
+    """Match the agency in the district table *before* requesting polygons.
+    D_CODE and TRA have significant leading zeroes. CO is the BOE county code.
+    Only district identity and geography are used."""
+    district = lay["district"]
+    result = net.query(lay["table"], {"where": f"D_CODE='{district['D_CODE']}'",
+                       "returnGeometry": "false", "outFields": "CO,TRA,DISTRICT,DIST_CAT,D_CODE", "f": "json"})
+    rows = [f["attributes"] for f in result.get("features", [])]
+    if len(rows) != lay["areas"] or result.get("exceededTransferLimit"):
+        raise SystemExit(f'{lay["label"]}: missing or truncated agency table')
+    codes = []
+    for r in rows:
+        if any(r.get(k) != value for k, value in district.items()) or not re.fullmatch(r"[0-9]{6}", r.get("TRA") or ""):
+            raise SystemExit(f'{lay["label"]}: unexpected district, county or tax area')
+        codes.append(r["TRA"])
+    if len(set(codes)) != len(codes):
+        raise SystemExit(f'{lay["label"]}: repeated tax area')
+    codes.sort()
+    for i in range(0, len(codes), 60):
+        group = codes[i:i + 60]
+        where = "TRA IN (" + ",".join(f"'{code}'" for code in group) + ")"
+        chunk = net.query(lay["url"], {**base, "where": where})
+        if {f["properties"]["TRA"] for f in chunk.get("features", [])} != set(group):
+            raise SystemExit(f'{lay["label"]}: district and geometry tax areas differ')
+        yield chunk
+
+
 # Special district layers. Statewide ones are large, so fetch keeps their
 # attribute tables whole and downloads geometry only for the features a
 # release agency names or a roster name matches.
 LAYERS = {
+    "lakesan": boe_layer("Lake", "17", "0053", "SANITATION", "LAKE COUNTY", 491),
+    "lakeport": boe_layer("Lake", "17", "0077", "SEWER", "LAKEPORT MUNICIPAL NO. 01", 32),
+    "riversidefc": {
+        "url": "https://services9.arcgis.com/RW9zgSBVIaMvWfEq/arcgis/rest/services/Riverside_County_Flood_Control/FeatureServer/5",
+        "id": "OBJECTID_1", "name": "AREA_NAME", "fields": ["OBJECTID_1", "AREA_NAME", "AREA_NAME_", "SOURCE"],
+        "label": "Riverside County Flood Control and Water Conservation District, union of all zones",
+    },
+    "ceresfpd": boe_layer("Stanislaus", "50", "0084", "FIRE PROTECTION", "CERES", 11),
+    "williamsfpd": boe_layer("Colusa", "6", "0047", "FIRE PROTECTION", "WILLIAMS COUNTY", 33),
+    "dixonlib": boe_layer("Solano", "48", "0101", "LIBRARY", "DIXON UNIFIED SCHOOL DISTRICT", 111),
+    "vacavillelib": boe_layer("Solano", "48", "0102", "LIBRARY", "VACAVILLE UNIFIED SCHOOL DISTRICT", 282,
+                               "Solano_County_2025_Roll_Year"),
+    "kernsan": boe_layer("Kern", "15", "0164", "SANITATION AGNCY", "KERN-AUTHORITY", 97),
+    "coachellasan": boe_layer("Riverside", "33", "0320", "SANITARY", "COACHELLA", 46),
+    "delnortecsa": boe_layer("Del Norte", "8", "0035", "COUNTY SERVICE", "AREA NO. 01", 8),
+    "carpsan": boe_layer("Santa Barbara", "42", "0135", "SANITARY", "CARPINTERIA JT(42,56)", 23,
+                          "Santa_Barbara_2025_Roll_Year"),
+    "carpsanvc": boe_layer("Ventura", "56", "0314", "SANITARY", "CARPINTERIA JT(42,56)", 1,
+                            "Ventura_2025_Roll_Year_"),
+    "boronda": boe_layer("Monterey", "27", "0295", "SANITATION", "BORONDA COUNTY SANITATION DISTRICT", 1),
+    "scag": {
+        "url": "https://maps.scag.ca.gov/scaggis/rest/services/OpenData/Subregionboundaryscag/MapServer/0",
+        "id": "OBJECTID", "name": "NAME", "fields": ["OBJECTID", "NAME", "YEAR", "COUNTY_ID", "SUBREGION"],
+        "where": "COUNTY_ID=65 AND SUBREGION IN (3,99)",
+        "label": "Southern California Association of Governments, subregion boundaries (2016)",
+    },
+    "trpa": {
+        "url": "https://maps.trpa.org/server/rest/services/Boundaries/MapServer/4",
+        "id": "OBJECTID", "name": None, "fields": ["OBJECTID"],
+        "label": "Tahoe Regional Planning Agency, TRPA boundary",
+    },
+    "air": {
+        "url": "https://services6.arcgis.com/x7ftScCDR8g2kVFB/arcgis/rest/services/Air_District_WFL1/FeatureServer/0",
+        "id": "OBJECTID", "name": "Air_District_Name", "fields": ["OBJECTID", "Air_District_Name", "Air_District_Code"],
+        "where": "Air_District_Code IN ('MBU','SJU','IMP')",
+        "label": "California Air Resources Board, California Air District Boundaries",
+    },
+    "fortord": {
+        "url": "https://services5.arcgis.com/4rcPr2w47FD3H2mD/arcgis/rest/services/FormerFortOrdBoundary/FeatureServer/0",
+        "id": "OBJECTID", "name": "NAME", "fields": ["OBJECTID", "NAME", "ACRES"],
+        "label": "CSU Monterey Bay, Former Fort Ord boundary",
+    },
+    "marinsp": {
+        "url": "https://services3.arcgis.com/dkpOfuz3lCHMxq7I/arcgis/rest/services/Sanitary_Service_Providers/FeatureServer/13",
+        "id": "OBJECTID", "name": "Name", "fields": ["OBJECTID", "Name", "Label"],
+        "label": "Marin County, sanitary service providers",
+    },
+    "newhall": {
+        "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/GIS_Web_Services/MapServer/9",
+        "id": "OBJECTID", "name": "NAME1", "fields": ["OBJECTID", "NAME1"],
+        "where": "NAME1 = 'NEWHALL COUNTY W DIST'",
+        "label": "Los Angeles County Public Works, water purveyor service areas",
+    },
+    "pccp": {
+        "url": "https://services6.arcgis.com/PArfeTGcwA9RGNzN/arcgis/rest/services/PCCP_Plan_Areas/FeatureServer/1",
+        "id": "OBJECTID", "name": "PlanArea", "fields": ["OBJECTID", "PlanArea", "PA_Desc"],
+        "label": "Placer County Conservation Program plan areas",
+    },
+    "rtpa": {
+        "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHboundary/RTPA_Boundaries/FeatureServer/0",
+        "id": "OBJECTID", "name": "RTPA", "fields": ["OBJECTID", "RTPA", "LABEL_RTPA"],
+        "where": "LABEL_RTPA IN ('MCAG','Nevada CTC','SANDAG','SJCOG')",
+        "label": "Caltrans, Regional Transportation Planning Agencies",
+    },
+    "sd135": {
+        "url": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/LAFCO/lafco_special_dist/MapServer/7",
+        "id": "OBJECTID", "name": "DISTRICT", "fields": ["OBJECTID", "DISTRICT"],
+        "label": "San Diego LAFCO, County Service Area 135",
+    },
+    "sdfpd": {
+        "url": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/LAFCO/lafco_special_dist/MapServer/66",
+        "id": "OBJECTID", "name": "DISTRICT", "fields": ["OBJECTID", "DISTRICT"],
+        "label": "San Diego LAFCO, San Marcos Fire Protection District",
+    },
+    "slo": {
+        "url": "https://gis.slocounty.ca.gov/arcgis/rest/services/Public/opendata/MapServer/36",
+        "id": "OBJECTID", "name": "LABEL", "fields": ["OBJECTID", "Name", "LABEL"],
+        "label": "San Luis Obispo LAFCO, County Service Areas",
+    },
+    "slozone": {
+        "url": "https://gis.slocounty.ca.gov/arcgis/rest/services/Public/opendata/MapServer/37",
+        "id": "OBJECTID", "name": "LABEL", "fields": ["OBJECTID", "NAME", "Agency", "LABEL"],
+        "label": "San Luis Obispo LAFCO, County Service Area Zones",
+    },
+    "vfire": {
+        "url": "https://maps.venturacounty.gov/arcgis/rest/services/LAFCo/SpecialDistricts_CurrentBoundary/FeatureServer/200",
+        "id": "OBJECTID", "name": "NAME", "fields": ["OBJECTID", "NAME"],
+        "label": "Ventura LAFCo, Ventura County Fire Protection District",
+    },
+    "vlib": {
+        "url": "https://maps.venturacounty.gov/arcgis/rest/services/LAFCo/SpecialDistricts_CurrentBoundary/FeatureServer/270",
+        "id": "OBJECTID", "name": "NAME", "fields": ["OBJECTID", "NAME"],
+        "label": "Ventura LAFCo, Blanchard/Santa Paula Library District",
+    },
+    "fccc": {
+        "url": "https://services6.arcgis.com/XNnWmtFBLgSx99Bz/arcgis/rest/services/CCC_ArcGIS__Map_Bundle/FeatureServer/4",
+        "id": "FID", "name": "DistrictNa", "fields": ["FID", "DistrictNa", "CDS", "Revision_1"],
+        "label": "Foundation for California Community Colleges, CCD Boundaries",
+    },
     "calfire": {
         "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Local_Fire_Districts/FeatureServer/0",
         "id": "OBJECTID", "name": "Name", "county": "County",
@@ -159,7 +295,6 @@ PLACE_ALIASES = {
 PLACE_TYPES = {"city", "town", "incorporated_city_or_town", "city_and_county", ""}
 COUNTY_TYPES = {"county", "city_and_county", ""}
 SCHOOL_TYPES = {"school_district", "unified_school_district", "elementary_school_district", "high_school_district"}
-GEO_SCHOOL = {"elementary_school_district", "high_school_district", "unified_school_district"}
 SF_NAMES = re.compile(r"^City (?:and|&) County of San Francisco$", re.I)
 
 
@@ -268,6 +403,107 @@ def _sp(names, basis, refs, note="", roster=None):
 
 
 SPECIAL = [
+    # Current release. Each named geometry belongs to the identified issuer.
+    _sp(["Clements Fire Protection District"], "district_boundary",
+        [(CF, "CLEMENTS RURAL FIRE PROTECTION DISTRICT")]),
+    _sp(["Contra Costa Fire Protection District"], "district_boundary", [(CF, "CONTRA COSTA CO FPD")]),
+    _sp(["El Dorado Hills County Water District", "El Dorado Hills County Water District (El Dorado Hills Fire)"],
+        "district_boundary", [(CS, "El Dorado Hills County Water District (El Dorado Hills Fire Dept)")]),
+    _sp(["Higgins Area Fire Protection District"], "district_boundary", [(CF, "HIGGINS FPD")]),
+    _sp(["Kelseyville Fire Protection District"], "district_boundary", [(CF, "KELSEYVILLE")]),
+    _sp(["Monterey County Regional Fire Protection District"], "district_boundary", [(CF, "MONTEREY COUNTY REGIONAL FD")]),
+    _sp(["Placer Hills Fire Protection District"], "district_boundary", [(CF, "PLACER HILLS FPD")]),
+    _sp(["San Marcos Fire Protection District"], "district_boundary", [("sdfpd", "SAN MARCOS FIRE PROTECTION DISTRICT")]),
+    _sp(["Sierra County Fire Protection District No. 1"], "district_boundary", [(CF, "SIERRA CO FPD #1")]),
+    _sp(["South Santa Clara County Fire District"], "district_boundary", [(CS, "South Santa Clara County Fire Protection District")]),
+    _sp(["Tracy Fire Protection District"], "district_boundary", [(CS, "Tracy Rural County Fire Protection District")]),
+    _sp(["Ventura County Fire Protection District", "Ventura Fire Protection District"], "district_boundary",
+        [("vfire", "Ventura County Fire Protection District")]),
+    _sp(["Waterloo-Morada Fire Protection District"], "district_boundary",
+        [(CF, "WATERLOO-MORADA RURAL COUNTY FIRE PROTECTION DISTRICT")]),
+    _sp(["Loomis Fire Protection District"], "approximate", [(CF, "SOUTH PLACER FPD")],
+        "The South Placer successor area includes the former Loomis district annexed in 2017."),
+    _sp(["Williams Fire Protection District"], "district_boundary", [("williamsfpd", None)],
+        "The fire district is one of two members of the Williams Fire Protection Authority."),
+
+    _sp(["Blanchard/Santa Paula Public Library District"], "district_boundary", [("vlib", "Blanchard/Santa Paula Library District")]),
+    _sp(["Arbuckle Park and Recreation District"], "district_boundary", [(CS, "Arbuckle Parks & Recreation District")]),
+    _sp(["Rio Linda Elverta Recreation and Park District"], "district_boundary", [("sacparks", "Rio Linda Elverta")]),
+    _sp(["Silverado-Modjeska Recreation and Parks District"], "district_boundary", [(CS, "Silverado-Modjeska Parks and Recreation District")]),
+    _sp(["Western Gateway Regional Recreation and Park District"], "district_boundary", [(CS, "Western Gateway Recreation and Park District")]),
+    _sp(["Hesperia Water District"], "district_boundary", [(DW, "Hesperia Water District")]),
+    _sp(["Newhall County Water District"], "district_boundary", [("newhall", "NEWHALL COUNTY W DIST")],
+        "Los Angeles County water purveyor service areas carrying the former Newhall district name."),
+    _sp(["Phelan Pinon Hills Community Services District", "Phelan Piñon Hills Community Services District"],
+        "district_boundary", [(CS, "Phelan Pinon Hills Community Services District")],
+        roster="Phelan Pinon Hill Community Services District"),
+    _sp(["Coachella Sanitary District (Riverside)"], "district_boundary", [("coachellasan", None)]),
+    _sp(["County Service Area No. 1 (Del Norte)"], "district_boundary", [("delnortecsa", None)]),
+    _sp(["Kern Sanitation Authority"], "district_boundary", [("kernsan", None)]),
+    _sp(["Carpinteria Sanitary District"], "district_boundary", [("carpsan", None), ("carpsanvc", None)],
+        "Santa Barbara and Ventura portions of the joint sanitary district, 2025 roll.",
+        roster="Carpinteria Sanitary District (Santa Barbara)"),
+    _sp(["Dixon Public Library District"], "district_boundary", [("dixonlib", None)],
+        "Library district on the 2026 roll. The school district has a separate code."),
+    _sp(["Vacaville Unified School Library District"], "district_boundary", [("vacavillelib", None)],
+        "Library district on the 2025 roll. The school district has a separate code."),
+    _sp(["Adelanto Public Utility Authority"], "same_as", [("place", "Adelanto")],
+        "The city identifies the city boundary as the authority’s service area."),
+    _sp(["Monterey One Water"], "approximate",
+        [("boronda", None), (CS, "Castroville Community Services District"), (CS, "Marina Coast Water District")]
+        + [("place", n) for n in ("Del Rey Oaks", "Monterey", "Pacific Grove", "Salinas", "Sand City", "Seaside")],
+        "Cities and districts named on Monterey One Water’s service map. Other unincorporated areas are omitted."),
+    _sp(["TRPA"], "district_boundary", [("trpa", None)],
+        "California portion of the Tahoe Regional Planning Agency boundary.", roster="Tahoe Regional Planning Agency"),
+    _sp(["Western Riverside Council of Governments"], "approximate",
+        [("scag", "WRCOG - Western Riverside Council of Governments")],
+        "SCAG’s 2016 Western Riverside subregion. Fee zones may differ."),
+    _sp(["Coachella Valley Association of Governments"], "approximate",
+        [("scag", "CVAG - Coachella Valley Association of Governments")],
+        "SCAG’s 2016 Coachella Valley subregion. Fee zones may differ."),
+    _sp(["Coachella Water Authority"], "district_boundary", [(DW, "Coachella  City of - Water")],
+        "DWR maps the city water service area."),
+    _sp(["Central Marin Sanitation Agency"], "approximate",
+        [("marinsp", "SANITARY DISTRICT NO. 02"), ("marinsp", "ROSS VALLEY"),
+         ("marinsp", "SAN RAFAEL SANITATION  DISTRICT")],
+        "Marin County service areas of the three district members. Other service agreements are omitted."),
+    _sp(["County Service Area No. 135 (San Diego)"], "district_boundary", [("sd135", "COUNTY SERVICE AREA NO 135 REGIONAL 800MHZ RADIO")],
+        "Full service area. The fire and emergency services zone covers only part of it."),
+    _sp(["San Luis Obispo County / County Service Area 1"], "district_boundary", [("slo", "CSA 1")]),
+    _sp(["San Luis Obispo County / County Service Area 16"], "district_boundary", [("slo", "CSA 16")]),
+    _sp(["San Luis Obispo County / County Service Area 23", "San Luis Obispo County / County Service Area 23 Water Service Fund"],
+        "district_boundary", [("slo", "CSA 23")]),
+    _sp(["San Luis Obispo County / County Service Area 7A", "San Luis Obispo County / County Service Area 7-A"],
+        "district_boundary", [("slozone", "CSA 7 Zone A")]),
+    _sp(["San Luis Obispo County / County Service Area 10A", "San Luis Obispo County / County Service Area 10-A Water Service Fund"],
+        "district_boundary", [("slozone", "CSA 10 Zone A")]),
+
+    _sp(["Imperial County Air Pollution Control District"], "district_boundary", [("air", "IMPERIAL COUNTY APCD")]),
+    _sp(["Monterey Bay Unified Air Pollution Control District"], "district_boundary", [("air", "MONTEREY BAY UNIFIED APCD")]),
+    _sp(["San Joaquin Valley Unified Air Pollution Control District"], "district_boundary", [("air", "SAN JOAQUIN VALLEY UNIFIED APCD")]),
+    _sp(["San Diego Association of Governments"], "district_boundary", [("rtpa", "San Diego Association of Governments")]),
+    _sp(["San Joaquin Council of Governments"], "district_boundary", [("rtpa", "San Joaquin Council of Governments")]),
+    _sp(["Merced County Association of Governments"], "district_boundary", [("rtpa", "Merced County Association of Governments")]),
+    _sp(["Fort Ord Reuse Authority"], "approximate", [("fortord", "Monterey County")],
+        "The former installation boundary stands in for the historical reuse area."),
+    _sp(["Placer Conservation Authority"], "district_boundary", [("pccp", None)],
+        "Placer County Conservation Program plan areas, including the limited activities in Area B."),
+    _sp(["Fresno County Transportation Authority"], "same_as", [("county", "Fresno")],
+        "The Measure C program covers Fresno County."),
+    _sp(["Regional Development Impact Fee Joint Powers Agency"], "same_as", [("county", "Monterey")],
+        "Monterey County and its twelve member cities adopted a countywide regional fee."),
+    _sp(["Foothill/Eastern Transportation Corridor Agency"], "approximate",
+        [("place", n) for n in ("Anaheim", "Dana Point", "Irvine", "Lake Forest", "Mission Viejo", "Orange",
+                                "Rancho Santa Margarita", "San Juan Capistrano", "Santa Ana", "Tustin", "Yorba Linda")],
+        "Member cities only. Excludes the Orange County portion outside city limits and does not identify fee zones."),
+    _sp(["San Joaquin Hills Transportation Corridor Agency"], "approximate",
+        [("place", n) for n in ("Aliso Viejo", "Costa Mesa", "Dana Point", "Irvine", "Laguna Hills", "Laguna Niguel",
+                                "Laguna Woods", "Mission Viejo", "Newport Beach", "San Clemente", "San Juan Capistrano", "Santa Ana")],
+        "Member cities only. Excludes the Orange County portion outside city limits and does not identify fee zones."),
+    _sp(["Victor Valley Wastewater Reclamation Authority"], "approximate",
+        [("place", n) for n in ("Apple Valley", "Hesperia", "Victorville")],
+        "Member municipalities only. The county service areas and Mojave Narrows Park are omitted."),
+
     # Fire: CAL FIRE 2026 first, CSDA 2021 where CAL FIRE has none.
     _sp(["American Canyon Fire Protection District"], "district_boundary", [(CF, "AMERICAN CANYON FIRE")]),
     _sp(["Amador Fire Protection District"], "district_boundary", [(CF, "AMADOR FPD")]),
@@ -380,14 +616,14 @@ SPECIAL = [
     _sp(["Sacramento Transportation Authority"], "same_as", [("county", "Sacramento")], "Same boundary as Sacramento County."),
     _sp(["Solano Transportation Authority"], "same_as", [("county", "Solano")], "Same boundary as Solano County."),
     _sp(["Amador County Transportation Commission"], "same_as", [("county", "Amador")], "Same boundary as Amador County."),
-    _sp(["Nevada County Transportation Commission"], "same_as", [("county", "Nevada")], "Same boundary as Nevada County."),
+    _sp(["Nevada County Transportation Commission", "Nevada County Local Transportation Commission"],
+        "district_boundary", [("rtpa", "Nevada County Transportation Commission")]),
     _sp(["Contra Costa County Flood Control and Water Conservation District"], "same_as", [("county", "Contra Costa")],
-        "Taken as the whole of Contra Costa County; the statute was not checked."),
-    _sp(["Vacaville Unified School Library District"], "same_as", [("unsd", "Vacaville Unified School District")],
-        "Taken as the Vacaville Unified School District boundary; not checked."),
+        "The district covers all 1,142 Contra Costa tax rate areas on the 2026 roll."),
     # Approximate: a superset, or the union of member agencies.
-    _sp(["Riverside County Flood Control and Water Conservation District"], "approximate", [("county", "Riverside")],
-        "Riverside County as a superset; the district covers only the western part of the county.",
+    _sp(["Riverside County Flood Control and Water Conservation District"], "district_boundary",
+        [("riversidefc", "Riverside County Flood Control and Water Conservation District")],
+        "All district flood control zones in western Riverside County.",
         roster="Riverside County Flood Control and Water Conservation"),
     _sp(["Sacramento Regional Transit District"], "approximate", [("county", "Sacramento")],
         "Sacramento County as a superset of the transit district; no boundary layer was found."),
@@ -397,13 +633,10 @@ SPECIAL = [
         "City of Davis as a superset of the former redevelopment project area (dissolved 2012)."),
     _sp(["Riverside County Habitat Conservation Agency"], "approximate", [("mshcp", None)],
         "The western Riverside County MSHCP plan area as a superset of the agency's habitat plan area."),
-    _sp(["City of Lakeport Municipal Sewer District"], "approximate", [("place", "Lakeport")],
-        "City of Lakeport as the sewer district's boundary; not checked.",
+    _sp(["City of Lakeport Municipal Sewer District"], "district_boundary", [("lakeport", None)],
         roster="City of Lakeport Municipal Sewer District No. 1"),
-    _sp(["Lake County Sanitation District"], "approximate", [("county", "Lake")],
-        "Lake County as a superset of the sanitation district."),
-    _sp(["Ceres Fire Protection District"], "approximate", [("place", "Ceres")],
-        "No boundary layer has the district; the City of Ceres, which serves it, stands in and may miss districts."),
+    _sp(["Lake County Sanitation District"], "district_boundary", [("lakesan", None)]),
+    _sp(["Ceres Fire Protection District"], "district_boundary", [("ceresfpd", None)]),
     _sp(["South Placer Wastewater Authority"], "approximate", [("place", "Roseville"), (CS, "South Placer Municipal Utility District")],
         "Union of members Roseville and South Placer MUD (CSDA 2021); the Placer County member is not mapped."),
     _sp(["Tri-Valley Transportation Council"], "approximate",
@@ -418,8 +651,9 @@ SPECIAL = [
     _sp(["South Placer Regional Transportation Authority"], "approximate",
         [("place", "Roseville"), ("place", "Rocklin"), ("place", "Lincoln")],
         "Union of member cities; the unincorporated Placer County area it covers is not mapped."),
-    _sp(["Bizz Johnson Highway Interchange Joint Powers Authority"], "unmapped", [],
-        "Members not established (the joint powers agreement was not read), so no boundary is mapped."),
+    _sp(["Bizz Johnson Highway Interchange Joint Powers Authority"], "approximate",
+        [("place", "Rocklin"), ("place", "Roseville")],
+        "Member cities under the 1990 agreement. The unincorporated Placer County portion is omitted."),
 ]
 
 # Two-district boards, and CDE renames TIGER 2026 still carries under the old
@@ -436,9 +670,51 @@ SD_RENAMES = {
     ("MILLER CREEK ELEMENTARY", "Marin"): ("elsd", "Dixie Elementary School District"),
 }
 TYPE_LEVEL = {"unified_school_district": "unsd", "elementary_school_district": "elsd", "high_school_district": "scsd"}
-# Release names with no county and no roster link, settled from the source.
-RELEASE_COUNTY_HINTS = {
-    "Evergreen School District": "Santa Clara",  # official_source_url host eesd.org (Evergreen ESD, San Jose)
+# An untyped or county-free label is tied to the reviewed publication,
+# never to another report that happens to cite the same recipients.
+SOURCE_IDENTITIES = {
+    "city-of-paso-robles-2020-21": ("City of PASO ROBLES", "city", "San Luis Obispo"),
+    "evergreen-2023-24": ("Evergreen Elementary School District", "school_district", "Santa Clara"),
+    "livingston-union-esd-bafbacfdec12": ("Livingston Union Elementary School District", "school_district", "Merced"),
+    "san-carlos-esd-18883daa74fe": ("San Carlos Elementary School District", "school_district", "San Mateo"),
+    "central-usd-551832550a0c": ("Central Unified School District", "school_district", "Fresno"),
+    "source-db47142e5c818d87": ("Westside Union School District", "school_district", "Los Angeles"),
+    "s3-ee4d0e6a4bbaa6e9": ("Jefferson School District", "school_district", "San Joaquin"),
+    "pioneer-union-esd-16c636e8b3e5": ("Pioneer Union Elementary School District", "school_district", "Kings"),
+    "washington-usd-63945f410f35": ("Washington Unified School District", "school_district", "Fresno"),
+    "annual-c4eae8efbbc70e4c8c": ("Washington Unified", "school_district", "Fresno"),
+}
+
+
+def source_identity(row, name):
+    typ, county = row.get("entity_type", ""), row.get("county", "")
+    sid = row.get("source_id", "")
+    hint = SOURCE_IDENTITIES.get(sid)
+    if hint and hint[0] == name:
+        digest = re.search(r"-([a-f0-9]{12,})$", sid)
+        if digest and not row.get("source_sha256", "").startswith(digest[1]):
+            raise SystemExit(f"Changed source for {name}: {sid}")
+        typ, county = typ or hint[1], county or hint[2]
+    return typ, county
+
+
+# Shared publications have no single receiving agency or district. Keep
+# their exact source labels out of geographic and release counts.
+SHARED_PUBLICATIONS = {
+    "Amador City city; City of Jackson; City of Sutter Creek",
+    "Arbuckle Park and Recreation District; Arbuckle-College City Fire Protection District; Bear Valley-Indian Valley Fire Protection District; Glenn-Colusa Fire Protection District; Maxwell Fire Protection District; Princeton Fire Protection District; Sacramento River Fire District; Williams Fire Protection District",
+    "Cameron Park Community Services District; Diamond Springs/El Dorado Fire Protection District; El Dorado County Fire Protection District; El Dorado Hills Community Services District; El Dorado Hills County Water District; Georgetown Divide Recreation District; Georgetown Fire Protection District; Lake Valley Fire Protection District; Pioneer Fire Protection District; Rescue Fire Protection District",
+    "Chico Area Recreation and Park District; Durham Recreation and Park District; Feather River Recreation and Park District",
+    "Chico Area Recreation and Park District; Durham Recreation and Park District; Feather River Recreation and Park District; Paradise Recreation and Park District",
+    "City of Adelanto; City of Rancho Cucamonga; City of Yucaipa",
+    "City of Banning, City of Canyon Lake and Riverside County",
+    "City of Canyon Lake and City of Banning",
+    "City of Del Mar; City of Vista",
+    "City of Hesperia; City of Rancho Cucamonga; City of Yucaipa",
+    "Clements Fire Protection District; Escalon Consolidated Fire Protection District; Lathrop-Manteca Fire Protection District; Mokelumne Rural Fire Protection District; Ripon Consolidated Fire Protection District; Tracy Fire Protection District; Waterloo-Morada Fire Protection District; Woodbridge Fire Protection District",
+    "Mosquito Fire Protection District; Pioneer Fire Protection District",
+    "San Joaquin Hills Transportation Corridor Agency, Foothill/Eastern Transportation Corridor Agency",
+    "Transportation Corridor Agencies",
 }
 
 # ------------------------------------------------------------ polite fetch
@@ -513,8 +789,10 @@ def fetch_features(net, lay, ids=None):
     out = {}
     base = {"outFields": ",".join(lay["fields"]), "returnGeometry": "true", "outSR": 4326,
             "geometryPrecision": 6, "f": "geojson"}
-    if ids is None:
-        d = net.query(lay["url"], {**base, "where": "1=1"})
+    if lay.get("district"):
+        chunks = tax_area_queries(net, lay, base)
+    elif ids is None:
+        d = net.query(lay["url"], {**base, "where": lay.get("where", "1=1")})
         chunks = [d]
     else:
         chunks = []
@@ -522,8 +800,14 @@ def fetch_features(net, lay, ids=None):
         for i in range(0, len(ids), 20):
             chunks.append(net.query(lay["url"], {**base, "objectIds": ",".join(map(str, ids[i:i + 20]))}))
     for d in chunks:
+        if d.get("exceededTransferLimit"):
+            raise SystemExit(f'{lay["label"]}: incomplete ArcGIS response')
         for f in d.get("features", []):
             oid = f["properties"].get(lay["id"])
+            if oid is None or oid in out:
+                raise SystemExit(f'{lay["label"]}: missing or repeated object ID')
+            if not lay.get("statewide") and not f.get("geometry"):
+                raise SystemExit(f'{lay["label"]}: missing geometry for object {oid}')
             f["id"] = oid
             out[oid] = f
     return out
@@ -641,8 +925,9 @@ def release_entities(root):
         prim = [r for r in rs if r["is_primary_in_figure_group"] == "true"]
         p = prim[0] if prim else rs[0]
         e = ents.setdefault(p["receiving_entity"], {"types": [], "counties": []})
-        e["types"].append(p["entity_type"])
-        e["counties"].append(p["county"])
+        typ, county = source_identity(p, p["receiving_entity"])
+        e["types"].append(typ)
+        e["counties"].append(county)
     return [{"name": n, "type": most_common(e["types"]), "county": most_common(e["counties"])} for n, e in ents.items()]
 
 
@@ -658,45 +943,21 @@ def coverage_agencies(repo):
     return out, {"written_utc": d.get("written_utc"), "release_commit": d.get("release_commit")}
 
 
-def other_names(root, repo):
-    """Every other name a viewer tab joins on, as {name, type, county, view,
-    linked}. A sources index row has no type, so linked holds the names of
-    the release rows that cite the same source document."""
+def other_names(root):
+    """Unique labels as recorded by each tab. Source reports have no type."""
     out = []
-    cites = collections.defaultdict(set)
-    for fn in ("reported-fee-collections.csv", "fee-account-figures.csv"):
-        p = os.path.join(root, "data", fn)
-        if not os.path.exists(p):
+    for fn, view in (("data/fee-account-figures.csv", "funds"),
+                     ("data/fee-schedules.csv", "schedules"), ("sources/index.csv", "sources")):
+        path = os.path.join(root, fn)
+        if not os.path.exists(path):
             continue
-        rows = read_csv(p)
-        for r in rows:
-            for col in ("source_id", "source_pdf"):
-                if r.get(col):
-                    cites[(col, r[col])].add(r["receiving_entity"])
-        if fn == "fee-account-figures.csv":
-            seen = set()
-            for r in rows:
-                k = (r["receiving_entity"], r["entity_type"], r["county"])
-                if k not in seen:
-                    seen.add(k)
-                    out.append({"name": k[0], "type": k[1], "county": k[2], "view": "funds", "linked": set()})
-    p = os.path.join(root, "data", "fee-schedules.csv")
-    if os.path.exists(p):
-        seen = set()
-        for r in read_csv(p):
-            k = (r.get("receiving_entity") or r.get("agency", ""), r.get("entity_type", ""), r.get("county", ""))
-            if k not in seen:
-                seen.add(k)
-                out.append({"name": k[0], "type": k[1], "county": k[2], "view": "schedules", "linked": set()})
-    p = os.path.join(root, "sources", "index.csv")
-    if os.path.exists(p):
-        linked = collections.defaultdict(set)
-        for r in read_csv(p):
-            for col in ("source_id", "source_pdf"):
-                if r.get(col):
-                    linked[r["receiving_entity"]] |= cites.get((col, r[col]), set())
-        for n in sorted(linked):
-            out.append({"name": n, "type": "", "county": "", "view": "sources", "linked": linked[n] - {n}})
+        identities = set()
+        for r in read_csv(path):
+            name = r.get("receiving_entity") or r.get("agency", "")
+            typ, county = source_identity(r, name)
+            identities.add((name, typ, county))
+        out.extend({"name": name, "type": typ, "county": county, "view": view}
+                   for name, typ, county in sorted(identities))
     return out
 
 
@@ -957,6 +1218,11 @@ def in_county(f, counties):
 def match_place(name, etype, counties, idx):
     if SF_NAMES.match(name.strip()):
         return [idx.place["SAN FRANCISCO"][0], idx.county["SAN FRANCISCO"]], "sf"
+    # The named issuer is the city. This is a municipal jurisdiction filter,
+    # not a boundary for the DWP water service area.
+    if (name == "City of Big Bear Lake, Department of Water and Power" and etype == "city"
+            and counties == ["San Bernardino"]):
+        name = "City of Big Bear Lake"
     base = place_base(name)
     if not base or etype not in PLACE_TYPES:
         return None
@@ -1075,10 +1341,23 @@ class Special:
         self.feats = {}
         self.placeholders = []
         for key, lay in LAYERS.items():
-            for oid, f in read_geojson(geom_path(geo, key)).items():
+            features = read_geojson(geom_path(geo, key))
+            if "district" in lay:
+                # A single small tax area is real. Dissolve the entire district
+                # before checking its size, including any slivers and islands.
+                if len({f["properties"]["TRA"] for f in features.values()}) != lay["areas"]:
+                    raise SystemExit(f"{key}: incomplete tax area set")
+                area = clean(shapely.union_all([clean(shape_of(f["geometry"])) for f in features.values()]))
+                features = {0: {"properties": {}, "geometry": area.__geo_interface__}}
+            for oid, f in features.items():
                 if not f.get("geometry"):
                     continue
                 shp = clean(shape_of(f["geometry"]))
+                if key == "trpa":
+                    # TRPA extends into Nevada. Only California territory has
+                    # California legislative districts or population shares.
+                    parts = [c["geo"] for c in g.feats["county"] if c["geo"].intersects(shp)]
+                    shp = clean(shp.intersection(shapely.union_all(parts)))
                 if shp.is_empty:
                     continue
                 p = clean(g.proj(shp))
@@ -1113,10 +1392,37 @@ class Special:
         return {c["name"] for c in self.g.feats["county"] if c["geo"].contains(q)}
 
 
+# Only the geographic districts on the Foundation's official CCC GIS map.
+# The online district has no physical polygon. Keep the complete roster name.
+COLLEGE_NAMES = {
+    "Allan Hancock": "Allan Hancock Joint Community College District",
+    "Shasta-Tehama-Trinity": "Shasta-Tehama-Trinity Joint Community College District",
+    "Solano": "Solano County Community College District",
+    "Sonoma County": "Sonoma County Junior College District",
+}
+
+
+def college_districts(sp):
+    by_name, seen = {}, set()
+    for f in sp.by_name("fccc", None):
+        label = f["name"]
+        name = COLLEGE_NAMES.get(label, label + " Community College District")
+        cds = f["props"]["CDS"]
+        if not re.fullmatch(r"[0-9]{7}", cds) or not 1 <= int(cds[:2]) <= len(CA_COUNTIES):
+            raise SystemExit(f"Unexpected community college district code for {label}")
+        if cds in seen or name.casefold() in by_name:
+            raise SystemExit(f"Duplicate community college district for {label}")
+        seen.add(cds)
+        by_name[name.casefold()] = f
+    if not by_name:
+        raise SystemExit("Missing community college district boundaries. Run fetch first.")
+    return by_name
+
+
 # ------------------------------------------------------------ build
 
 BASES = ["boundary", "district_boundary", "same_as", "approximate", "unmapped"]
-CLASSES = ["municipal", "school", "special"]
+CLASSES = ["municipal", "school", "special", "document"]
 
 
 def class_of(etype):
@@ -1177,7 +1483,7 @@ def cmd_build(a):
             note = (note + " " if note else "") + "No 2020 census block lies inside; placed by its interior point."
             report["placed_by_point"].append(name)
         r = {"key": key, "name": name, "type": etype, "county": county, "class": cls, "basis": basis, "note": note,
-             "ad": res["ad"], "sd": res["sd"], "release": set(), "roster": roster_row, "pop": pop, "src": sources_row}
+             "ad": res["ad"], "sd": res["sd"], "release": set(), "other_names": set(), "roster": roster_row, "pop": pop, "src": sources_row}
         records[key] = r
         return r
 
@@ -1189,13 +1495,14 @@ def cmd_build(a):
     roster_by_key = {}
     tally = collections.defaultdict(collections.Counter)
     county_feat = {f["name"]: f for f in g.feats["county"]}
+    colleges = college_districts(sp)
     for ag in roster:
         k = rkey(ag["name"], ag["type"], ag["county"])
         roster_by_key[k] = ag
         counties = split_counties(ag["county"])
         cls = ag["class"]
         tally[cls]["total"] += 1
-        if cls == "municipal" or (cls == "school" and ag["type"] in GEO_SCHOOL):
+        if cls == "municipal" or (cls == "school" and ag["type"] in SCHOOL_TYPES):
             r = match_one(ag["name"], ag["type"], counties, idx)
             feats, how = r if r else ([], "no_layer")
             if not feats:
@@ -1205,6 +1512,24 @@ def cmd_build(a):
             add_record(k, ag["name"], ag["type"], ag["county"], cls, "boundary", "", feats, "area", True)
             roster_fs[fs_key(feats)].append(k)
             tally[cls]["boundary"] += 1
+        elif cls == "school" and ag["type"] == "community_college_district":
+            f = colleges.pop(ag["name"].casefold(), None)
+            if not f:
+                tally[cls]["no_layer"] += 1
+                report["roster_college_unmatched"].append(ag["name"])
+                continue
+            cds = f["props"]["CDS"]
+            # CDE county codes run 01 through 58 in alphabetical order.
+            # Check both the administrative county and the physical coverage.
+            home = CA_COUNTIES[int(cds[:2]) - 1]
+            if home not in counties or home not in g.block_county[sp.blocks(f)]:
+                raise SystemExit(f'{ag["name"]} does not match the county of CDS {cds}')
+            layer = LAYERS["fccc"]
+            add_record(k, ag["name"], ag["type"], ag["county"], cls, "district_boundary",
+                       "Community college district boundary from the Foundation for California Community Colleges.",
+                       [f], "blocks", True, {"source": layer["label"], "url": layer["url"],
+                        "feature": f'FID {f["id"]}: {f["name"]} (CDS {cds})'})
+            tally[cls]["district_boundary"] += 1
         elif cls == "school" and ag["type"] == "county_office_of_education":
             cn = next((c for c in counties if c in county_feat), None)
             if cn is None:
@@ -1222,6 +1547,9 @@ def cmd_build(a):
         elif cls == "school":
             tally[cls]["no_layer"] += 1
 
+    if colleges:
+        raise SystemExit(f"Community college boundaries missing from roster: {sorted(colleges)}")
+
     # --- release names
     rel_to_roster = collections.defaultdict(list)
     for ag in roster:
@@ -1233,6 +1561,7 @@ def cmd_build(a):
             curated[n] = s
     release_link = {}  # release name -> record key
     special_done = {}  # id(spec) -> record key
+    deferred_special = []
     def place_special(name, etype, county, counties):
         """The record for a curated entry, made once however many of its
         names appear."""
@@ -1256,16 +1585,21 @@ def cmd_build(a):
         if s["roster"] and not rk:
             raise SystemExit(f"{name}: roster row {s['roster']!r} not found")
         if len(rk) > 1:
-            report["special_several_roster"].append(f"{name} -> {rk}")
+            raise SystemExit(f"Ambiguous special district {name}: {rk}")
         if rk:
             ag = roster_by_key[rk[0]]
-            k, nm, et, cn, on_roster = rk[0], ag["name"], ag["type"], ag["county"], True
+            k, nm, et, cn, on_roster = rk[0], ag["name"], ag["type"], ag["county"] or county, True
         else:
             k, nm, et, cn, on_roster = rkey(name, etype, county), name, etype, county, False
             report["special_not_on_roster"].append(name)
         feats, srow = special_feats(s, sp, idx, g)
         if s["basis"] != "unmapped" and not feats:
             raise SystemExit(f"{name}: no feature found for {s['refs']}; run fetch")
+        if name == "Contra Costa County Flood Control and Water Conservation District":
+            layer = boe_layer("Contra Costa", "7", "0088", "FLOOD CONTROL", "CO-WATER CONS", 1142)
+            srow["source"] += " + " + layer["label"]
+            srow["url"] += " " + layer["url"] + " " + layer["table"]
+            srow["feature"] += " / CO 7 D_CODE 0088 FLOOD CONTROL CO-WATER CONS (all 1,142 tax rate areas)"
         tiger_only = all("geoid" in f for f in feats)
         note = s["note"] or ("Counted by 2020 census blocks." if s["basis"] == "district_boundary" else "")
         add_record(k, nm, et, cn, "special", s["basis"], note, feats, "area" if tiger_only else "blocks", on_roster, srow)
@@ -1278,8 +1612,6 @@ def cmd_build(a):
         linked = rel_to_roster.get(name, [])
         if not counties and len(linked) == 1:
             counties = split_counties(roster_by_key[linked[0]]["county"])
-        elif not counties and name in RELEASE_COUNTY_HINTS:
-            counties = [RELEASE_COUNTY_HINTS[name]]
         r = match_one(name, e["type"], counties, idx) if name not in curated else None
         if r is not None:
             feats, how = r
@@ -1288,13 +1620,13 @@ def cmd_build(a):
                 continue
             cands = roster_fs.get(fs_key(feats), [])
             if len(cands) > 1:
-                # Roster duplicates share a footprint: take the one coverage
-                # links to this name, else the one with the same name key,
-                # else the first.
-                pref = ([c for c in cands if c in linked]
-                        or [c for c in cands if sd_full(roster_by_key[c]["name"]) == sd_full(name)] or sorted(cands))
+                # A shared footprint alone cannot choose the named agency.
+                pref = ([c for c in cands if c in linked] or
+                        [c for c in cands if sd_full(roster_by_key[c]["name"]) == sd_full(name)])
+                if len(pref) != 1:
+                    raise SystemExit(f"Ambiguous roster identity for {name}: {sorted(cands)}")
                 report["release_shared_footprint"].append(f"{name} -> {', '.join(sorted(cands))}; took {pref[0]}")
-                cands = pref[:1]
+                cands = pref
             if cands:
                 release_link[name] = cands[0]
             else:
@@ -1305,15 +1637,16 @@ def cmd_build(a):
                 report["release_only_records"].append(name)
             continue
         if name not in curated:
-            report["release_unmapped_no_entry"].append(f'{name} [{e["type"]}; {e["county"]}]')
+            deferred_special.append(e)
             continue
         release_link[name] = place_special(name, e["type"], e["county"], counties)
 
-    # Curated names that only the Funds tab uses.
-    extra = other_names(a.data_root, a.repo)
+    # Reviewed agency names from schedules, funds or source publications.
+    extra = other_names(a.data_root)
     for o in extra:
         if o["name"] in curated and o["name"] not in release_link:
-            place_special(o["name"], o["type"], o["county"], split_counties(o["county"]))
+            k = place_special(o["name"], o["type"], o["county"], split_counties(o["county"]))
+            records[k]["other_names"].add(o["name"])
 
     # --- roster special districts: conservative automatic match
     claimed = {k for k in records}
@@ -1369,14 +1702,44 @@ def cmd_build(a):
         srow = {"source": lay["label"], "url": lay["url"],
                 "feature": "; ".join(f'{lay["id"]} {f["id"]}: {f["name"]}' + (f' ({f["props"].get("County")})' if key == "calfire" else "")
                                      for f in feats)}
-        add_record(k, ag["name"], ag["type"], ag["county"], "special", "district_boundary",
-                   "Matched by exact name and county; counted by 2020 census blocks.", feats, "blocks", True, srow)
+        cn = ag["county"]
+        note = "Matched by exact name and county; counted by 2020 census blocks."
+        if ag["name"] == "Yucaipa Valley Water District" and cn == "San Bernardino":
+            # Calimesa, in Riverside County, also publishes the agency’s fees.
+            covered = set(g.block_county[np.concatenate([sp.blocks(f) for f in feats])])
+            if not {"Riverside", "San Bernardino"} <= covered:
+                raise SystemExit("Yucaipa Valley district boundary missing a service county")
+            cn = "San Bernardino, Riverside"
+            note = "The mapped water district includes census blocks in both San Bernardino and Riverside counties."
+        add_record(k, ag["name"], ag["type"], cn, "special", "district_boundary", note, feats, "blocks", True, srow)
         for f in feats:
             claims[(key, f["id"])].append(ag["name"])
         tally["special"]["auto_" + key] += 1
     for fk, names in sorted(claims.items(), key=lambda kv: str(kv[0])):
         if len(names) > 1:
             report["special_feature_claimed_twice"].append(f"{fk}: {names}")
+
+    # A release label can identify a special district whose geography was
+    # matched in the previous pass. A county mismatch or a tie is unresolved.
+    for e in deferred_special:
+        name = e["name"]
+        county_set = set(split_counties(e["county"]))
+        keys = set(rel_to_roster.get(name, ()))
+        keys.update(k for k, r in records.items() if r["name"] == name)
+        candidates = [k for k in keys if k in records and records[k]["class"] == "special"
+                      and (not county_set or county_set.intersection(split_counties(records[k]["county"])))]
+        if len(candidates) == 1:
+            release_link[name] = candidates[0]
+        else:
+            report["release_unmapped_no_entry"].append(f'{name} [{e["type"]}; {e["county"]}]')
+
+    for o in extra:
+        if o["view"] == "sources" and o["name"] in SHARED_PUBLICATIONS:
+            name = o["name"]
+            if name in release_link or any(a["name"] == name for a in roster):
+                raise SystemExit(f"Expected a multi-agency publication label, found an agency: {name}")
+            add_record(rkey(name, "multi_agency_document", ""), name, "multi_agency_document", "", "document",
+                       "unmapped", "This document names several recipients. No single boundary applies.", [], "blocks", False)
 
     # --- link release names; other names the tabs use
     for name, k in release_link.items():
@@ -1390,34 +1753,46 @@ def cmd_build(a):
         if n in release_link and ks != {release_link[n]}:
             report["release_name_conflict"].append(f"{n}: {sorted(ks)}")
     aliases = collections.defaultdict(set)
+    for k, r in records.items():
+        for n in r["other_names"]:
+            if n != r["name"]:
+                aliases[n].add(k)
 
     def pick(ks, etype, county):
         """One record key out of several sharing a name, by type then county."""
         ks = sorted(ks)
         if len(ks) > 1 and etype:
             ks = [k for k in ks if records[k]["type"] == etype] or ks
-        if len(ks) > 1 and county:
+        if county:
             cs = set(split_counties(county))
-            ks = [k for k in ks if cs & set(split_counties(records[k]["county"]))] or ks
+            ks = [k for k in ks if not records[k]["county"] or cs & set(split_counties(records[k]["county"]))]
         return ks[0] if len(ks) == 1 else None
 
     def resolve(o):
-        """Record key for a name another tab uses: the TIGER footprint of a
-        city, county or school district name gated by its type, else the
-        record of the release rows citing the same source."""
-        r = match_one(o["name"], o["type"], split_counties(o["county"]), idx) if o["type"] else None
+        """Resolve an independently identified agency, never an incidental
+        citation to a PDF that may report several unrelated recipients."""
+        county = o["county"]
+        etype = o["type"]
+        r = match_one(o["name"], etype, split_counties(county), idx) if etype else None
         if r and r[0]:
             cands = roster_fs.get(fs_key(r[0]), [])
             if cands:
-                return pick(cands, o["type"], o["county"])
-        ks = {k for n in o["linked"] for k in names.get(n, ())}
-        return pick(ks, "", "") if ks else None
+                return pick(cands, o["type"], county)
+        return None
 
+    # Every spelling of a city or county name the viewer could meet.
+    for k, r in records.items():
+        if r["class"] != "municipal" or not r["roster"]:
+            continue
+        for form in municipal_forms(r["name"]):
+            if form not in names and form not in aliases:
+                aliases[form].add(k)
     for o in extra:
         view = "names_" + o["view"]
-        ks = names.get(o["name"])
+        ks = names.get(o["name"]) or aliases.get(o["name"])
         if ks:
-            if pick(ks, o["type"], o["county"]) is None:
+            county = o["county"]
+            if pick(ks, o["type"], county) is None:
                 tally[view]["ambiguous"] += 1
                 report[f'{o["view"]}_ambiguous'].append(f'{o["name"]} [{o["type"]}; {o["county"]}]')
             else:
@@ -1439,13 +1814,6 @@ def cmd_build(a):
         tally["names_apr"]["mapped"] += 1
         if j["juris_name"] not in names:
             aliases[j["juris_name"]].add(k)
-    # Every spelling of a city or county name the viewer could meet.
-    for k, r in records.items():
-        if r["class"] != "municipal" or not r["roster"]:
-            continue
-        for form in municipal_forms(r["name"]):
-            if form not in names and form not in aliases:
-                aliases[form].add(k)
     for n, ks in list(aliases.items()):
         if len(ks) > 1:
             report["alias_ambiguous"].append(f"{n}: {sorted(ks)}")
@@ -1485,6 +1853,12 @@ def special_feats(s, sp, idx, g):
                 return [], None
             feats += fs
             L = LAYERS[lay]
+            if "district" in L:
+                d = L["district"]
+                parts.append((L["label"], L["url"] + " " + L["table"],
+                              f'CO {d["CO"]} D_CODE {d["D_CODE"]} {d["DIST_CAT"]} {d["DISTRICT"]} '
+                              f'({L["areas"]} tax rate areas)'))
+                continue
             parts.append((L["label"], L["url"], "; ".join(f'{L["id"]} {f["id"]}' + (f': {f["name"]}' if L["name"] and f["name"] and L.get("show_name", True) else "")
                                                           + (f' ({f["props"].get("County")})' if lay == "calfire" else "") for f in fs)))
         else:
@@ -1515,11 +1889,11 @@ CAVEAT = ("Each agency is listed under every Assembly and Senate district its te
           "(for a special district, a part that holds a 2020 census block or is over 100 meters wide), so many appear "
           "under more than one district and district totals overlap.")
 SOURCE = ("District boundaries: Census TIGER/Line 2026 state legislative districts, which match the Commission's final "
-          "maps. Agency boundaries: TIGER/Line 2026 incorporated places, counties and school districts; CAL FIRE, CSDA, "
+          "maps. Agency boundaries: TIGER/Line 2026 incorporated places, counties and K-12 districts. Community college polygons from the Foundation for California Community Colleges. CAL FIRE, CSDA, "
           "DWR and county layers for special districts (see legislative/sources.csv). Population: 2020 census blocks "
           "(PL 94-171) with the Commission's block equivalency files (Statewide Database copies).")
-METHOD = ("A city, county or school district counts in a district when their TIGER polygons overlap by at least 1 square "
-          "meter in California Albers (EPSG:3310); polygons that only share an edge do not count. A special district "
+METHOD = ("A city, county or K-12 school district counts in a district when their TIGER polygons overlap by at least 1 square "
+          "meter in California Albers (EPSG:3310); polygons that only share an edge do not count. A community college or special district "
           "counts in a district when a 2020 census block whose interior point lies inside its polygon belongs to that "
           "district, or when its polygon, shrunk by 50 meters because those layers do not share TIGER's edges, still "
           "overlaps the district by 10,000 square meters or by 0.5% of its area, whichever is smaller. share is the "

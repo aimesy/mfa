@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DISTRICTS_URL, indexDistricts, loadDistricts } from "../lib/districts.js";
+import { DISTRICTS_URL, documentDistrictAgency, indexDistricts, loadDistricts, releaseDistrictAgency } from "../lib/districts.js";
 import { parseCsvObjects } from "../lib/csv.js";
 import { buildModel } from "../lib/model.js";
 
@@ -232,6 +232,7 @@ const edges = (l) => nums(l.filter((x) => x.edge));
   const col = Object.fromEntries(cov.columns.map((c, i) => [c, i]));
   let muni = 0;
   let schools = 0;
+  let colleges = 0;
   for (const a of cov.agencies) {
     const cls = cov.classes[a[col.class]].key;
     const opts = { type: cov.types[a[col.type]], county: cov.counties[a[col.county]] };
@@ -241,7 +242,14 @@ const edges = (l) => nums(l.filter((x) => x.edge));
       assert.ok(r && r.basis === "boundary", `${a[col.name]} is mapped`);
       assert.equal(r.class, "municipal");
     }
-    if (cls === "school" && r) schools++;
+    if (cls === "school" && r) {
+      assert.equal(r.class, "school");
+      schools++;
+      if (opts.type === "community_college_district") {
+        colleges++;
+        assert.equal(r.basis, "district_boundary");
+      }
+    }
     if (r) {
       assert.equal(r.name, a[col.name], "a roster name finds its own record");
       const want = opts.county.split(/[;,]/).map((x) => x.trim()).filter(Boolean);
@@ -249,7 +257,58 @@ const edges = (l) => nums(l.filter((x) => x.edge));
     }
   }
   assert.equal(muni, cov.classes.find((c) => c.key === "municipal").roster);
+  assert.equal(colleges, 72, "physical community college districts");
   assert.ok(schools >= 1000, `${schools} school roster agencies mapped`);
+}
+
+// County-free lookups never borrow the first eligible district. A
+// publication shared by agencies also has no single district.
+{
+  assert.equal(d.lookup("California Online Community College District (Calbright College)"), null);
+  assert.equal(d.lookup("Pleasant Valley Elementary", { county: "Nevada" }), null);
+  assert.equal(d.lookup("Union Joint Elementary", { county: "Marin" }), null);
+  assert.equal(d.lookup("Banta Elementary", { county: "San Joaquin" }), null);
+  assert.equal(d.lookup("Washington Unified"), null);
+  const fresno = d.lookup("Washington Unified", { county: "Fresno" });
+  const yolo = d.lookup("Washington Unified", { county: "Yolo" });
+  assert.equal(fresno.county, "Fresno");
+  assert.equal(yolo.county, "Yolo");
+  assert.notDeepEqual(fresno.ad, yolo.ad);
+  assert.equal(d.lookup("Washington Unified", { county: "Orange" }), null);
+  for (const n of ["Pioneer Union Elementary", "Pioneer Union Elementary School District",
+    "Jefferson School District", "Washington Unified School District", "Westside Union School District"]) {
+    assert.equal(d.lookup(n), null, n);
+  }
+  for (const [name, counties] of [
+    ["Montezuma Fire Protection District", ["Solano", "San Joaquin"]],
+    ["North County Fire Protection District", ["San Diego", "Monterey"]],
+  ]) {
+    assert.equal(d.lookup(name), null);
+    for (const county of counties) assert.equal(d.lookup(name, { county }).county, county);
+  }
+  assert.equal(d.lookup("Yucaipa Valley Water District", { county: "San Bernardino" }),
+    d.lookup("Yucaipa Valley Water District", { county: "Riverside" }));
+  assert.equal(d.lookup("Yucaipa Valley Water District", { county: "Riverside" }).class, "special");
+  assert.equal(d.lookup("Yucaipa Valley Water District", { county: "Orange" }), null);
+  for (const n of ["Dixon Public Library District", "Vacaville Unified School Library District",
+    "Kern Sanitation Authority", "Carpinteria Sanitary District", "Coachella Sanitary District (Riverside)",
+    "Ceres Fire Protection District", "Williams Fire Protection District", "Lake County Sanitation District",
+    "City of Lakeport Municipal Sewer District", "Riverside County Flood Control and Water Conservation District"]) {
+    assert.equal(d.lookup(n).class, "special", n);
+    assert.equal(d.lookup(n).basis, "district_boundary", n);
+  }
+  for (const [a, b] of [
+    ["El Dorado Hills County Water District", "Rescue Fire Protection District"],
+    ["Coachella Water Authority", "Coachella Valley Water District"],
+  ]) {
+    assert.ok(d.districtKeys(a) && d.districtKeys(b));
+    assert.notEqual(d.lookup(a), d.lookup(b));
+  }
+  assert.equal(d.lookup("TRPA").name, "Tahoe Regional Planning Agency");
+  const shared = "Mosquito Fire Protection District; Pioneer Fire Protection District";
+  assert.equal(d.lookup(shared).class, "document");
+  assert.equal(d.lookup(shared).basis, "unmapped");
+  assert.equal(d.districtKeys(shared), null);
 }
 
 // The release, when a checkout is present.
@@ -264,16 +323,50 @@ if (existsSync(releaseCsv)) {
   let inScope = 0;
   const unmapped = [];
   for (const e of m.entities) {
-    const r = d.lookup(e.name, { type: e.type, county: e.county });
+    const where = releaseDistrictAgency(m, e.name);
+    const r = d.lookup(...where);
     assert.ok(r, `${e.name} has a record`);
     if (tiger.has(e.type)) {
       inScope++;
       assert.equal(r.basis, "boundary", `${e.name} [${e.type}] maps by its TIGER boundary`);
     }
-    if (!d.districtKeys(e.name, { type: e.type, county: e.county })) unmapped.push(e.name);
+    assert.notEqual(r.class, "document");
+    if (!d.districtKeys(...where)) unmapped.push(e.name);
   }
   assert.ok(unmapped.length <= 1, `unmapped release agencies: ${unmapped.join("; ")}`);
-  for (const s of sources.rows) assert.ok(d.lookup(s.receiving_entity), `source index name ${s.receiving_entity}`);
+  for (const s of sources.rows) {
+    const e = m.entityByName.get(s.receiving_entity);
+    const record = d.lookup(...documentDistrictAgency(s, e));
+    assert.ok(record, `source index name ${s.receiving_entity}`);
+    if (record.class === "document") {
+      assert.equal(record.basis, "unmapped");
+      assert.equal(d.districtKeys(s.receiving_entity), null);
+    } else {
+      assert.ok(d.districtKeys(...documentDistrictAgency(s, e)), s.receiving_entity);
+    }
+    if (d.lookup(s.receiving_entity)) continue;
+    if (s.receiving_entity === "Montezuma Fire Protection District") {
+      assert.equal(record.county, "San Joaquin");
+      assert.equal(record.class, "special");
+      assert.equal(record.basis, "district_boundary");
+    } else {
+      assert.equal(record.class, "school");
+      assert.equal(record.basis, "boundary");
+    }
+    if (s.receiving_entity === "Washington Unified") {
+      assert.equal(new URL(s.official_source_url).hostname, "www.washingtonunified.org");
+      assert.equal(record.county, "Fresno");
+    }
+    for (const bad of [{ ...s, source_id: "unrelated" }, { ...s, source_sha256: "0".repeat(64) }]) {
+      assert.equal(d.lookup(...documentDistrictAgency(bad, e)), null, "no name-only county inference");
+    }
+  }
+  const schedulesCsv = path.join(releaseRoot, "data/fee-schedules.csv");
+  if (existsSync(schedulesCsv)) {
+    for (const r of parseCsvObjects(readFileSync(schedulesCsv, "utf8")).rows) {
+      assert.ok(d.districtKeys(...documentDistrictAgency(r)), `schedule agency ${r.agency}`);
+    }
+  }
   const fundsCsv = path.join(releaseRoot, "data/fee-account-figures.csv");
   if (existsSync(fundsCsv)) {
     for (const r of parseCsvObjects(readFileSync(fundsCsv, "utf8")).rows) {

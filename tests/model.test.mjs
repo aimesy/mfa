@@ -288,6 +288,14 @@ if (existsSync(releaseCsv)) {
   assert.equal(links.size, FEE_LINKS.length, "no link is listed twice");
   const road = m.feeByKey.get(feeKey("City of Woodland", "Road Development Fund (Fund 582)"));
   assert.equal(road.label, "Road Development Fund (Fund 582/1582)");
+  assert.strictEqual(m.feeByKey.get(feeKey("City of Woodland", "FUND 1582 - ROAD DEVELOPMENT FUND")), road);
+  assert.notStrictEqual(m.feeByKey.get(feeKey("City of Woodland", "FUND 1682 - ROADS SLIF FUND")), road);
+  assert.equal(road.figures.length, road.years.size, "one road development amount per reported year");
+  for (const [agency, old, title] of FEE_LINKS.filter(([a,,t]) => a === "City of Woodland" && t.startsWith("FUND "))) {
+    assert.strictEqual(m.feeByKey.get(feeKey(agency, old)), m.feeByKey.get(feeKey(agency, title)));
+    const [, number, label] = /^FUND (\d+) - (.+)$/.exec(title);
+    assert.equal(old.toUpperCase(), label + " (FUND " + number + ")");
+  }
   assert.ok(m.feeByKey.get(feeKey("City of Woodland", "Water Development Fund (Fund 584)")) !== m.feeByKey.get(feeKey("City of Woodland", "Water Development Fund (Fund 580)")), "Fund 584 is its own fee");
   assert.equal(m.fees.length, new Set(m.figures.map((f) => feeKey(f.entity, f.program))).size - FEE_LINKS.length, "each link joins two fees into one");
   console.log(`release: ${fees.rows.length} rows, ${m.figures.length} figures, ${m.entities.length} jurisdictions, ${m.fees.length} fees, ${m.sources.length} sources`);

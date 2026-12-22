@@ -518,3 +518,71 @@ if (process.env.MFA_DATA_ROOT) {
   for (const changes of [{county:"Ventura"},{url:"http://example.org"},{label:""},{source_sha256:"x"}])
     assert.throws(() => withStatement([{...sample,...changes}]),/Invalid fee schedule statement/);
 }
+
+{
+  const run = (fy, names) => applyReviewed({...data(), counties:["Lake"], classes:[{key:"special"}],
+    agencies:[["A",0,0,0,0,0,0],["B",0,0,0,0,0,0]]},
+    {reports:[{agency:"A",county:"Lake",group:"special",processed:[fy],names}],
+    nonposting:[],municipalExtension:{year:"2025-26",records:[]}});
+  assert.deepEqual(run("2025-26",["A District"]).agencies.map(a=>a.slice(4,6)),[[4,4],[0,0]]);
+  assert.throws(()=>run("2026-27",["A District"]),/Unknown fiscal year/);
+  assert.throws(()=>run("2025-26",[]),/Unknown fiscal year/);
+}
+
+// The public table and city/county index must agree even when several release
+// names, payment records and Controller filings cover the same fiscal year.
+if (process.env.MFA_DATA_ROOT) {
+  const {readFileSync} = await import("node:fs");
+  const coverage = JSON.parse(readFileSync(new URL("../coverage/coverage.json", import.meta.url)));
+  const reviewed = JSON.parse(readFileSync(new URL("../scripts/reviewed-reports.json", import.meta.url)));
+  const index = JSON.parse(readFileSync(process.env.MFA_DATA_ROOT + "/data/municipal-years.json"));
+  const rows = coverage.agencies.filter(row => coverage.classes[row[1]].key === "municipal");
+  const byName = new Map(rows.map(row => [row[0], row]));
+  const owner = new Map();
+  assert.equal(byName.size, rows.length);
+  assert.equal(rows.length, Object.keys(index).length);
+  assert.equal(reviewed.commit, coverage.reviewed_release);
+  assert.deepEqual(coverage.municipalExtension, reviewed.municipalExtension);
+  const {year, records} = reviewed.municipalExtension;
+  const extension = new Map(records.map(row => [row.agency, row]));
+  assert.equal(extension.size, records.length);
+  assert.equal(year, coverage.years.at(-1));
+  for (const [agency, {names, years}] of Object.entries(index)) {
+    const row = byName.get(agency);
+    assert.ok(row, agency);
+    assert.deepEqual(Object.keys(years), coverage.years, agency);
+    for (const name of names) {
+      assert.equal(owner.get(name) ?? agency, agency, name);
+      owner.set(name, agency);
+    }
+    const payments = [];
+    for (const [i, fy] of coverage.years.entries()) {
+      const [annual, fund, other, category, ledger, status] = years[fy];
+      const key = agency + " " + fy;
+      const actual = !["open", "before", "no fees"].includes(status);
+      assert.equal(Boolean(row[4] & (1 << i)), actual, key);
+      assert.equal(Boolean(row[5] & (1 << i)), actual, key);
+      if (ledger) payments.push(fy);
+      const supplemental = Boolean(reviewed.controllerSupplement?.[agency]?.includes(fy));
+      assert.equal(Boolean(coverage.controllerYears?.[agency]?.includes(fy)), Boolean(category || supplemental), key);
+      const filingOnly = ["impact", "utility", "capital"].includes(status);
+      assert.equal(coverage.controllerOnly?.[agency]?.[fy], filingOnly ? category : undefined, key);
+      if (filingOnly) assert.equal(annual.length + fund.length + other.length + Number(ledger), 0, key);
+      for (const name of annual) {
+        assert.ok(names.includes(name), key + " municipality link");
+        assert.ok(row[7]?.includes(name), key + " annual link");
+      }
+      if (fy === year) {
+        const ext = extension.get(agency);
+        assert.equal(ext?.status ?? "open", status, key);
+        assert.equal(Boolean(ext?.ledger), ledger, key);
+        if (ext) assert.equal(ext.county, coverage.counties[row[3]], key);
+      }
+    }
+    assert.deepEqual(coverage.ledgerYears[agency] ?? [], payments, agency);
+    assert.deepEqual(reviewed.ledgerYears[agency] ?? [], payments.filter(fy => fy !== year), agency);
+  }
+  assert.equal(owner.get("Atwater city"), "Atwater city");
+  assert.equal(owner.get("City of Atwater"), "Atwater city");
+  assert.deepEqual(index["Atwater city"].years["2022-23"].slice(0, 2), [["City of Atwater"], ["Atwater city"]]);
+}

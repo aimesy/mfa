@@ -1108,7 +1108,7 @@ console.log("schedules tests passed");
 }
 
 {
- const {scheduleComparisonKey, scheduleYearEvidence, filterSchedules, sortSchedules} = await import("../lib/schedules.js");
+ const {scheduleComparisonKey, scheduleDisplayUnit, scheduleYearEvidence, filterSchedules, sortSchedules} = await import("../lib/schedules.js");
  const {sortExampleRows,sortRosterRows} = await import("../lib/schedules-view.js");
  const basis={basis:"per_square_foot", unit_as_printed:"per sq. ft.", rate_status:"adopted", effective_date:"2026-07-01", entity_type:"city"};
  const charged={...basis,rate:"10",agency:"B"}, zero={...basis,rate:"0",agency:"A"},
@@ -1116,6 +1116,16 @@ console.log("schedules tests passed");
  const key=scheduleComparisonKey(charged);
  assert.equal(scheduleComparisonKey(blank),key);
  assert.notEqual(scheduleComparisonKey(percent),key);
+ const discrepancy = {...charged, basis:"per_dwelling_unit", unit_as_printed:"per acre",
+   applicability_conditions:"Conflicting sources • The adopted schedule specifies per unit."};
+ assert.equal(scheduleComparisonKey(discrepancy),"");
+ assert.equal(scheduleDisplayUnit(discrepancy),"Per dwelling unit (annual table prints “per acre”)");
+ assert.equal(scheduleDisplayUnit({...discrepancy,basis:"per_other_unit",
+   applicability_conditions:"Conflicting sources • The adopted schedule specifies per set."}),
+   "Per set (annual table prints “per acre”)");
+ assert.equal(scheduleDisplayUnit({...discrepancy,basis:"per_acre"}),"per acre");
+ assert.equal(discrepancy.unit_as_printed,"per acre");
+ assert.equal(scheduleDisplayUnit(charged),"per sq. ft.");
  const comparable=filterSchedules([charged,zero,blank,percent],{compare:key,entity:"municipal:city",fy:"2026-27"});
  assert.deepEqual(sortSchedules(comparable,{col:"rate",dir:"asc"}).map(r=>r.rate),["0","10",""]);
  assert.deepEqual(sortSchedules(comparable,{col:"rate",dir:"desc"}).map(r=>r.rate),["10","0",""]);

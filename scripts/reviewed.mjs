@@ -50,10 +50,17 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
       if (!(held[5] & mask)) held[4] &= ~mask;
     }
   }
+  const extensionReports = [];
   d.accountReports = [];
   for (const r of review.reports) {
     const a = find(r.agency, r.group, r.county);
-    for (const fy of r.processed || []) a[5] |= bit(fy);
+    for (const fy of r.processed || []) {
+      // A separately reviewed district report may be newer than the district roster.
+      // Never extend the inventory or credit other districts for this one filing.
+      if (r.group === "special" && r.county && r.names?.length && fy === review.municipalExtension?.year) {
+        extensionReports.push([a, fy]);
+      } else a[5] |= bit(fy);
+    }
     for (const fy of r.held || []) a[4] |= bit(fy);
     a[4] |= a[5];
     if (r.accountReports) {
@@ -302,6 +309,10 @@ export function applyReviewed(d, review = JSON.parse(readFileSync(new URL("revie
   applyIncorporations(d, review.incorporations);
   applyNoFeeYears(d, review.noFeeYears);
   extendMunicipalYears(d, review);
+  for (const [row, fy] of extensionReports) {
+    row[4] |= bit(fy);
+    row[5] |= bit(fy);
+  }
   // These statements explain the scope of a schedule. They never establish
   // annual collections, an exemption, or a finding about online publication.
   const scheduleKeys = new Set();

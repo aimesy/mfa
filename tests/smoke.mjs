@@ -25,7 +25,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { serve, VIEWER_ROOT, DATA_ROOT } from "./serve.mjs";
 import { parseCsvObjects } from "../lib/csv.js";
-import { scopeKey, fmtFy, entityTypeLabel } from "../lib/model.js";
+import { figureLandUse, landUseFilterLabel, fmtFy, entityTypeLabel } from "../lib/model.js";
 import { FEE_LINKS } from "../lib/fee-links.js";
 import { indexDistricts } from "../lib/districts.js";
 
@@ -242,7 +242,13 @@ try {
 
   // A land-use tag lists every figure with that scope.
   const tag = page.locator(".figures-grid tbody tr .col-notes a.b-scope").first();
-  const key = /scope-(\S+)/.exec(await tag.getAttribute("class"))[1];
+  // Styles mark the broad category. Filter links carry the specific source tag.
+  const tagId = await tag.evaluate(a => a.closest("tr").dataset.id);
+  const tagged = primary.find(r => (r.figure_group_id || r.record_id) === tagId);
+  const key = figureLandUse(tagged);
+  const family = key.split("/")[0];
+  assert.equal(/scope-(\S+)/.exec(await tag.getAttribute("class"))[1], family === "unknown" ? "not_split" : family);
+  assert.equal(new URL(await tag.getAttribute("href"), page.url()).searchParams.get("scope"), key);
   const sizes = await page.$$eval(".figures-grid .col-notes .badge", (bs) => bs.map((b) => {
     const r = b.getBoundingClientRect();
     return { one: b.classList.contains("one"), w: Math.round(r.width * 100) / 100, h: Math.round(r.height * 100) / 100 };
@@ -255,14 +261,16 @@ try {
   // The tag sets the Land use box: in the address and on its button.
   await page.waitForFunction((k) => new URL(location.href).searchParams.get("scope") === k &&
     document.querySelector('#toolbar .fbox-btn[data-key="scope"]')?.classList.contains("active"), key);
-  const inScope = new Set(primary.filter((r) => scopeKey(r.land_use_scope) === key).map((r) => r.figure_group_id)).size;
+  const inScope = new Set(primary.filter((r) => figureLandUse(r) === key).map((r) => r.figure_group_id)).size;
   await waitCount(page, inScope);
   await page.click(".result-bar .filter-tag button");
 
   // Tags answer on hover at once, in a few words.
   await page.locator(".figures-grid tbody tr .col-notes a.b-scope").first().hover();
   await page.waitForSelector("#tooltip.tip-short:not([hidden])", { timeout: 2000 });
-  assert.match(await page.locator("#tooltip").innerText(), /^Land use: \S+( \S+)?$/);
+  const label = landUseFilterLabel(key);
+  const suffix = tagged.land_use_scope && tagged.land_use_scope !== label ? " · " + tagged.land_use_scope : "";
+  assert.equal(await page.locator("#tooltip").innerText(), "Land use: " + label + suffix);
   await page.mouse.move(0, 0);
 
   if (evidence) {
@@ -305,15 +313,29 @@ try {
     await page.keyboard.press("Escape");
     await page.waitForSelector("#panel", { state: "hidden" });
 
-    // A figure whose recorded rectangle disagrees with its evidence outline gets no box.
-    const mismatch = primary.find((r) => r.figure_group_id === "city-of-anderson-city-of-anderson-parks-capital-2003-04");
-    if (mismatch) {
-      await openFigureById(page, mismatch.figure_group_id);
-      await page.waitForSelector(".pv-note:not([hidden])");
-      assert.equal(await page.locator(".pv-box.current").count(), 0, "no box drawn from a rectangle that fails the outline check");
-      await shot(page, "04-outline-mismatch");
-      await page.keyboard.press("Escape");
-    }
+    // Anderson's replacement exhibit has a corrected box. Check both the real
+    // outline and a deliberately displaced rectangle in an isolated browser.
+    const anderson = primary.find(r => r.figure_group_id === "city-of-anderson-city-of-anderson-parks-capital-2003-04");
+    assert.ok(anderson, "Anderson Parks Capital is in the release");
+    await openFigureById(page, anderson.figure_group_id);
+    await page.waitForSelector(".pv-box.current", {state:"attached"});
+    assert.ok(await redRatio(page) > 0.3, "corrected Anderson marker overlaps the exhibit's outline");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector("#panel", {state:"hidden"});
+
+    const mismatch = await newPage();
+    const recorded = anderson.outline_rect_pdf_points;
+    const csv = readFileSync(path.join(root, "data/reported-fee-collections.csv"), "utf8");
+    assert.ok(recorded && csv.includes(recorded) && csv.indexOf(recorded) === csv.lastIndexOf(recorded));
+    await mismatch.route(/\/data\/reported-fee-collections\.csv(\?|$)/, route => route.fulfill({
+      contentType: "text/csv", body: csv.replace(recorded, "[10, 20, 29, 40]"),
+    }));
+    await mismatch.goto(base + "&view=figures&f=" + encodeURIComponent(anderson.figure_group_id));
+    await mismatch.waitForSelector(".pv-note:not([hidden])");
+    assert.match(await mismatch.locator(".pv-note").innerText(), /rectangle doesn't match drawn outline/);
+    assert.equal(await mismatch.locator(".pv-box.current").count(), 0, "no box drawn from a rectangle that fails the outline check");
+    await shot(mismatch, "04-outline-mismatch");
+    await mismatch.close();
 
     // Words outlined over two printed lines get a box on each line, on both tabs.
     const twoPart = primary.find((r) => r.outline_rect_pdf_points.startsWith("[["));
@@ -401,11 +423,18 @@ try {
   await page.waitForSelector(".fee-grid");
   assert.equal(await page.locator(".dossier-head h2").innerText(), "Road Development Fund (Fund 582/1582)");
   const printed = await page.locator(".fee-grid .col-printed:not(.same)").allInnerTexts();
-  assert.deepEqual(printed, ["Road Development Fund (Fund 582)", "Road Development Fund (Fund 1582)"]);
-  assert.match(await page.locator(".fee-grid .col-joined span").innerText(), /^Reprint FY 2018–19 to 2020–21$/);
-  const woodland = primary.filter((r) => r.receiving_entity === "City of Woodland" && /^Road Development Fund/.test(r.fee_program));
+  const roadNames = ["Road Development Fund (Fund 582)", "Road Development Fund (Fund 1582)", "FUND 1582 - ROAD DEVELOPMENT FUND"];
+  const woodland = primary.filter(r => r.receiving_entity === "City of Woodland" && roadNames.includes(r.fee_program))
+    .sort((a, b) => a.fiscal_year.localeCompare(b.fiscal_year));
+  assert.deepEqual([...new Set(printed)], roadNames);
+  assert.deepEqual(printed, woodland.map(r => r.fee_program).filter((n, i) => n !== woodland[i-1]?.fee_program));
+  assert.deepEqual(await page.locator(".fee-grid .col-joined span").allInnerTexts(),
+    ["Reprint FY 2018–19 to 2020–21", "Wording 1582"]);
   assert.equal(await page.locator(".fee-grid tbody tr[data-id]").count(), woodland.length);
-  assert.ok(await page.locator(".fee-grid .fee-missing").count() > 0, "a year with no figure is shown as missing");
+  const first = Number(woodland[0].fiscal_year.slice(0, 4));
+  const last = Number(woodland.at(-1).fiscal_year.slice(0, 4));
+  assert.equal(await page.locator(".fee-grid .fee-missing").count(), last - first + 1 - woodland.length,
+    "show precisely those years that lack a road development figure");
   assert.equal(await page.locator(".fee-chart .bar").count(), new Set(woodland.map((r) => r.fiscal_year)).size);
   if (evidence) {
     await page.locator(".fee-grid tbody tr[data-id] .pdf-btn").last().click();
@@ -486,13 +515,30 @@ try {
 
   // Stats: one bar per fiscal year; a category row lists its figures
   await page.goto(`${base}&view=about`);
-  await page.waitForSelector(".chart .bar");
+  await page.waitForSelector(".stats-coverage-detail > summary");
   assert.match(page.url(), /view=stats/, "the old About link opens Stats");
   assert.equal(await page.locator(".view-tab.active").innerText(), "Stats");
-  assert.equal(await page.locator(".chart .bar").count(), new Set(primary.map((r) => r.fiscal_year)).size);
+  const fiscalYears = [...new Set(primary.map(r => r.fiscal_year))]
+    .filter(y => /^\d{4}-\d{2}$/.test(y) && (+y.slice(0,4)+1)%100 === +y.slice(5)).sort();
+  for (const all of [false,true]) {
+    if (all) await page.click('[data-stats-years="all"]');
+    const scope = page.locator(".stats-coverage-detail");
+    if (!(await scope.evaluate(el => el.open))) await scope.locator("summary").first().click();
+    await page.waitForSelector(".chart .bar");
+    const expected = fiscalYears.filter(y => all || y >= "2022-23");
+    assert.equal(await scope.locator(".chart .bar").count(), expected.length);
+    const labels = await scope.locator(".chart .hit").evaluateAll(nodes => nodes.map(n => n.getAttribute("aria-label")));
+    assert.deepEqual(labels.map(text => text.split(":")[0]).sort(), expected.map(y => "FY " + fmtFy(y)).sort());
+    for (const y of expected) {
+      const count = primary.filter(r => r.fiscal_year === y).length;
+      assert.ok(labels.some(text => text.startsWith("FY " + fmtFy(y) + ": " + count + " figures from ")));
+    }
+  }
   await page.waitForSelector("#stats-release table");
   await shot(page, "07-stats");
-  const cat = page.locator(".stats-block").first().locator("tbody tr").first();
+  const cat = page.locator(".stats-cols .stats-block").filter({
+    has: page.getByRole("heading", { name: "Fee category", exact: true })
+  }).locator("tbody tr").first();
   const catCount = (await cat.locator("td").nth(1).innerText()).replace(/,/g, "");
   await cat.locator("a").click();
   await page.waitForSelector(".filter-tag");
@@ -520,6 +566,11 @@ try {
   const mark = problems.length;
   await page.goto(`${base}&view=schedules`);
   if (schedulesCsv || schedulesInRelease) {
+    const coverage = page.getByRole("region", {name:"Fee schedule jurisdictions"});
+    await coverage.locator(".sched-roster-table tbody tr").first().waitFor();
+    assert.equal(await coverage.getByRole("button", {name:/^Cities and counties \(540\)$/}).count(), 1);
+    const rates = page.locator(".sched-printed-all.sched-all-fees");
+    if (!(await rates.evaluate(node => node.open))) await rates.locator("summary").first().click();
     const schedLink = page.locator('.schedules-grid tbody a[href*="scagency="]').first();
     await schedLink.waitFor();
     const schedAgency = await schedLink.textContent();
@@ -589,7 +640,7 @@ try {
   // Its page shows the agency's permits.
   await page.waitForSelector(".dossier-permits .tiles .tile");
   assert.ok(await page.locator(".dossier-permits .permits-list tbody tr").count() > 0, "the page lists the agency's years");
-  assert.doesNotMatch(await page.locator(".dossier-permits").innerText(), /\bnull\b/, "an empty value prints nothing");
+  assert.doesNotMatch((await page.locator(".dossier-permits").allInnerTexts()).join("\n"), /\bnull\b/, "an empty value prints nothing");
   await page.goBack();
   await page.waitForSelector(".permits-chart .hit");
   assert.match(page.url(), /[?&]view=permits/, "back returns to Permits");
@@ -671,13 +722,13 @@ try {
   await fb.waitForSelector(".entities-grid tbody tr");
   const in18 = entities.filter((e) => inDistrict("ad", 18)(e.name));
   assert.ok(in18.some((e) => e.name === "City of Oakland"), "the district file puts Oakland in AD 18");
-  const adRows = await openBox(fb, '#toolbar .fbox-btn[data-key="ad"]');
+  const adRows = await openBox(fb, '#toolbar .fbox-btn[data-key="ld"]');
   assert.equal(await textOf(fb, ".col-filter-pop .cf-note"), districts.meta.caveat, "the box carries the overlap caveat");
-  assert.equal(adRows.find((r) => r.label === "AD 18")?.count, in18.length, "AD box counts AD 18");
-  await tickOnly(fb, ["AD 18"]);
-  assert.equal(param(fb, "ad"), "18");
+  assert.equal(adRows.find((r) => r.label === "Assembly 18")?.count, in18.length, "AD box counts AD 18");
+  await tickOnly(fb, ["Assembly 18"]);
+  assert.equal(param(fb, "ad"), "tree:ad/18");
   await waitCount(fb, in18.length);
-  assert.ok((await tagTexts(fb)).includes("Assembly district: AD 18"), `district tag: ${await tagTexts(fb)}`);
+  assert.ok((await tagTexts(fb)).includes("Legislative districts: Assembly 18"), `district tag: ${await tagTexts(fb)}`);
   const names18 = await fb.locator(".entities-grid tbody tr .col-entity").allInnerTexts();
   assert.ok(names18.includes("City of Oakland"), `Oakland is listed: ${names18}`);
   assert.deepEqual(new Set(names18), new Set(in18.map((e) => e.name)));
@@ -708,7 +759,7 @@ try {
   await fb.waitForSelector(".report-dialog");
   assert.ok(await fb.locator('.report-dialog input[value="entities"]').isChecked(), "the tab being read is ticked");
   assert.equal(await fb.locator(".report-dialog input:disabled").count(), 0, "every tab can be ticked, opened or not");
-  assert.match(await fb.locator("#rd-desc").innerText(), /district filter, Assembly district AD 18/, "the dialog names the district filter");
+  assert.match(await fb.locator("#rd-desc").innerText(), /district filter, Legislative districts Assembly 18/, "the dialog names the district filter");
   await fb.check('.report-dialog input[value="figures"]');
   await shot(fb, "17-report-dialog");
   const [reportDl] = await Promise.all([fb.waitForEvent("download"), fb.click(".report-dialog .rd-actions .btn.primary")]);
@@ -769,11 +820,26 @@ try {
   }
   await shot(fb, "14-district-18");
 
-  // Stats and Districts do not apply the district filter, and say so while
-  // it is set, with its tag and a Clear.
-  await fb.goto(`${base}&view=stats&ad=18`);
-  await fb.waitForSelector(".stats-view .district-elsewhere");
-  assert.match(await fb.locator(".district-elsewhere").innerText(), /whole release[\s\S]*AD 18/);
+  // A legacy numeric link narrows Stats. Only the Districts directory
+  // lists the entire state while a district is selected elsewhere.
+  await fb.goto(base + "&view=stats&ad=18&statsYears=all");
+  const stats = fb.locator(".stats-coverage-detail");
+  await stats.locator("summary").first().click();
+  await stats.locator('.chart .bar:not([d=""])').first().waitFor();
+  assert.ok(await fb.locator(".stats-view .district-caveat").isVisible());
+  assert.ok((await tagTexts(fb)).includes("Assembly district: AD 18"));
+  const series = await stats.locator(".chart .hit").evaluateAll(nodes => nodes.map(n => n.getAttribute("aria-label")));
+  const in18Years = [...new Set(primary.map(r => r.fiscal_year))]
+    .filter(y => /^\d{4}-\d{2}$/.test(y) && (+y.slice(0,4)+1)%100 === +y.slice(5)).sort();
+  assert.equal(series.length, in18Years.length);
+  for (const year of in18Years) {
+    const count = figs18.filter(r => r.fiscal_year === year).length;
+    const value = count ? count + " figures from " : "no matching figures";
+    assert.ok(series.some(label => label.startsWith("FY " + fmtFy(year) + ": " + value)), "AD 18 figures for " + year);
+  }
+  await fb.goto(base + "&view=districts&ad=18");
+  await fb.waitForSelector(".district-elsewhere");
+  assert.match(await fb.locator(".district-elsewhere").innerText(), /lists every district[\s\S]*AD 18/);
   await fb.locator(".district-elsewhere button", { hasText: "Clear district filter" }).click();
   await fb.waitForFunction(() => !document.querySelector(".district-elsewhere"));
   assert.equal(param(fb, "ad"), null, "Clear drops the district filter");
@@ -820,7 +886,7 @@ try {
     await phone.keyboard.press("Escape");
   }
   await phone.click("#toolbar .filters-toggle");
-  for (const key of ["county", "ad"]) {
+  for (const key of ["county", "ld"]) {
     await openBox(phone, `#toolbar .fbox-btn[data-key="${key}"]`);
     const r = await boxRect(phone);
     assert.ok(r.left >= 0 && r.right <= r.vw && r.top >= 0 && r.bottom <= r.vh, `the ${key} box fits a phone screen: ${JSON.stringify(r)}`);

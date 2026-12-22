@@ -1,5 +1,5 @@
 {
-  "commit": "c574f18d5057befe18e2fceb896ce363f2f41a96",
+  "commit": "bff2312a71f65bea08b7b41c4e025ffd4da7963c",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -760,8 +760,7 @@
         "2024-25"
       ],
       "processed": [
-        "2019-20",
-        "2024-25"
+        "2019-20"
       ],
       "names": [
         "City of Irwindale"
@@ -2342,7 +2341,10 @@
         "2016-17",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2020-21",
+        "2022-23",
+        "2024-25"
       ],
       "names": [
         "City of Santa Rosa"
@@ -3596,7 +3598,10 @@
         "2015-16",
         "2016-17",
         "2017-18",
-        "2018-19"
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
       ],
       "names": [
         "County of Placer",
@@ -5023,6 +5028,7 @@
       "agency": "Woodland city",
       "group": "municipal",
       "processed": [
+        "2021-22",
         "2023-24"
       ],
       "names": [
@@ -5576,6 +5582,8 @@
       "processed": [
         "2015-16",
         "2016-17",
+        "2022-23",
+        "2023-24",
         "2024-25"
       ],
       "names": [
@@ -14530,6 +14538,9 @@
       "processed": [
         "2014-15",
         "2015-16",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2023-24"
       ],
       "names": [
@@ -15969,7 +15980,17 @@
       "agency": "Arroyo Grande city",
       "group": "municipal",
       "processed": [
-        "2022-23"
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Arroyo Grande"
@@ -17090,6 +17111,62 @@
     "Seaside city": [
       "2021-22",
       "2022-23"
+    ],
+    "Cudahy city": [
+      "2023-24",
+      "2024-25"
+    ],
+    "Reedley city": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Farmersville city": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Fort Bragg city": [
+      "2014-15"
+    ],
+    "Lathrop city": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Diamond Bar city": [
+      "2022-23"
+    ],
+    "Moraga town": [
+      "2021-22",
+      "2023-24",
+      "2024-25"
+    ],
+    "Solvang city": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "Tiburon town": [
+      "2022-23",
+      "2023-24",
+      "2024-25"
     ]
   },
   "controllerYears": {
@@ -57901,9 +57978,11 @@
       {
         "agency": "Buena Park city",
         "county": "Orange",
-        "status": "ledger",
-        "detail": "Park, water and sewer impact receipts • repeated rows excluded",
-        "names": [],
+        "status": "collections",
+        "detail": "Four fee lines total $1,415,891.96. Fund 32 reports $1,344,952.70 in fees. The $638,109 state grant, interest and transfers are excluded.",
+        "names": [
+          "City of Buena Park"
+        ],
         "ledger": true
       },
       {
@@ -58101,9 +58180,11 @@
       {
         "agency": "Cotati city",
         "county": "Sonoma",
-        "status": "ledger",
-        "detail": "Approved park and traffic payments",
-        "names": [],
+        "status": "collections",
+        "detail": "Exhibit A lists three fee amounts totaling $128,990. The council packet marks the exhibit “Draft Copy.”",
+        "names": [
+          "City of Cotati"
+        ],
         "ledger": true
       },
       {
@@ -58121,6 +58202,14 @@
         "county": "Del Norte",
         "status": "ledger",
         "detail": "Water connection account • credits less debits",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Cudahy city",
+        "county": "Los Angeles",
+        "status": "ledger",
+        "detail": "The city supplied 34 fee entries. The duplicate cash summary is excluded.",
         "names": [],
         "ledger": true
       },
@@ -58301,6 +58390,14 @@
         "ledger": true
       },
       {
+        "agency": "Farmersville city",
+        "county": "Tulare",
+        "status": "ledger",
+        "detail": "The journal lists one $55 public safety development fee credit dated January 23, 2026. Other accounts may be missing.",
+        "names": [],
+        "ledger": true
+      },
+      {
         "agency": "Fillmore city",
         "county": "Ventura",
         "status": "collections",
@@ -58319,6 +58416,14 @@
           "City of Fontana"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Fort Bragg city",
+        "county": "Mendocino",
+        "status": "ledger",
+        "detail": "Four credits total $20,001.53 in the residential sewer and water capacity accounts only.",
+        "names": [],
+        "ledger": true
       },
       {
         "agency": "Fortuna city",
@@ -58409,6 +58514,16 @@
         "detail": "Reported collections",
         "names": [
           "City of Goleta"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Grover Beach city",
+        "county": "San Luis Obispo",
+        "status": "collections",
+        "detail": "Nine fee lines total $697,809.26. The staff report gives $717,607. The $19,797.74 difference remains unexplained.",
+        "names": [
+          "City of Grover Beach"
         ],
         "ledger": false
       },
@@ -58630,7 +58745,7 @@
         "status": "open",
         "detail": "Only annual display sign entries were supplied for this year. Their status as impact fees is unconfirmed.",
         "names": [],
-        "ledger": true
+        "ledger": false
       },
       {
         "agency": "La Puente city",
@@ -58821,6 +58936,16 @@
         "ledger": true
       },
       {
+        "agency": "Menifee city",
+        "county": "Riverside",
+        "status": "collections",
+        "detail": "The 22 printed fee amounts total $15,616,262, including two negative entries. Dashes are omitted.",
+        "names": [
+          "City of Menifee"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Menlo Park city",
         "county": "San Mateo",
         "status": "ledger",
@@ -58908,7 +59033,7 @@
         "names": [
           "Town of Moraga"
         ],
-        "ledger": false
+        "ledger": true
       },
       {
         "agency": "Moreno Valley city",
@@ -58997,6 +59122,16 @@
         "detail": "Fund revenues and balances only • RTCIP is a separate regional program • Interest is not broken out",
         "names": [
           "City of National City"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Needles city",
+        "county": "San Bernardino",
+        "status": "collections",
+        "detail": "Four fee entries in Fund 650 total $5,781. The total covers this fund only.",
+        "names": [
+          "City of Needles"
         ],
         "ledger": false
       },
@@ -59188,7 +59323,7 @@
         "status": "open",
         "detail": "The four ledger entries are meter payments. They do not establish impact or capacity fees.",
         "names": [],
-        "ledger": true
+        "ledger": false
       },
       {
         "agency": "Rancho Cordova city",
@@ -59231,6 +59366,14 @@
         "county": "San Mateo",
         "status": "ledger",
         "detail": "Park and transportation payments including transfers",
+        "names": [],
+        "ledger": true
+      },
+      {
+        "agency": "Reedley city",
+        "county": "Fresno",
+        "status": "ledger",
+        "detail": "The general ledger has 40 entries this year. The permit payment series overlaps the ledger.",
         "names": [],
         "ledger": true
       },
@@ -59637,6 +59780,16 @@
         "ledger": true
       },
       {
+        "agency": "Sierra Madre city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "The city reports zero fees collected in each of the eight listed accounts.",
+        "names": [
+          "City of Sierra Madre"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Simi Valley city",
         "county": "Ventura",
         "status": "collections",
@@ -59977,9 +60130,11 @@
       {
         "agency": "Woodlake city",
         "county": "Tulare",
-        "status": "ledger",
-        "detail": "Storm drain, park, water and sewer receipts",
-        "names": [],
+        "status": "collections",
+        "detail": "Five receipts in Fund 080 total $239,996.72. The wastewater closing balance does not reconcile.",
+        "names": [
+          "City of Woodlake"
+        ],
         "ledger": true
       },
       {

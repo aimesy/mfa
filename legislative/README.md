@@ -7,12 +7,12 @@ district filter through `lib/districts.js`.
 - Districts: the 2021 Citizens Redistricting Commission maps, in effect from
   the 2022 election, from Census TIGER/Line 2026. Fiscal years before 2022-23
   were collected under the 2011 maps; the filter always uses the current map.
-- Cities, counties and school districts: their TIGER/Line 2026 polygons. A
+- Cities, counties and K–12 school districts use TIGER/Line 2026 polygons. A
   district counts when the polygons overlap by at least 1 square meter in
   California Albers (EPSG:3310), and only then: a 2020 block of the next
   county whose interior point now falls inside the polygon adds no district.
-- Special districts and joint powers authorities: the polygon named in
-  `sources.csv` (CAL FIRE, CSDA, DWR or a county layer). A district counts
+- Community college districts, special districts and joint powers authorities
+  use the polygons named in `sources.csv`. A district counts
   when a 2020 census block whose interior point lies inside the polygon
   belongs to it, or when the polygon, shrunk by 50 meters because these
   layers do not share TIGER's edges, still overlaps it by 10,000 square
@@ -31,6 +31,65 @@ district filter through `lib/districts.js`.
 `sources.csv` has one row for every agency whose boundary is not its own
 TIGER polygon: the basis, the layer, the feature ids and a note.
 
+## Matching agencies and publications
+
+City, county and K–12 names must match the agency type and any supplied
+county. The roster includes K–12 entries labeled simply `school_district`.
+A current polygon that belongs to a different county or school level does
+not establish the boundary of a former district. School coverage counts
+roster names. Two roster names can describe the same area.
+
+The [Foundation for California Community Colleges](https://foundationccc.org/our-work/system-support/sustaining-systemwide-infrastructure/fusion/ccc-gis/)
+publishes the [district layer](https://services6.arcgis.com/XNnWmtFBLgSx99Bz/arcgis/rest/services/CCC_ArcGIS__Map_Bundle/FeatureServer/4)
+used for the 72 geographic community college districts. The build checks
+the name, the administrative county in the CDS code and the presence of
+census blocks in that county. Calbright has no geographic district here.
+
+Some unqualified names belong to more than one agency. For example,
+Washington Unified occurs in both Fresno and Yolo counties. When a
+publication supplies the missing county, the viewer checks its recipient,
+source ID and SHA-256 in `lib/districts.js`. A shared publication with
+several recipients has no single Assembly or Senate district. Its original
+label remains available as an unmapped document. The viewer excludes
+these labels from its lists of agencies and geographic totals.
+
+## Special district boundaries
+
+Where a district has a [Board of Equalization tax rate area](https://www.boe.ca.gov/proptaxes/sprdcont.htm)
+crosswalk, the build checks its county, district code, category and exact
+name, then joins the six-digit tax area codes to polygons from the same
+roll year. It dissolves the areas before assigning census blocks. The two
+service URLs and the identifying fields appear in `sources.csv`. These
+layers supply geography only. They contain no fee amounts in this build.
+
+- [Dixon and Vacaville](https://solanolibrary.com/wp-content/uploads/2020/11/2019-02-14-Gov.Board_.SuppDocs-1.pdf#page=11)
+  use the library category. School polygons with similar names are separate.
+  Vacaville uses the 2025 roll because the 2026 district table lists area
+  091112 without a corresponding polygon.
+- [Carpinteria Sanitary District](https://carpsan.com/wp-content/uploads/2025/12/ACFR-2024.pdf#page=5)
+  crosses the Santa Barbara–Ventura line. Both portions use the 2025 roll.
+  The 2026 Ventura agency table returned county code 33 instead of 56.
+- [Ceres](https://www.stanislauslafco.org/PDF/Notices/CeresFPD.Resos.pdf#page=22)
+  includes unincorporated land. [Williams](https://www.colusalafco.org/files/4f9ec04fa/city_of_williams_msr_soi_hearing_draft__fwb_1_24_d3.pdf#page=14)
+  distinguishes the fire district from the joint authority that also serves the city.
+- The [Riverside flood district](https://rcflood.org/geographic-information-systems)
+  covers its western zones. Contra Costa’s flood district appears in all
+  1,142 county tax areas on the 2026 roll.
+- [Adelanto](https://cms3.revize.com/revize/adelanto/Documents/Bids/2025/May/RFP_%20Water%20Distribution%20Operation%20and%20Maintenance.pdf#page=3)
+  describes the city limits as the Public Utility Authority service area.
+  [Monterey County and its cities](https://www.tamcmonterey.org/files/0a2451d25/RDIF%2B2024%2BAudit%2BReport.pdf#page=6)
+  participate in the countywide Regional Development Impact Fee program.
+- The [Foothill/Eastern](https://www.thetollroads.com/media/otfpnstz/2024-fe-audited-financial-statement.pdf#page=14)
+  and [San Joaquin Hills](https://thetollroads.com/media/e0tl4x2q/2022_sjhca_continuing_disclosure_report_final.pdf#page=24)
+  corridor agencies use different member-city lists. These approximations
+  omit the unincorporated part of Orange County. Other member-area
+  approximations include [Victor Valley](https://www.vvwraca.gov/home/showpublisheddocument/1220/639089243117070000#page=29)
+  and the [Bizz Johnson interchange](https://roseville.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=18125&ItemID=7147#page=16).
+- The Tahoe Regional Planning Agency boundary is clipped to California.
+  A member-area approximation, including [Monterey One Water](https://www.montereyonewater.org/266/Service-Area),
+  is identified as `approximate` with its omissions. A legislative district
+  match does not establish where a particular fee applies.
+
 ## Caveat
 
 Each agency is listed under every Assembly and Senate district its territory
@@ -41,12 +100,14 @@ one district and district totals overlap.
 ## Rebuild
 
 ```sh
-python -I scripts/legislative.py fetch --geo ../geo/raw
+lane-run -- python -I scripts/legislative.py fetch --geo ../geo/raw
 nice -n 19 python -I scripts/legislative.py build --geo ../geo/raw --data-root ../mfa-data
+python -IB tests/legislative_test.py
+MFA_DATA_ROOT=../mfa-data node tests/districts.test.mjs
 ```
 
 `fetch` downloads only missing inputs, about one request a second per host.
-`build` needs shapely 2, pyshp and pyproj, takes about two minutes and is
-deterministic: with unchanged inputs it rewrites the same bytes.
+`build` needs shapely 2, pyshp and pyproj, takes several minutes and is
+deterministic. With unchanged inputs it rewrites the same bytes.
 `--report <file>` writes every exception it met (unmatched names, polygons
 with no block inside) for review.

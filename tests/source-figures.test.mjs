@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { buildModel, summarize } from "../lib/model.js";
-import { sourceFigureOccurrences } from "../lib/source-figures.js";
+import { sourceFigureOccurrences, publisherPage } from "../lib/source-figures.js";
 
 const fixture = {
   receiving_entity: "City of Example", entity_type: "city", county: "Alpha",
@@ -46,7 +46,7 @@ const issuer = /const ELK_GROVE_ISSUER_URL = "([^"]+)";/.exec(app)?.[1];
 assert.ok(issuer?.startsWith("https://elkgrove.gov/"));
 const ctx = {
   ELK_GROVE_ISSUER_URL: issuer,
-  model, state, sourceFigureOccurrences, URL, location: { href: "https://example.test/" },
+  model, state, sourceFigureOccurrences, publisherPage, URL, location: { href: "https://example.test/" },
   el: (tag, props, ...children) => ({ tag, props, children }),
   panelTop: (buttons) => ({ tag: "top", children: buttons }),
   copyButton: (label, handler) => ({ tag: "copy", props: { label, handler } }),
@@ -101,3 +101,18 @@ runDrawer({ replaceChildren: (...children) => { nodes = children; } }, { ...src,
 await new Promise((resolve) => setImmediate(resolve));
 assert.equal(all(nodes).find((n) => n.tag === "assetlink")?.props.label, "Verified issuer PDF");
 assert.match(all(nodes).find((n) => n.tag === "small")?.props.text, /Official Elk Grove copy/);
+
+const packet = (pages, count) => ({ publication_title: "Agenda / packet pages " + pages, _pages: count });
+assert.equal(publisherPage(src, 17), 17);
+assert.equal(publisherPage(packet("238–249", 12), 5), 242);
+assert.equal(publisherPage(packet("238-249", 12), 12), 249);
+assert.equal(publisherPage(packet("41", 1), "1"), 41);
+assert.equal(publisherPage(packet("297, 298, 300", 3), 3), 300);
+assert.equal(publisherPage(packet("297, 298, 300", 2), 1), null);
+assert.equal(publisherPage(packet("238–249", 11), 5), null);
+assert.equal(publisherPage(packet("238–249", 12), 13), null);
+assert.equal(publisherPage(packet("3, 3", 2), 2), null);
+assert.equal(publisherPage(packet("0–2", 3), 1), null);
+assert.equal(publisherPage(packet("40–42", 3), null), null);
+assert.equal(publisherPage(packet("40–42#page=1", 3), 2), null);
+assert.equal(publisherPage({publication_title:"Report / packet page 54", _pages:1}, 1), 54);

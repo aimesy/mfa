@@ -24,14 +24,14 @@ import {
 import {
   filterBoxButton, colFilterButton, closeFilterBox, refreshFilterBoxes, facetOptions, boxSummary,
 } from "./lib/filter-box.js";
-import { loadDistricts, legislativeChoice, legislativeLabel, legislativeTree, matchesLegislative } from "./lib/districts.js";
+import { documentDistrictAgency, releaseDistrictAgency, loadDistricts, legislativeChoice, legislativeLabel, legislativeTree, matchesLegislative } from "./lib/districts.js";
 import { csvText, downloadText, exportFilename, reportHtml } from "./lib/export.js";
 import { readArithmetic } from "./lib/arith.js";
 import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, publisherPage } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -983,13 +983,13 @@ const TABS = {
     rows: (f) => sourceMatches(f),
     set: (k, v) => { state[k] = v; },
     clear: () => { state.sq = ""; state.sentity = ""; state.sagencytype=""; state.scat=""; state.scounty=""; state.stype = ""; state.sfy = ""; },
-    agency: (s) => releaseWhere(s.receiving_entity),
+    agency: (s) => sourceWhere(s),
     boxes: ["sentity","sagencytype","scounty","scat","stype","sfy"],
     tags: ["sentity","sagencytype","scounty","scat","stype","sfy"],
     defs: {
-      sagencytype:{label:"Entity type",value:s=>releaseWhere(s.receiving_entity)[1]?.type,text:noneText(entityTypeLabel)},
+      sagencytype:{label:"Entity type",value:s=>sourceWhere(s)[1]?.type,text:noneText(entityTypeLabel)},
       scat: {...categoryDef(s=>relatedSourceFigures(s).map(f=>f.cat)), note:"Categories from the figures matched to each publication. Unindexed publications are not assigned a category."},
-      scounty:{label:"County",value:s=>releaseWhere(s.receiving_entity)[1]?.county,text:noneText(v=>v)},
+      scounty:{label:"County",value:s=>sourceWhere(s)[1]?.county,text:noneText(v=>v)},
       sentity: { label: "Jurisdiction", many: true, value: (s) => s.receiving_entity, text: (v) => v },
       stype: { label: "Publication type", value: sourceType, text: noneText((v) => v) },
       sfy: { label: "Covers", sort: "num", value: (s) => coversYears(s), text: noneText(fmtFy, "(no year named)") },
@@ -1067,10 +1067,12 @@ const filtersActive = (f) => Object.values(f).some(Boolean);
 
 // A release agency's name with the type and county the release gives it, for
 // a district lookup, so a namesake's record in another county never answers.
-// A figure, fee or source takes its agency's, so every tab places it alike.
 function releaseWhere(name) {
-  const e = model?.entityByName.get(name);
-  return e ? [name, { type: e.type, county: e.county }] : [name];
+  return releaseDistrictAgency(model, name);
+}
+
+function sourceWhere(doc) {
+  return documentDistrictAgency(doc, model?.entityByName.get(doc.receiving_entity));
 }
 
 // What a district box counts for one row: the districts its agency touches,
@@ -1588,7 +1590,8 @@ function figureBadges(fig) {
 
 function evidenceCell(fig, list) {
   const p = fig.primary;
-  const off = officialUrl(p.official_source_url, fig.page);
+  const originalPage = publisherPage(model.sourceById.get(p.source_id), fig.page);
+  const off = officialUrl(p.official_source_url, originalPage);
   return el("td", { class: "col-evidence" },
     el("span", { class: "ev-links" },
       el("button", {
@@ -1596,7 +1599,7 @@ function evidenceCell(fig, list) {
         title: `Open outlined page${fig.page ? ` (PDF page ${fig.page})` : ""}`,
         onclick: (e) => { e.stopPropagation(); openFigure(fig.id, { list }); },
       }),
-      off ? el("a", { class: "pdf-btn ext", href: off, target: "_blank", rel: "noopener", title: `Official source${fig.page ? `, page ${fig.page}` : ""}`, "aria-label": "Official source", text: "↗", onclick: (e) => e.stopPropagation() }) : null,
+      off ? el("a", { class: "pdf-btn ext", href: off, target: "_blank", rel: "noopener", title: `Official source${originalPage ? `, page ${originalPage}` : ""}`, "aria-label": "Official source", text: "↗", onclick: (e) => e.stopPropagation() }) : null,
     ));
 }
 
@@ -1822,6 +1825,40 @@ function attachCollectionScope(head, name, missing = false) {
   }).catch(() => { collectionScope = null; });
 }
 
+// Only explicit, program-specific text appears here. A dash in the table,
+// a balance or an unresolved reporting period supplies no receipt amount.
+let receiptStatements;
+function attachReceiptStatements(head, name) {
+  const path = "data/reported-no-receipts.json";
+  if (!receiptStatements) {
+    receiptStatements = ensureManifest().then(m => m.files.has(path) ? fetchJson(path) : []);
+    receiptStatements.catch(() => { receiptStatements = null; });
+  }
+  receiptStatements.then(rows => {
+    if (!head.isConnected) return;
+    const notes = rows.filter(r => r.receiving_entity === name &&
+      ["explicit_no_receipts", "explicit_no_collections", "explicit_no_fees"].includes(r.disposition));
+    if (!notes.length) return;
+    const items = notes.map(r => {
+      const src = model.sourceById.get(r.source_id);
+      const page = Number(r.physical_pdf_page);
+      if (r.numeric_amount !== null || src?.source_sha256 !== r.source_sha256 || src.receiving_entity !== name ||
+          !Number.isSafeInteger(page) || page < 1 || (src._pages && page > src._pages) || !r.excerpt || !r.fee_program)
+        throw Error("Unverified agency statement");
+      return el("li", {}, el("b", { text: r.fee_program + " · " + fmtFy(r.fiscal_year) }),
+        " “" + r.excerpt + "” ",
+        el("button", { class: "btn", type: "button", text: "Report page " + page,
+          onclick: () => openDoc(r.source_id, page) }));
+    });
+    head.querySelector(".dossier-actions").before(el("details", { class: "year-guide collection-scope" },
+      el("summary", { text: "Programs reporting no fee receipts (" + notes.length + ")" }),
+      el("p", { text: "These statements apply only to the named programs. They add no numeric amounts to the table." }),
+      el("ul", {}, items)));
+  }).catch(() => {
+    if (head.isConnected) head.append(el("p", { class: "note", text: "Program statements could not be loaded." }));
+  });
+}
+
 function renderEntityDossier(content) {
   const e = model.entityByName.get(state.entity);
   if (!e) {
@@ -1865,6 +1902,7 @@ function renderEntityDossier(content) {
   );
 
   attachCollectionScope(head, e.name);
+  attachReceiptStatements(head, e.name);
   const years = matrix.years;
   const thead = el("thead", {}, el("tr", {},
     el("th", { class: "mx-program", scope: "col", text: "Fee" }),
@@ -2093,6 +2131,7 @@ function renderFeePage(content) {
     el("div", { class: "dossier-actions" }, copyButton("Copy link", () => new URL(urlFor(), location.href).href)),
   );
   const joinTo = new Map(fee.joins.map((j) => [j.to, j]));
+  const shownJoins = new Set();
   const body = el("tbody");
   let prevName = null;
   for (const fy of span) {
@@ -2107,7 +2146,8 @@ function renderFeePage(content) {
     }
     for (const fig of figs) {
       const changed = fig.program !== prevName;
-      const join = changed && prevName !== null ? joinTo.get(fig.program) : null;
+      const join = changed && prevName !== null && !shownJoins.has(fig.program) ? joinTo.get(fig.program) : null;
+      if (join) shownJoins.add(fig.program);
       body.append(el("tr", {
         class: fig.id === state.figure ? "selected-row" : "",
         dataset: { id: fig.id },
@@ -2231,13 +2271,13 @@ function sourceMatches(f) {
   const q = (f.sq || "").trim().toLowerCase();
   const inDistricts = districtTest(f);
   return model.sources.filter((s) => (!f.sentity || matchesChoice(f.sentity, s.receiving_entity)) &&
-    (!f.sagencytype || matchesChoice(f.sagencytype, releaseWhere(s.receiving_entity)[1]?.type || "")) &&
-    (!f.scounty || matchesChoice(f.scounty, releaseWhere(s.receiving_entity)[1]?.county || "")) &&
+    (!f.sagencytype || matchesChoice(f.sagencytype, sourceWhere(s)[1]?.type || "")) &&
+    (!f.scounty || matchesChoice(f.scounty, sourceWhere(s)[1]?.county || "")) &&
     (!f.stype || matchesChoice(f.stype, sourceType(s))) &&
     (!f.scat || relatedSourceFigures(s).some(fig=>matchesCategory(f.scat,fig.cat))) &&
     (!f.sfy || coversMatch(f.sfy, s)) &&
     (!q || s._search.includes(q)) &&
-    (!inDistricts || inDistricts(...releaseWhere(s.receiving_entity))));
+    (!inDistricts || inDistricts(...sourceWhere(s))));
 }
 
 function sourceRows(f = TABS.sources.filter()) {
@@ -3193,8 +3233,12 @@ function coverageYearCells(d, a, m) {
 }
 
 // The release keeps ledger payments separate from amounts printed in annual reports.
-const issueRecords = new Set(["Waterford city", "Livingston city"]);
-const permitSummaries = new Map([["La Mesa city", "City of La Mesa"], ["Piedmont city", "City of Piedmont"]]);
+const issueRecords = new Set(["Waterford city", "Livingston city", "Yreka city"]);
+const permitSummaries = new Map([
+  ["La Mesa city", "City of La Mesa"], ["Piedmont city", "City of Piedmont"],
+  ["Oakland city", "City of Oakland"], ["Reedley city", "City of Reedley"],
+  ["San Buenaventura (Ventura) city", "City of San Buenaventura"], ["Waterford city", "City of Waterford"],
+]);
 
 function showPermitSummary(box, agency) {
   const trigger = document.activeElement;
@@ -3224,7 +3268,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
   section.scrollIntoView({ block: "center" });
   try {
     feeActivity ??= fetchJson("data/pra-fee-activity.json").catch(err => { feeActivity = null; throw err; });
-    const { note, sources, entries, serviceAreas, serviceAreaNote, monthly, postDateLedger, permitFiles, permitRecords, permitComparison, difSummary, postedActivity, urls, invoiceEvidence, dateConflicts = [], possibleDates = [], inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
+    const { note, sources, entries, serviceAreas, serviceAreaNote, monthly, postDateLedger, permitFiles, permitRecords, permitComparison, difSummary, postedActivity, dateLabel, trafficPaymentReview, urls, invoiceEvidence, dateConflicts = [], possibleDates = [], inactiveYears = {}, firstReceiptYears = {} } = (await feeActivity)[agency];
     if (!section.isConnected) return;
     const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
     const files = Object.keys(sources);
@@ -3233,8 +3277,8 @@ async function showFeeActivity(box, agency, years, coverageYears) {
     const allYears = [...new Set(entries.map(r => r[0]))].sort().reverse();
     const prior = allYears.filter(y => y < coverageYears[0]);
     const extra = allYears.filter(y => y > coverageYears.at(-1));
-    const earlier = el("details", {}, el("summary", { text: "Earlier ledger entries outside the coverage period" }));
-    const later = el("details", {}, el("summary", { text: "Later ledger entries outside the coverage period" }));
+    const earlier = el("details", {}, el("summary", { text: permitOnly ? "Earlier permit records outside the coverage period" : "Earlier ledger entries outside the coverage period" }));
+    const later = el("details", {}, el("summary", { text: permitOnly ? "Later permit records outside the coverage period" : "Later ledger entries outside the coverage period" }));
     for (const fy of [...years.slice().reverse(), ...extra, ...prior]) {
       const rows = entries.filter(r => r[0] === fy).sort((a,b) => a[4].localeCompare(b[4]));
       if (!rows.length && firstReceiptYears[fy]) {
@@ -3253,7 +3297,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
         continue;
       }
       if (!rows.length) continue;
-      const details = el("details", {}, el("summary", { text: "FY " + fmtFy(fy) + " • " + fmtInt(rows.length) + " entries" }));
+      const details = el("details", {}, el("summary", { text: "FY " + fmtFy(fy) + " • " + fmtInt(rows.length) + (rows.length === 1 ? " entry" : " entries") }));
       const comparison = permitComparison?.[fy];
       if (postedActivity?.[fy] != null) {
         const signed = rows.reduce((sum, row) => sum + row[6], 0);
@@ -3267,7 +3311,7 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       }
       if (comparison) details.append(el("p", { class: "note", text: `Impact fee payments ${money.format(comparison.paid / 100)}. Permit export total ${money.format(comparison.printed / 100)}. Ledger cash receipts ${money.format(comparison.receipts / 100)}. Net ledger credits after debits ${money.format(comparison.posted / 100)}. These amounts overlap.` }));
       const columns = postDateLedger
-        ? ["Post date", "Account", "Activity", "Debits", "Credits", "Credits less debits", "Source"]
+        ? [dateLabel === "Effective date" ? dateLabel : "Post date", "Account", "Activity", "Debits", "Credits", "Credits less debits", "Source"]
         : monthly
         ? ["Month", "Account", "Activity", "Debits", "Credits", "Credits less debits", "Source"]
         : [permitOnly ? (agency === "Livingston city" ? "Permit issue month" : "Permit issue date") : "Date", "Fee or account", "Status", permitOnly ? (agency === "Livingston city" ? "Paid, date unknown" : "Charge") : "Amount", ...(permitOnly ? [] : ["Refund"]), "Source"];
@@ -3323,6 +3367,32 @@ async function showFeeActivity(box, agency, years, coverageYears) {
         permitPanel.append(panel);
       }
     }
+    const paymentPanels = [];
+    if (trafficPaymentReview) {
+      const { source, years: comparisons, note: scope } = trafficPaymentReview;
+      const sourceNo = files.indexOf(source) + 1;
+      const moneyCell = cents => el("td", { class: "num", text: cents === null ? "—" : money.format(cents / 100) });
+      const comparedYears = new Set();
+      const rows = comparisons.map(({ year, lines, positive, negative, paid, posted }) => {
+        const traffic = entries.filter(r => r[0] === year && r[1].startsWith("232-402-241 "));
+        const check = traffic.length ? traffic.reduce((n,r) => n + r[6], 0) : null;
+        if (!sourceNo || comparedYears.has(year) || positive + negative !== paid || check !== posted) {
+          throw Error("Traffic fee comparison does not reconcile.");
+        }
+        comparedYears.add(year);
+        return el("tr", {}, el("th", { scope: "row", text: fmtFy(year) }),
+          el("td", { class: "num", text: fmtInt(lines) }), moneyCell(positive), moneyCell(negative),
+          moneyCell(paid), moneyCell(posted), moneyCell(posted === null ? null : posted - paid));
+      });
+      const headings = ["Fiscal year", "Lines", "Positive", "Negative", "Net paid", "Net posted", "Posted less paid"];
+      paymentPanels.push(el("details", { class: "traffic-payment-comparison" },
+        el("summary", { text: "Traffic impact fees • Payments and ledger by year" }),
+        el("p", { text: scope }),
+        el("p", { class: "note", text: "Payment file [" + sourceNo + "] • All available years. A dash means there is no matching ledger amount." }),
+        el("div", { class: "table-scroll" }, el("table", { class: "grid payments-list", "aria-label": "Traffic payments and ledger" },
+          el("thead", {}, el("tr", {}, headings.map(text => el("th", { scope: "col", text })))),
+          el("tbody", {}, rows)))));
+    }
     const invoices = invoiceEvidence?.length ? el("details", { class: "invoice-evidence" },
       el("summary", { text: "Park in-lieu invoices • PRA 26-671" }),
       el("p", { class: "note", text: "Five invoices match the FY 2024–25 ledger. The January reclassification is documented on page 3. The other three invoices show amounts due. The June remittance does not establish the city’s deposit. No invoice is added to receipts." }),
@@ -3351,8 +3421,8 @@ async function showFeeActivity(box, agency, years, coverageYears) {
       areaPanels.push(areas);
     }
     content.replaceChildren(el("p", { text: note }),
-      el("p", { class: "note", text: fmtInt(list.length) + " entries in the selected years. These entries are separate from annual report totals. Payer details are omitted." }),
-      ...(permitPanel ? [permitPanel] : []), ...panels, ...areaPanels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), ...(invoices ? [invoices] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
+      el("p", { class: "note", text: fmtInt(list.length) + (list.length === 1 ? " entry" : " entries") + " in the selected years. These entries are separate from annual report totals. Payer details are omitted." }),
+      ...(permitPanel ? [permitPanel] : []), ...paymentPanels, ...panels, ...areaPanels, ...(prior.length ? [earlier] : []), ...(extra.length ? [later] : []), ...(invoices ? [invoices] : []), el("details", {}, el("summary", { text: "Source files and SHA-256 hashes" }),
         el("ol", {}, files.map(file => el("li", {}, file, el("br"), el("code", { style: { overflowWrap: "anywhere" }, text: sources[file] }))))));
     if (panels.length) panels[0].open = true;
   } catch (err) {
@@ -4355,12 +4425,13 @@ function renderFigurePanel(panel, fig, list) {
     evTab("original", `Original report · p.${state.tab === "original" && state.pg ? state.pg : fig.page}`, "Full report"),
   );
 
-  const off = officialUrl(p.official_source_url, fig.page);
+  const originalPage = publisherPage(model.sourceById.get(p.source_id), fig.page);
+  const off = officialUrl(p.official_source_url, originalPage);
   const links = el("div", { class: "ev-files" },
     fileLink(p.outlined_figure_pdf, "Outlined PDF"),
     fileLink(p.page_extract_pdf, "Page extract"),
     fileLink(p.source_pdf, "Original report"),
-    off ? el("a", { href: off, target: "_blank", rel: "noopener", text: `Official source p.${fig.page} ↗` }) : null,
+    off ? el("a", { href: off, target: "_blank", rel: "noopener", text: `Official source${originalPage ? ` p.${originalPage}` : ""} ↗` }) : null,
   );
 
   panel.replaceChildren(
@@ -4604,7 +4675,7 @@ function citation(fig) {
 function renderDocPanel(panel, src) {
   const { occurrences, onPage, page, resolvePage } = sourceFigureOccurrences(model.figures, src, state.pg);
   const canonical = [...new Set(occurrences.map(({ figure }) => figure.id))];
-  const off = officialUrl(src.official_source_url, page);
+  const off = officialUrl(src.official_source_url, publisherPage(src, page));
   panel.replaceChildren(
     panelTop([copyButton("Copy link", () => {
       const link = new URL(urlFor({ pinRef: true }), location.href);
@@ -4776,7 +4847,7 @@ const FIGURE_REPORT_COLUMNS = [
   { key: "label", label: "Printed label", value: (f) => f.label },
   { key: "value", label: "Amount", kind: "usd", value: (f) => f.value },
   { key: "figure", label: "Figure", kind: "link", value: (f) => siteLink(`page ${f.primary.printed_page || f.page || ""}`.trim(), { view: "figures", f: f.id }) },
-  { key: "official", label: "Publisher's copy", kind: "link", value: (f) => officialLink(f.primary.publication_title || "report", f.primary.official_source_url, f.page) },
+  { key: "official", label: "Publisher's copy", kind: "link", value: (f) => officialLink(f.primary.publication_title || "report", f.primary.official_source_url, publisherPage(model.sourceById.get(f.primary.source_id), f.page)) },
 ];
 
 function noFeeSummary(a, d, m) {
@@ -4883,7 +4954,7 @@ async function tabExport(view, { page = true } = {}) {
   }
   if (view === "sources") {
     return {
-      view, label: "Sources", base: "sources", rows: sourceRows(), agency: (s) => releaseWhere(s.receiving_entity), filters: words,
+      view, label: "Sources", base: "sources", rows: sourceRows(), agency: (s) => sourceWhere(s), filters: words,
       columns: [
         { key: "agency", label: "Agency", value: (s) => s.receiving_entity },
         { key: "title", label: "Publication", kind: "link", value: (s) => officialLink(s.publication_title, s.official_source_url) },
@@ -5410,7 +5481,7 @@ async function reportStats(xs) {
   tiles.push({ label: "Published figures", value: sum.count, kind: "int" });
   const sources = by.get("sources");
   if (sources) tiles.push({ label: "Reports", value: sources.rows.length, kind: "int", note: "Listed on the Sources tab" });
-  else if (whole) tiles.push({ label: "Reports", value: test ? model.sources.filter((s) => test(...releaseWhere(s.receiving_entity))).length : model.sources.length, kind: "int", note: "Publications in the release" });
+  else if (whole) tiles.push({ label: "Reports", value: test ? model.sources.filter((s) => test(...sourceWhere(s))).length : model.sources.length, kind: "int", note: "Publications in the release" });
   else tiles.push({ label: "Reports", value: new Set(figs.map((f) => f.primary.source_id).filter(Boolean)).size, kind: "int", note: "That these figures come from" });
   tiles.push({
     label: "Fiscal years", kind: "text",
