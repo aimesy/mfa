@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, sourceInventory } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -1910,13 +1910,17 @@ function attachReceiptStatements(head, name) {
   }
   receiptStatements.then(rows => {
     if (!head.isConnected) return;
-    const notes = rows.filter(r => r.receiving_entity === name &&
-      ["explicit_no_receipts", "explicit_no_collections", "explicit_no_fees"].includes(r.disposition));
+    const entity = model.entityByName.get(name);
+    const municipality = municipalYears.get(name);
+    const notes = rows.filter(r =>
+      ["explicit_no_receipts", "explicit_no_collections", "explicit_no_fees"].includes(r.disposition) &&
+      (r.receiving_entity === name ||
+        accountStatementMatches(r, model.sourceById.get(r.source_id), entity, municipality)));
     if (!notes.length) return;
     const items = notes.map(r => {
       const src = model.sourceById.get(r.source_id);
       const page = Number(r.physical_pdf_page);
-      if (r.numeric_amount !== null || src?.source_sha256 !== r.source_sha256 || src.receiving_entity !== name ||
+      if (r.numeric_amount !== null || src?.source_sha256 !== r.source_sha256 || src.receiving_entity !== r.receiving_entity ||
           !Number.isSafeInteger(page) || page < 1 || (src._pages && page > src._pages) || !r.excerpt || !r.fee_program)
         throw Error("Unverified agency statement");
       return el("li", {}, el("b", { text: r.fee_program + " · " + fmtFy(r.fiscal_year) }),

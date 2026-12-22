@@ -1,5 +1,5 @@
 {
-  "commit": "78e7e5bd8e7d491f3d562eb940ff7954da1bd80e",
+  "commit": "5fa0e294ae6a445542b6558f5fc163c920ce9875",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -2406,7 +2406,9 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Concord"
@@ -4977,7 +4979,10 @@
         "2015-16",
         "2017-18",
         "2018-19",
-        "2019-20"
+        "2019-20",
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "County of Merced",
@@ -4985,11 +4990,23 @@
       ],
       "county": "Merced",
       "accountReports": {
-        "label": "Road and fire control impact fees",
+        "label": "Road and Fire Control account revenue",
         "pages": {
           "2017-18": [
             "annual-c673193b8a082d271a",
             41
+          ],
+          "2022-23": [
+            "annual-c6bc6320d0736bc81a",
+            11
+          ],
+          "2023-24": [
+            "annual-c6bc6320d0736bc81a",
+            11
+          ],
+          "2024-25": [
+            "annual-d469aff3c46d00e156",
+            10
           ]
         }
       }
@@ -16391,6 +16408,27 @@
       ],
       "names": [
         "City of Trinidad"
+      ]
+    },
+    {
+      "agency": "Bellflower city",
+      "group": "municipal",
+      "county": "Los Angeles",
+      "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ],
+      "names": [
+        "City of Bellflower"
       ]
     }
   ],
@@ -58301,6 +58339,16 @@
         "ledger": true
       },
       {
+        "agency": "Bellflower city",
+        "county": "Los Angeles",
+        "status": "collections",
+        "detail": "Bellflower reports $768,833 across four development fee programs and $19,000 in its separate public art schedule. The five amounts total $787,833.",
+        "names": [
+          "City of Bellflower"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Belmont city",
         "county": "San Mateo",
         "status": "collections",
@@ -59451,6 +59499,16 @@
         "detail": "Street, transportation and recreation in-lieu payments",
         "names": [],
         "ledger": true
+      },
+      {
+        "agency": "Merced County",
+        "county": "Merced",
+        "status": "other fund figures",
+        "detail": "Final Schedule 6 reports $134,149 of Road Fund and $200,000 of Fire Control revenue. These amounts may include fees from earlier years and are excluded from collections.",
+        "names": [
+          "County of Merced"
+        ],
+        "ledger": false
       },
       {
         "agency": "Milpitas city",

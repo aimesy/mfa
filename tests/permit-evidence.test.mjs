@@ -1,4 +1,5 @@
 import test from "node:test";
+import { accountStatementMatches } from "../lib/source-figures.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -105,4 +106,43 @@ test("Santa Clara draft distinguishes printed fees from two program statements",
     "Affordable Housing Fee (Fund 565)": ["explicit_no_collections", "the City did not collect any developer fees"],
     "Patrick Henry Drive Infrastructure Impact Fee": ["explicit_no_receipts", "no revenue and incurred no expenditures"]
   });
+});
+
+test("program statements require the same agency, filing, year, type and county", () => {
+  const row = { receiving_entity: "A city", source_id: "a", source_sha256: "digest", fiscal_year: "2022-23" };
+  const entity = { name: "City of A", county: "B", type: "city" };
+  const entry = { name: row.receiving_entity, county: "B", type: "city" };
+  const source = { ...row, _accounts: [entry] };
+  const roster = { agency: "A city", years: { "2022-23": [["City of A"], ["A city"], []] } };
+  assert.ok(accountStatementMatches(row, source, entity, roster));
+  for (const other of [undefined, {}, { ...source, source_id: "b" },
+    { ...source, source_sha256: "other" }, { ...source, receiving_entity: "Other city" },
+    { ...source, _accounts: [entry, entry] }, { ...source, _accounts: [{ ...entry, name: "B city" }] }])
+    assert.equal(accountStatementMatches(row, other, entity, roster), false);
+  for (const other of [undefined, { ...entity, name: "Town of A" }, { ...entity, county: "C" },
+    { ...entity, type: "county" }, { ...entity, type: "special_district" }])
+    assert.equal(accountStatementMatches(row, source, other, roster), false);
+  assert.equal(accountStatementMatches({ ...row, fiscal_year: "2023-24" }, source, entity, roster), false);
+  assert.equal(accountStatementMatches(row, source, entity, { ...roster, agency: "B city" }), false);
+  assert.equal(accountStatementMatches(row, source, entity, undefined), false);
+  assert.equal(accountStatementMatches(row, source, entity,
+    { ...roster, years: { "2022-23": [["City of A"], [], []] } }), false);
+});
+
+test("Bellflower's two FY 2022–23 statements belong only to those two city programs", withRelease, () => {
+  const notes = JSON.parse(read("data/reported-no-receipts.json"))
+    .filter(r => r.receiving_entity === "Bellflower city" && r.fiscal_year === "2022-23");
+  const roster = JSON.parse(read("data/municipal-years.json"))["Bellflower city"];
+  const source = JSON.parse(read("sources/index.json")).find(s => s.source_id === "source-ac5e5a49c9cdbe0c");
+  const entry = JSON.parse(read("sources/fund-references.json")).documents[source.source_id];
+  const entity = { name: "City of Bellflower", type: "city", county: "Los Angeles" };
+  assert.equal(source.source_sha256, entry.sha256);
+  assert.deepEqual(notes.map(r => [r.fee_program, r.physical_pdf_page]), [
+    ["Transportation Facilities Fee", "12"], ["Public Safety Facilities Fee", "14"],
+  ]);
+  for (const r of notes) {
+    assert.equal(r.numeric_amount, null);
+    assert.ok(accountStatementMatches(r, { ...source, _accounts: entry.receivers }, entity,
+      { agency: "Bellflower city", years: roster.years }));
+  }
 });
