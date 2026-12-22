@@ -304,6 +304,17 @@ const edges = (l) => nums(l.filter((x) => x.edge));
     assert.ok(d.districtKeys(a) && d.districtKeys(b));
     assert.notEqual(d.lookup(a), d.lookup(b));
   }
+  const csa = d.lookup("Mariposa County Service Area 1-M");
+  const west = d.lookup("Yosemite West Maintenance District");
+  for (const district of [csa, west]) {
+    assert.equal(district.class, "special");
+    assert.equal(district.type, "special_district");
+    assert.equal(district.county, "Mariposa");
+    assert.equal(district.basis, "district_boundary");
+    assert.ok(d.districtKeys(district.name));
+    assert.notEqual(district, d.lookup("Mariposa County"));
+  }
+  assert.notEqual(csa, west);
   const ipu = d.lookup("Industry Public Utilities Commission");
   assert.equal(ipu.county, "Los Angeles");
   assert.equal(ipu.class, "special");

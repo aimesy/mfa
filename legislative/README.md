@@ -98,6 +98,11 @@ layers supply geography only. They contain no fee amounts in this build.
   The [operator’s coverage map](https://lapuentewater.com/water-service/water-service-coverage-area/)
   distinguishes that system from La Puente Valley County Water District’s
   own water service. The City of Industry retains its municipal boundary.
+- The [Mariposa 2026 roll](https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Mariposa_2026_Roll_Year/FeatureServer)
+  identifies four tax areas in County Service Area 1-M (0019). The three areas
+  in Sewer Zone 1 (0020) are among those four. Mariposa Pines (0022) adds
+  one area. Yosemite West Maintenance District (0009) has its own boundary.
+  Individual services and charges vary within 1-M.
 - The Tahoe Regional Planning Agency boundary is clipped to California.
   A member-area approximation, including [Monterey One Water](https://www.montereyonewater.org/266/Service-Area),
   is identified as `approximate` with its omissions. A legislative district

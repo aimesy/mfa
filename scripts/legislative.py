@@ -98,6 +98,9 @@ def tax_area_queries(net, lay, base):
 # release agency names or a roster name matches.
 LAYERS = {
     "lakesan": boe_layer("Lake", "17", "0053", "SANITATION", "LAKE COUNTY", 491),
+    "mariposa1m": boe_layer("Mariposa", "22", "0019", "COUNTY SERVICE", "AREA NO. 01-M", 4),
+    "mariposapines": boe_layer("Mariposa", "22", "0022", "COUNTY SERVICE", "AREA NO. 01-M - MARIPOSA PINES", 1),
+    "yosemitewest": boe_layer("Mariposa", "22", "0009", "MISC. MAINT.", "YOSEMITE WEST UNIT NO. 01", 1),
     "lakeport": boe_layer("Lake", "17", "0077", "SEWER", "LAKEPORT MUNICIPAL NO. 01", 32),
     "riversidefc": {
         "url": "https://services9.arcgis.com/RW9zgSBVIaMvWfEq/arcgis/rest/services/Riverside_County_Flood_Control/FeatureServer/5",
@@ -641,6 +644,10 @@ SPECIAL = [
         "City of Davis as a superset of the former redevelopment project area (dissolved 2012)."),
     _sp(["Riverside County Habitat Conservation Agency"], "approximate", [("mshcp", None)],
         "The western Riverside County MSHCP plan area as a superset of the agency's habitat plan area."),
+    _sp(["Mariposa County Service Area 1-M"], "district_boundary", [("mariposa1m", None), ("mariposapines", None)],
+        "Four tax areas for 1-M plus Mariposa Pines. Sewer Zone 1 is already within 1-M. The rate depends on the service area."),
+    _sp(["Yosemite West Maintenance District"], "district_boundary", [("yosemitewest", None)],
+        "Yosemite West Unit No. 01, separate from County Service Area 1-M."),
     _sp(["City of Lakeport Municipal Sewer District"], "district_boundary", [("lakeport", None)],
         roster="City of Lakeport Municipal Sewer District No. 1"),
     _sp(["Lake County Sanitation District"], "district_boundary", [("lakesan", None)]),

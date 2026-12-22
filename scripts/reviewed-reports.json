@@ -1,5 +1,5 @@
 {
-  "commit": "18416ad8f730758286d5951c3cdf2b8b0bb8eb5f",
+  "commit": "134611ef3d88a1a82edafd6da854e1216ed427ff",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16143,6 +16143,14 @@
       "agency": "Shafter city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
         "2022-23",
         "2023-24",
         "2024-25"
@@ -58654,6 +58662,16 @@
         "detail": "Ten city DIF funds • Excludes county library and traffic fees",
         "names": [
           "City of Fillmore"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Folsom city",
+        "county": "Sacramento",
+        "status": "collections",
+        "detail": "The 24 program amounts add to $13,091,567, one dollar below the printed total. A dash in Supplemental Park Fund 411 is excluded.",
+        "names": [
+          "City of Folsom"
         ],
         "ledger": false
       },
