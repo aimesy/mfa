@@ -956,7 +956,7 @@ console.log("schedules tests passed");
 }
 
 {
-  const {scheduleCoverage} = await import("../lib/schedules.js");
+  const {scheduleCoverage, scheduleCoverageStatus} = await import("../lib/schedules.js");
   const city = {name:"Orange city", county:"Orange", cls:"municipal", type:"city"};
   const roster = [city, {...city, name:"Orange County", type:"county"},
     {...city, name:"Empty city"}];
@@ -975,6 +975,29 @@ console.log("schedules tests passed");
     assert.equal(both.rates, 1);
     assert.equal(both.dated, 1);
   }
+  // A dated proposal, a justified ceiling and a binding rate may use the
+  // same fee name. Count only the binding or reported rate, even for $0.
+  const covered = (...rows) => scheduleCoverage([city], rows, "2026-12-15").records[0];
+  const proposal = {...rate, rate:"90", rate_status:"proposed", end_date:"2027-06-30"};
+  const ceiling = {...proposal, rate:"100", rate_status:"maximum_justified"};
+  const formula = {...rate, basis:"acres_per_1000_residents", rate:"2.5"};
+  for (const r of [covered(proposal), covered(ceiling), covered(proposal, ceiling, formula)]) {
+    assert.equal(scheduleCoverageStatus(r), "study");
+    assert.equal(r.documents.size, 1);
+    assert.equal(r.rates, 0);
+    assert.equal(r.dated, 0);
+    assert.equal(r.years.size, 0);
+  }
+  const mixed = covered(proposal, ceiling, formula, {...rate, end_date:"2027-06-30"});
+  assert.deepEqual([mixed.proposals, mixed.studyLimits, mixed.parklandFactors, mixed.rates, mixed.dated], [1,1,1,1,1]);
+  assert.equal(scheduleCoverageStatus(mixed), "current");
+  const reported = covered(proposal, {...rate, rate_status:"reported"});
+  assert.equal(reported.rates, 1);
+  assert.equal(scheduleCoverageStatus(reported), "other");
+  assert.equal(scheduleCoverageStatus(covered(formula)), "formula");
+  assert.equal(scheduleCoverageStatus(covered({...proposal, rate:""})), "absent");
+  assert.equal(scheduleCoverageStatus(covered({...ceiling, review_status:"pending"})), "absent");
+  assert.equal(scheduleCoverageStatus(covered({...proposal, applicability_conditions:"Regional program • Countywide"})), "absent");
   const amador = scheduleCoverage([
     {...city, county:"Amador", name:"Amador City city"},
     {...city, county:"Amador", name:"Amador County", type:"county"}
@@ -1026,6 +1049,8 @@ console.log("schedules tests passed");
     {...rate, agency:"County of Orange", entity_type:"county", end_date:"2027-06-30"},
     {...rate, county:"Other"}, {...rate, entity_type:"special_district"}];
   const {records,extra} = scheduleCoverage(roster,cases,"2026-12-15");
+  assert.equal(records[0].rates,3);
+  assert.equal(records[0].proposals,1);
   assert.equal(records[0].years.get(2026),"h");
   assert.equal(records[0].dated,0);
   assert.equal(records[0].documents.size,1);

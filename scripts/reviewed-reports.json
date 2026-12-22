@@ -1,5 +1,5 @@
 {
-  "commit": "134611ef3d88a1a82edafd6da854e1216ed427ff",
+  "commit": "6092bc82404ac2a14f9b0cea50399de6ecb684e7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -665,6 +665,9 @@
       "agency": "Tulare city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
         "2017-18",
         "2018-19",
         "2019-20",
@@ -16250,6 +16253,22 @@
       ],
       "names": [
         "Victorville Water District"
+      ]
+    },
+    {
+      "agency": "Pleasanton city",
+      "group": "municipal",
+      "processed": [
+        "2014-15",
+        "2016-17",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "names": [
+        "City of Pleasanton"
       ]
     }
   ],
