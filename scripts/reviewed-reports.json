@@ -1,5 +1,5 @@
 {
-  "commit": "35d82137c954d3329fcbd15cc86cd2b94f7d2aa9",
+  "commit": "32e9a0fa71b40b54fe4b61b12f88f9707448d1ee",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -14917,6 +14917,9 @@
       "group": "municipal",
       "processed": [
         "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
         "2018-19",
         "2019-20",
         "2020-21",
@@ -14931,13 +14934,21 @@
       "accountReports": {
         "label": "Development, utility and housing fee records",
         "pages": {
-          "2024-25": [
-            "annual-cf417f3e1a454d628e",
-            31
-          ],
           "2014-15": [
             "annual-4370e0b5e334c81d4b",
             1
+          ],
+          "2015-16": [
+            "annual-4a2e619e9c354eb102",
+            6
+          ],
+          "2016-17": [
+            "annual-4a2e619e9c354eb102",
+            7
+          ],
+          "2017-18": [
+            "annual-4a2e619e9c354eb102",
+            8
           ],
           "2018-19": [
             "annual-4370e0b5e334c81d4b",
@@ -14962,6 +14973,10 @@
           "2023-24": [
             "annual-4370e0b5e334c81d4b",
             7
+          ],
+          "2024-25": [
+            "annual-cf417f3e1a454d628e",
+            31
           ]
         }
       }
@@ -16335,6 +16350,19 @@
       ],
       "names": [
         "Lake Forest city"
+      ],
+      "county": "Orange"
+    },
+    {
+      "agency": "La Habra city",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22",
+        "2024-25"
+      ],
+      "names": [
+        "La Habra city"
       ],
       "county": "Orange"
     }
@@ -60194,6 +60222,16 @@
           "County of Santa Barbara"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Santa Barbara city",
+        "county": "Santa Barbara",
+        "status": "collections",
+        "names": [
+          "City of Santa Barbara"
+        ],
+        "ledger": false,
+        "detail": "City OpenGov annual report 723 lists $417,235.55 in water capacity charges and $152,110.68 in sewer capacity charges. The two accounts total $569,346.23."
       },
       {
         "agency": "Santa Clara city",
