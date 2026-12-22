@@ -1,5 +1,5 @@
 {
-  "commit": "e426851246255d227010ad98c25f3cec45153dd5",
+  "commit": "901faab9aae7aacc6da1fcb4e4e47a26da0c32b7",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -5983,6 +5983,7 @@
       "agency": "Anaheim city",
       "group": "municipal",
       "processed": [
+        "2014-15",
         "2015-16",
         "2019-20",
         "2020-21",
@@ -5996,6 +5997,10 @@
       "accountReports": {
         "label": "Development Impact Projects and transportation fees",
         "pages": {
+          "2014-15": [
+            "annual-9ff90995f4e273d5dc",
+            16
+          ],
           "2019-20": [
             "annual-cd345cf668e8005453",
             14
@@ -15166,6 +15171,31 @@
           "2017-18": [
             "annual-ac28ad6b24e6b12531",
             19
+          ]
+        }
+      }
+    },
+    {
+      "agency": "Point Arena city",
+      "county": "Mendocino",
+      "group": "municipal",
+      "processed": [
+        "2020-21",
+        "2021-22"
+      ],
+      "names": [
+        "City of Point Arena"
+      ],
+      "accountReports": {
+        "label": "WWTP connection fees, prior year actuals",
+        "pages": {
+          "2020-21": [
+            "annual-e0e03ae65d72feef04",
+            49
+          ],
+          "2021-22": [
+            "annual-e0e03ae65d72feef04",
+            49
           ]
         }
       }
@@ -55701,18 +55731,18 @@
     {
       "agency": "Point Arena city",
       "county": "Mendocino",
-      "year": "2021-22",
-      "source": "The sewer connection line shows a dash and an $8,800 unfavorable variance. The budget letter says the actuals omit the last two weeks of the year.",
-      "label": "Source, PDF p. 3",
-      "url": "https://drive.google.com/file/d/1bgCvdUOCDL2D-Dn36y_Son-B-opq9lC8/view#page=3"
+      "year": "2022-23",
+      "source": "The June 30 actuals column leaves Connection Fees blank. The $205,461 for operations and $29,875 for capital are separate sewer charges. Neither supplies a connection fee amount.",
+      "label": "Exhibit A-2.2, PDF p. 8",
+      "url": "https://drive.google.com/file/d/1QCVZYdSQyCZ-QQTC_O2vXdBI0wCojOdT/view#page=8"
     },
     {
       "agency": "Point Arena city",
       "county": "Mendocino",
       "year": "2022-23",
-      "source": "The June 30 actuals column leaves Connection Fees blank. The $205,461 for operations and $29,875 for capital are separate sewer charges. Neither supplies a connection fee amount.",
-      "label": "Exhibit A-2.2, PDF p. 8",
-      "url": "https://drive.google.com/file/d/1QCVZYdSQyCZ-QQTC_O2vXdBI0wCojOdT/view#page=8"
+      "source": "The later prior-year table also leaves Connection Fees blank. Operations of $223,637, capital charges of $29,875, grants of $180,237 and interest of $32 total $433,781. The blank remains unresolved.",
+      "label": "Prior year actuals, PDF p. 49",
+      "url": "https://drive.google.com/file/d/1EZrFg4Aur7GGDymYrjDYU7hhzwW5iF6W/view#page=49"
     },
     {
       "agency": "Port Hueneme city",
@@ -56088,14 +56118,6 @@
       "county": "Orange",
       "year": "2014-15",
       "source": "Foothill/Eastern Transportation Corridor Agency lists $338,000 from City of Tustin in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
-      "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
-      "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/Foothill-Eastern-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-Ended-6-30-2016.pdf"
-    },
-    {
-      "agency": "Anaheim city",
-      "county": "Orange",
-      "year": "2014-15",
-      "source": "Foothill/Eastern Transportation Corridor Agency lists $52,000 from City of Anaheim in its regional fee table. The source reports in thousands of dollars. This is a breakdown of regional revenue and cannot establish the local government’s own collections.",
       "label": "Foothill/Eastern Transportation Corridor Agency · Note 3",
       "url": "https://acdcweb01.ocgov.com/wp-content/uploads/2017/08/Foothill-Eastern-Transportation-Corridor-Agency-Basic-Financial-Statements-FY-Ended-6-30-2016.pdf"
     },

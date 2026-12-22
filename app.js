@@ -16,7 +16,7 @@ import {
   fmtUsd, fmtSum, fmtInt, fmtBytes, fmtFy, fyRanges, humanize, scopeSymbol, entityTypeLabel,
   figureLandUse, landUseParam, landUseTree, landUseFilterLabel, matchesLandUse,
   basisLabel, grossNetLabel, roleLabel, statusLabel, publicationTypeLabel,
-  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, scopedFigureRollup, comparePresent, splitChoice, SEP, SORT_COLUMNS, feeKey, fyStartYear, searchTerms,
+  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, scopedFigureRollup, comparePresent, reportedPrimaryAmount as rollupAmount, sumReportedGroups, sumReportedFigures, splitChoice, SEP, SORT_COLUMNS, feeKey, fyStartYear, searchTerms,
 } from "./lib/model.js";
 import {
   categoryLabel, categoryParam, categoryTree, lawLabel, areaLabel, namespaceLabel, NOT_CLASSIFIED,
@@ -921,7 +921,6 @@ function categoryDef(value) {
 const latestPrimary = fee => (model.feeByKey.get(fee.id) || fee).figures.at(-1).primary;
 const feeProgram = fee => (model.feeByKey.get(fee.id) || fee).figures.at(-1).program;
 const rollupYearsDef = {label:"Fiscal year", sort:"num", value:r=>r.yearList.map(y=>y||NONE), text:noneText(fmtFy)};
-const rollupAmount = r => r.figures.some(f=>f.primary._primary&&Number.isFinite(f.value)) ? r.sum : null;
 function rollupScopeNote(...axisValues) {
   if (!axisValues.some(Boolean)) return null;
   return el("p", {class:"year-guide", text:"Sums use matching primary figures from collection reports. They are not official totals or fees assessed on permits."});
@@ -1388,7 +1387,7 @@ function sumNote(summary) {
   return el("span", {
     class: "sum",
     title: districted ? "Primary rows only. Each agency's whole total, counted in every district it touches, so district totals overlap." : "Primary rows only. Merced’s City and Developer funds may overlap.",
-  }, districted ? "whole-agency sum " : "sum ", el("strong", { text: fmtSum(summary.sum) }));
+  }, districted ? "whole-agency sum " : "sum ", el("strong", { text: summary.sum === null ? "\u2014" : fmtSum(summary.sum) }));
 }
 
 // filter adds the column's filter box (the ▾ beside its name): a spec from
@@ -1426,7 +1425,7 @@ function renderFigures(content) {
   const bar = el("div", { class: "result-bar" },
     el("span", { class: "count" }, countOf(summary.count, model.figures.length, "figure", filtersActive(TABS.figures.filter())), ` · ${fmtInt(summary.entities)} jurisdiction${summary.entities === 1 ? "" : "s"}`,
       summary.firstYear ? ` · FY ${fmtFy(summary.firstYear)}${summary.lastYear !== summary.firstYear ? ` to ${fmtFy(summary.lastYear)}` : ""}` : ""),
-    summary.count ? sumNote(summary) : null,
+    summary.count ? sumNote({sum: sumReportedFigures(list)}) : null,
     el("span", { class: "active-filters" }, activeFilterTags()),
     districtNote(),
   );
@@ -1742,7 +1741,7 @@ function entityRows(f = TABS.entities.filter()) {
 
 function renderEntities(content) {
   const list = entityRows();
-  const total = list.reduce((s, e) => s + e.sum, 0);
+  const total = sumReportedGroups(list);
   const figures = list.reduce((s, e) => s + e.figures.length, 0);
   const onSort = (col) => { state.esort = toggleSort(state.esort, col, NUMERIC_SORTS.has(col)); update(); };
   const s = state.esort;
@@ -1957,7 +1956,7 @@ function renderEntityDossier(content) {
     }
   }
   const tfoot = el("tfoot", {},
-    el("tr", {}, el("th", { scope: "row", text: "Sum of figures" }), matrix.totals.map((t) => el("td", { class: "num", title: `${t.count} figure${t.count === 1 ? "" : "s"} in FY ${fmtFy(t.fy)}`, text: fmtSum(t.sum) }))),
+    el("tr", {}, el("th", { scope: "row", text: "Sum of figures" }), matrix.totals.map((t) => el("td", { class: "num", title: `${t.count} figure${t.count === 1 ? "" : "s"} in FY ${fmtFy(t.fy)}`, text: fmtSum(t.sum) || "\u2014" }))),
     el("tr", { class: "mx-count" }, el("th", { scope: "row", text: "Figures" }), matrix.totals.map((t) => el("td", { class: "num", text: fmtInt(t.count) }))),
   );
 
@@ -2082,7 +2081,7 @@ function feeRows(q = TABS.fees.filter()) {
 
 function renderFees(content) {
   const list = feeRows();
-  const total = list.reduce((s, f) => s + f.sum, 0);
+  const total = sumReportedGroups(list);
   const entities = new Set(list.map((f) => f.entity)).size;
   const onSort = (col) => { state.fsort = toggleSort(state.fsort, col, NUMERIC_SORTS.has(col)); update(); };
   const s = state.fsort;
@@ -2154,7 +2153,7 @@ function renderFeePage(content) {
     el("h2", { text: fee.label }),
     el("div", { class: "dossier-meta" },
       el("span", {}, el("a", { href: entityHref(fee.entity), onclick: (ev) => { ev.preventDefault(); openEntity(fee.entity); }, text: fee.entity })),
-      [categoryLabel(fee.cat), `FY ${fyRanges(fee.yearList)}`, `${fmtInt(fee.figures.length)} figures`, `${fmtInt(fee.sources.size)} reports`, `sum ${fmtSum(fee.sum)}`]
+      [categoryLabel(fee.cat), `FY ${fyRanges(fee.yearList)}`, `${fmtInt(fee.figures.length)} figures`, `${fmtInt(fee.sources.size)} reports`, `sum ${fmtSum(rollupAmount(fee)) || "\u2014"}`]
         .filter(Boolean).map((t) => el("span", { text: t }))),
     districtLines(...releaseWhere(fee.entity)),
     el("div", { class: "dossier-actions" }, copyButton("Copy link", () => new URL(urlFor(), location.href).href)),
@@ -2209,8 +2208,7 @@ function feeChart(fee, span) {
   const iw = W - m.left - m.right;
   const ih = H - m.top - m.bottom;
   const byYear = new Map(span.map((fy) => [fy, fee.figures.filter((f) => f.fy === fy)]));
-  const total = (figs) => figs.reduce((s, f) => s + (Number.isFinite(f.value) ? f.value : 0), 0);
-  const values = [...byYear.values()].filter((figs) => figs.length).map(total);
+  const values = [...byYear.values()].map(sumReportedFigures).filter(Number.isFinite);
   const max = Math.max(1, ...values);
   const min = Math.min(0, ...values);
   const step = niceStep((max - min) / 4);
@@ -2230,8 +2228,8 @@ function feeChart(fee, span) {
   span.forEach((fy, i) => {
     const figs = byYear.get(fy);
     const x = m.left + i * band + (band - bw) / 2;
-    if (figs.length) {
-      const v = total(figs);
+    const v = sumReportedFigures(figs);
+    if (v !== null) {
       const y0 = y(Math.max(0, v));
       const h = Math.max(1, Math.abs(y(v) - y(0)));
       const bar = svg("rect", { class: "bar", x, y: y0, width: bw, height: h, rx: Math.min(3, bw / 2) });
@@ -2482,12 +2480,17 @@ function fiscalEstimateBlocker(coverage, filters) {
 function fiscalTotalsPanel(figs, fiscal, filters) {
   const shell=el("div");
   const prior = figureRows({...filters,fy:""});
-  const render=(coverage, checked) => shell.replaceChildren(renderFiscalFeeTotals(
+  const render=(coverage, estimateStatus) => shell.replaceChildren(renderFiscalFeeTotals(
     fiscalFeeTotals(figs,{reference:model.figures,priorFigures:prior,years:fiscal.map(v=>v.fy),
-      blocksEstimate:fiscalEstimateBlocker(coverage,filters)}),{ready:checked}));
-  render(coverageData,Boolean(coverageData));
-  if(!coverageData) loadCoverage().then(d=>{if(shell.isConnected)render(d,true);})
-    .catch(()=>{if(shell.isConnected) render(null,true);});
+      blocksEstimate:fiscalEstimateBlocker(coverage,filters)}),{estimateStatus}));
+  if(filters.source || filters.arith) render(null,"filtered");
+  else if(coverageData) render(coverageData,"checked");
+  else {
+    render(null,"checking");
+    loadCoverage().then(
+      d=>{if(shell.isConnected)render(d,"checked");},
+      ()=>{if(shell.isConnected)render(null,"unavailable");});
+  }
   return shell;
 }
 
@@ -2840,7 +2843,7 @@ function loadCoverage() {
           r.before = r.status === "New" ? r.excluded : 0;
         }
       }
-      coverageData = {
+      const parsedCoverage = {
         ...d,
         agencies: d.agencies.map((a, index) => ({
           aliases: d.districtAliases?.[index] || [],
@@ -2852,11 +2855,11 @@ function loadCoverage() {
           h: a[col.harvested], p: a[col.processed], noFeeMask: a[col.no_fees] ? (1 << d.years.length) - 1 : 0, names: a[col.release_names] || [],
         })),
       };
-      const municipal = new Map(coverageData.agencies.filter(a => a.cls === "municipal").map(a => [a.name, a]));
+      const municipal = new Map(parsedCoverage.agencies.filter(a => a.cls === "municipal").map(a => [a.name, a]));
       if (d.municipalExtension) {
         const {year, records} = d.municipalExtension;
         const bit = 1 << d.years.indexOf(year);
-        for (const a of coverageData.agencies) {
+        for (const a of parsedCoverage.agencies) {
           if (a.cls === "municipal") continue;
           a.outsideInventory = bit;
           a.excluded |= bit;
@@ -2874,7 +2877,7 @@ function loadCoverage() {
       }
       for (const r of d.openEvidence || []) {
         const a = r.group === "special"
-          ? coverageData.agencies.find(item => item.cls === "special" && item.name === r.agency && item.county === r.county)
+          ? parsedCoverage.agencies.find(item => item.cls === "special" && item.name === r.agency && item.county === r.county)
           : municipal.get(r.agency);
         if (a && a.county === r.county) (a.openEvidence ??= []).push(r);
       }
@@ -2893,6 +2896,7 @@ function loadCoverage() {
         a[key] = (a[key] || 0) | (1 << i);
         (a.checked ??= {})[i] = r.checked;
       }
+      coverageData = parsedCoverage;
       return coverageData;
     });
     coveragePromise.catch(() => { coveragePromise = null; });
@@ -5558,7 +5562,7 @@ async function reportStats(xs) {
     value: sum.firstYear ? `FY ${fmtFy(sum.firstYear)}${sum.lastYear !== sum.firstYear ? ` to ${fmtFy(sum.lastYear)}` : ""}` : "",
   });
   tiles.push({
-    label: "Sum of primary rows", kind: "usd", value: sum.count ? sum.sum : null,
+    label: "Sum of primary rows", kind: "usd", value: sumReportedFigures(figs),
     note: districted ? "Whole-agency totals; agencies count in every district they touch" : whole ? "Every published primary row; not all California fees" : "Primary rows of the figures counted",
   });
   if (roster) {

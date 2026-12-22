@@ -95,9 +95,26 @@ test("the primary table puts exact dollars beside estimates and the plotted seri
   const a=fig("City of A",fy0,80),b=fig("City of B",fy1,22),c=fig("City of B",fy2,98);
   const tal=fiscalFeeTotals([a,b,c],{years,blocksEstimate:()=>false});
   const dom=renderFiscalFeeTotals(tal);
-  const nodes=[];
-  (function scan(node){if(node instanceof Node){nodes.push(node);node.c.forEach(scan);}})(dom);
-  const strings=nodes.map(n=>n.textContent).filter(Boolean);
+  function flatten(element) {
+    const nodes=[];
+    (function scan(node){if(node instanceof Node){nodes.push(node);node.c.forEach(scan);}})(element);
+    return nodes;
+  }
+  const textFor=element=>flatten(element).map(n=>n.textContent).filter(Boolean);
+  const nodes=flatten(dom);
+  const strings=textFor(dom);
+  const reported=fiscalFeeTotals([a,b,c],{years});
+  for (const [state,expected] of Object.entries({
+    checking:"Checking documented reporting gaps.",
+    unavailable:"Estimate checks unavailable; reported totals are unaffected.",
+    filtered:"Estimates are off for source and arithmetic filters.",
+    checked:"No missing amounts qualify for an estimate in this scope.",
+  })) {
+    const panel=renderFiscalFeeTotals(reported,{estimateStatus:state});
+    assert.ok(textFor(panel).includes(expected),state);
+    assert.ok(textFor(panel).includes("$80.00"),state);
+    assert.ok(!flatten(panel).some(n=>n.a.class==="fiscal-estimate"),state);
+  }
   assert.equal(strings[0],"Fee collection totals by fiscal year");
   for(const value of ["$80.00","$22.00","$102.00","Not available"]) assert.ok(strings.includes(value),value);
   assert.ok(!nodes.some(n=>n.tag==="select"));
