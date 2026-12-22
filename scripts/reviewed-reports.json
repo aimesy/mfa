@@ -1,5 +1,5 @@
 {
-  "commit": "3b6edbe5f1a76aaa24231ef8edee8dc539c259b5",
+  "commit": "931b189a409a31f4f15b761e78df8880a95c8f29",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -16475,6 +16475,21 @@
           ]
         }
       }
+    },
+    {
+      "agency": "Sonoma County Fire District",
+      "group": "special",
+      "county": "Sonoma",
+      "processed": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
+        "2025-26"
+      ],
+      "names": [
+        "Sonoma County Fire District"
+      ]
     }
   ],
   "nonposting": [
@@ -59554,6 +59569,16 @@
           "County of Merced"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Merced city",
+        "county": "Merced",
+        "status": "collections",
+        "names": [
+          "City of Merced"
+        ],
+        "ledger": false,
+        "detail": "City Council file 26-945 contains 23 signed fee entries across 22 funds. The amount includes seven negative entries and excludes interest, transfers, grants, deposits and the refuse equipment schedule."
       },
       {
         "agency": "Milpitas city",

@@ -255,3 +255,32 @@ assert.equal(publisherPage({ ...imperial, _pages: 8 }, 2), null);
   for (const changes of [{source_id:"unknown"}, {county:"other"}, {source_sha256:"d".repeat(64)},
     {source_jurisdiction:"Tracy city"}, {entity_type:"county"}]) assert.equal(pick(changes),null);
 }
+
+{
+  const {supportingEvidence} = await import("../lib/source-figures.js");
+  const name = "City of Fairfield";
+  const id = "fairfield-city-2004-05-city-projects-development-fees-05c7bb8f0daa";
+  const row = {record_id:id, figure_group_id:id, included_in_totals:false, scope:"separate_revenue",
+    source_jurisdiction:name, receiving_entity:name, county:"Solano", entity_type:"city", fiscal_year:"2004-05",
+    source_id:"fairfield-city-05c7bb8f0daa", source_pdf:"audit.pdf", official_source_url:"https://example.org/audit.pdf",
+    source_sha256:"05c7bb8f0daadb9074a6698a683c88747f269a8d042d3e48a253b21e49dad5e2",
+    physical_pdf_page:"121", outlined_figure_pdf:"mark.pdf", outlined_figure_sha256:"3".repeat(64),
+    fee_program:"City Projects Development Fees", value_usd:"10829438"};
+  const pick = (changes, receiver = "Fairfield city") => {
+    const item = {...row,...changes};
+    const model = buildModel([], [{...item, receiving_entity:receiver, physical_page_count:"413"}], []);
+    const scope = {[name]:{detail:"Comparison on an accrual basis.", rows:[item]}};
+    const result = supportingEvidence(model,scope,item.record_id);
+    assert.equal(model.figures.length,0);
+    assert.equal(model.figureById.size,0);
+    return result;
+  };
+  assert.equal(pick({}).page,121);
+  assert.equal(pick({}).doc.receiving_entity,"Fairfield city");
+  assert.equal(pick({},"Other city"),null);
+  for (const changes of [{record_id:"other",figure_group_id:"other"}, {figure_group_id:"other"},
+    {source_id:"other"}, {source_sha256:"5".repeat(64)}, {source_jurisdiction:"Other city"},
+    {receiving_entity:"Other city"}, {county:"other"}, {entity_type:"county"}, {fiscal_year:"2005-06"},
+    {fee_program:"Water"}, {physical_pdf_page:"120"}, {value_usd:"10807000"}, {scope:"collections"},
+    {included_in_totals:true}]) assert.equal(pick(changes),null);
+}
