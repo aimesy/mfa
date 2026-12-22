@@ -586,3 +586,18 @@ if (process.env.MFA_DATA_ROOT) {
   assert.equal(owner.get("City of Atwater"), "Atwater city");
   assert.deepEqual(index["Atwater city"].years["2022-23"].slice(0, 2), [["City of Atwater"], ["Atwater city"]]);
 }
+
+// A city or county can have evidence outside the annual collection totals.
+// Its source link must remain usable even when every annual row is open.
+{
+  const review = {reports:[{group:"municipal", agency:"Example city", names:["City of Example"], processed:[]}],
+    nonposting:[], openEvidence:[{agency:"Example city", county:"Orange", year:"2024-25",
+      source:"Planning cost recovery only.", label:"Budget", url:"https://example.org/budget.pdf#page=23"}]};
+  const snapshot = data();
+  snapshot.counties = ["Orange"];
+  const d = applyReviewed(snapshot, review);
+  assert.deepEqual(d.agencies[0][7], ["City of Example"]);
+  assert.equal(d.agencies[0][4] | d.agencies[0][5], 0);
+  assert.deepEqual(d.openEvidence, review.openEvidence);
+  assert.deepEqual(d.nonposting, []);
+}

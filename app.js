@@ -1815,12 +1815,14 @@ function attachCollectionScope(head, name, missing = false) {
     if (!entry?.rows?.length || !head.isConnected) return;
     if (missing) {
       const county = entry.rows[0].entity_type === "county";
-      const agency = county ? name.replace(/^County of /, "") + " County" : name.replace(/^City of /, "") + " city";
+      const agency = county ? name.replace(/^County of /, "").replace(/ County$/, "") + " County"
+        : /^Town of /.test(name) ? name.slice(8) + " town"
+        : / (city|town)$/.test(name) ? name : name.replace(/^City of /, "") + " city";
       head.className = "dossier-head";
       head.replaceChildren(
         el("a", {class:"back", href:hrefWith({view:"entities"}), text:"← All jurisdictions"}),
         el("h2", {text:name}),
-        el("p", {class:"note", text:"No separate local collection total in this release. The reported amounts below are included in the regional totals."}),
+        el("p", {class:"note", text:"The amounts below are excluded from local impact fee collections. The source notes explain what they cover."}),
         el("div", {class:"dossier-actions"},
           el("a", {class:"btn", href:hrefWith({view:"coverage", ccls:"municipal", cyr:"all", cq:agency}), text:"See municipal records and gaps"})));
     }

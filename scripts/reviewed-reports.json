@@ -1,5 +1,5 @@
 {
-  "commit": "6092bc82404ac2a14f9b0cea50399de6ecb684e7",
+  "commit": "6b8db06878ba340651c70bc58144232d45c903f9",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3149,7 +3149,12 @@
       "agency": "El Dorado County",
       "group": "municipal",
       "processed": [
-        "2017-18"
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2020-21",
+        "2021-22"
       ],
       "names": [
         "County of El Dorado"
@@ -5090,6 +5095,12 @@
       "agency": "Redlands city",
       "group": "municipal",
       "processed": [
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
         "2021-22",
         "2022-23",
         "2023-24",
@@ -7899,19 +7910,7 @@
     {
       "agency": "Mendocino County",
       "group": "municipal",
-      "processed": [
-        "2014-15",
-        "2015-16",
-        "2016-17",
-        "2017-18",
-        "2018-19",
-        "2019-20",
-        "2020-21",
-        "2021-22",
-        "2022-23",
-        "2023-24",
-        "2024-25"
-      ],
+      "processed": [],
       "names": [
         "Mendocino County"
       ]
@@ -56434,6 +56433,94 @@
       "source": "The city audit identifies the Industry Public Utilities Commission as a legally separate blended component unit. Its developer and water capacity charges are recorded under the commission. The city’s own fee receipts remain unresolved.",
       "label": "2024–25 financial report, reporting entity, PDF p. 36",
       "url": "https://www.cityofindustry.org/Archive.aspx?ADID=92#page=36"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2014-15",
+      "source": "The county reports $182,807 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 424",
+      "url": "https://www.mendocinocounty.gov/files/18ea173f-d9fa-4587-b80b-8e4dd2c50e5d/2017-18-County-Budget.pdf#page=424"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2015-16",
+      "source": "The county reports $153,998 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 424",
+      "url": "https://www.mendocinocounty.gov/files/18ea173f-d9fa-4587-b80b-8e4dd2c50e5d/2017-18-County-Budget.pdf#page=424"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2016-17",
+      "source": "The county reports $245,145 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 440",
+      "url": "https://www.mendocinocounty.gov/files/f510e95e-faa3-43fd-8795-1d8bf55b9bdb/2019-20-County-Budget.pdf#page=440"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2017-18",
+      "source": "The county reports $390,285 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 440",
+      "url": "https://www.mendocinocounty.gov/files/f510e95e-faa3-43fd-8795-1d8bf55b9bdb/2019-20-County-Budget.pdf#page=440"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2018-19",
+      "source": "The county reports $460,213 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 436",
+      "url": "https://www.mendocinocounty.gov/files/4eb3391a-de44-4841-b507-916f2fa51d19/2020-21-County-Budget.pdf#page=436"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2019-20",
+      "source": "The county reports $432,317 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 445",
+      "url": "https://www.mendocinocounty.gov/files/49fa10b6-0920-4f69-a240-f3fd5b410964/2022-23-County-Budget.pdf#page=445"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2020-21",
+      "source": "The county reports $568,309 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 445",
+      "url": "https://www.mendocinocounty.gov/files/49fa10b6-0920-4f69-a240-f3fd5b410964/2022-23-County-Budget.pdf#page=445"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2021-22",
+      "source": "The county reports $323,244 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 386",
+      "url": "https://www.mendocinocounty.gov/files/94ba8989-0262-449f-8d3d-c552bd5dea75/2024-25-County-Budget.pdf#page=386"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2022-23",
+      "source": "The county reports $373,373.31 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 421",
+      "url": "https://www.mendocinocounty.gov/files/assets/public/v/1/ceo/documents/fy-202526-budget-book_final-draft-02042026.pdf#page=421"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2023-24",
+      "source": "The county reports $97,916.15 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 421",
+      "url": "https://www.mendocinocounty.gov/files/assets/public/v/1/ceo/documents/fy-202526-budget-book_final-draft-02042026.pdf#page=421"
+    },
+    {
+      "agency": "Mendocino County",
+      "county": "Mendocino",
+      "year": "2024-25",
+      "source": "The county reports $265,065.31 in General Plan Maintenance Fee revenue under account 826188. Its fee schedules identify this as a planning charge. The entry does not establish annual public improvement fee collections.",
+      "label": "Planning and Building Services, budget actuals, PDF p. 91",
+      "url": "https://www.mendocinocounty.gov/files/assets/public/v/1/ceo/documents/budget/2026/proposed-2627-ceo-level-sch-9-budget-unit-0400-10003999.pdf#page=91"
     }
   ],
   "schoolLapses": [
@@ -60049,6 +60136,16 @@
         "detail": "Childcare and two public safety funds • Staff report combines administrative and impact fees for police and fire",
         "names": [
           "City of Santa Cruz"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Santa Maria city",
+        "county": "Santa Barbara",
+        "status": "collections",
+        "detail": "Nine Fees Collected entries total $6,235,930.49. Refunds of $52,516.25 remain separate. Interest allocation is pending and four fund balances do not reconcile.",
+        "names": [
+          "City of Santa Maria"
         ],
         "ledger": false
       },
