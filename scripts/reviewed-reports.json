@@ -1,5 +1,5 @@
 {
-  "commit": "b0a93a259defb69e1ad069ac56c511dcaedc9bc6",
+  "commit": "cc75c8f2812e8da5ecaf53781b7820d1e3e0a7ac",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -59019,6 +59019,16 @@
           "City of Huntington Beach"
         ],
         "ledger": false
+      },
+      {
+        "agency": "Imperial County",
+        "county": "Imperial",
+        "status": "collections",
+        "names": [
+          "Imperial County"
+        ],
+        "ledger": false,
+        "detail": "Imperial County’s adopted budget lists $812,806 in impact fee revenue in the Actual 2026 columns for eight county budget units. Interest, reimbursements and projections are excluded. This source does not establish that the county posted a separate annual fee disclosure."
       },
       {
         "agency": "Imperial city",
