@@ -1173,3 +1173,41 @@ console.log("schedules tests passed");
  assert.deepEqual(sortExampleRows([["Z",scenario(null)],["B",scenario(0)],["A",scenario(1)]],"flat","asc").map(r=>r[0]),["B","A","Z"]);
  assert.deepEqual(sortRosterRows([{name:"Z",rates:0},{name:"B",rates:5},{name:"A",rates:5}],"rates","desc").map(r=>r.name),["A","B","Z"]);
 }
+
+// District programs can be printed inside a municipal schedule. Match the
+// named authority, never the municipality, even with a current publication.
+{
+  const {scheduleCoverage} = await import("../lib/schedules.js");
+  const agency = "Valley Water District";
+  const district = {name:agency, type:"special_district", cls:"special", county:"Example"};
+  const city = {name:"Example city", type:"city", cls:"municipal", county:"Example"};
+  const town = {name:"Example town", type:"town", cls:"municipal", county:"Example"};
+  const base = {agency, county:"Example", entity_type:"special_district", rate:125, basis:"per_unit",
+    review_status:"verified", rate_status:"adopted", effective_date:"2026-07-01", end_date:"2027-06-30",
+    source_id:"example",source_sha256:"a".repeat(64), applicability_conditions:"District program • Valley Water District. Residential"};
+  const count = (row,target=district) => scheduleCoverage([target],[row],"2026-12-22").records[0];
+  assert.equal(count(base).rates,1);
+  assert.equal(count(base).dated,1);
+  for (const field of ["applicability_conditions", "fee_program"]) {
+    for (const marker of ["District program","Regional program","Other agency"]) {
+      const tagged = {...base,applicability_conditions:"",[field]:marker+" • "+agency+" • Connection fees"};
+      assert.equal(count(tagged).rates,1);
+      assert.equal(count({...tagged,[field]:tagged[field].replace(agency,agency+" East")}).rates,0);
+      for (const host of [city,town]) {
+        const hostRow = {...tagged,entity_type:host.type,agency:host.name};
+        assert.equal(count(hostRow,host).rates,0);
+        assert.equal(count(hostRow,host).documents.size,0);
+      }
+    }
+  }
+  assert.equal(count({...base,fee_program:"Other agency • Second district"}).rates,0);
+  const eid={...district,name:"El Dorado Irrigation District"};
+  const note={...base,agency:eid.name,applicability_conditions:"District program • EID. City and district amounts are separate."};
+  assert.equal(count(note,eid).rates,0);
+  assert.equal(count({...note,source_id:"placerville-93f9826fcd3f"},eid).rates,1);
+  assert.equal(count({...note,source_id:"placerville-93f9826fcd3f",agency},district).rates,0);
+  const namedTown={...base,agency:"Town of Example",entity_type:"town",applicability_conditions:""};
+  assert.equal(count(namedTown,town).rates,1);
+  const table=scheduleCoverage([city,district],[base,{...base,agency:"City of Example",entity_type:"city"}],"2026-12-22");
+  assert.deepEqual(table.records.map(r=>[r.rates,r.dated]),[[0,0],[1,1]]);
+}

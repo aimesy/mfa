@@ -1806,7 +1806,7 @@ function entityFigureOrder(entity) {
   return sortFigures(entity.figures, { col: "fy", dir: "asc" });
 }
 
-// These city reports also contain amounts that would overlap a district
+// These reports also contain amounts that would overlap a district
 // or a more specific annual report. Keep their highlighted evidence accessible.
 let collectionScope;
 function attachCollectionScope(head, name, missing = false) {
@@ -1817,9 +1817,10 @@ function attachCollectionScope(head, name, missing = false) {
   collectionScope.then(entries => {
     const entry = entries[name];
     if (!entry?.rows?.length || !head.isConnected) return;
+    const district = entry.rows[0].entity_type === "special_district";
     if (missing) {
       const county = entry.rows[0].entity_type === "county";
-      const agency = county ? name.replace(/^County of /, "").replace(/ County$/, "") + " County"
+      const agency = district ? name : county ? name.replace(/^County of /, "").replace(/ County$/, "") + " County"
         : /^Town of /.test(name) ? name.slice(8) + " town"
         : / (city|town)$/.test(name) ? name : name.replace(/^City of /, "") + " city";
       head.className = "dossier-head";
@@ -1828,7 +1829,7 @@ function attachCollectionScope(head, name, missing = false) {
         el("h2", {text:name}),
         el("p", {class:"note", text:"The amounts below are excluded from local impact fee collections. The source notes explain what they cover."}),
         el("div", {class:"dossier-actions"},
-          el("a", {class:"btn", href:hrefWith({view:"coverage", ccls:"municipal", cyr:"all", cq:agency}), text:"See municipal records and gaps"})));
+          el("a", {class:"btn", href:hrefWith({view:"coverage", ccls:district ? "special" : "municipal", cyr:"all", cq:agency}), text:district ? "See district records and gaps" : "See municipal records and gaps"})));
     }
     const links = entry.rows.map(r => {
       const url = dataUrl(r.outlined_figure_pdf);
@@ -1843,7 +1844,7 @@ function attachCollectionScope(head, name, missing = false) {
     });
     const sources = (entry.references || []).map(r => el("li", {},
       el("a", {href:dataUrl(r.pdf), target:"_blank", rel:"noopener", text:r.title})));
-    const kind = entry.rows[0].entity_type === "county" ? "county" : "city";
+    const kind = district ? "district" : entry.rows[0].entity_type === "county" ? "county" : "city";
     const details = el("details", { class:"year-guide collection-scope" },
       el("summary", { text:"Reported amounts excluded from the " + kind + " sum (" + links.length + ")" }),
       el("p", { text:entry.detail }), el("ul", {}, links),
