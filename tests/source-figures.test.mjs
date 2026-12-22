@@ -42,7 +42,10 @@ const app = readFileSync(process.env.MFA_TEST_APP || new URL("../app.js", import
 const declared = (name, after) => app.slice(app.indexOf("function " + name + "("), app.indexOf(after, app.indexOf("function " + name + "(")));
 let shown, nodes, clicked, written, checked;
 const state = { doc: "B", view: "sources", pg: null };
+const issuer = /const ELK_GROVE_ISSUER_URL = "([^"]+)";/.exec(app)?.[1];
+assert.ok(issuer?.startsWith("https://elkgrove.gov/"));
 const ctx = {
+  ELK_GROVE_ISSUER_URL: issuer,
   model, state, sourceFigureOccurrences, URL, location: { href: "https://example.test/" },
   el: (tag, props, ...children) => ({ tag, props, children }),
   panelTop: (buttons) => ({ tag: "top", children: buttons }),
@@ -51,7 +54,7 @@ const ctx = {
   officialUrl: (_source, page) => "/official#page=" + page,
   publicationTypeLabel: () => "Report",
   fmtFy: (v) => v, fmtInt: String, fmtBytes: String, fmtUsd: String,
-  entityFilterLink: () => "", fileLink: () => "", ensureViewer: () => ({}),
+  entityFilterLink: () => "", fileLink: (href, label) => ({ tag: "assetlink", props: { href, label } }), ensureViewer: () => ({}),
   viewerRoot: null, section: (_title, ...children) => ({ tag: "section", children }),
   para: () => null, ensureManifest: async () => null,
   ensureFileMeta: async () => (path) => ({ sha256: path + "-hash", bytes: 50 }),
@@ -91,3 +94,10 @@ canonicalBtn.props.onclick();
 assert.equal(clicked.id, "canonical-fee");
 assert.equal(clicked.opts.list.length, 1);
 console.log("matched document page, live drawer callback, independent outline, pinned copy link, and canonical dedupe passed");
+
+assert.equal(all(nodes).find((n) => n.tag === "assetlink")?.props.label, "Original report");
+assert.equal(all(nodes).some((n) => n.tag === "small"),false);
+runDrawer({ replaceChildren: (...children) => { nodes = children; } }, { ...src, source_pdf: issuer });
+await new Promise((resolve) => setImmediate(resolve));
+assert.equal(all(nodes).find((n) => n.tag === "assetlink")?.props.label, "Verified issuer PDF");
+assert.match(all(nodes).find((n) => n.tag === "small")?.props.text, /Official Elk Grove copy/);

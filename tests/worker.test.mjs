@@ -3,7 +3,7 @@
 // a stub for the cached Release entrypoint and a mocked fetch.
 
 import assert from "node:assert/strict";
-import { handleGateway, handleRelease, route, RELEASE_PATH, requestShape, documentKey, OPEN_PATHS } from "../worker/release.js";
+import { handleGateway, handleRelease, route, RELEASE_PATH, requestShape, documentKey, OPEN_PATHS, ELK_GROVE_ISSUER_PATH, ELK_GROVE_ISSUER_URL } from "../worker/release.js";
 import { addressKey } from "../worker/gate.js";
 import { checkGate } from "../worker/gate.contract.mjs";
 
@@ -431,3 +431,41 @@ await checkGate({
 }
 
 console.log("worker tests passed");
+
+// The single official issuer exception never opens arbitrary URLs, bypasses
+// the gateway, leaks GitHub credentials, or creates different cache fetches
+// for HEAD and ranges. This CI suite uses no network and no archived PDF.
+{
+  const exact = "/issuer/elk-grove-bdddd857cdc6.pdf";
+  assert.equal(ELK_GROVE_ISSUER_PATH, exact);
+  assert.equal(documentKey(route(exact)), "issuer:elk-grove-bdddd857cdc6");
+  for (const bad of ["/issuer/elk-grove-other.pdf", exact + "/next", exact.replace(".pdf", ".PDF"), "/issuer/%65lk-grove-bdddd857cdc6.pdf"]) assert.equal(route(bad), null);
+  const noOrigin = await gateway(exact);
+  assert.equal(noOrigin.res.status, 403);
+  assert.equal(noOrigin.sent.length, 0);
+  const noSession = await gateway(exact, { headers: { Origin: SITE }, e: env({ REQUIRE_SESSION: "true" }) });
+  assert.equal(noSession.res.status, 401);
+  assert.equal(noSession.sent.length, 0);
+  for (const [method, Range, query] of [["GET", undefined, ""], ["HEAD", undefined, "?a=b"], ["GET", "bytes=0-79", "?a=c"], ["GET", "bytes=80-159", "?a=d"]]) {
+    const c = await gateway(exact + query, { method, headers: { Origin: SITE, ...(Range ? { Range } : {}) }, reply: () => new Response("Unverified", {status: 502}) });
+    assert.equal(c.res.status,502);
+    assert.equal(c.sent.length,1);
+    assert.equal(c.sent[0].method,"GET");
+    assert.equal(c.sent[0].headers.get("Range"),null);
+    assert.equal(new URL(c.sent[0].url).pathname,exact);
+    assert.equal(new URL(c.sent[0].url).search,"");
+  }
+  for (const upstream of [
+    () => new Response(null,{status:302,headers:{Location:"https://wrong.invalid/"}}),
+    () => new Response("incorrect PDF body"),
+    () => new Response("failure",{status:403}),
+  ]) {
+    const c = await release(exact,{e:{MFA_DATA_TOKEN:"never-forward"},upstream});
+    assert.equal(c.res.status,502);
+    assert.equal(c.calls.length,1);
+    assert.equal(c.calls[0].url,ELK_GROVE_ISSUER_URL);
+    assert.equal(c.calls[0].init.redirect,"manual");
+    const hdr = new Headers(c.calls[0].init.headers);
+    for (const k of ["Authorization","Cookie","Range"]) assert.equal(hdr.has(k),false);
+  }
+}

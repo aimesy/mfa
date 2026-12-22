@@ -40,6 +40,12 @@ const ASSET_MAP = "public, max-age=600";
 const API_VERSION = "2022-11-28";
 const NO_STORE = "no-store";
 
+// One immutable public City issuer document; never derive an upstream URL from input.
+export const ELK_GROVE_ISSUER_PATH = "/issuer/elk-grove-bdddd857cdc6.pdf";
+export const ELK_GROVE_ISSUER_URL = "https://elkgrove.gov/sites/default/files/city-files/city-government/city-council/council-meetings/resolutions/2026/09-23-26-8-2-2026-202.pdf";
+const ELK_GROVE_ISSUER_SHA = "bdddd857cdc630284df012840d35eba11c80c6b5484b866678d13a67a76106b3";
+const ELK_GROVE_ISSUER_BYTES = 3497898;
+
 // The flood guard for each address (an IPv4 address, or an IPv6 /64): a
 // "file" is a request without a byte range; a "slice" is one byte range of a
 // file (the viewer reads big reports in 256 KB slices). Each has a limit a
@@ -68,6 +74,7 @@ export const OPEN_PATHS = [];
 // and reports: release assets, and any PDF in the repository. The key names
 // one document whatever the ref or byte range.
 export function documentKey(target) {
+  if (target?.kind === "elk-grove-issuer") return "issuer:elk-grove-bdddd857cdc6";
   if (target?.kind === "asset") return `asset:${target.tag}/${target.name}`;
   if (target?.kind === "file" && /\.pdf$/i.test(target.path)) return `file:${target.path}`;
   return null;
@@ -85,6 +92,7 @@ const ROBOTS = "User-agent: *\nDisallow: /\n";
 // Which file a path names: { kind: "robots" | "ref" | "session" | "file", ref, path },
 // { kind: "asset", tag, name }, or null for anything the viewer would never ask for.
 export function route(pathname) {
+  if (pathname === ELK_GROVE_ISSUER_PATH) return { kind: "elk-grove-issuer" };
   if (pathname === "/robots.txt") return { kind: "robots" };
   if (pathname === "/ref") return { kind: "ref" };
   if (pathname === "/session") return { kind: "session" };
@@ -229,7 +237,17 @@ export async function handleGateway(request, env, { release, counters, fetchImpl
   const headers = {};
   const range = request.headers.get("Range");
   if (range) headers.Range = range;
-  const res = await release(new Request(new URL(url.pathname, url.origin), { method, headers }));
+  // Always ask the cache for the same fully verified object for this one
+  // issuer PDF. Distinct byte ranges and HEAD must not cause upstream misses.
+  const issuer = target.kind === "elk-grove-issuer";
+  let res = await release(new Request(new URL(url.pathname, url.origin),
+    issuer ? { method: "GET" } : { method, headers }));
+  if (issuer && method === "HEAD" && res.status !== 200) {
+    if (res.body) await res.body.cancel();
+    res = new Response(null, res);
+  } else if (issuer && res.status === 200) {
+    res = await shapeElkGroveIssuerResponse(res, request);
+  }
 
   const out = new Response(res.body, res);
   // Keep shared caching inside Release. A document must pass the session
@@ -363,6 +381,106 @@ async function assetResponse(request, target, env, fetchImpl, lookup) {
 // Release entrypoint. Fetches one file, one release asset, or the commit at
 // main from GitHub. `lookup(tag)` answers a release's name -> id map (null if
 // there is no such release); index.js routes it through the cached /_assets/<tag>.
+
+// Serve byte ranges only after verifying the complete exact response. Do not
+// forward credentials, cookies, Range, or redirects to the fixed issuer.
+
+const elkGroveInFlight = new WeakMap();
+async function verifiedElkGroveIssuerBytes(fetchImpl) {
+  const res = await fetchImpl(ELK_GROVE_ISSUER_URL, {
+    method: "GET", redirect: "manual", signal: AbortSignal.timeout(15000),
+    headers: { Accept: "application/pdf", "Accept-Encoding": "identity" },
+  });
+  const n = res.headers.get("Content-Length");
+  if (res.status !== 200 || !res.body || (n !== null && n !== String(ELK_GROVE_ISSUER_BYTES))) {
+    if (res.body) await res.body.cancel();
+    throw Error("issuer unavailable");
+  }
+  const bytes = new Uint8Array(ELK_GROVE_ISSUER_BYTES);
+  const reader = res.body.getReader();
+  let filled = 0;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (filled + value.length > bytes.length) {
+        await reader.cancel();
+        throw Error("issuer length mismatch");
+      }
+      bytes.set(value, filled);
+      filled += value.length;
+    }
+  } finally { reader.releaseLock(); }
+  if (filled !== bytes.length) throw Error("issuer length mismatch");
+  const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
+    .map(v => v.toString(16).padStart(2, "0")).join("");
+  if (digest !== ELK_GROVE_ISSUER_SHA) throw Error("issuer digest mismatch");
+  return bytes;
+}
+async function elkGroveIssuerResponse(request, fetchImpl) {
+  if (request.method !== "GET" || request.headers.has("Range")) return plain(405, "Method not allowed\n");
+  let pending = elkGroveInFlight.get(fetchImpl);
+  if (!pending) {
+    pending = verifiedElkGroveIssuerBytes(fetchImpl);
+    elkGroveInFlight.set(fetchImpl, pending);
+  }
+  try {
+    const bytes = await pending;
+    return new Response(bytes, { headers: {
+      "Content-Type": "application/pdf", "X-Content-Type-Options": "nosniff",
+      "Accept-Ranges": "bytes", "Cache-Control": ASSET, "Content-Length": String(bytes.length),
+      "ETag": '"' + ELK_GROVE_ISSUER_SHA + '"',
+    } });
+  } catch {
+    return plain(502, "Verified issuer PDF unavailable\n");
+  } finally {
+    if (elkGroveInFlight.get(fetchImpl) === pending) elkGroveInFlight.delete(fetchImpl);
+  }
+}
+
+async function shapeElkGroveIssuerResponse(res, request) {
+  // Cached object was verified before storage. Treat unexpected cache metadata
+  // as a failure; do not serve a response from a different document.
+  const n = ELK_GROVE_ISSUER_BYTES;
+  if (res.headers.get("ETag") !== '"' + ELK_GROVE_ISSUER_SHA + '"' ||
+      res.headers.get("Content-Length") !== String(n) || res.headers.get("Content-Type") !== "application/pdf") {
+    if (res.body) await res.body.cancel();
+    return plain(502, "Verified issuer PDF unavailable\n");
+  }
+  const range = request.headers.get("Range");
+  if (range === null) {
+    if (request.method !== "HEAD") return res;
+    if (res.body) await res.body.cancel();
+    return new Response(null, res);
+  }
+  const m = /^bytes=(\d{0,16})-(\d{0,16})$/.exec(range);
+  let start = 0, end = n - 1;
+  if (m && (m[1] || m[2])) {
+    if (m[1]) {
+      start = Number(m[1]);
+      if (m[2]) end = Math.min(end, Number(m[2]));
+    } else {
+      start = Math.max(0, n - Number(m[2]));
+    }
+  } else { start = n; }
+  if (start >= n || end < start) {
+    if (res.body) await res.body.cancel();
+    return plain(416, "Range not satisfiable\n", { "Content-Range": "bytes */" + n });
+  }
+  const headers = new Headers(res.headers);
+  headers.set("Content-Range", "bytes " + start + "-" + end + "/" + n);
+  headers.set("Content-Length", String(end - start + 1));
+  if (request.method === "HEAD") {
+    if (res.body) await res.body.cancel();
+    return new Response(null, { status: 206, headers });
+  }
+  try {
+    const buf = await res.arrayBuffer();
+    if (buf.byteLength !== n) return plain(502, "Verified issuer PDF unavailable\n");
+    return new Response(buf.slice(start, end + 1), { status: 206, headers });
+  } catch { return plain(502, "Verified issuer PDF unavailable\n"); }
+}
+
 export async function handleRelease(request, env, fetchImpl = fetch, lookup = async () => undefined) {
   const url = new URL(request.url);
 
@@ -394,6 +512,7 @@ export async function handleRelease(request, env, fetchImpl = fetch, lookup = as
   }
 
   if (target.kind === "asset") return assetResponse(request, target, env, fetchImpl, lookup);
+  if (target.kind === "elk-grove-issuer") return elkGroveIssuerResponse(request, fetchImpl);
 
   const extra = {};
   const range = request.headers.get("Range");

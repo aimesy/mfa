@@ -270,7 +270,11 @@ async function resolveRef() {
   cfg.ref = DEFAULT_BRANCH;
 }
 
+const ELK_GROVE_ISSUER_URL = "https://elkgrove.gov/sites/default/files/city-files/city-government/city-council/council-meetings/resolutions/2026/09-23-26-8-2-2026-202.pdf";
+const ELK_GROVE_ISSUER_PATH = "issuer/elk-grove-bdddd857cdc6.pdf";
+
 function safePath(path) {
+  if (path === ELK_GROVE_ISSUER_URL) return ELK_GROVE_ISSUER_PATH;
   if (typeof path !== "string" || path.includes("..")) return null;
   if (path.startsWith(ASSET_URL_ROOT)) {
     const asset = path.slice(ASSET_URL_ROOT.length);
@@ -283,7 +287,7 @@ function dataUrl(path) {
   const p = safePath(path);
   if (!p) return null;
   if (cfg.local) return new URL(p, cfg.base).href;
-  return ASSET_PATH.test(p) ? `${DATA_ROOT}${p}` : `${DATA_ROOT}${cfg.ref}/${p}`;
+  return (ASSET_PATH.test(p) || p === ELK_GROVE_ISSUER_PATH) ? `${DATA_ROOT}${p}` : `${DATA_ROOT}${cfg.ref}/${p}`;
 }
 
 // Same-page link that keeps the data source (?data= or a pinned ?ref=) and
@@ -4617,7 +4621,8 @@ function renderDocPanel(panel, src) {
         ` · ${fmtInt(src._pages || 0)} pages · ${fmtBytes(src._bytes)}`)),
     ensureViewer() && viewerRoot,
     el("div", { class: "ev-files" },
-      fileLink(src.source_pdf, "Original report"),
+      fileLink(src.source_pdf, src.source_pdf === ELK_GROVE_ISSUER_URL ? "Verified issuer PDF" : "Original report"),
+      src.source_pdf === ELK_GROVE_ISSUER_URL ? el("small", { text: "Official Elk Grove copy, checked against the recorded SHA-256." }) : null,
       off ? el("a", { href: off, target: "_blank", rel: "noopener", text: "Official source ↗" }) : null),
     el("div", { class: "details" },
       section(`Figure records (${occurrences.length})`,
