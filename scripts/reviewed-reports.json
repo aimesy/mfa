@@ -1,5 +1,5 @@
 {
-  "commit": "bff2312a71f65bea08b7b41c4e025ffd4da7963c",
+  "commit": "710d743f05af02ef4e859e485d3fe0a4c7cff48f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -58848,6 +58848,16 @@
         "ledger": false
       },
       {
+        "agency": "Lincoln city",
+        "county": "Placer",
+        "status": "collections",
+        "detail": "Twelve fees total $12,138,566. Lincoln includes $4,992 in Quimby park fees and $166,175 in oak tree fees outside the Mitigation Fee Act. The other ten entries total $11,967,399.",
+        "names": [
+          "City of Lincoln"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Live Oak city",
         "county": "Sutter",
         "status": "collections",
@@ -59184,6 +59194,16 @@
         "ledger": true
       },
       {
+        "agency": "Oakland city",
+        "county": "Alameda",
+        "status": "collections",
+        "detail": "Four Table 1 amounts total $888,892, including an explicit zero. The housing subtotal is excluded. Refunds and two closing balances do not reconcile.",
+        "names": [
+          "City of Oakland"
+        ],
+        "ledger": false
+      },
+      {
         "agency": "Orange County",
         "county": "Orange",
         "status": "collections",
@@ -59452,6 +59472,16 @@
         "detail": "Includes water capacity. Excludes interest and accounts showing dashes.",
         "names": [
           "City of Rohnert Park"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "Roseville city",
+        "county": "Placer",
+        "status": "collections",
+        "detail": "Twenty fee entries total $38,273,511. Four other entries are excluded because of mixed revenue, program scope, recipient or potential overlap. The city and county hold separate traffic fee accounts.",
+        "names": [
+          "City of Roseville"
         ],
         "ledger": false
       },

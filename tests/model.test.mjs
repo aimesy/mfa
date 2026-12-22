@@ -20,6 +20,9 @@ assert.equal(fmtFy('["2020-21"]'), "2020–21");
 assert.equal(fmtFy('["2020-21", "partial"]'), '["2020-21", "partial"]');
 assert.equal(fmtFy("[see note]"), "[see note]");
 assert.equal(fmtFy("2021-22"), "2021–22");
+assert.equal(fmtFy("['2021-22', '2022-23']"), "2021–22, 2022–23");
+assert.equal(fmtFy("['2021-22', 'memo']"), "['2021-22', 'memo']");
+assert.equal(fmtFy("['2021-22';'2022-23']"), "['2021-22';'2022-23']");
 
 // CSV: quoted commas, doubled quotes, embedded CRLF, BOM
 {

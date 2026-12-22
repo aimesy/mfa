@@ -752,8 +752,8 @@ a.badge.tag:hover { border-color: var(--ink-3); background: var(--paper-3); text
 .funds-view .funds-note { max-width: 92ch; font-size: 0.74rem; margin: 0.2rem 0 0.4rem; }
 .funds-search { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.2rem 0 0.45rem; }
 .funds-count { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-3); }
-.funds-head .back { font-family: var(--font-mono); font-size: 0.68rem; }
-.funds-head h2 { font-family: var(--font-serif); font-size: 1.35rem; margin: 0.35rem 0 0.2rem; }
+.dossier-head.funds-head { position: static; padding: 0; }
+.matrix.funds-grid td { min-width: auto; }
 .funds-grid tbody th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
 .funds-cell .ev-links { margin-top: 0.15rem; }
 .funds-amt { display: flex; justify-content: flex-end; align-items: baseline; gap: 0.3rem; }

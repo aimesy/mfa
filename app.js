@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, publisherPage } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, publisherPage, attachAccountSources, sourceInventory } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -392,7 +392,7 @@ function parseSort(raw, def, allowed) {
 
 const ENTITY_SORTS = ["name", "type", "county", "years", "figures", "fees", "sources", "sum"];
 const FEE_SORTS = ["entity", "fee", "category", "years", "last", "figures", "sum"];
-const SOURCE_SORTS = ["agency", "title", "type", "fy", "pages", "bytes", "figures"];
+const SOURCE_SORTS = ["agency", "title", "type", "fy", "pages", "bytes", "figures", "fundRows"];
 // The Schedules tab's defaults (lib/schedules-view.js), left out of the URL.
 const SCHEDULE_DEFAULTS = { sort: "agency", dir: "asc", page: "1" };
 
@@ -675,6 +675,21 @@ function ensureFileMeta() {
     .then(([m, hashes]) => (path) => m?.files.get(path) || (hashes?.has(path) ? { path, sha256: hashes.get(path) } : null));
 }
 
+// The compact page directory avoids having to load the entire fund CSV.
+// Historic releases may omit it.
+async function accountSourceDirectory() {
+  const path = "sources/fund-references.json";
+  const { files } = await ensureManifest();
+  const entry = files.get(path);
+  if (!entry) return null;
+  const text = await fetchText(path);
+  const body = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", body);
+  const sha = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+  if (sha !== entry.sha256 || body.byteLength !== entry.bytes) throw Error("Unverified account directory");
+  return [JSON.parse(text), files.get("data/fee-account-figures.csv")?.sha256];
+}
+
 async function boot() {
   try {
     // A key from a #key= link is redeemed with a check; otherwise the first
@@ -687,16 +702,18 @@ async function boot() {
     await resolveRef();
     renderReleaseLabel();
     showLoading("Loading", "Reading release.");
-    const [feeText, sourceText, municipalIndex] = await Promise.all([
+    const [feeText, sourceText, municipalIndex, accountIndex] = await Promise.all([
       fetchText("data/reported-fee-collections.csv"),
       fetchText("sources/index.csv"),
       fetchJson("data/municipal-years.json").catch(err => { console.warn(err); return null; }),
+      accountSourceDirectory().catch(err => { console.warn(err); return null; }),
     ]);
     const fees = parseCsvObjects(feeText);
     const sources = parseCsvObjects(sourceText);
     indexMunicipalYears(municipalIndex);
     columns = fees.columns;
     model = buildModel(fees.rows, sources.rows);
+    model.accountSources = Boolean(accountIndex && attachAccountSources(model, ...accountIndex));
     if (model.problems.length) console.warn("Figure groups without exactly one primary row:", model.problems);
     indexPages();
     const given = new URLSearchParams(location.search);
@@ -1389,7 +1406,7 @@ function toggleSort(sort, col, numeric) {
   return { col, dir: numeric ? "desc" : "asc" };
 }
 
-const NUMERIC_SORTS = new Set(["value", "fy", "sum", "figures", "fees", "sources", "years", "pages", "bytes"]);
+const NUMERIC_SORTS = new Set(["value", "fy", "sum", "figures", "fees", "sources", "years", "pages", "bytes", "fundRows"]);
 
 // ------------------------------------------------------------ FIGURES
 
@@ -1513,8 +1530,13 @@ function filterToEntity(name) {
 
 function entityFilterLink(name, keepPanel = false) {
   const page = model.entityByName.has(name);
-  // An agency with reports but no figures has no page to open.
-  if (!page && entityFiltered(name)) return name;
+  // A fund-only recipient can still open its own year-by-year account
+  // matrix. Keep the exact recipient spelling from the verified CSV.
+  if (!page && entityFiltered(name)) {
+    if (!model.fundAgencies?.has(name)) return name;
+    return el("a", { class: "entity-link", href: hrefWith({ view: "funds", fa: name }),
+      text: name, title: "Open this agency’s fund accounts" });
+  }
   return el("a", {
     class: "entity-link", href: entityFiltered(name) ? entityHref(name) : entityFilterHref(name), text: name,
     onclick: (ev) => {
@@ -2265,7 +2287,7 @@ function sourceTypeNorm(v) {
   return v !== NONE && /^[a-z0-9_]+$/.test(v) ? publicationTypeLabel(v) : v;
 }
 
-function relatedSourceFigures(s) {return [...(model.figuresBySource.get(s.source_id)||[])];}
+function relatedSourceFigures(s) {return [...(model.figuresBySource.get(s._docKey)||[])];}
 
 function sourceMatches(f) {
   const q = (f.sq || "").trim().toLowerCase();
@@ -2286,7 +2308,7 @@ function sourceRows(f = TABS.sources.filter()) {
   const d = dir === "asc" ? 1 : -1;
   const key = {
     agency: (s) => s.receiving_entity, title: (s) => s.publication_title, type: (s) => s.publication_type,
-    fy: (s) => s.covers_fiscal_year, pages: (s) => s._pages || 0, bytes: (s) => s._bytes || 0, figures: (s) => s._figures,
+    fy: (s) => s.covers_fiscal_year, pages: (s) => s._pages || 0, bytes: (s) => s._bytes || 0, figures: (s) => s._figures, fundRows: (s) => s._fundRows || 0,
   }[col];
   list = [...list].sort((a, b) => {
     const x = key(a);
@@ -2304,10 +2326,12 @@ function sourcesTable(list, { compact = false, sortable = false } = {}) {
   const body = el("tbody");
   for (const src of list) {
     const off = officialUrl(src.official_source_url);
+    const accounts = src._accounts;
+    const accountTitle = accounts?.map(a => a.name + " • " + fmtInt(a.primary) + " primary of " + fmtInt(a.records) + " fund rows").join("\n");
     body.append(el("tr", {
-      class: src.source_id === state.doc ? "selected-row" : "",
-      dataset: { doc: src.source_id },
-      onclick: (ev) => { if (!entityCellClick(ev) && !ev.target.closest("a,button")) openDoc(src.source_id); },
+      class: src._docKey === state.doc ? "selected-row" : "",
+      dataset: { doc: src._docKey },
+      onclick: (ev) => { if (!entityCellClick(ev) && !ev.target.closest("a,button")) openDoc(src._docKey); },
     },
       compact ? null : el("td", { class: "col-entity" }, entityFilterLink(src.receiving_entity)),
       el("td", { class: "col-title", title: src.publication_title, text: src.publication_title }),
@@ -2316,17 +2340,25 @@ function sourcesTable(list, { compact = false, sortable = false } = {}) {
       el("td", { class: "num", text: src._pages ? fmtInt(src._pages) : "" }),
       el("td", { class: "num", text: fmtBytes(src._bytes) }),
       el("td", { class: "num" }, src._figures ? el("a", {
-        href: figuresHref({ source: src.source_id, sort: "page.asc" }),
+        href: figuresHref({ source: src._docKey, sort: "page.asc" }),
         title: "Show these figures in table",
-        onclick: (ev) => { ev.preventDefault(); showSourceFigures(src.source_id); },
+        onclick: (ev) => { ev.preventDefault(); showSourceFigures(src._docKey); },
         text: fmtInt(src._figures),
       }) : "0"),
+      model.accountSources ? el("td", { class: "num" },
+        !accounts ? "—" : accounts.length === 1 ? el("a", {
+          href: hrefWith({ view: "funds", fa: accounts[0].name }),
+          title: accountTitle, text: fmtInt(src._fundRows),
+        }) : el("button", {
+          class: "btn", type: "button", title: accountTitle, text: fmtInt(src._fundRows),
+          onclick: () => openDoc(src._docKey),
+        })) : null,
       el("td", { class: "col-evidence" }, el("span", { class: "ev-links" },
-        el("button", { class: "pdf-btn", type: "button", text: "Open", title: "Open report", onclick: () => openDoc(src.source_id) }),
+        el("button", { class: "pdf-btn", type: "button", text: "Open", title: "Open report", onclick: () => openDoc(src._docKey) }),
         off ? el("a", { class: "pdf-btn ext", href: off, target: "_blank", rel: "noopener", title: "Official source", "aria-label": "Official source", text: "↗" }) : null)),
     ));
   }
-  if (!list.length) body.append(el("tr", { class: "empty-row" }, el("td", { colspan: compact ? 7 : 8, text: "No source matches." })));
+  if (!list.length) body.append(el("tr", { class: "empty-row" }, el("td", { colspan: (compact ? 7 : 8) + Number(model.accountSources), text: "No source matches." })));
   return el("div", { class: "table-scroll" }, el("table", { class: `grid sources-grid ${compact ? "compact" : ""}` },
     el("thead", {}, el("tr", {},
       compact ? null : th("Agency", "agency", "col-entity", "sentity"),
@@ -2336,6 +2368,7 @@ function sourcesTable(list, { compact = false, sortable = false } = {}) {
       th("Pages", "pages", "num"),
       th("Size", "bytes", "num"),
       th("Figures", "figures", "num"),
+      model.accountSources ? th("Fund rows", "fundRows", "num") : null,
       el("th", { scope: "col", class: "col-evidence" }, el("span", { class: "col-label", text: "Report" })))),
     body));
 }
@@ -2351,12 +2384,13 @@ function showSourceFigures(sourceId) {
 
 function renderSources(content) {
   const list = sourceRows();
-  const pages = list.reduce((s, x) => s + (x._pages || 0), 0);
+  const { files, pages } = sourceInventory(list);
   content.append(
     el("div", { class: "result-bar" },
-      el("span", { class: "count" }, countOf(list.length, model.sources.length, "publication", filtersActive(TABS.sources.filter())), ` · ${fmtInt(pages)} pages`),
+      el("span", { class: "count" }, countOf(list.length, model.sources.length, "publication", filtersActive(TABS.sources.filter())), ` · ${fmtInt(files)} distinct PDF${files === 1 ? "" : "s"} · ${fmtInt(pages)} pages`),
       el("span", { class: "active-filters" }, searchTag(state.sq, () => setFilter("sources", "sq", "")), boxTags("sources")),
       districtNote()),
+    model.accountSources ? el("p", { class: "note", text: "Fund rows include repeat appearances in the same or later reports. The Funds tab uses primary entries. Several publications can share one PDF." }) : null,
     sourcesTable(list, { sortable: true }),
   );
 }
@@ -4394,7 +4428,7 @@ function renderPanel() {
   if (fig) {
     document.querySelectorAll(`[data-id="${CSS.escape(fig.id)}"]`).forEach((n) => n.classList.add(n.matches("tr") ? "selected-row" : "selected"));
   } else {
-    document.querySelectorAll(`tr[data-doc="${CSS.escape(src.source_id)}"]`).forEach((n) => n.classList.add("selected-row"));
+    document.querySelectorAll(`tr[data-doc="${CSS.escape(src._docKey)}"]`).forEach((n) => n.classList.add("selected-row"));
   }
   const list = fig ? panelContextList() : [];
   const key = JSON.stringify([state.figure, state.doc, state.tab, list.indexOf(state.figure), list.length]);
@@ -4488,7 +4522,7 @@ async function showFigureEvidence(fig) {
       outlineInFile: true,
       mismatchNote: "Recorded rectangle doesn't match drawn outline. No marker added.",
       boxesForPage: () => [figureBox(fig, true)],
-      goToDocument: () => openDoc(p.source_id, state.pg || fig.page),
+      goToDocument: () => openDoc(p._docKey || p.source_id, state.pg || fig.page),
     });
   } else {
     const m = meta(p.source_pdf);
@@ -4502,7 +4536,7 @@ async function showFigureEvidence(fig) {
       outlineInFile: false,
       mismatchNote: "No box: recorded rectangle doesn't match outline. See Outlined page.",
       boxesForPage: (n) => figuresOnPage(p.source_pdf, n).map((f) => figureBox(f, f.id === fig.id)),
-      goToDocument: () => openDoc(p.source_id, state.pg || fig.page),
+      goToDocument: () => openDoc(p._docKey || p.source_id, state.pg || fig.page),
     });
   }
 }
@@ -4686,7 +4720,7 @@ function renderDocPanel(panel, src) {
       el("div", { class: "kicker", text: `${publicationTypeLabel(src.publication_type)} · FY ${fmtFy(src.covers_fiscal_year)}` }),
       el("h2", { text: src.publication_title }),
       el("div", { class: "sub" },
-        state.view === "sources" || model.entityByName.has(src.receiving_entity)
+        !src._whole && (state.view === "sources" || model.entityByName.has(src.receiving_entity))
           ? entityFilterLink(src.receiving_entity, true)
           : src.receiving_entity,
         ` · ${fmtInt(src._pages || 0)} pages · ${fmtBytes(src._bytes)}`)),
@@ -4696,6 +4730,14 @@ function renderDocPanel(panel, src) {
       src.source_pdf === ELK_GROVE_ISSUER_URL ? el("small", { text: "Official Elk Grove copy, checked against the recorded SHA-256." }) : null,
       off ? el("a", { href: off, target: "_blank", rel: "noopener", text: "Official source ↗" }) : null),
     el("div", { class: "details" },
+      src._accounts ? section("Fund records (" + fmtInt(src._fundRows) + ")",
+        ...src._accounts.map(account => el("p", { class: "note" },
+          el("a", { href: hrefWith({ view: "funds", fa: account.name }), text: account.name }),
+          " • " + fmtInt(account.primary) + " primary of " + fmtInt(account.records) + " rows ",
+          ...account.pages.map(n => el("button", {
+            class: "pdf-btn", type: "button", text: "p." + n,
+            onclick: () => { viewer.goToPage(n); state.pg = n; writeUrl(false); },
+          }))))) : null,
       section(`Figure records (${occurrences.length})`,
         occurrences.length ? el("table", { class: "grid rows" },
           el("thead", {}, el("tr", {}, ["Page", "FY", "Fee program", "Amount"].map((h, i) => el("th", { scope: "col", class: i === 3 ? "num" : "", text: h })))),
@@ -4718,7 +4760,7 @@ function renderDocPanel(panel, src) {
         el("dt", { text: "Official URL" }), el("dd", {}, el("a", { href: officialUrl(src.official_source_url) || "#", target: "_blank", rel: "noopener", class: "wrap", text: src.official_source_url }))))),
   );
   ensureManifest().catch(() => null).then((manifest) => {
-    if (state.doc !== src.source_id) return;
+    if (state.doc !== (src._docKey || src.source_id)) return;
     const m = manifest?.files.get(src.source_pdf);
     viewer.show({
       url: dataUrl(src.source_pdf),
@@ -4962,7 +5004,8 @@ async function tabExport(view, { page = true } = {}) {
         { key: "covers", label: "Covers", value: (s) => coversYears(s).map(fmtFy).join(", ") || s.covers_fiscal_year },
         { key: "pages", label: "Pages", kind: "int", value: (s) => s._pages },
         { key: "figures", label: "Figures", kind: "int", value: (s) => s._figures },
-        { key: "source", label: "Source id", kind: "link", value: (s) => siteLink(s.source_id, { view: "sources", doc: s.source_id }) },
+        ...(model.accountSources ? [{ key: "fund_rows", label: "Fund rows", kind: "int", value: s => s._fundRows ?? null }] : []),
+        { key: "source", label: "Source id", kind: "link", value: (s) => siteLink(s.source_id, { view: "sources", doc: s._docKey }) },
       ],
       csv: [
         { key: "source_id", value: (s) => s.source_id },
@@ -4975,10 +5018,11 @@ async function tabExport(view, { page = true } = {}) {
         { key: "pages", value: (s) => s._pages },
         { key: "bytes", value: (s) => s._bytes },
         { key: "figures", value: (s) => s._figures },
+        ...(model.accountSources ? [{ key: "fund_rows", value: (s) => s._fundRows ?? "" }] : []),
         { key: "official_source_url", value: (s) => officialUrl(s.official_source_url) || "" },
         { key: "retrieved_utc", value: (s) => s.retrieved_utc },
         { key: "source_sha256", value: (s) => s.source_sha256 },
-        { key: "page_url", value: (s) => siteHref({ view: "sources", doc: s.source_id }) },
+        { key: "page_url", value: (s) => siteHref({ view: "sources", doc: s._docKey }) },
       ],
     };
   }

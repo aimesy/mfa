@@ -45,6 +45,13 @@ used for the 72 geographic community college districts. The build checks
 the name, the administrative county in the CDS code and the presence of
 census blocks in that county. Calbright has no geographic district here.
 
+Two fund reports illustrate how to check the issuer. The 2021–22 Liberty
+report on lis.libertysd.org belongs to [Liberty Elementary in Sonoma
+County](https://www.cde.ca.gov/sdprofile/details.aspx?cds=49707970000000).
+The 2024–25 Washington Unified report on washingtonunified.org belongs to
+[Washington Unified in Fresno County](https://sd.cde.ca.gov/schooldirectory/details?cdscode=10767780000000).
+The checks use the district's own report and its state directory entry.
+
 Some unqualified names belong to more than one agency. For example,
 Washington Unified occurs in both Fresno and Yolo counties. When a
 publication supplies the missing county, the viewer checks its recipient,

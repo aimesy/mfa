@@ -353,6 +353,10 @@ if (existsSync(releaseCsv)) {
       assert.equal(record.class, "school");
       assert.equal(record.basis, "boundary");
     }
+    if (s.receiving_entity === "Liberty Elementary") {
+      assert.equal(new URL(s.official_source_url).hostname, "lis.libertysd.org");
+      assert.equal(record.county, "Sonoma");
+    }
     if (s.receiving_entity === "Washington Unified") {
       assert.equal(new URL(s.official_source_url).hostname, "www.washingtonunified.org");
       assert.equal(record.county, "Fresno");
