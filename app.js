@@ -329,7 +329,7 @@ const state = {
   entity: "",
   eq: "", eagency: "", ecat: "", etype: "", ecounty: "",
   esort: { ...DEFAULT_ENTITY_SORT },
-  sq: "", sentity: "", sagencytype: "", scounty: "", stype: "", sfy: "",
+  sq: "", sentity: "", sagencytype: "", scat: "", scounty: "", stype: "", sfy: "",
   ssort: { ...DEFAULT_SOURCE_SORT },
   dch: "ad", dn: "",
   dsort: { ...DEFAULT_DISTRICT_SORT },
@@ -475,6 +475,7 @@ function readState() {
   state.sq = p.get("sq") || "";
   state.sentity = cleanChoice(p.get("sentity"));
   state.sagencytype = cleanChoice(p.get("sagencytype"));
+  state.scat = cleanChoice(p.get("scat"),undefined,categoryParam);
   state.scounty = cleanChoice(p.get("scounty"));
   state.stype = cleanChoice(p.get("stype"), undefined, sourceTypeNorm);
   state.sfy = cleanChoice(p.get("sfy"), fyPart);
@@ -554,7 +555,7 @@ function stateParams({ pinRef = false } = {}) {
       put("fsort", sortParam(state.fsort, DEFAULT_FEE_SORT));
     }
   } else if (state.view === "sources") {
-    put("sq", state.sq); put("sentity", state.sentity); put("sagencytype",state.sagencytype); put("scounty",state.scounty); put("stype", state.stype); put("sfy", state.sfy);
+    put("sq", state.sq); put("sentity", state.sentity); put("sagencytype",state.sagencytype); put("scat",state.scat); put("scounty",state.scounty); put("stype", state.stype); put("sfy", state.sfy);
     put("ssort", sortParam(state.ssort, DEFAULT_SOURCE_SORT));
   } else if (state.view === "districts") {
     put("q",f.q); put("type",f.type); put("county",f.county); put("cat",f.cat); put("scope",f.scope); put("fy",f.fy); put("entity",f.entity);
@@ -950,15 +951,16 @@ const TABS = {
   },
   sources: {
     label: "Sources",
-    filter: () => ({ sq: state.sq, sentity: state.sentity, sagencytype:state.sagencytype, scounty:state.scounty, stype: state.stype, sfy: state.sfy, ad: state.ad, sd: state.sd }),
+    filter: () => ({ sq: state.sq, sentity: state.sentity, sagencytype:state.sagencytype, scat:state.scat, scounty:state.scounty, stype: state.stype, sfy: state.sfy, ad: state.ad, sd: state.sd }),
     rows: (f) => sourceMatches(f),
     set: (k, v) => { state[k] = v; },
-    clear: () => { state.sq = ""; state.sentity = ""; state.sagencytype=""; state.scounty=""; state.stype = ""; state.sfy = ""; },
+    clear: () => { state.sq = ""; state.sentity = ""; state.sagencytype=""; state.scat=""; state.scounty=""; state.stype = ""; state.sfy = ""; },
     agency: (s) => releaseWhere(s.receiving_entity),
-    boxes: ["sentity","sagencytype","scounty","stype","sfy"],
-    tags: ["sentity","sagencytype","scounty","stype","sfy"],
+    boxes: ["sentity","sagencytype","scounty","scat","stype","sfy"],
+    tags: ["sentity","sagencytype","scounty","scat","stype","sfy"],
     defs: {
       sagencytype:{label:"Entity type",value:s=>releaseWhere(s.receiving_entity)[1]?.type,text:noneText(entityTypeLabel)},
+      scat: {...categoryDef(s=>relatedSourceFigures(s).map(f=>f.cat)), note:"Categories from the figures matched to each publication. Unindexed publications are not assigned a category."},
       scounty:{label:"County",value:s=>releaseWhere(s.receiving_entity)[1]?.county,text:noneText(v=>v)},
       sentity: { label: "Jurisdiction", many: true, value: (s) => s.receiving_entity, text: (v) => v },
       stype: { label: "Publication type", value: sourceType, text: noneText((v) => v) },
@@ -1212,7 +1214,7 @@ function renderAll() {
   renderTabs();
   renderToolbar();
   const ck = JSON.stringify([state.view, state.filters, state.sort, state.page, state.pageSize, state.entity, state.ad, state.sd, Boolean(districts),
-    state.eq, state.eagency, state.ecat, state.etype, state.ecounty, state.esort, state.sq, state.sentity, state.sagencytype,state.scounty,state.stype, state.sfy, state.ssort,
+    state.eq, state.eagency, state.ecat, state.etype, state.ecounty, state.esort, state.sq, state.sentity, state.sagencytype,state.scat,state.scounty,state.stype, state.sfy, state.ssort,
     state.fee, state.fq, state.fcat, state.ftype, state.fcounty, state.fentity, state.fsort,
     state.statsYears, state.cyr, state.ccls, state.ctype, state.ccounty, state.cagency, state.cq, state.cstat, state.csort, state.cpage,
     state.dch, state.dn, state.dsort, state.dpsort,
@@ -2195,6 +2197,8 @@ function sourceTypeNorm(v) {
   return v !== NONE && /^[a-z0-9_]+$/.test(v) ? publicationTypeLabel(v) : v;
 }
 
+function relatedSourceFigures(s) {return [...(model.figuresBySource.get(s.source_id)||[])];}
+
 function sourceMatches(f) {
   const q = (f.sq || "").trim().toLowerCase();
   const inDistricts = districtTest(f);
@@ -2202,6 +2206,7 @@ function sourceMatches(f) {
     (!f.sagencytype || matchesChoice(f.sagencytype, releaseWhere(s.receiving_entity)[1]?.type || "")) &&
     (!f.scounty || matchesChoice(f.scounty, releaseWhere(s.receiving_entity)[1]?.county || "")) &&
     (!f.stype || matchesChoice(f.stype, sourceType(s))) &&
+    (!f.scat || relatedSourceFigures(s).some(fig=>matchesCategory(f.scat,fig.cat))) &&
     (!f.sfy || coversMatch(f.sfy, s)) &&
     (!q || s._search.includes(q)) &&
     (!inDistricts || inDistricts(...releaseWhere(s.receiving_entity))));
