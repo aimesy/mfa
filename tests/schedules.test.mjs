@@ -311,6 +311,18 @@ City of Alpha,apartment,total,,,,465.75,yes
     assert.deepEqual(problems(printed), []);
     assert.deepEqual(problems({...printed, rate:text.split("¢")[0].trim()}), ["rate does not match rate_as_printed"]);
   }
+  // Lakewood Ordinance 75-13 § 7331 spells out the cents unit.
+  const peak = {basis:"per_other_unit", rate:"0.15", rate_as_printed:"15 cents",
+    unit_as_printed:"per gallon per day", row_as_printed:"at the rate of 15 cents per gallon per day."};
+  assert.deepEqual(problems(peak), []);
+  assert.equal(displayRate(peak), "15 cents");
+  for (const rate of ["15", "0.015", "0.150", "0.16"])
+    assert.deepEqual(problems({...peak, rate}), ["rate does not match rate_as_printed"]);
+  for (const text of ["$15 cents", "15%", "15, cents", "15 cents.", "15 cents / 20 cents",
+    "15 cents, $8", "0.15 cents", "15 cents per day", "fifteen cents", "15cents"]) {
+    assert.deepEqual(problems({...peak, rate_as_printed:text, row_as_printed:text}),
+      ["rate does not match rate_as_printed"]);
+  }
   assert.deepEqual(problems({rate:"0.203", rate_as_printed:"$20.3¢", row_as_printed:"Rate $20.3¢"}), ["rate does not match rate_as_printed"]);
   assert.deepEqual(problems({rate:"0.33", rate_as_printed:"$.33", row_as_printed:"Commercial $.33"}), []);
   for (const rate of ["50", "0.5", "0.51", "00.50"]) {
