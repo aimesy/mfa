@@ -1,5 +1,5 @@
 {
-  "commit": "021a1b39d66bbb19cdfa93e2c2d2f663ba2bb488",
+  "commit": "18416ad8f730758286d5951c3cdf2b8b0bb8eb5f",
   "reports": [
     {
       "agency": "Anaheim Elementary",
@@ -3795,7 +3795,8 @@
       "group": "municipal",
       "processed": [
         "2014-15",
-        "2015-16"
+        "2015-16",
+        "2016-17"
       ],
       "names": [
         "City of Chico"
@@ -4831,6 +4832,12 @@
       "agency": "Perris city",
       "group": "municipal",
       "processed": [
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
         "2020-21",
         "2021-22",
         "2022-23",
@@ -6603,7 +6610,9 @@
         "2019-20",
         "2020-21",
         "2021-22",
-        "2022-23"
+        "2022-23",
+        "2023-24",
+        "2024-25"
       ],
       "names": [
         "City of Oceanside"
@@ -59821,6 +59830,16 @@
         "detail": "The report gives county TIF and RTCIP collections. The TIF trust account detail is included in the county subtotal.",
         "names": [
           "County of San Diego"
+        ],
+        "ledger": false
+      },
+      {
+        "agency": "San Diego city",
+        "county": "San Diego",
+        "status": "collections",
+        "detail": "The city’s financial report lists $33,054,000 in the Impact Fees fund and $9,453,000 in regional transportation fees. The figures are rounded to thousands and cover part of the city’s programs. The separate $59,269,000 in sales taxes is excluded.",
+        "names": [
+          "City of San Diego"
         ],
         "ledger": false
       },
