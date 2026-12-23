@@ -406,3 +406,5 @@ console.log("Stats reporting-period checks passed.");
 // Run schedule-specific regressions in the standard Pages release check.
 await import("./schedules.test.mjs");
 await import("./mtn-sunny-schedules.test.mjs");
+
+await import("./san-diego-taxonomy.test.mjs");

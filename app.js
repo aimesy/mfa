@@ -5027,6 +5027,14 @@ const figureCsvColumns = () => [
     key: k,
     value: k === "official_source_url" ? (fig) => officialUrl(fig.primary[k]) || "" : (fig) => fig.primary[k],
   })),
+  // Preserve raw release fields above; append the exact classification used
+  // by the viewer's filters instead of replacing the source transcription.
+  { key: "viewer_fee_category", value: (fig) => fig.cat || "" },
+  { key: "viewer_fee_category_label", value: (fig) => categoryLabel(fig.cat) },
+  { key: "viewer_fee_law", value: (fig) => fig.law || "" },
+  { key: "viewer_geographic_scope", value: (fig) => fig.area || "" },
+  { key: "viewer_area_name", value: (fig) => fig.areaName || "" },
+  { key: "viewer_category_inferred", value: (fig) => fig.catInferred ? "true" : "false" },
   { key: "figure_url", value: (fig) => siteHref({ view: "figures", f: fig.id }) },
 ];
 
@@ -5038,6 +5046,8 @@ const FIGURE_REPORT_COLUMNS = [
   { key: "fy", label: "Fiscal year", kind: "fy", value: (f) => f.fy },
   { key: "program", label: "Fee program", value: (f) => f.program },
   { key: "category", label: "Category", value: (f) => (f.cat ? categoryLabel(f.cat) : NOT_CLASSIFIED) },
+  { key: "law", label: "Law", value: (f) => lawLabel(f.law) },
+  { key: "area", label: "Area", value: (f) => f.areaName || areaLabel(f.area) },
   { key: "label", label: "Printed label", value: (f) => f.label },
   { key: "value", label: "Amount", kind: "usd", value: (f) => f.value },
   { key: "figure", label: "Figure", kind: "link", value: (f) => siteLink(`page ${f.primary.printed_page || f.page || ""}`.trim(), { view: "figures", f: f.id }) },
