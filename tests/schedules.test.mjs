@@ -564,6 +564,36 @@ function mount(fetchText, over = {}) {
   return { content, ctx, calls };
 }
 
+// Optional calculation metadata matters even when a fee has no dollar amount.
+// The original 34-column release and the complete 42-column release both parse;
+// searching, raw evidence details, CSV and HTML keep the additional evidence.
+{
+  const { SCHEDULE_OPTIONAL_COLUMNS, SCHEDULE_EXPORT_COLUMNS } = await import("../lib/schedules.js");
+  const fields = { tier_or_band:"East test area", methodology_formula:"appraisal factor times parcel acreage", nexus_study:"Nexus report appendix X", indexing_rule:"ENR July adjustment", exemptions_credits:"Accessory dwelling credit", subtotal_label:"Test subtotal group", subtotal_printed_usd:"100.25", subtotal_components:"3" };
+  const formula = row({ schedule_row_id:"alpha-park-formula", rate:"", rate_as_printed:"See appraisal", row_as_printed:"See appraisal", ...fields });
+  assert.deepEqual(rowProblems(formula), []);
+  const fixture = csvOf([formula], SCHEDULE_EXPORT_COLUMNS);
+  const parsed = parseSchedules(fixture);
+  assert.deepEqual(parsed.rejected, []);
+  assert.equal(parsed.rows.length, 1);
+  for (const q of ["east test area", "appraisal factor", "nexus report", "enr july", "accessory dwelling credit", "subtotal group", "100.25"]) {
+    assert.equal(filterSchedules(parsed.rows,{q}).length,1,q);
+  }
+  const { content, ctx } = mount(fetch => Promise.resolve(fixture));
+  renderSchedules(content,ctx);
+  await settle();
+  for (const v of [fields.indexing_rule, fields.nexus_study, fields.exemptions_credits, fields.subtotal_label]) assert.ok(content.textContent.includes(v),v);
+  const exported = await exportSchedules(ctx,{page:false});
+  assert.equal(exported.rows.length,1);
+  for (const k of SCHEDULE_OPTIONAL_COLUMNS) {
+    const col = exported.csv.find(c=>c.key===k);
+    assert.ok(col, k);
+    assert.equal(col.value(exported.rows[0]), fields[k]);
+  }
+  assert.ok(exported.columns.some(c=>c.label==="Indexing rule" && c.value(exported.rows[0])===fields.indexing_rule));
+  assert.ok(exported.columns.some(c=>c.label==="Exemptions and credits" && c.value(exported.rows[0])===fields.exemptions_credits));
+}
+
 const fetchOk = (text) => async (p) => {
   assert.equal(p, SCHEDULES_PATH);
   return text;
@@ -1023,6 +1053,23 @@ if (contractPath && existsSync(contractPath)) {
   assert.deepEqual(Object.keys(contract.codes.review_status), codes(REVIEW_STATUSES));
   assert.deepEqual(contract.purpose_taxonomy_category, PURPOSE_CATEGORY);
   console.log(`  ${path.basename(contractPath)}: code lists match`);
+}
+
+{
+  const {scheduleCoverage, programEvidenceCounts} = await import("../lib/schedules.js");
+  const city = {name:"City of Alpha",county:"Example",type:"city",cls:"municipal"};
+  const rate = row({review_status:"verified", effective_date:"2026-07-01", end_date:"2027-06-30", date_as_printed:"FY 2026-27"});
+  const formula = row({...rate,schedule_row_id:"formula-a",fee_program:"Park dedication by appraisal",rate:"",rate_as_printed:"Per appraisal",row_as_printed:"Per appraisal",methodology_formula:"land appraisal divided by eligible lots"});
+  const note = row({...formula,schedule_row_id:"not-applicable",fee_program:"Excluded fee",rate_as_printed:"N/A",row_as_printed:"N/A"});
+  const regional = row({...rate,schedule_row_id:"regional",fee_program:"Regional transportation",applicability_conditions:"Regional program • Another Authority"});
+  const proposal = row({...rate,schedule_row_id:"study",fee_program:"Policy proposal",rate_status:"proposed"});
+  const historic = row({...rate,schedule_row_id:"historic",fee_program:"Earlier fee",effective_date:"2020-07-01",end_date:"2021-06-30",date_as_printed:"FY 2020-21"});
+  const noFee = row({...formula,schedule_row_id:"no-fee",fee_program:"No fee printed",rate_as_printed:"No Fee",row_as_printed:"No Fee"});
+  const a = scheduleCoverage([city],[rate,{...rate,schedule_row_id:"second-rate"},formula,note,regional,proposal,historic,noFee],"2026-12-22").records[0];
+  assert.deepEqual(programEvidenceCounts(a),{labels:6,verified:6,withRates:2,current:1,withMethods:1});
+  assert.equal(a.rates,3,"preserve existing rate-cell counts");
+  assert.equal(a.dated,2,"two current cells, one current label");
+  assert.deepEqual(programEvidenceCounts({}),{labels:0,verified:0,withRates:0,current:0,withMethods:0});
 }
 
 console.log("schedules tests passed");
