@@ -40,7 +40,7 @@ import { renderFunds, exportFunds } from "./lib/funds-view.js";
 import { renderEntityPayments, renderRioDellLedger, renderSantaCruzLedger } from "./lib/payments.js";
 import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELECTION_PARTS as SCHEDULE_PARTS } from "./lib/schedules-view.js";
 
-import { scheduleLandUseParam } from "./lib/schedules.js";
+import { scheduleLandUseParam, attachScheduleStatements } from "./lib/schedules.js";
 import { assessedLandUseTag, renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
 import { renderFeeSummaryTables } from "./lib/fee-summary.js";
 import { fiscalFeeTotals, renderFiscalFeeTotals } from "./lib/fiscal-fee-totals.js";
@@ -2990,10 +2990,20 @@ function loadCoverage() {
         const a = municipal.get(r.agency);
         if (a && a.county === r.county) a.excluded = r.before;
       }
-      for (const r of d.scheduleStatements || []) {
-        const a = municipal.get(r.agency);
-        if (a && a.county === r.county) (a.scheduleStatements ??= []).push(r);
+      // Statements belong to the selected release, not the slower-moving
+      // static coverage snapshot. Verify the manifest bytes before parsing,
+      // then verify individual source identities and exact roster scope.
+      let directory = null;
+      try {
+        directory = await verifiedSourceDirectory("data/fee-schedule-statements.json");
+      } catch (err) {
+        console.warn(err);
+        parsedCoverage.scheduleStatementsWarning = "Current release statements could not be verified; showing source-matched earlier statements only.";
       }
+      const statements = directory ? directory[0] : (d.scheduleStatements || []);
+      const {accepted, rejected} = attachScheduleStatements(parsedCoverage.agencies, statements, model.sourceById);
+      parsedCoverage.scheduleStatements = accepted;
+      if (rejected) parsedCoverage.scheduleStatementsWarning = "Some statements did not match a verified source and jurisdiction and were omitted.";
       for (const r of d.openEvidence || []) {
         const a = r.group === "special"
           ? parsedCoverage.agencies.find(item => item.cls === "special" && item.name === r.agency && item.county === r.county)

@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { parseCsvObjects } from "../lib/csv.js";
+import { buildModel } from "../lib/model.js";
+import { attachScheduleStatements, scheduleCoverage } from "../lib/schedules.js";
+const h="a".repeat(64);
+const row={agency:"Test city",county:"Test",label:"Dated statement",detail:"Scope only; no fee rate.",checked:"2026-12-23",source_id:"a",source_sha256:h,url:"https://example.org/doc.pdf"};
+const roster=[{name:"Test city",county:"Test",cls:"municipal",type:"city",names:[]}];
+const sources=new Map([["a",{source_sha256:h}]]);
+const before = scheduleCoverage(roster, [], "2026-12-23");
+const check=attachScheduleStatements(roster,[row,row,{...row,detail:"Distinct program"}, {...row,source_sha256:"0".repeat(64)},{...row,county:"Napa"},{...row,url:"javascript:alert(1)"}],sources);
+assert.deepEqual([check.accepted.length,check.rejected],[2,3]);
+const after=scheduleCoverage(roster, [], "2026-12-23");
+const counts=x=>x.records.map(r=>[r.name,r.rates,r.dated,r.programs,r.parklandFactors]);
+assert.deepEqual(counts(before),counts(after));
+assert.equal(attachScheduleStatements(roster,{},sources).rejected,1);
+assert.equal(attachScheduleStatements([...roster,...roster], [row],sources).rejected,1);
+// Optional exact-release regression inputs, stored outside the static viewer.
+const root=process.env.MFA_STATEMENT_FIXTURE_ROOT;
+if(root){
+ const read=name=>readFileSync(path.join(root,name),"utf8");
+ const d=JSON.parse(read("coverage-live-baseline.json"));
+ const current=JSON.parse(read("baseline-statements.json"));
+ const src=parseCsvObjects(read("baseline-source-index.csv")).rows;
+ const {sourceById}=buildModel([],src);
+ const col=Object.fromEntries(d.columns.map((c,i)=>[c,i]));
+ const actualRoster=d.agencies.map(a=>({name:a[col.name],county:d.counties[a[col.county]],cls:d.classes[a[col.class]].key,type:d.types[a[col.type]],names:a[col.release_names]||[]}));
+ const beforeActual=scheduleCoverage(actualRoster, [], "2026-12-23");
+ assert.equal(attachScheduleStatements(actualRoster.map(r=>({...r})),d.scheduleStatements,sourceById).accepted.length,25);
+ const actual=attachScheduleStatements(actualRoster,current,sourceById);
+ assert.equal(actual.accepted.length,72);
+ assert.equal(actual.rejected,0);
+ for(const name of ["Bradbury city","Lassen County","Vernon city","Siskiyou County","Tehama city"]) assert.ok(actualRoster.find(a=>a.name===name).scheduleStatements?.length,name);
+ assert.equal(actualRoster.find(a=>a.name==="Siskiyou County").scheduleStatements.length,2);
+ assert.equal(actualRoster.find(a=>a.name==="Tehama city").scheduleStatements.length,1);
+ assert.deepEqual(counts(beforeActual),counts(scheduleCoverage(actualRoster, [], "2026-12-23")));
+ console.log("Verified 72/72 real release statements, 25 legacy, five target jurisdictions and unchanged numeric status.");
+}
+console.log("Schedule statements tests passed.");
