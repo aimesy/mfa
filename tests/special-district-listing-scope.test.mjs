@@ -25,3 +25,16 @@ assert.equal(run([a],[c],[city]).extra[0].dated,0);
 const municipal={...a,agency:city.name,agency_as_printed:city.name,entity_type:"city"};
 assert.equal(run([municipal],[{...c,jurisdiction:city.name,schedule_row_ids:undefined}]).records[1].dated,1);
 console.log("Special district scoped listing regression passed.");
+
+const wShort="West Valley Sanitation District", wLong="West Valley Sanitation District of Santa Clara County (Santa Clara)";
+const wRoster={name:wLong,cls:"special",type:"special_district",county:"Santa Clara"};
+const wRow=row("w",{agency:wShort,agency_as_printed:wShort,county:"Santa Clara",source_id:"west-valley-sanitation-district-1ad43de784a9",source_sha256:"1ad43de784a93bc97d1d070513e41ff6dc74a0ff898cfe4bc2000d5956c7f0be"});
+const wConf={...c,jurisdiction:wShort,source_id:wRow.source_id,source_sha256:wRow.source_sha256,official_source_url:wRow.official_source_url,schedule_row_ids:["w"]};
+assert.equal(run([wRow],[wConf],[wRoster]).records[0].dated,1);
+assert.equal(run([wRow],[wConf],[wRoster]).records[0].rates,1);
+assert.equal(run([wRow],[wConf],[wRoster]).extra.length,0);
+assert.equal(run([{...wRow,source_sha256:"f".repeat(64)}],[{...wConf,source_sha256:"f".repeat(64)}],[wRoster]).records[0].dated,0);
+assert.equal(run([{...wRow,source_id:"new-doc"}],[{...wConf,source_id:"new-doc"}],[wRoster]).records[0].dated,0);
+assert.equal(run([{...wRow,county:"Alameda"}],[wConf],[wRoster]).records[0].dated,0);
+assert.equal(run([wRow],[wConf],[{...wRoster,name:"Unverified alias district",names:[wShort]}]).records[0].dated,0);
+console.log("West Valley exact two-source issuer mapping regression passed.");
