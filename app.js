@@ -42,6 +42,7 @@ import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELE
 
 import { scheduleLandUseParam, attachScheduleStatements } from "./lib/schedules.js";
 import { assessedLandUseTag, renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
+import { municipalReleaseCoverage } from "./lib/municipal-release-coverage.js";
 import { renderFeeSummaryTables } from "./lib/fee-summary.js";
 import { fiscalFeeTotals, renderFiscalFeeTotals } from "./lib/fiscal-fee-totals.js";
 import { captureSharedScope, decodeSharedScope, applySharedScope, putSharedScope, unsupportedSharedScope, dropUnavailableSharedScope } from "./lib/shared-scope.js";
@@ -704,7 +705,7 @@ async function boot() {
     const [feeText, sourceText, municipalIndex, accountIndex, publisherIndex] = await Promise.all([
       fetchText("data/reported-fee-collections.csv"),
       fetchText("sources/index.csv"),
-      fetchJson("data/municipal-years.json").catch(err => { console.warn(err); return null; }),
+      verifiedSourceDirectory("data/municipal-years.json").then(v => v?.[0] ?? null).catch(err => { console.warn(err); return null; }),
       verifiedSourceDirectory("sources/fund-references.json").catch(err => { console.warn(err); return null; }),
       verifiedSourceDirectory("sources/publisher-pages.json").catch(err => { console.warn(err); return []; }),
     ]);
@@ -1683,7 +1684,9 @@ function figureRow(fig, list) {
 // records by exact release name. The roster can have multiple release names.
 const municipalYears = new Map();
 let municipalSummary;
+let municipalReleaseIndex = null;
 function indexMunicipalYears(index) {
+  municipalReleaseIndex = index;
   if (!index) return;
   let open = 0, affected = 0;
   for (const [agency, {names, years}] of Object.entries(index)) {
@@ -3911,12 +3914,34 @@ function historicalSchools(archive) {
         c.key === "agency" ? el("a", {text:r.agency, href:"https://www.cde.ca.gov/schooldirectory/details?cdscode=" + r.code + "0000000"}) : String(r[c.key])))))))));
 }
 
+// The roster snapshot remains unchanged: this is current-release published
+// collection evidence, not a claim that harvesting or review finished.
+function municipalReleaseEvidence(d, scope, span) {
+  if (!cfg.local && !/^[0-9a-f]{40}$/.test(cfg.ref || "")) return null;
+  const allMunicipal = d.agencies.filter(a => a.cls === "municipal").map(a => a.name);
+  const selected = scope.filter(a => a.cls === "municipal").map(a => a.name);
+  if (!selected.length) return null;
+  const report = municipalReleaseCoverage(municipalReleaseIndex, allMunicipal, d.years, selected, span);
+  if (!report) return el("p", {class:"note", text:"Current-release municipal collection coverage could not be verified. Inventory coverage below remains its separately dated snapshot."});
+  const columns = [["year", "Fiscal year"], ["strict", "Collection years"], ["applicable", "Applicable years"], ["other fund figures", "Other fund figures"], ["ledger", "Ledger only"], ["impact", "Controller impact"], ["utility", "Utility"], ["capital", "Capital"], ["no fees", "No fees"], ["open", "Open"]];
+  const total = report.total;
+  const pct = total.applicable ? `${(100 * total.strict / total.applicable).toFixed(1)}%` : "Not applicable";
+  return el("section", {class:"stats-block", id:"release-municipal-coverage"},
+    el("h3", {class:"release-coverage-headline", text:`Current release: ${fmtInt(total.strict)} of ${fmtInt(total.applicable)} municipal jurisdiction-years with collection figures (${pct})`}),
+    el("p", {class:"muted", text:`Manifest-verified ${cfg.local ? "local release" : "release " + cfg.ref.slice(0,7)}. Includes annual and fund collection evidence, not proof of all fee programs, fees assessed on permits, or complete annual reporting. Other evidence stays separate. Years before incorporation are excluded. Inventory below remains its own dated snapshot.`}),
+    el("div", {class:"table-scroll"}, el("table", {class:"grid"},
+      el("thead", {}, el("tr", {}, columns.map(([k,label]) => el("th", {text:label})))),
+      el("tbody", {}, [...report.rows,total].map(r => el("tr", {}, columns.map(([k]) => el("td", {class:k === "year" ? "" : "num"}, k === "year" ? r.year : fmtInt(r[k])))))))));
+}
+
 function fillCoverage(view, d) {
   const m = coverageMask(d);
   const span = d.years.filter((fy, i) => m & (1 << i));
   const range = `FY ${fmtFy(span[0])} to ${fmtFy(span[span.length - 1])}`;
   const scope = coverageScope(d);
   const t = coverageTally(scope, m);
+  const publishedMunicipal = municipalReleaseEvidence(d, scope, span);
+  if (publishedMunicipal) view.append(publishedMunicipal, el("h3", {class:"section-label", text:"Separate inventory snapshot: harvesting and processing"}));
   const f = TABS.coverage.filter();
   const classes = coverageClasses(d, f);
   const typeOk = coverageTypeTest(f);

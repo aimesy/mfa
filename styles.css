@@ -1337,3 +1337,7 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .col-filter-pop button.cf-choice:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
 .col-filter-pop button.cf-choice .cf-label { white-space:normal; overflow-wrap:anywhere; }
 .cf-choice-mark { flex:0 0 1em; color:var(--accent); }
+/* Published municipal collection evidence is the first Coverage headline;
+   the separately dated PRA inventory retains its existing smaller labels. */
+.release-coverage-headline { font-size: 1.2rem; line-height: 1.35; margin: 0 0 .65rem; font-weight: 700; }
+#release-municipal-coverage .table-scroll { max-width: 100%; overflow-x: auto; }
