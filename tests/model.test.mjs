@@ -408,3 +408,6 @@ await import("./schedules.test.mjs");
 await import("./mtn-sunny-schedules.test.mjs");
 
 await import("./san-diego-taxonomy.test.mjs");
+
+await import("./listing-scope-fixture.test.mjs");
+await import("./special-district-listing-scope.test.mjs");

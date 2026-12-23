@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {scheduleCoverage} from "../lib/schedules.js";
+const fixture=JSON.parse(fs.readFileSync(new URL("./concord-scoped-listing-fixture.json",import.meta.url),"utf8"));
+const city={name:"City of Concord",cls:"municipal",type:"city",county:"Contra Costa"};
+const day="2026-12-22";
+const expected={drainage:6,general_public_facilities:1,parks:6,transportation:2,wastewater:10,affordable_housing:4};
+const run=(rows,listings)=>scheduleCoverage([city],rows,day,listings).records[0];
+for (const [kind,n] of Object.entries(expected)) {
+ const initial=run(fixture.rowsBefore.filter(x=>x.purpose_category===kind),fixture.listingsBefore).dated;
+ const actual=run(fixture.rowsAfter.filter(x=>x.purpose_category===kind),fixture.listingsAfter).dated;
+ assert.equal(initial,n,kind+" before");
+ assert.equal(actual,n,kind+" after");
+}
+const broad=fixture.listingsAfter.find(x=>x.schedule_row_ids==null), scoped=fixture.listingsAfter.find(x=>x.schedule_row_ids?.length===4);
+assert(broad&&scoped);
+const exemplar=fixture.rowsAfter.find(r=>r.purpose_category==="parks");
+assert(exemplar);
+const C={...broad,observed_date:"2026-12-20",schedule_row_ids:["test-p"],heading:"Park-only fixture",capture_sha256:"a".repeat(64)};
+const H={...broad,observed_date:"2026-12-21",schedule_row_ids:["test-h"],heading:"Housing-only fixture",capture_sha256:"b".repeat(64)};
+const row=(id,changes={})=>({...exemplar,schedule_row_id:id,effective_date:"",end_date:"",date_as_printed:"",...changes});
+const p=row("test-p"),h=row("test-h",{purpose_category:"affordable_housing"}),stale=row("test-stale"),future=row("test-p",{effective_date:"2027-01-01"}),expired=row("test-p",{end_date:"2026-12-01"}),proposal=row("test-p",{rate_status:"proposed"}),otherSource=row("test-p",{source_id:"other-source"}),wrongHash=row("test-p",{source_sha256:"f".repeat(64)});
+assert.equal(run([p,h,stale],[C,H]).dated,2);
+assert.equal(run([p,h,stale],[H,C]).dated,2);
+assert.equal(run([p,h,stale],[C,{...H,observed_date:C.observed_date}]).dated,2);
+assert.equal(run([p,h,stale],[C,H]).confirmations.size,2);
+assert.equal(run([p],[C,H]).dated,1);
+assert.equal(run([stale],[C,H]).dated,0);
+for(const invalid of [future,expired,proposal,otherSource,wrongHash]) assert.equal(run([invalid],[C,H]).dated,0);
+assert.equal(run([p],[{...C,valid_through:"2026-12-21"}]).dated,0);
+assert.equal(run([p],[{...C,fee_program:"not this fee"}]).dated,0);
+assert.equal(run([p],[{...C,required_page:9999}]).dated,0);
+assert.equal(run([p],[{...C,required_effective_date:"2026-12-01"}]).dated,0);
+assert.equal(run([p],[{...C,observed_date:"2026-12-23"}]).dated,0);
+assert.equal(run([p],[C,{...C,observed_date:"2026-12-21",heading:"newer matching"}]).dated,1);
+assert.equal([...run([p],[C,{...C,observed_date:"2026-12-21",heading:"newer matching"}]).confirmations.values()][0].heading,"newer matching");
+console.log("Concord scoped listing regression passed.");
