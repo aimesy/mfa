@@ -411,3 +411,4 @@ await import("./san-diego-taxonomy.test.mjs");
 
 await import("./listing-scope-fixture.test.mjs");
 await import("./special-district-listing-scope.test.mjs");
+await import("./patterson-current-hold.test.mjs");
