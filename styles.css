@@ -1211,12 +1211,75 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 .schedules-column-menu { position: relative; }
 .schedules-column-menu > summary { cursor: pointer; list-style: none; }
 .schedules-column-menu > summary::-webkit-details-marker { display: none; }
-.sched-column-options { padding: .4rem; background: var(--paper); border: 1px solid var(--rule); }
+.schedules-column-menu[open] { width: 100%; min-width: 0; }
+.sched-column-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  align-items: start;
+  gap: .35rem .6rem;
+  margin-top: .35rem;
+  padding: .55rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  font: .76rem/1.35 var(--font-sans);
+}
+.sched-column-options fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.sched-column-options legend {
+  display: block;
+  width: 100%;
+  padding: 0 0 .25rem;
+  margin-bottom: .15rem;
+  border-bottom: 1px solid var(--rule-2);
+  font: bold .66rem var(--font-mono);
+  color: var(--ink-2);
+  text-transform: uppercase;
+}
+.sched-column-options .cf-row { display: flex; gap: .38rem; align-items: start; padding: .24rem .15rem; cursor: pointer; }
+.sched-column-options .cf-row:hover, .sched-column-options .cf-row:focus-within { background: var(--paper-2); }
+.sched-column-options input { margin: .08rem 0 0; accent-color: var(--accent); }
+.sched-column-options > .btn { justify-self: start; grid-column: 1 / -1; }
+.schedules-view .table-scroll { max-width: 100%; overflow-x: auto; }
+.sched-rate-scroll { max-height: 68vh; }
+.sched-rate-scroll .sched-detail { min-width: 9rem; max-width: 24rem; white-space: pre-line; overflow-wrap: anywhere; }
+.sched-rate-scroll td:not(.num) { overflow-wrap: anywhere; }
+.sched-rate-scroll td[data-heading="Agency"], .sched-rate-scroll td[data-heading="Program"],
+.sched-rate-scroll td[data-heading="Applies to"] { min-width: 9rem; }
+.sched-rate-scroll td[data-heading="Row as printed"], .sched-rate-scroll td[data-heading="Conditions"],
+.sched-rate-scroll td[data-heading="Footnotes"] { min-width: 17rem; }
+.sched-all-fees .chip select, .sched-coverage .chip select { min-width: 0; }
 .sched-ex-nav { margin: .7rem 0; }
 .schedules-grid [hidden] { display: none !important; }
 .scope-carried-note { margin: .45rem 0; }
 @media (max-width: 700px) {
   .schedules-view { min-width: 0; max-width: 100%; }
+  .sched-column-options { grid-template-columns: repeat(2, minmax(0,1fr)); max-height: 56vh; overflow-y: auto; }
+  .sched-column-options .cf-row { padding: .42rem 0; overflow-wrap: anywhere; }
+  .sched-column-options legend { overflow-wrap: anywhere; }
+  .sched-rate-scroll { max-height: none; }
+  .sched-rate-scroll > .schedules-grid,
+  .sched-rate-scroll > .schedules-grid > thead,
+  .sched-rate-scroll > .schedules-grid > tbody { display: block; }
+  .sched-rate-scroll > .schedules-grid > thead > tr { display: flex; flex-wrap: wrap; }
+  .sched-rate-scroll > .schedules-grid > thead th { position: static; white-space: normal; }
+  .sched-rate-scroll > .schedules-grid > thead th:not(.sortable) { display: none; }
+  .sched-rate-scroll > .schedules-grid > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    border-bottom: 1px solid var(--ink-2);
+  }
+  .sched-rate-scroll > .schedules-grid td[data-heading], .sched-rate-scroll .empty-row td {
+    min-width: 0; max-width: none; width: auto; text-align: left; overflow-wrap: anywhere;
+    grid-column: 1/-1; white-space: pre-line;
+  }
+  .sched-rate-scroll > .schedules-grid td:is([data-heading="Rate"], [data-heading="Amount"], [data-heading="Unit"],
+      [data-heading="Per"], [data-heading="Printed"], [data-heading="Page"], [data-heading="Evidence"],
+      [data-heading="Effective start"], [data-heading="Effective end"]) { grid-column: auto; }
+  .sched-rate-scroll td[data-heading]::before {
+    display: block; content: attr(data-heading); color: var(--ink-2); font: .7rem var(--font-mono); margin-bottom: .14rem;
+  }
+  .schedules-view .sched-facts { grid-template-columns: minmax(0,1fr); }
+  .schedules-view .sched-facts dd { margin-bottom: .4rem; overflow-wrap: anywhere; }
+  .schedules-view .sched-ex-cards { grid-template-columns: minmax(0,1fr); }
   .sched-roster-table { max-height: none; }
   .sched-roster-table > .cov-grid,
   .sched-roster-table > .cov-grid > thead,

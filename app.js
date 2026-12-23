@@ -1715,7 +1715,7 @@ function yearLinks(e) {
     } else if (ledger) add("PRA ledger", coverage, fy);
     else if (kind) add(({impact:"Local filing with Controller", capital:"Capital connection fees", utility:"Utility connection fees"})[kind], coverage, fy);
     else if (status === "open") add("Open", coverage, fy);
-    else if (status === "no fees") add("No applicable fees", coverage, fy);
+    else if (status === "no fees") add("No fees charged", coverage, fy);
   }
   return [...groups.values()];
 }
@@ -2929,7 +2929,7 @@ const COVERAGE_STATUSES = [
   ["gaps", "A year not harvested"],
   ["waiting", "Harvested, not yet processed"],
   ["done", "Every year processed"],
-  ["nofee", "No applicable fees in at least one year"],
+  ["nofee", "No fees charged in at least one year"],
   ["unposted", "Confirmed unposted, no copy"],
   ["praonly", "Confirmed unposted, obtained by PRA"],
 ];
@@ -3148,7 +3148,7 @@ function coverageClasses(d, f = TABS.coverage.filter()) {
 }
 
 // Harvested and processed counts, plus the share each bar fills in purple:
-// agencies shown to charge no such fees, for what they have not harvested
+// agencies with no fees charged, for what they have not harvested
 // (or not processed), since they have no report to collect.
 function coverageTally(list, m) {
   const t = { n: list.length, anyH: 0, anyP: 0, years: 0, yH: 0, yP: 0, nfH: 0, nfP: 0, ynfH: 0, ynfP: 0 };
@@ -3209,7 +3209,7 @@ function coverageBar(n, d, kind, what, nf = 0, {red, yellow, included} = {red:0,
   const pct = d ? (100 * solid) / d : 0;
   const nfPct = d ? (100 * nf) / d : 0;
   const totals = nf
-    ? `${fmtPct(n + nf, d)} filled: ${fmtInt(n)} ${kind} and ${fmtInt(nf)} charging no such fees, of ${fmtInt(d)} ${what}`
+    ? `${fmtPct(n + nf, d)} filled: ${fmtInt(n)} ${kind} and ${fmtInt(nf)} with no fees charged, of ${fmtInt(d)} ${what}`
     : `${fmtPct(n, d)}: ${fmtInt(n)} of ${fmtInt(d)} ${what} ${kind}`;
   const text = totals + (red ? ` · ${red} confirmed unposted without a copy` : "") +
     (yellow ? ` · ${yellow} confirmed unposted, obtained by PRA (${included} ${kind})` : "");
@@ -3391,7 +3391,7 @@ function coverageYearCells(d, a, m) {
     const kind = a.excluded & b ? "before" : a.red & b ? "r" : a.yellow & b ? "y" : a.p & b ? "p" : a.h & b ? "h" : a.noFeeMask & b ? "n" : "m";
     const source = a.cls === "municipal" && d.controllerOnly?.[a.name]?.[fy];
     const fromState = a.filing?.only & b ? (a.cls === "special" ? (a.filing.utility & b ? "state filing only, operating connection fees" : "state filing only, capital connection or developer fees") : "state filing only, " + schoolMeasure(a.filing, b)) : { impact: "local filing with Controller, impact or related fee", capital: "local filing with Controller, capital connection fee", utility: "local filing with Controller, operating or service connection fee" }[source];
-    const said = { before: a.reorg ? ((a.reorg.before & b) ? "before formation, excluded" : "after closure, excluded") : a.lapse ? "after school agency lapse, excluded" : "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource || "charges no such fees", m: "not harvested" }[kind];
+    const said = { before: a.reorg ? ((a.reorg.before & b) ? "before formation, excluded" : "after closure, excluded") : a.lapse ? "after school agency lapse, excluded" : "before incorporation, excluded", r: "confirmed unposted, no copy", y: "confirmed unposted, obtained by PRA" + (a.p & b ? ", processed" : ", awaiting processing"), p: fromState ? "processed • " + fromState : "processed", h: "harvested, not yet processed", n: a.noFeeSource ? "No fees charged • " + a.noFeeSource : "No fees charged", m: "not harvested" }[kind];
     return el("span", { class: `cov-yr ${kind}${i && fy === RECENT_FROM ? " first" : ""}`, title: `FY ${fmtFy(fy)}: ${said}${d.municipalExtension?.year === fy && a.latestEvidence ? " • " + a.latestEvidence.detail : ""}${a.checked?.[i] ? " as of " + a.checked[i] : ""}` });
   }));
 }
@@ -3766,7 +3766,7 @@ function coverageList(d, m) {
         el("a", { href: officialUrl(a.lapse.archiveURL), target: "_blank", rel: "noopener noreferrer",
           text: `FY ${fmtFy(a.lapse.finalRegister)} CDE archive (.exe)` })) : null,
       a.noFeeSource && (a.noFeeMask & m)
-        ? el("details", {}, el("summary", { text: "No applicable fees" }), el("p", { text: a.noFeeSource }),
+        ? el("details", {}, el("summary", { text: "No fees charged" }), el("p", { text: a.noFeeSource }),
             a.noFeeLinks.map(({label, url}) => {
               const href = officialUrl(url);
               return href ? el("div", {}, el("a", { href, text: label, target: "_blank", rel: "noopener noreferrer" })) : null;
@@ -3799,7 +3799,7 @@ function coverageList(d, m) {
       el("span", { class: "count" }, ...countOf(list.length, d.agencies.filter(a => m & ~a.excluded).length, "jurisdiction", filtersActive(f))),
       el("span", { class: "active-filters" }, searchTag(f.cq, () => setFilter("coverage", "cq", "")), ...boxTags("coverage")),
       districtNote(),
-      el("span", { class: "cov-legend" }, swatch("p", "Processed"), swatch("h", "Harvested, not yet processed"), swatch("r", "Confirmed unposted, no copy"), swatch("y", "Unposted, obtained by PRA"), swatch("n", "Charges no such fees"), swatch("m", "Not harvested"), swatch("before", "Outside agency lifespan"))),
+      el("span", { class: "cov-legend" }, swatch("p", "Processed"), swatch("h", "Harvested, not yet processed"), swatch("r", "Confirmed unposted, no copy"), swatch("y", "Unposted, obtained by PRA"), swatch("n", "No fees charged"), swatch("m", "Not harvested"), swatch("before", "Outside agency lifespan"))),
     ledgerBox,
     el("div", { class: "table-scroll" }, el("table", { class: "grid cov-list" },
       el("thead", {}, el("tr", {},
@@ -3820,7 +3820,7 @@ function coverageList(d, m) {
 // A headline figure: the bar's whole fill, with what makes it up.
 function coverageTile(label, n, nf, d, extra = "") {
   return tile(label, fmtPct(n + nf, d), nf
-    ? `${fmtInt(n)} plus ${fmtInt(nf)} with no such fees, of ${fmtInt(d)}${extra}`
+    ? `${fmtInt(n)} plus ${fmtInt(nf)} with no fees charged, of ${fmtInt(d)}${extra}`
     : `${fmtInt(n)} of ${fmtInt(d)}${extra}`);
 }
 
@@ -3939,13 +3939,13 @@ function fillCoverage(view, d) {
       "CDE reorganization notices exclude years before formation or after closure. For lapsed school agencies, we count through the last fiscal year in the state finance register. Select All years to see agencies that lapsed before the recent period. ",
       "The PRA buttons open the underlying fee records for the selected years. Permit issue dates do not establish payment dates. Ledger entries alone do not establish annual disclosure posting. ",
       "We exclude full fiscal years before a verified incorporation date. Mountain House incorporated July 1, 2024, according to city PRA response #26-10. ",
-      "Purple counts the years when an agency charged no such fees toward the filled percentage. Gray means we have no matching report."),
+      "Purple means no fees charged. Those years count toward the filled percentage. Gray means we have no matching report."),
     el("p", {},
       "Red marks a city or county report confirmed absent online for that year when we have no copy. Yellow means we obtained that unposted report by public records request. We require agency confirmation and checks of both the website and meeting archives. A failed search or a PRA response alone proves neither. Colors do not change the counts. Any-year bars use red or yellow only when every selected year has the same finding."),
     el("p", { class: "muted" },
       `Counting ${range}${narrowed.length ? `, ${narrowed.join(", ")}` : ""}. Inventory as of ${when}; release ${String(d.release_commit || "").slice(0, 7)}${d.reviewed_release ? ", supplemented by " + d.reviewed_release.slice(0, 7) : ""}.`,
       leftOut.length ? ` Left out of every count, holding no report: ${leftOut.join("; ")}.` : "",
-      t.nfH ? ` ${fmtInt(t.nfH)} of the ${fmtInt(t.n)} jurisdictions counted charge no such fees.` : "",
+      t.nfH ? ` No fees charged in ${fmtInt(t.nfH)} of the ${fmtInt(t.n)} jurisdictions counted.` : "",
       districtMappedOnly(state) ? ` Under the district filter only agencies with a mapped boundary count. ${unmappedRosterText(d)}` : ""),
     el("div", { class: "tiles" },
       coverageTile("Jurisdictions harvested", t.anyH, t.nfH, t.n, ", any year"),
@@ -5057,7 +5057,7 @@ function coverageYearWords(d, m) {
     if (!(m & b)) return [];
     return [{
       key: `fy_${fy.replace("-", "_")}`,
-      value: (a) => (a.outsideInventory & b ? "outside inventory" : a.excluded & b ? (a.reorg ? ((a.reorg.before & b) ? "before formation" : "after closure") : a.lapse ? "after school agency lapse" : "before incorporation") : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no such fees" : "not harvested"),
+      value: (a) => (a.outsideInventory & b ? "outside inventory" : a.excluded & b ? (a.reorg ? ((a.reorg.before & b) ? "before formation" : "after closure") : a.lapse ? "after school agency lapse" : "before incorporation") : a.red & b ? "confirmed unposted, no copy" : a.yellow & b ? (a.p & b ? "unposted, PRA, processed" : "unposted, PRA, harvested") : a.p & b ? "processed" : a.h & b ? "harvested" : a.noFeeMask & b ? "no fees charged" : "not harvested"),
     }];
   });
 }
@@ -5191,7 +5191,7 @@ async function tabExport(view, { page = true } = {}) {
         { key: "counted", label: "Years counted", kind: "int", value: (a) => bitCount(m & ~a.excluded) },
         { key: "harvested", label: "Years harvested", kind: "int", value: (a) => bitCount(a.h & m) },
         { key: "processed", label: "Years processed", kind: "int", value: (a) => bitCount(a.p & m) },
-        { key: "nofee", label: "Charges no such fees", value: (a) => noFeeSummary(a, d, m) },
+        { key: "nofee", label: "No fees charged", value: (a) => noFeeSummary(a, d, m) },
       ],
       csv: [
         { key: "jurisdiction", value: (a) => a.name },
@@ -5199,7 +5199,7 @@ async function tabExport(view, { page = true } = {}) {
         { key: "agency_type", value: (a) => a.type },
         { key: "county", value: (a) => a.county },
         { key: "release_names", value: (a) => a.names.join("; ") },
-        { key: "charges_no_such_fees", value: (a) => noFeeSummary(a, d, m) },
+        { key: "no_fees_charged", value: (a) => noFeeSummary(a, d, m) },
         ...(d.municipalExtension ? [{ key: "municipal_evidence_" + d.municipalExtension.year, value: a => a.latestEvidence?.detail || "" }] : []),
         { key: "years_counted", value: (a) => bitCount(m & ~a.excluded) },
         { key: "years_harvested", value: (a) => bitCount(a.h & m) },

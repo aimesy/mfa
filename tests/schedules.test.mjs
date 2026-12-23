@@ -745,6 +745,101 @@ const fetchOk = (text) => async (p) => {
   assert.equal(content.scrolled, 1);
 }
 
+// Column choices change presentation only. Keep old statewide preferences,
+// individual agency layouts, publisher offsets and downloadable rows intact.
+{
+  const { SCHEDULE_DETAIL_COLUMNS } = await import("../lib/schedules.js");
+  const saved = new Map([["mfa:schedule-rate-hidden:v1", "[2,9,10,100]"]]);
+  const originalStorage = globalThis.localStorage;
+  globalThis.localStorage = { getItem: k => saved.get(k) ?? null, setItem: (k,v) => saved.set(k,v) };
+  try {
+    const extras = { tier_or_band: "Zone A", exemptions_credits: "Credit against prior charge",
+      methodology_formula: "Lots × amount", indexing_rule: "April index", nexus_study: "Park study",
+      footnote_as_printed: "Low | High", end_date: "2031-06-30", adopting_instrument: "Resolution 2",
+      unit_note_as_printed: "One unit per lot", local_authority: "Park ordinance",
+      row_as_printed: "<img> Single Family Detached $1,200.50 per unit" };
+    const sample = row(extras);
+    const csv = csvOf([sample, ROWS[1]], [...SCHEDULE_COLUMNS, ...SCHEDULE_DETAIL_COLUMNS]);
+    const source = { _pages: 6, publication_title: "Council packet / packet pages 30–35" };
+    const { content, ctx, calls } = mount(fetchOk(csv), {
+      sourceById: new Map([[sample.source_id, source]]),
+      officialUrl: (url, page) => page ? url + "#page=" + page : url,
+    });
+    renderSchedules(content, ctx);
+    await settle();
+    const menu = () => byClass(content, "sched-rate-menu")[0];
+    const table = () => byClass(content, "schedules-grid")[0];
+    const head = () => byTag(table(), "th").map(th => (byClass(th, "col-label")[0] ?? th).textContent);
+    const cell = label => byTag(table(), "td").find(td => td.getAttribute("data-heading") === label);
+    const toggle = (key, checked = true) => {
+      const input = byTag(menu(), "input").find(el => el.getAttribute("value") === key);
+      input.checked = checked;
+      input.fire("change");
+    };
+    assert.deepEqual(head(), ["Agency", "Program", "Applies to", "Rate", "Unit", "Basis", "Status", "Dates"]);
+    for (const k of ["purpose","use","unitText","unitNote","tier","credits","formula","indexing","study",
+      "footnotes","end","instrument","local","statute","authorityPage","row","publisherPage"]) toggle(k);
+    assert.equal(cell("Purpose").textContent, "Parks");
+    assert.equal(cell("Land use as printed").textContent, sample.land_use_as_printed);
+    assert.equal(cell("Unit as printed").textContent, sample.unit_as_printed);
+    assert.equal(cell("Tier or zone").textContent, extras.tier_or_band);
+    assert.equal(cell("Exemptions and credits").textContent, extras.exemptions_credits);
+    assert.equal(cell("Formula").textContent, extras.methodology_formula);
+    assert.equal(cell("Indexing rule").textContent, extras.indexing_rule);
+    assert.equal(cell("Nexus study").textContent, extras.nexus_study);
+    assert.equal(cell("Footnotes").textContent, "Low\nHigh");
+    assert.equal(cell("Effective end").textContent, extras.end_date);
+    assert.equal(cell("Local authority").textContent, extras.local_authority);
+    assert.equal(cell("Statutory authority").textContent, sample.statutory_authority);
+    assert.equal(cell("Authority page").textContent, "2");
+    assert.equal(cell("Row as printed").textContent, extras.row_as_printed);
+    assert.equal(byTag(table(), "img").length, 0);
+    const publisher = () => byTag(cell("Publisher page"), "a")[0];
+    assert.equal(publisher().getAttribute("href"), sample.official_source_url + "#page=32");
+    assert.equal(publisher().textContent, "p.32 ↗");
+    toggle("evidence");
+    byTag(cell("Evidence"), "button")[0].fire("click");
+    assert.deepEqual(calls.opened, [[sample.source_id, 3]]);
+    const before = head();
+    ctx.rerender();
+    assert.deepEqual(head(), before);
+    source._pages = 5;
+    ctx.rerender();
+    assert.equal(publisher().getAttribute("href"), sample.official_source_url);
+    assert.equal(publisher().textContent, "Document ↗");
+    const x = await exportSchedules(ctx);
+    assert.equal(x.rows.length, 2);
+    for (const k of SCHEDULE_DETAIL_COLUMNS) assert.ok(x.csv.some(col => col.key === k));
+    assert.equal(x.csv.find(c => c.key === "indexing_rule").value(x.rows[0]), extras.indexing_rule);
+    assert.equal(filterSchedules(x.rows, {q:"April index"}).length, 1);
+    const reset = () => byTag(menu(), "button").find(b => b.textContent === "Reset columns").fire("click");
+    reset();
+    assert.equal(head().length, 11);
+    ctx.selection = {agency: sample.agency};
+    ctx.rerender();
+    assert.equal(head().length, 7);
+    toggle("tier");
+    assert.equal(byClass(content, "schedules-grid").length, 2);
+    for (const t of byClass(content, "schedules-grid")) {
+      assert.equal(byTag(t, "th").length, 8);
+      assert.equal(byTag(t, "td").length, 8);
+    }
+    assert.equal(cell("Tier or zone").textContent, "Zone A");
+    assert.equal(byTag(byClass(content, "schedules-grid")[1], "td").at(-1).textContent, "—");
+    ctx.selection = {};
+    ctx.rerender();
+    assert.equal(head().length, 11);
+    ctx.selection = {agency: sample.agency};
+    ctx.rerender();
+    assert.equal(head().length, 8);
+    reset();
+    assert.equal(head().length, 7);
+  } finally {
+    if (originalStorage === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = originalStorage;
+  }
+}
+
 // The visible rates, prototype totals and downloads share the category
 // selection, including when the reader opens a particular agency.
 {
@@ -981,6 +1076,14 @@ console.log("schedules tests passed");
   const proposal = {...rate, rate:"90", rate_status:"proposed", end_date:"2027-06-30"};
   const ceiling = {...proposal, rate:"100", rate_status:"maximum_justified"};
   const formula = {...rate, basis:"acres_per_1000_residents", rate:"2.5"};
+  const labels = { fee_program:"Park", purpose_category:"parks", unit_as_printed:"lot" };
+  const tallies = covered({ ...rate, ...labels }, { ...rate, ...labels, rate:"0" },
+    { ...proposal, ...labels, fee_program:"Other" }, { ...ceiling, ...labels, unit_as_printed:"acre" },
+    { ...formula, ...labels, purpose_category:"other" });
+  assert.equal(tallies.rates, 2);
+  assert.deepEqual([...tallies.ratePrograms], ["Park"]);
+  assert.deepEqual([...tallies.ratePurposes], ["parks"]);
+  assert.deepEqual([...tallies.rateUnits], ["lot"]);
   for (const r of [covered(proposal), covered(ceiling), covered(proposal, ceiling, formula)]) {
     assert.equal(scheduleCoverageStatus(r), "study");
     assert.equal(r.documents.size, 1);
