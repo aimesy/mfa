@@ -924,6 +924,75 @@ const fetchOk = (text) => async (p) => {
   assert.equal(categoryBox().get(), "transport");
 }
 
+
+// A native-source location is not a PDF page. Legacy PDF records still use
+// their physical page, and the two models must not be mixed.
+{
+  const { SCHEDULE_EXPORT_COLUMNS, NATIVE_SCHEDULE_SOURCES_PATH, nativeScheduleSources, nativeScheduleBinding } = await import("../lib/schedules.js");
+  const formats = [
+    ["csv", "CSV record 470, column fee"],
+    ["html", 'HTML table row "What is your new connection fee?", cell 2'],
+    ["xlsx", 'worksheet "Fee Schedule" / cell D8'],
+    ["docx", "word/document.xml / table[1] / tr[4] / tc[2]"],
+  ];
+  const native = formats.map(([source_format, source_native_locator], i) => row({
+    schedule_row_id: "native-" + i, physical_pdf_page: "", printed_page: "",
+    source_format, source_native_locator,
+    official_source_url: "https://example.org/issuer/source." + source_format,
+    source_id: "native-source-" + i,
+  }));
+  const csv = csvOf([ROWS[0], ...native], SCHEDULE_EXPORT_COLUMNS);
+  assert.equal(parseSchedules(csv).rows.length, 5);
+  for (const r of native) {
+    assert.deepEqual(rowProblems(r), []);
+    assert.deepEqual(evidenceFor(r, () => true), {sourceId:"", page:null, url:r.official_source_url, format:r.source_format, locator:r.source_native_locator});
+    for (const changes of [{physical_pdf_page:"1"}, {printed_page:"1"}, {source_native_locator:"page 1"},
+      {source_native_locator:""}, {source_id:""}, {official_source_url:""}, {source_format:"pdf"}, {source_format:"zip"}])
+      assert.ok(rowProblems({...r, ...changes}).length, JSON.stringify(changes));
+    assert.equal(filterSchedules(native, {q:r.source_native_locator}).length, 1);
+  }
+  const registry = {version:1,sources:native.map(r=>({
+    source_id:r.source_id,agency:r.agency,source_sha256:r.source_sha256,
+    source_format:r.source_format,official_source_url:r.official_source_url,source_bytes:100,
+    records:[{schedule_row_id:r.schedule_row_id,source_native_locator:r.source_native_locator,raw_value:r.rate_as_printed},
+      ...(r.source_format==="csv"?[{source_native_locator:"CSV record 471, column fee",raw_value:"More source evidence",note:"Corroboration"}]:[])]
+  }))};
+  const sources = nativeScheduleSources(registry);
+  for (const r of native) {
+    assert.ok(nativeScheduleBinding(r,sources));
+    assert.ok(!nativeScheduleBinding({...r,official_source_url:"https://example.net/"},sources));
+    assert.ok(!nativeScheduleBinding({...r,source_native_locator:"CSV record 999, column fee"},sources));
+    assert.ok(!nativeScheduleBinding({...r,rate_as_printed:"99"},sources));
+  }
+  assert.equal(nativeScheduleSources({version:1,sources:[registry.sources[0],registry.sources[0]]}).size,0);
+  const {content,ctx,calls} = mount(async p=>p===NATIVE_SCHEDULE_SOURCES_PATH?JSON.stringify(registry):fetchOk(csv)(p),{
+    selection:{agency:"City of Alpha"},
+    sourceById:new Map(native.map(r=>[r.source_id,{}])),
+    officialUrl:(raw,page)=>page ? raw + "#page=" + page : raw
+  });
+  renderSchedules(content,ctx);
+  await settle();
+  for (const r of native) {
+    assert.ok(content.textContent.includes(r.source_native_locator));
+    const links = byTag(content,"a").filter(x=>x.getAttribute("href")===r.official_source_url);
+    assert.ok(links.length,"native official link without page anchor");
+    assert.ok(links.some(x=>x.textContent.includes(r.source_format.toUpperCase())));
+  }
+  assert.equal(calls.opened.length,0);
+  assert.ok(content.textContent.includes("Supplementary native source evidence"));
+  assert.ok(content.textContent.includes("More source evidence"));
+  const report=await exportSchedules(ctx,{page:true});
+  for (const r of native) {
+    const x=report.rows.find(y=>y.schedule_row_id===r.schedule_row_id);
+    assert.ok(x);
+    assert.equal(report.csv.find(c=>c.key==="physical_pdf_page").value(x),"");
+    for (const key of ["source_format","source_native_locator","official_source_url"])
+      assert.equal(report.csv.find(c=>c.key===key).value(x),r[key]);
+    assert.deepEqual(report.columns.find(c=>c.key==="official").value(x),
+      {text:r.source_format.toUpperCase()+": "+r.source_native_locator,href:r.official_source_url});
+  }
+}
+
 // One agency: grouped by purpose, then by program, with fund and authority columns.
 {
   const { content, ctx } = mount(fetchOk(csvOf(ROWS)), { selection: { agency: "Beta Water District" } });
@@ -935,12 +1004,12 @@ const fetchOk = (text) => async (p) => {
   assert.equal(byTag(content, "h4")[0].textContent, "Capacity Charge Capacity charge");
   // The grid: the fee down the side, each land use across the top.
   const grid = byClass(content, "sched-grid")[0];
-  assert.deepEqual(texts(byTag(byTag(grid, "thead")[0], "th")), ["Fee", "Other", "Page"]);
+  assert.deepEqual(texts(byTag(byTag(grid, "thead")[0], "th")), ["Fee", "Other", "Evidence"]);
   assert.deepEqual(texts(byTag(grid, "tbody")[0].children.map((tr) => tr.children[0])), ["Water", "Capacity ChargeCapacity charge"]);
   assert.equal(byTag(grid, "tbody")[0].children[1].children[1].textContent, "$0 per meter");
   // The printed cells, as before, behind the grid.
   const printed = byClass(content, "schedules-grid")[0];
-  assert.deepEqual(texts(byTag(printed, "th")), ["Applies to", "Amount", "Per", "Dates", "Status", "Printed", "Page"]);
+  assert.deepEqual(texts(byTag(printed, "th")), ["Applies to", "Amount", "Per", "Dates", "Status", "Printed", "Evidence"]);
   const cells = texts(byTag(printed, "tbody")[0].children[0].children.slice(0, 4));
   assert.deepEqual(cells, ["3/4 inch meter", "$0", "per meter", "January 1, 2029"]);
 }
@@ -1145,6 +1214,7 @@ console.log("schedules tests passed");
   assert.equal(reported.rates, 1);
   assert.equal(scheduleCoverageStatus(reported), "other");
   assert.equal(scheduleCoverageStatus(covered(formula)), "formula");
+  assert.equal(scheduleCoverageStatus(covered({...formula, rate:"", basis:"", rate_status:"reported", rate_as_printed:"Based on cost of installation", methodology_formula:"Based on cost of installation"})), "formula");
   assert.equal(scheduleCoverageStatus(covered({...proposal, rate:""})), "absent");
   assert.equal(scheduleCoverageStatus(covered({...ceiling, review_status:"pending"})), "absent");
   assert.equal(scheduleCoverageStatus(covered({...proposal, applicability_conditions:"Regional program • Countywide"})), "absent");
