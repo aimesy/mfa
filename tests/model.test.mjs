@@ -402,3 +402,7 @@ assert.equal(noSource.missingPeriod, true);
 assert.equal(noSource.sum, null);
 assert.deepEqual(statsSeries([], ["2022-23", "2024-25"], "2022-23|2024-25").fiscal.map(r => r.fy), ["2022-23", "2024-25"]);
 console.log("Stats reporting-period checks passed.");
+
+// Run schedule-specific regressions in the standard Pages release check.
+await import("./schedules.test.mjs");
+await import("./mtn-sunny-schedules.test.mjs");
