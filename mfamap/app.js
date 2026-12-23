@@ -1,0 +1,506 @@
+'use strict';
+
+(() => {
+  // Oakland Planning and Zoning Controls, layer 21. This is the unchanged
+  // WGS84 FeatureCollection, checked against the city's Impact Fee Zones map.
+  const ZONE_SHA256 = '4742fe4e272accfede1bafeae299ca6f40a318c3b738c6e566c7ac4d9fb44034';
+  const ZONE_URL = '/oakland-fee-zones.geojson';
+  const PARCEL_URL = 'https://services.arcgis.com/9tC74aDHuml0x5Yz/ArcGIS/rest/services/Oakland_Parcels_Public/FeatureServer/0/query';
+  const MARGIN = 50; // Approximate feet on either side of every fee-zone outline.
+  const LIMIT = 8;
+  const inBounds = (x, y) => Number.isFinite(x) && Number.isFinite(y) &&
+    x >= -122.37 && x <= -122.08 && y >= 37.66 && y <= 37.90;
+
+  // This affine transform preserves containment and crossings in the published
+  // longitude/latitude linework. Both scales round down across Oakland, so
+  // distances near the safety margin err toward withholding a determination.
+  const local = ([lng, lat]) => [(lng + 122.25) * 285000, (lat - 37.8) * 360000];
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  function segment(a, b) {
+    return {a, b, left: Math.min(a[0], b[0]), right: Math.max(a[0], b[0]),
+      bottom: Math.min(a[1], b[1]), top: Math.max(a[1], b[1])};
+  }
+  function apart(s, t, margin) {
+    return s.left > t.right + margin || s.right < t.left - margin ||
+      s.bottom > t.top + margin || s.top < t.bottom - margin;
+  }
+  function near(p, {a,b}, margin) {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const u = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy);
+    const t = Math.min(1, Math.max(0, u));
+    return (p[0] - a[0] - t * dx) ** 2 + (p[1] - a[1] - t * dy) ** 2 <= margin ** 2;
+  }
+  function touches(s, t, margin) {
+    if (apart(s, t, margin)) return false;
+    if (!apart(s, t, 0) &&
+        cross(s.a, s.b, t.a) * cross(s.a, s.b, t.b) <= 0 &&
+        cross(t.a, t.b, s.a) * cross(t.a, t.b, s.b) <= 0) return true;
+    return margin > 0 && (near(s.a, t, margin) || near(s.b, t, margin) ||
+      near(t.a, s, margin) || near(t.b, s, margin));
+  }
+  function inside(p, ring) {
+    let odd = false;
+    for (const {a, b} of ring) {
+      if ((a[1] > p[1]) !== (b[1] > p[1]) &&
+          p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) odd = !odd;
+    }
+    return odd;
+  }
+  const contains = (p, polygon) => inside(p, polygon[0]) &&
+    !polygon.some((ring, i) => i > 0 && inside(p, ring));
+  function check(condition) {
+    if (!condition) throw new Error('Invalid city geometry');
+  }
+  function ringEdges(coordinates) {
+    check(Array.isArray(coordinates) && coordinates.length >= 4);
+    const points = [];
+    for (const c of coordinates) {
+      check(Array.isArray(c) && c.length === 2 && c.every(Number.isFinite) &&
+        c[0] > -123 && c[0] < -122 && c[1] > 37 && c[1] < 38);
+      const p = local(c);
+      if (!points.length || !same(points.at(-1), p)) points.push(p);
+    }
+    check(points.length >= 4 && same(points[0], points.at(-1)));
+    const edges = points.slice(1).map((p,i) => segment(points[i], p));
+    check(Math.abs(edges.reduce((area, e) => area + cross(points[0], e.a, e.b), 0)) > 0);
+    return edges;
+  }
+  // Reject malformed or self-crossing city parcel shapes before using them to
+  // identify a parcel. Shared edges in the fee data are checked separately.
+  function parcelPolygons(geometry) {
+    check(geometry && ['Polygon','MultiPolygon'].includes(geometry.type));
+    const raw = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+    check(Array.isArray(raw) && raw.length > 0);
+    const polygons = raw.map(p => {
+      check(Array.isArray(p) && p.length > 0);
+      return p.map(ringEdges);
+    });
+    const edges = [];
+    for (const polygon of polygons) {
+      for (const ring of polygon) {
+        ring.forEach((edge,i) => {
+          // Adjacent edges may meet at their common endpoint only.
+          const next = ring[(i + 1) % ring.length];
+          check(!near(next.b, edge, 1e-7) && !near(edge.a, next, 1e-7));
+          edges.push({edge, next});
+        });
+      }
+    }
+    edges.sort((s,t) => s.edge.left - t.edge.left);
+    for (let i = 0; i < edges.length; i++) {
+      const s = edges[i];
+      for (let j = i + 1; j < edges.length && edges[j].edge.left <= s.edge.right; j++) {
+        const t = edges[j];
+        if (s.next !== t.edge && t.next !== s.edge) check(!touches(s.edge, t.edge, 0));
+      }
+    }
+    for (const polygon of polygons) {
+      for (const hole of polygon.slice(1)) {
+        const p = hole[0].a;
+        check(inside(p, polygon[0]) && !polygon.some((r,i) => i && r !== hole && inside(p,r)));
+      }
+      check(!polygons.some(other => other !== polygon && contains(polygon[0][0].a, other)));
+    }
+    return polygons;
+  }
+
+  function zoneIndex(data) {
+    check(data.type === 'FeatureCollection' && !data.exceededTransferLimit &&
+      Array.isArray(data.features) && data.features.length === 3);
+    const zones = new Map();
+    for (const f of data.features) {
+      const zone = /^Fee Zone ([123])$/.exec(f.properties?.NAME)?.[1];
+      check(zone && !zones.has(zone) && f.geometry.type === 'Polygon' && f.geometry.coordinates.length);
+      zones.set(zone, f.geometry.coordinates.map(ringEdges));
+    }
+    const rings = [...zones.values()].flat();
+    return {zones, rings, edges: rings.flat()};
+  }
+  function pointZone(index, point) {
+    const p = local(point);
+    const box = segment(p,p);
+    const matches = [...index.zones].filter(([,polygon]) => contains(p, polygon));
+    if (matches.length > 1) return {kind:'overlap'};
+    if (index.edges.some(s => !apart(s, box, MARGIN) && near(p, s, MARGIN))) return {kind:'edge'};
+    return matches.length ? {kind:'point', zone:matches[0][0]} : {kind:'outside'};
+  }
+  function parcelZone(index, point, zone, data) {
+    if (!data || data.error || data.type !== 'FeatureCollection' || !Array.isArray(data.features))
+      return {kind:'unavailable'};
+    if (data.exceededTransferLimit || data.properties?.exceededTransferLimit ||
+        data.features.length >= LIMIT) return {kind:'incomplete'};
+    if (data.features.length > 1) return {kind:'multiple'};
+    if (!data.features.length) return {kind:'missing'};
+    const f = data.features[0];
+    let polygons;
+    try {
+      check(f.type === 'Feature' && f.properties && typeof f.properties === 'object');
+      polygons = parcelPolygons(f.geometry);
+    } catch {
+      return {kind:'invalid'};
+    }
+    const p = local(point);
+    const edges = polygons.flat(2);
+    if (edges.some(s => near(p, s, 0.5))) return {kind:'parcelEdge'};
+    if (!polygons.some(poly => contains(p, poly))) return {kind:'mismatch'};
+
+    // Check the entire parcel, including disconnected parts and holes. A
+    // centroid, a single click or just the vertices can miss a narrow crossing.
+    // A complete zone outline can also sit entirely inside a parcel.
+    for (const polygon of polygons) {
+      const insideZone = [...index.zones].filter(([,g]) => contains(polygon[0][0].a, g));
+      if (insideZone.length !== 1 || insideZone[0][0] !== zone ||
+          index.rings.some(r => contains(r[0].a, polygon))) return {kind:'split', feature:f};
+    }
+    if (edges.some(s => index.edges.some(t => touches(s, t, MARGIN))))
+      return {kind:'split', feature:f};
+    return {kind:'parcel', feature:f};
+  }
+
+  // Oakland FY 2026–27, published schedule pp. 15–16, cents per square foot.
+  const rates = {
+    multi: [[190,114,3735],[114,114,3014],[38,114,0]],
+    town: [[228,76,1547],[152,76,1133],[76,76,0]],
+    single: [[304,76,1307],[228,76,938],[76,76,0]]
+  };
+  const names = ['Capital improvements','Transportation','Affordable housing'];
+  // OMC 15.72.040(C), 15.72.050(A), 15.74.040(C) and 15.74.050(C).
+  // The first two fees use the net increase. Only the housing fee deducts
+  // the area of the four smallest homes. Never substitute an average.
+  const whole = n => Number.isSafeInteger(n) && n > 0 && n <= 9999999;
+  function estimate(zone, {use, units, area, date, scope, smallest, removedUnits, removedArea}) {
+    if (!['1','2','3'].includes(zone)) return {message:'No verified zone'};
+    if (!/^\d{4}-\d\d-\d\d$/.test(date) || date < '2026-07-01' || date > '2027-06-30' ||
+        !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date)
+      return {message:'Use a date in FY 2026–27'};
+    if (!Object.hasOwn(rates, use)) return {message:'Choose a housing type'};
+    if (!['new','removed'].includes(scope))
+      return {message:'Project review needed', detail:scope === 'pud' ?
+        'Oakland’s small-home and two-to-four-home exemptions exclude planned unit developments. Confirm the project’s treatment with the city.' :
+        'Other project types may have different fees or exemptions.'};
+    if (!whole(units) || (use === 'single' && units !== 1) || (use === 'multi' && units < 2))
+      return {message:use === 'multi' ? 'Enter at least two homes' : 'Enter a whole number of homes'};
+    if (!whole(area)) return {message:'Enter whole square feet (1–9,999,999)'};
+    if (units > area) return {message:'Check the number of homes and total area'};
+    let net = area;
+    if (scope === 'removed') {
+      if (!whole(removedUnits) || !whole(removedArea))
+        return {message:'Enter removed homes and area'};
+      if (removedUnits >= units || removedArea >= area)
+        return {message:'Project review needed', detail:'This estimate requires a net increase in both homes and residential area.'};
+      net -= removedArea;
+    }
+    const prices = rates[use][Number(zone) - 1];
+    let housing = net, detail = '', reason = '';
+    if (prices[2] === 0) {
+      detail = 'Oakland lists a $0 affordable housing rate in Zone 3 for FY 2026–27.';
+    } else if (units === 1 && area <= 1750) {
+      housing = 0;
+      reason = 'Small home exemption';
+      detail = 'A single home of 1,750 sq ft or less on its lot is exempt from the affordable housing fee outside a planned unit development.';
+    } else if (units >= 2 && units <= 4) {
+      housing = 0;
+      reason = 'Two to four homes';
+      detail = 'Two to four homes on one parcel are exempt from the affordable housing fee outside a planned unit development.';
+    } else if (units > 4) {
+      if (!whole(smallest) || smallest * units > 4 * area || smallest > net) {
+        const missing = smallest === null;
+        const conflict = whole(smallest) && smallest * units <= 4 * area && smallest > net;
+        const message = missing ? 'Enter the four smallest homes’ area' :
+          conflict ? 'Project review needed' : 'Check the four smallest homes’ area';
+        detail = missing ? 'The housing fee needs the actual combined area of the four smallest homes. No subtotal is shown.' :
+          conflict ? 'The four-home deduction exceeds the net additional area. Confirm the housing fee with Oakland.' :
+          'Use whole square feet. The four smallest homes cannot average more than all the homes together.';
+        return {message, detail, prices, areas:[net,net,null],
+          fees:[net * prices[0], net * prices[1], null]};
+      }
+      housing -= smallest;
+      detail = 'Only the affordable housing fee deducts the four smallest homes.';
+    }
+    const areas = [net, net, housing];
+    const fees = prices.map((cents,i) => cents * areas[i]);
+    return {total:fees.reduce((a,b) => a+b, 0), fees, prices, areas, reason, detail};
+  }
+  function oaklandDate(now) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone:'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(now);
+    return ['year','month','day'].map(k => parts.find(p => p.type === k).value).join('-');
+  }
+  if (typeof document === 'undefined') {
+    module.exports = {zoneIndex, pointZone, parcelZone, estimate, oaklandDate, inBounds, ZONE_SHA256};
+    return;
+  }
+
+  const $ = id => document.getElementById(id);
+  const currency = new Intl.NumberFormat('en-US',{style:'currency', currency:'USD'});
+  const money = cents => currency.format(cents / 100);
+  let selectedZone = null, pointOnly = false, resultPrompt = 'Locate a project';
+  let revision = 0, active, zoneData;
+
+  function render() {
+    const use = $('use').value;
+    const scope = $('scope').value;
+    const multi = use === 'multi' || use === 'town';
+    const units = use === 'single' ? 1 : $('units').valueAsNumber;
+    const allowed = scope === 'new' || scope === 'removed';
+    $('unitCount').hidden = !multi || !allowed;
+    $('units').min = use === 'multi' ? '2' : '1';
+    $('removals').hidden = scope !== 'removed';
+    $('smallestField').hidden = !multi || !allowed || !whole(units) || units < 5 || selectedZone === '3';
+    $('fees').replaceChildren();
+    const result = selectedZone ? estimate(selectedZone, {
+      use, units, scope, area:$('area').valueAsNumber, date:$('date').value,
+      smallest:$('smallest').value === '' && !$('smallest').validity.badInput ? null : $('smallest').valueAsNumber,
+      removedArea:$('removedArea').valueAsNumber, removedUnits:$('removedUnits').valueAsNumber
+    }) : {message:resultPrompt};
+    $('note').textContent = (pointOnly ? 'Point estimate only. The full parcel is unverified. ' : '') +
+      (result.detail || 'Other city, utility and school charges are excluded.');
+    $('result').textContent = result.message || money(result.total);
+    if (result.fees) result.fees.forEach((fee,i) => {
+      const row = $('fees').insertRow();
+      const label = row.insertCell();
+      label.textContent = names[i];
+      const basis = document.createElement('small');
+      const exempt = i === 2 && result.reason;
+      basis.textContent = exempt || (fee === null ? 'Area unverified' :
+        result.areas[i].toLocaleString('en-US') + ' sq ft × ' + money(result.prices[i]));
+      label.append(document.createElement('br'), basis);
+      row.insertCell().textContent = fee === null ? 'Pending' : money(fee);
+    });
+  }
+  function show(label, state, prompt, zone = null, only = false) {
+    $('zone').textContent = label;
+    $('zone').dataset.state = state;
+    const badge = $('mapZone');
+    if (badge) {
+      badge.textContent = label;
+      badge.dataset.state = state;
+      badge.hidden = state === 'idle';
+    }
+    selectedZone = zone;
+    pointOnly = only;
+    resultPrompt = prompt;
+    render();
+  }
+
+  // Preserve the selection when a coordinate lookup finishes before the map
+  // style loads. Only draw geometry, never parcel attributes or query results.
+  let map, marker, overlay = {type:'FeatureCollection',features:[]};
+  function paint(feature) {
+    overlay = {type:'FeatureCollection',features:feature ?
+      [{type:'Feature',properties:{},geometry:feature.geometry}] : []};
+    map?.getSource('selected')?.setData(overlay);
+  }
+  function noMap() {
+    map?.remove();
+    map = marker = null;
+    $('map').textContent = 'Street map unavailable. Enter coordinates to look up an Oakland location.';
+  }
+  function startMap() {
+    try {
+      map = new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',
+        center:[-122.2714,37.8002],zoom:15,maxZoom:19,renderWorldCopies:false});
+      map.addControl(new maplibregl.NavigationControl(),'top-right');
+      map.on('load', () => {
+        map.addSource('selected',{type:'geojson',data:overlay});
+        map.addLayer({id:'parcel-fill', type:'fill', source:'selected',
+          paint:{'fill-color':'#e3a32f','fill-opacity':0.32}});
+        map.addLayer({id:'parcel-outline',type:'line',source:'selected',
+          paint:{'line-color':'#b27305','line-width':3}});
+        if (typeof bindMapTheme === 'function') bindMapTheme(map);
+      });
+      map.on('click',e => lookup(e.lngLat.lng,e.lngLat.lat));
+      map.on('error',e => {
+        if (!e.sourceId && !e.tile && !map?.isStyleLoaded()) noMap();
+      });
+    } catch { noMap(); }
+  }
+  async function loadZones() {
+    const r = await fetch(ZONE_URL,{mode:'same-origin',credentials:'omit',redirect:'error',
+      referrerPolicy:'no-referrer', signal:AbortSignal.timeout(12000)});
+    check(r.ok);
+    const raw = await r.arrayBuffer();
+    const sum = await crypto.subtle.digest('SHA-256', raw);
+    const hex = Array.from(new Uint8Array(sum),b => b.toString(16).padStart(2,'0')).join('');
+    check(hex === ZONE_SHA256);
+    return zoneIndex(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)));
+  }
+  function getZones() {
+    if (!zoneData) zoneData = loadZones().catch(e => {
+      zoneData = null;
+      throw e;
+    });
+    return zoneData;
+  }
+  async function cityParcel(point, controller) {
+    const p = new URLSearchParams({f:'geojson',where:'1=1',geometryType:'esriGeometryPoint',
+      geometry:JSON.stringify({x:point[0],y:point[1],spatialReference:{wkid:4326}}),
+      inSR:'4326',outSR:'4326',spatialRel:'esriSpatialRelIntersects',
+      outFields:'PRINTPARCEL,APN_GROUND',returnGeometry:'true',resultRecordCount:String(LIMIT)});
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const r = await fetch(PARCEL_URL + '?' + p,{signal:controller.signal,credentials:'omit',
+        referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'});
+      if (r.ok) return await r.json();
+    } catch { /* The independently verified point still has a geographic result. */ }
+    finally { clearTimeout(timer); }
+    return null;
+  }
+  const pointMessages = {
+    edge: 'This point is within about 50 ft of a mapped fee-zone boundary. The map cannot assign a single zone here.',
+    overlap: 'The city’s fee zones overlap at this point. The applicable zone needs review.',
+    outside: 'This point is outside the mapped Oakland fee zones or inside an unmapped area.'
+  };
+  const parcelMessages = {
+    unavailable: 'The city parcel service is unavailable.',
+    missing: 'The city returned no parcel at this point.',
+    multiple: 'Several parcels meet or overlap here. Try a point inside a single parcel.',
+    incomplete: 'The city returned an incomplete parcel list. Try a point inside a single parcel.',
+    invalid: 'The city parcel geometry could not be verified.',
+    mismatch: 'The returned parcel does not contain the selected location.',
+    parcelEdge: 'This point is on or very close to a parcel boundary. Try a point farther inside.',
+    split: 'The parcel crosses or approaches a fee-zone boundary, or its parts do not all share a zone.'
+  };
+  function reset() {
+    revision++;
+    active?.abort();
+    active = null;
+    marker?.remove();
+    marker = null;
+    paint(null);
+    $('choices').replaceChildren();
+    $('place').textContent = 'No parcel selected';
+    $('coord').textContent = '';
+    $('state').textContent = 'Select an Oakland location.';
+    show('Locate a project', 'idle', 'Locate a project');
+  }
+  async function lookup(lng,lat) {
+    reset();
+    const seq = revision;
+    if (!Number.isFinite(lng) || !Number.isFinite(lat) || Math.abs(lng) > 180 || Math.abs(lat) > 90) {
+      $('state').textContent = 'Enter valid latitude and longitude.';
+      return;
+    }
+    const point = [lng,lat];
+    $('lng').value = lng.toFixed(8);
+    $('lat').value = lat.toFixed(8);
+    $('coord').textContent = lat.toFixed(6) + ', ' + lng.toFixed(6);
+    $('place').textContent = 'Selected point';
+    if (!inBounds(lng,lat)) {
+      $('state').textContent = 'Outside the Oakland preview area.';
+      show('Outside coverage','review','Outside coverage');
+      return;
+    }
+    if (map) {
+      marker = new maplibregl.Marker({color:'#155f59'}).setLngLat(point).addTo(map);
+      if (!map.getBounds().contains(point)) map.easeTo({center:point,zoom:15});
+    }
+    $('state').textContent = 'Checking Oakland’s fee-zone boundaries…';
+    show('Checking location…','lookup','Checking location…');
+    let index;
+    try { index = await getZones(); }
+    catch {
+      if (seq !== revision) return;
+      $('state').textContent = 'The city fee-zone layer could not be verified. Please try again.';
+      show('Zone unavailable','review','Zone unavailable');
+      return;
+    }
+    if (seq !== revision) return;
+    const match = pointZone(index, point);
+    if (!match.zone) {
+      $('state').textContent = pointMessages[match.kind];
+      const label = match.kind === 'outside' ? 'Outside mapped zones' : 'Zone boundary review';
+      show(label, 'review', 'No estimate');
+      return;
+    }
+    const zone = match.zone;
+    const label = 'Zone ' + zone;
+    $('state').textContent = 'Checking the whole parcel against the city’s fee zones…';
+    show(label + ' · point', 'lookup', 'Checking parcel…');
+    active = new AbortController();
+    const data = await cityParcel(point, active);
+    if (seq !== revision) return;
+    active = null;
+    const {kind, feature} = parcelZone(index, point, zone, data);
+    if (feature) {
+      const id = feature.properties.PRINTPARCEL || feature.properties.APN_GROUND;
+      $('place').textContent = id ? 'Parcel ' + String(id) : 'City parcel';
+      paint(feature);
+    }
+    if (kind === 'parcel') {
+      $('state').textContent = 'The entire mapped parcel lies in ' + label + '. Boundaries are approximate.';
+      show(label + ' · whole parcel','ready','',zone);
+    } else if (kind === 'unavailable' || kind === 'missing') {
+      $('state').textContent = parcelMessages[kind] + ' ' + label + ' applies to this map point only.';
+      show(label + ' · point only','ready','',zone,true);
+    } else {
+      $('state').textContent = parcelMessages[kind] + ' The point alone cannot establish a parcel estimate.';
+      show(label + ' · point only','review','Parcel review needed');
+    }
+  }
+
+  for (const id of ['use','units','area','date','scope','smallest','removedUnits','removedArea']) $(id).addEventListener('input',render);
+  for (const id of ['lat','lng']) {
+    $(id).addEventListener('input',reset);
+    $(id).addEventListener('keydown',e => { if (e.key === 'Enter') $('locate').click(); });
+  }
+  $('date').value = oaklandDate(new Date());
+  $('locate').onclick = () => lookup($('lng').valueAsNumber,$('lat').valueAsNumber);
+  $('clear').onclick = reset;
+  reset();
+  startMap();
+})();
+
+// Adapt only OpenFreeMap Positron vector paint. The parcel overlay, marker,
+// shields, sprites, controls and attribution retain their original colors.
+function bindMapTheme(map) {
+  if (!map.getStyle || !map.setPaintProperty) return;
+  const paints = [];
+  function remember(layer, key, dark) {
+    paints.push({id: layer.id, key, light: layer.paint[key] ?? null, dark});
+  }
+  const areas = {
+    park: '#1c3936', landcover: '#23413d', water: '#0c2132',
+    landuse: '#242a35', building: '#313a48', aeroway: '#404a57', transportation: '#36424e'
+  };
+  const lines = {
+    waterway: '#173951', boundary: '#79889a', aeroway: '#515e69', transportation: '#515e69'
+  };
+  for (const layer of map.getStyle().layers) {
+    const source = layer['source-layer'];
+    if (!layer.paint) continue;
+    if (layer.type === 'background' && layer.id === 'background') {
+      remember(layer, 'background-color', '#202632');
+    }
+    if (layer.source !== 'openmaptiles') continue;
+    if (layer.type === 'fill' && Object.hasOwn(areas, source)) {
+      remember(layer, 'fill-color', areas[source]);
+      if (layer.paint['fill-outline-color']) remember(layer, 'fill-outline-color', '#414d5c');
+    }
+    if (layer.type === 'line' && Object.hasOwn(lines, source)) {
+      const border = layer.id.endsWith('_casing') || layer.id.endsWith('_dashline');
+      const major = layer.id.endsWith('_inner');
+      remember(layer, 'line-color', border ? '#2c3542' : major ? '#657481' : lines[source]);
+    }
+    if (layer.type === 'symbol' && layer.paint['text-color']) {
+      remember(layer, 'text-color', source.startsWith('water') ? '#b4defc' : '#f2f5fa');
+      remember(layer, 'text-halo-color', '#141b24');
+    }
+  }
+  const root = document.documentElement;
+  let dark = false;
+  function refresh() {
+    const active = getComputedStyle(root).colorScheme === 'dark';
+    if (active === dark) return;
+    dark = active;
+    for (const entry of paints) {
+      map.setPaintProperty(entry.id, entry.key, dark ? entry.dark : entry.light);
+    }
+  }
+  const observer = new MutationObserver(refresh);
+  observer.observe(root, {attributes: true, attributeFilter: ['data-theme', 'data-theme-tone', 'style']});
+  map.once('remove', () => observer.disconnect());
+  refresh();
+}

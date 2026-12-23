@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-amyc-viewer="mfamap">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24211d">
+  <title>MFA Map | Development Impact Fees</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.13.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://aimesy.github.io/themes/src/theme.css" />
+  <link rel="stylesheet" href="https://aimesy.github.io/themes/src/theme-bar.css" />
+  <link rel="stylesheet" href="https://aimesy.github.io/themes/src/bug-report.css" />
+  <script src="https://aimesy.github.io/themes/src/theme.js" defer></script>
+  <script src="https://aimesy.github.io/themes/src/bug-report.js" defer></script>
+</head>
+<body>
+  <header class="status-strip amyc-theme-bar">
+    <strong>MFA Map</strong>
+    <span class="dot map-caption">.</span>
+    <span class="map-caption">California development impact fees</span>
+    <span class="grow"></span>
+    <a class="live" href="https://mfa.amyc.us">MFA data viewer ↗</a>
+    <button class="bug-report-trigger" type="button" data-bug-report data-bug-report-app="MFA Map" data-bug-report-repo="aimesy/mfa" data-bug-report-labels="bug,site-report" aria-label="Report a bug" title="Report a bug">
+      <svg class="bug-report-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 8h8v8.5a4 4 0 0 1-8 0V8Z"></path>
+        <path d="M9 8V6.8a3 3 0 0 1 6 0V8"></path>
+        <path d="M12 8v12"></path>
+        <path d="M4 13h4"></path>
+        <path d="M16 13h4"></path>
+        <path d="M5 19l3-2"></path>
+        <path d="M19 19l-3-2"></path>
+        <path d="M7 3l2 2"></path>
+        <path d="M17 3l-2 2"></path>
+      </svg>
+    </button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme spectrum" title="Theme spectrum">
+      <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3a9 9 0 0 0 0 18h1.2a1.9 1.9 0 0 0 1.4-3.2 1.9 1.9 0 0 1 1.4-3.2h1.1A4.9 4.9 0 0 0 21 9.8C21 6 17 3 12 3Z"></path>
+        <circle cx="7.7" cy="10.2" r="1"></circle>
+        <circle cx="10.5" cy="6.9" r="1"></circle>
+        <circle cx="14.7" cy="7.4" r="1"></circle>
+        <circle cx="16.6" cy="11" r="1"></circle>
+      </svg>
+    </button>
+  </header>
+<main><div class="map-view"><div id="map" role="region" aria-label="Interactive street map. Click a location to look up public Oakland parcel boundaries."></div><div id="mapZone" aria-hidden="true" hidden></div></div><aside><span class="pill">OAKLAND · EARLY PREVIEW</span><h1>Explore a location</h1><p>Click the map or enter coordinates. The city's live public parcel layer is used for this limited preview.</p><div class="row"><div><label for="lat">Latitude</label><input id="lat" type="number" step="any" value="37.8002"></div><div><label for="lng">Longitude</label><input id="lng" type="number" step="any" value="-122.2714"></div></div><div class="row actions"><button id="locate">Look up point</button><button id="clear" class="secondary">Clear</button></div><div class="card" aria-live="polite"><strong id="place">No parcel selected</strong><p class="coords" id="coord"></p><p id="state">Select an Oakland location.</p><div id="choices"></div></div><h2>Actual fees assessed</h2><p id="actual">Not available in this public preview. A missing record is not a zero charge.</p><h2>Estimate for new housing</h2><p>Estimate three published Oakland impact fees. The zone comes from the City of Oakland’s <a href="https://gismaps.oaklandca.gov/server/rest/services/Planning_and_Zoning_Controls/FeatureServer/21" target="_blank" rel="noopener">Impact Fee Zones</a> layer.</p><label for="zone">Impact fee zone</label><output id="zone" aria-live="polite">Locate a project</output><label for="use">Housing type</label>
+<select id="use">
+  <option value="">Choose a type</option>
+  <option value="multi">Multifamily</option>
+  <option value="town">Townhome (attached row)</option>
+  <option value="single">Single-family (one detached home)</option>
+</select>
+<label for="scope">Project on this parcel</label>
+<select id="scope" aria-describedby="scopeHelp">
+  <option value="new">New homes, no removals</option>
+  <option value="removed">New homes with qualifying removals</option>
+  <option value="pud">Planned unit development</option>
+  <option value="other">Other or unsure</option>
+</select>
+<p class="hint" id="scopeHelp">For new market-rate homes of one type on one parcel. Excludes retained homes, ADUs, regulated affordable housing, SB 684 approvals and special credits.</p>
+<div id="unitCount" hidden>
+  <label for="units">New homes on this parcel</label>
+  <input id="units" type="number" inputmode="numeric" min="1" max="9999999" step="1">
+</div>
+<label for="area">Total new residential area (sq ft)</label>
+<input id="area" type="number" inputmode="numeric" aria-describedby="areaHelp" min="1" max="9999999" step="1">
+<p class="hint" id="areaHelp">Add the finished, usable interior area of all new homes. Exclude balconies, garages, common areas and unfinished space.</p>
+<div id="removals" hidden>
+  <label for="removedUnits">Qualifying homes removed</label>
+  <input id="removedUnits" type="number" inputmode="numeric" min="1" max="9999999" step="1">
+  <label for="removedArea">Their residential area (sq ft)</label>
+  <input id="removedArea" type="number" inputmode="numeric" min="1" max="9999999" step="1" aria-describedby="removedHelp">
+  <p class="hint" id="removedHelp">Include only eligible removals from this parcel in the preceding five years or authorized as part of the project. We deduct this area once.</p>
+</div>
+<div id="smallestField" hidden>
+  <label for="smallest">Four smallest new homes combined (sq ft)</label>
+  <input id="smallest" type="number" inputmode="numeric" min="1" max="9999999" step="1" aria-describedby="fourHelp">
+  <p class="hint" id="fourHelp">This deduction applies only to the affordable housing fee. Include these homes in the total above.</p>
+</div>
+<label for="date">Complete application date for comparison</label>
+<input id="date" type="date" min="2026-07-01" max="2027-06-30">
+<div class="card fee-summary"><small>Three impact fees · illustrative estimate</small><div id="result" aria-live="polite">Locate a project</div><table id="fees"></table><p class="hint" id="note">Other city, utility and school charges are excluded.</p></div><p class="hint"><a href="https://www.oaklandca.gov/files/assets/city/v/10/planning-amp-building/documents/pc/permit-process/zoning-fee-2026-2027-10072026.pdf#page=15" target="_blank" rel="noopener">FY 2026–27 published schedule</a> · <a href="https://www.oaklandca.gov/Planning-Building/Building-Construction-Permits-Inspections/Impact-Fees/Impact-Fee-Amounts" target="_blank" rel="noopener">Fee rules</a> · <a href="https://www.oaklandca.gov/files/assets/city/v/2/planning-amp-building/documents/sp/impact-fees/impact-fee-assessment-and-appeal-information.pdf" target="_blank" rel="noopener">Exemptions and calculations</a> · <a href="https://services.arcgis.com/9tC74aDHuml0x5Yz/ArcGIS/rest/services/Oakland_Parcels_Public/FeatureServer/0" target="_blank" rel="noopener">Parcel source</a></p><p class="hint">The comparison date selects the fiscal year. September 4, 2026 was Oakland’s system update. Earlier rate locks and other charges are outside this estimate.</p><p class="hint">Parcel service: City of Oakland GIS / Alameda County Assessor. Live lookup is interim; no parcel dataset is redistributed or historical assessment file exposed.</p></aside></main>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.13.0/dist/maplibre-gl.js"></script><script src="/app.js"></script></body></html>

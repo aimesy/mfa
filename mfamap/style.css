@@ -1,0 +1,209 @@
+/* Defaults for the map while the shared aimesy/themes palette loads. */
+:root {
+  color-scheme: light;
+  --paper: #fbfaf6;
+  --paper-2: #f2efe7;
+  --paper-3: #e7e1d5;
+  --plain: #fff;
+  --plain-soft: #fdfcf8;
+  --ink: #27231f;
+  --ink-2: #514b43;
+  --ink-3: #70685e;
+  --rule: #d8d0c3;
+  --rule-2: #ebe5dc;
+  --chrome: #24211d;
+  --chrome-ink: #d8d2c5;
+  --chrome-rule: #171511;
+  --chrome-accent: #caa85a;
+  --accent: #604716;
+  --accent-2: #7a5a16;
+  --link: #365765;
+  --ok: #1e6237;
+  --good-bg: #f4f8ed;
+  --good-border: #b5ccb0;
+  --warn-bg: #fbf3df;
+  --warn-border: #dac58c;
+  --warn-ink: #72531c;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 0.9375rem/1.45 var(--font-sans);
+}
+.status-strip {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: .45rem;
+  min-height: 34px;
+  padding: .24rem .85rem;
+  color: var(--chrome-ink);
+  background: var(--chrome);
+  font: .66rem var(--font-mono);
+}
+.status-strip .grow { flex: 1; }
+.status-strip strong, .status-strip a.live { color: var(--chrome-accent); }
+.status-strip a.live { text-decoration: none; }
+.status-strip a.live:hover, .status-strip a.live:focus-visible { text-decoration: underline; }
+.status-strip a:focus-visible { outline: 2px solid var(--chrome-accent); outline-offset: 2px; }
+.status-strip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; }
+.status-strip [data-theme-toggle]:not([aria-expanded]),
+.status-strip [data-bug-report]:not([data-bug-report-ready]) { display: none; }
+.status-strip .theme-panel {
+  max-height: calc(100dvh - 3rem - var(--amyc-public-records-footer-height, 30px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(22rem, 29vw, 26rem);
+  flex: 1;
+  min-height: 0;
+}
+.map-view { position: relative; min-width: 0; min-height: 0; }
+#mapZone {
+  position: absolute;
+  top: .7rem;
+  left: .7rem;
+  max-width: calc(100% - 4.5rem);
+  padding: .35rem .7rem;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 4px #0003;
+  font-weight: 600;
+  font-size: .9rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+#map {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  background: var(--paper-3);
+  /* Keep basemap provider attribution legible on the provider's white controls. */
+  color-scheme: light;
+  color: #222;
+}
+#map .maplibregl-ctrl-attrib { font-size: 11px; }
+aside {
+  min-width: 0;
+  overflow: auto;
+  padding: 1.1rem 1.25rem 1.5rem;
+  background: var(--paper);
+  border-left: 1px solid var(--rule);
+  scrollbar-color: var(--accent-2) var(--paper-2);
+}
+aside h1, aside h2 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  line-height: 1.16;
+}
+aside h1 { font-size: 1.55rem; margin: .5rem 0; }
+aside h2 {
+  margin: 1.1rem 0 .4rem;
+  font-size: 1.14rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--rule);
+}
+aside p { margin: .45rem 0; color: var(--ink-2); }
+aside a { color: var(--link); text-underline-offset: .15em; }
+aside label {
+  display: block;
+  margin: .7rem 0 .25rem;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: .78rem;
+}
+aside :is(input, select, button, output) {
+  width: 100%;
+  min-width: 0;
+  padding: .52rem .6rem;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--plain);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+aside input[type="date"] { min-height: 2.5rem; }
+aside button { cursor: pointer; font-weight: 600; }
+aside button:not(.secondary) { background: var(--accent); border-color: var(--accent); color: var(--plain); }
+aside button.secondary { color: var(--accent); border-color: var(--accent-2); }
+aside button:not(.secondary):hover { background: var(--accent-2); }
+aside button.secondary:hover { background: var(--paper-2); }
+aside :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.row { display: flex; align-items: end; gap: .5rem; }
+.row > * { flex: 1; min-width: 0; }
+.row.actions, #choices button { margin-top: .5rem; }
+.pill {
+  display: inline-block;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--accent);
+  padding: .21rem .45rem;
+  font: bold .67rem/1.25 var(--font-mono);
+  letter-spacing: .06em;
+}
+.card {
+  margin-top: .78rem;
+  padding: .8rem;
+  background: var(--plain-soft);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent-2);
+  overflow-wrap: anywhere;
+}
+.card p:last-of-type { margin-bottom: 0; }
+.coords { font: .77rem/1.45 var(--font-mono); }
+.coords:empty { display: none; }
+#zone { display: block; background: var(--paper-2); color: var(--ink-2); }
+:is(#zone, #mapZone)[data-state="ready"] {
+  color: var(--ok);
+  background: var(--good-bg);
+  border-color: var(--good-border);
+}
+:is(#zone, #mapZone)[data-state="review"] {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+#result {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin: .35rem 0;
+  font-variant-numeric: tabular-nums;
+}
+#fees { width: 100%; border-collapse: collapse; font-size: .83rem; }
+#fees td { padding: .38rem .1rem; border-bottom: 1px solid var(--rule-2); }
+#fees td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+aside small, .hint { font-size: .77rem; color: var(--ink-2); }
+@media (max-width: 720px) {
+  body { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .map-caption { display: none; }
+  main { display: block; }
+  .map-view { height: 46vh; height: clamp(15rem, 46dvh, 28rem); border-bottom: 1px solid var(--rule); }
+  aside { overflow: visible; padding: 1rem; border-left: none; }
+  aside :is(input, select, button) { min-height: 44px; font-size: 1rem; }
+  .status-strip :is(.theme-toggle, .bug-report-trigger) { min-height: 34px; min-width: 36px; }
+}
+@media (max-width: 620px) {
+  .status-strip .theme-panel {
+    max-height: calc(100dvh - 3rem - var(--amyc-public-records-footer-height-mobile, 44px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 390px) {
+  aside .row:has(input[type="date"]) { display: block; }
+  #fees td:last-child { white-space: normal; }
+}
