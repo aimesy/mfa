@@ -967,6 +967,31 @@ const fetchOk = (text) => async (p) => {
     assert.ok(!nativeScheduleBinding({...r,rate_as_printed:"99"},sources));
   }
   assert.equal(nativeScheduleSources({version:1,sources:[registry.sources[0],registry.sources[0]]}).size,0);
+  // Long literal labels use the same grammar, strict binding and hard size cap.
+  const makeLocator = length => {
+    const shell = 'HTML table row "", cell 3';
+    return 'HTML table row "' + "a".repeat(length-shell.length) + '", cell 3';
+  };
+  for (const length of [256,257,1024,1025]) {
+    const locator = makeLocator(length);
+    const long = {...native[1],schedule_row_id:"long-label-"+length,source_id:"long-src-"+length,source_native_locator:locator};
+    const asset = {...registry.sources[1],source_id:long.source_id,records:[{schedule_row_id:long.schedule_row_id,source_native_locator:locator,raw_value:long.rate_as_printed}]};
+    const maps = nativeScheduleSources({version:1,sources:[asset]});
+    assert.equal(rowProblems(long).length===0,length<=1024);
+    assert.equal(maps.size===1,length<=1024);
+    assert.equal(nativeScheduleBinding(long,maps),length<=1024);
+    if (length<=1024) {
+      assert.ok(!nativeScheduleBinding({...long,rate_as_printed:"12345"},maps));
+      assert.ok(!nativeScheduleBinding({...long,official_source_url:"https://example.net/other"},maps));
+      assert.ok(!nativeScheduleBinding({...long,source_native_locator:makeLocator(length-1)},maps));
+    }
+  }
+  for (const locator of ['HTML table row "invalid"quote", cell 3', 'HTML table row "invalid\nrow", cell 3','https://example.org/row', 'HTML table row "valid", cell 0']) {
+    const bad = {...native[1],source_native_locator:locator};
+    assert.ok(rowProblems(bad).length);
+    const badAsset = {...registry.sources[1],records:[{schedule_row_id:bad.schedule_row_id,source_native_locator:locator,raw_value:bad.rate_as_printed}]};
+    assert.equal(nativeScheduleSources({version:1,sources:[badAsset]}).size,0);
+  }
   const {content,ctx,calls} = mount(async p=>p===NATIVE_SCHEDULE_SOURCES_PATH?JSON.stringify(registry):fetchOk(csv)(p),{
     selection:{agency:"City of Alpha"},
     sourceById:new Map(native.map(r=>[r.source_id,{}])),
@@ -1520,4 +1545,42 @@ console.log("schedules tests passed");
       assert.equal(withoutAlias.extra.length,1);
     }
   }
+}
+// Confirmation directory outage must not silently downgrade currentness.
+{
+  const {loadScheduleConfirmations,scheduleCoverage,scheduleCoverageStatus} = await import("../lib/schedules.js");
+  const now = "2026-12-24";
+  const roster = [
+    {name:"Example city",county:"Orange",type:"city",cls:"municipal"},
+    {name:"Another city",county:"Orange",type:"city",cls:"municipal"},
+    {name:"Empty city",county:"Orange",type:"city",cls:"municipal"},
+  ];
+  const archived = {agency:"City of Example",county:"Orange",entity_type:"city",review_status:"verified",
+    rate_status:"adopted",rate:"10",basis:"per_unit",fee_program:"Parks",source_id:"archived",
+    source_sha256:"a".repeat(64),official_source_url:"https://example.org/archived.pdf",
+    effective_date:"2021-01-01",end_date:"",schedule_row_id:"archived-row"};
+  const current = {...archived,agency:"City of Another",source_id:"current",source_sha256:"b".repeat(64),
+    schedule_row_id:"current-row",effective_date:"2026-07-01",end_date:"2027-06-30"};
+  const listing = {jurisdiction:archived.agency,source_id:archived.source_id,source_sha256:archived.source_sha256,
+    official_source_url:archived.official_source_url,observed_date:"2026-12-10",heading:"Current schedule",
+    url:"https://example.org/fees",capture_sha256:"f".repeat(64),schedule_row_ids:[archived.schedule_row_id]};
+  const declared = await loadScheduleConfirmations(async p => {
+    assert.equal(p,"data/fee-schedule-confirmations.json");
+    return [[listing]];
+  });
+  const empty = await loadScheduleConfirmations(async()=>[[]]);
+  assert.deepEqual(empty,[]);
+  assert.deepEqual(await loadScheduleConfirmations(async()=>null),[]); // verified manifest omission
+  const unavailable = await loadScheduleConfirmations(async()=>{throw Error("HTTP 429")});
+  assert.equal(unavailable,null);
+  for (const response of [{bad:"shape"},[[{}]],undefined])
+    assert.equal(await loadScheduleConfirmations(async()=>response),null);
+  const records = confirmations => scheduleCoverage(roster,[archived,current],now,confirmations).records;
+  assert.deepEqual(records(declared).map(scheduleCoverageStatus),["current","current","absent"]);
+  assert.deepEqual(records(empty).map(scheduleCoverageStatus),["other","current","absent"]);
+  assert.deepEqual(records(unavailable).map(scheduleCoverageStatus),["currentness_unknown","current","absent"]);
+  assert.deepEqual(records(unavailable).map(r=>r.rates),[1,1,0]); // printed rates preserved
+  assert.deepEqual(records(unavailable).map(r=>r.dated),[0,1,0]); // positive dated lower bound preserved
+  assert.ok(records(unavailable).every(r=>r.currentEvidenceUnavailable));
+  assert.ok(records(empty).every(r=>!r.currentEvidenceUnavailable));
 }
