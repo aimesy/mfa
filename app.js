@@ -40,7 +40,7 @@ import { renderFunds, exportFunds } from "./lib/funds-view.js";
 import { renderEntityPayments, renderRioDellLedger, renderSantaCruzLedger } from "./lib/payments.js";
 import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELECTION_PARTS as SCHEDULE_PARTS } from "./lib/schedules-view.js";
 
-import { scheduleLandUseParam, attachScheduleStatements } from "./lib/schedules.js";
+import { scheduleLandUseParam, attachScheduleStatements, attachNativeScheduleStatements, nativeScheduleSources, NATIVE_SCHEDULE_SOURCES_PATH } from "./lib/schedules.js";
 import { assessedLandUseTag, renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
 import { municipalReleaseCoverage } from "./lib/municipal-release-coverage.js";
 import { renderFeeSummaryTables } from "./lib/fee-summary.js";
@@ -3005,8 +3005,16 @@ function loadCoverage() {
       }
       const statements = directory ? directory[0] : (d.scheduleStatements || []);
       const {accepted, rejected} = attachScheduleStatements(parsedCoverage.agencies, statements, model.sourceById);
-      parsedCoverage.scheduleStatements = accepted;
-      if (rejected) parsedCoverage.scheduleStatementsWarning = "Some statements did not match a verified source and jurisdiction and were omitted.";
+      let native = {accepted:[], rejected:0};
+      try {
+        const verifiedNative = await verifiedSourceDirectory(NATIVE_SCHEDULE_SOURCES_PATH);
+        if (verifiedNative) native = attachNativeScheduleStatements(parsedCoverage.agencies, nativeScheduleSources(verifiedNative[0]));
+      } catch (err) {
+        console.warn(err);
+        parsedCoverage.scheduleStatementsWarning = "Native source statements could not be verified and were omitted.";
+      }
+      parsedCoverage.scheduleStatements = [...accepted, ...native.accepted];
+      if (rejected || native.rejected) parsedCoverage.scheduleStatementsWarning = "Some statements did not match a verified source and jurisdiction and were omitted.";
       for (const r of d.openEvidence || []) {
         const a = r.group === "special"
           ? parsedCoverage.agencies.find(item => item.cls === "special" && item.name === r.agency && item.county === r.county)

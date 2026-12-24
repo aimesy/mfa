@@ -976,12 +976,18 @@ const fetchOk = (text) => async (p) => {
   await settle();
   for (const r of native) {
     assert.ok(content.textContent.includes(r.source_native_locator));
+    assert.ok(content.textContent.includes(r.source_sha256));
+    assert.ok(content.textContent.includes(r.rate_as_printed));
     const links = byTag(content,"a").filter(x=>x.getAttribute("href")===r.official_source_url);
     assert.ok(links.length,"native official link without page anchor");
     assert.ok(links.some(x=>x.textContent.includes(r.source_format.toUpperCase())));
+    assert.ok(links.some(x=>x.getAttribute("aria-label")==="Official publisher source (may change)"));
+    assert.ok(links.every(x=>!x.getAttribute("href").includes("/releases/download/")));
   }
   assert.equal(calls.opened.length,0);
   assert.ok(content.textContent.includes("Supplementary native source evidence"));
+  assert.ok(content.textContent.includes("archived native files are not offered for download"));
+  assert.ok(content.textContent.includes("Capture SHA-256"));
   assert.ok(content.textContent.includes("More source evidence"));
   const report=await exportSchedules(ctx,{page:true});
   for (const r of native) {
@@ -1468,5 +1474,50 @@ console.log("schedules tests passed");
     assert.equal(get({}, {...district, name:name+" Financing Authority", aliases:[name]}).records[0].rates,0);
     assert.equal(get({}, {...district, county:"Orange"}).records[0].rates,0);
     assert.equal(scheduleCoverage([district,{...district}], [row], "2026-12-22").records[0].rates,0);
+  }
+}
+// Incorporated town and consolidated city/county aliases in the municipal
+// roster must merge without changing the printed dataset or matching a
+// similarly named district, another county, or an ambiguous city key.
+{
+  const {scheduleCoverage,scheduleEntityMatches} = await import("../lib/schedules.js");
+  for (const [agency,county,rawType,name,canonicalType] of [
+    ["Town of Los Gatos","Santa Clara","town","Los Gatos town","city"],
+    ["Town of San Anselmo","Marin","town","San Anselmo town","city"],
+    ["Town of Apple Valley","San Bernardino","town","Apple Valley town","city"],
+    ["Town of Corte Madera","Marin","town","Corte Madera town","city"],
+    ["City and County of San Francisco","San Francisco","city","City and County of San Francisco","city_and_county"],
+  ]) {
+    const canonical = {name,county,type:canonicalType,cls:"municipal",names:[agency]};
+    const row = Object.freeze({agency,county,entity_type:rawType,rate:"100.00",basis:"per_unit",
+      review_status:"verified",rate_status:"adopted",effective_date:"2026-07-01",end_date:"2027-06-30",
+      source_id:"alias-proof",source_sha256:"a".repeat(64),fee_program:"Parks"});
+    const legacy = Object.freeze({...row,entity_type:canonicalType,rate:"101.00"});
+    const district = {name:agency,county,type:"special_district",cls:"special"};
+    const districtRow = Object.freeze({...row,entity_type:"special_district",rate:"102.00"});
+    const ans = scheduleCoverage([canonical,district],[row,legacy,districtRow],"2026-12-24");
+    assert.equal(ans.extra.length,0);
+    assert.deepEqual(ans.records.map(a=>[a.rates,a.dated]),[[2,2],[1,1]]);
+    assert.deepEqual([...ans.records[0].sourceEntityTypes],[rawType]);
+    assert.equal(ans.records[0].type,canonicalType);
+    assert.equal(row.entity_type,rawType);
+    assert.equal(districtRow.entity_type,"special_district");
+    assert.equal(scheduleEntityMatches("municipal:"+rawType,rawType,"municipal"),true);
+    const wrongCounty = scheduleCoverage([canonical],[{...row,county:"Orange"}],"2026-12-24");
+    assert.equal(wrongCounty.records[0].rates,0);
+    const wrongName = scheduleCoverage([canonical],[{...row,agency:agency+" Utility District"}],"2026-12-24");
+    assert.equal(wrongName.records[0].rates,0);
+    const wrongType = scheduleCoverage([canonical],[{...row,entity_type:"special_district"}],"2026-12-24");
+    assert.equal(wrongType.records[0].rates,0);
+    const ambiguous = scheduleCoverage([canonical,{...canonical}],[row],"2026-12-24");
+    assert.deepEqual(ambiguous.records.map(a=>a.rates),[0,0]);
+    assert.equal(ambiguous.extra.length,1);
+    const alternate = scheduleCoverage([canonical,{name:agency,county,type:rawType,cls:"municipal"}],[row],"2026-12-24");
+    assert.deepEqual(alternate.records.map(a=>a.rates),[0,1]); // exact raw key takes precedence
+    if (name!==agency) {
+      const withoutAlias = scheduleCoverage([{...canonical,names:[]}],[row],"2026-12-24");
+      assert.equal(withoutAlias.records[0].rates,0);
+      assert.equal(withoutAlias.extra.length,1);
+    }
   }
 }
