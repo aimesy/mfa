@@ -932,6 +932,8 @@ const fetchOk = (text) => async (p) => {
   const formats = [
     ["csv", "CSV record 470, column fee"],
     ["html", 'HTML table row "What is your new connection fee?", cell 2'],
+    ["html", "HTML text p[7], chars 61-65"],
+    ["html", "HTML text li[58], chars 14-22"],
     ["xlsx", 'worksheet "Fee Schedule" / cell D8'],
     ["docx", "word/document.xml / table[1] / tr[4] / tc[2]"],
   ];
@@ -942,7 +944,7 @@ const fetchOk = (text) => async (p) => {
     source_id: "native-source-" + i,
   }));
   const csv = csvOf([ROWS[0], ...native], SCHEDULE_EXPORT_COLUMNS);
-  assert.equal(parseSchedules(csv).rows.length, 5);
+  assert.equal(parseSchedules(csv).rows.length, 7);
   for (const r of native) {
     assert.deepEqual(rowProblems(r), []);
     assert.deepEqual(evidenceFor(r, () => true), {sourceId:"", page:null, url:r.official_source_url, format:r.source_format, locator:r.source_native_locator});
