@@ -1855,6 +1855,7 @@ async function showSupportingEvidence(panel, id, tab, page) {
     const original = publisherPage(doc, match.page);
     const official = officialUrl(row.official_source_url, original);
     const v = ensureViewer();
+    v.prepare();
     panelKey = key;
     panel.hidden = false;
     $("workspace").classList.add("with-panel");
@@ -4630,6 +4631,7 @@ function renderPanel() {
   const key = JSON.stringify([state.figure, state.doc, state.tab, list.indexOf(state.figure), list.length]);
   if (key === panelKey && panel.childElementCount) return;
   panelKey = key;
+  ensureViewer().prepare();
   if (fig) renderFigurePanel(panel, fig, list);
   else renderDocPanel(panel, src);
 }
