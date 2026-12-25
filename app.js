@@ -4502,15 +4502,16 @@ function renderSchedulesTab(content) {
 }
 
 function schedulesCtx() {
-  const scheduleFilters = Object.fromEntries(Object.entries(state.sc)
+  const scheduleFilters = () => Object.fromEntries(Object.entries(state.sc)
     .filter(([key, value]) => key !== "agency" && key !== "page" && value && value !== SCHEDULE_DEFAULTS[key])
     .map(([key, value]) => [`sc${key}`, value]));
   return {
     ...libCtx(),
+    release: /^[0-9a-f]{40}$/.test(cfg.ref) ? cfg.ref.slice(0,12) : "",
     fetchText, verifiedSourceDirectory, officialUrl, openDoc, loadCoverage, barCell,
     sourceById: model.sourceById,
     sourceIdBySha: new Map(model.sources.filter((x) => x.source_sha256).map((x) => [x.source_sha256, x.source_id])),
-    agencyHref: (name) => hrefWith({ view: "schedules", ...scheduleFilters, scagency: name }),
+    agencyHref: (name) => hrefWith({ view: "schedules", ...scheduleFilters(), scagency: name }),
     selection: state.sc,
     isCurrent: () => state.view === "schedules",
     rerender: rerenderContent,

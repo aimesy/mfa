@@ -72,6 +72,19 @@ class FakeElement extends FakeNode {
   setAttribute(k, v) { this.attributes.set(k, String(v)); }
   getAttribute(k) { return this.attributes.has(k) ? this.attributes.get(k) : null; }
   hasAttribute(k) { return this.attributes.has(k); }
+  removeAttribute(k) { this.attributes.delete(k); }
+  get classList() {
+    return {
+      contains:k=>this.classes.includes(k),
+      toggle:(k,flag)=>{
+        const names=new Set(this.classes);
+        if(flag ?? !names.has(k)) names.add(k);
+        else names.delete(k);
+        this.setAttribute("class",[...names].join(" "));
+        return names.has(k);
+      },
+    };
+  }
   get id() { return this.getAttribute("id") || ""; }
   get classes() { return (this.getAttribute("class") || "").split(/\s+/).filter(Boolean); }
   get children() { return this.childNodes.filter((c) => c instanceof FakeElement); }
@@ -195,20 +208,20 @@ const CATEGORY_ROWS = [
   row({ schedule_row_id: "alpha-p3-003", fee_program: "Fire Fee", purpose_category: "fire",
     rate: "25.25", rate_as_printed: "$25.25", row_as_printed: "Single Family Detached $25.25 per unit" }),
 ];
-const CATEGORY_EXAMPLES_CSV = `agency,example,row_type,fee_program,schedule_row_id,amount,total,complete
-City of Alpha,detached_house,line,Park Facilities Fee,alpha-p3-001,1200.50,,
-City of Alpha,detached_house,line,Storm Drain Fee,alpha-p3-002,,,
-City of Alpha,detached_house,line,Traffic Fee,alpha-p4-001,300.25,,
-City of Alpha,detached_house,line,Fire Fee,alpha-p3-003,25.25,,
-City of Alpha,detached_house,total,,,,1526.00,no
-City of Alpha,townhome,line,Park Facilities Fee,alpha-p3-001,700.25,,
-City of Alpha,townhome,line,Traffic Fee,alpha-p4-001,100.25,,
-City of Alpha,townhome,line,Fire Fee,alpha-p3-003,30.50,,
-City of Alpha,townhome,total,,,,831.00,yes
-City of Alpha,apartment,line,Park Facilities Fee,alpha-p3-001,400.25,,
-City of Alpha,apartment,line,Traffic Fee,alpha-p4-001,50.25,,
-City of Alpha,apartment,line,Fire Fee,alpha-p3-003,15.25,,
-City of Alpha,apartment,total,,,,465.75,yes
+const CATEGORY_EXAMPLES_CSV = `agency,example,row_type,fee_program,schedule_row_id,amount,total,complete,how
+City of Alpha,detached_house,line,Park Facilities Fee,alpha-p3-001,1200.50,,,Reviewed example amount
+City of Alpha,detached_house,line,Storm Drain Fee,alpha-p3-002,,,,
+City of Alpha,detached_house,line,Traffic Fee,alpha-p4-001,300.25,,,Reviewed example amount
+City of Alpha,detached_house,line,Fire Fee,alpha-p3-003,25.25,,,Reviewed example amount
+City of Alpha,detached_house,total,,,,1526.00,no,
+City of Alpha,townhome,line,Park Facilities Fee,alpha-p3-001,700.25,,,Reviewed example amount
+City of Alpha,townhome,line,Traffic Fee,alpha-p4-001,100.25,,,Reviewed example amount
+City of Alpha,townhome,line,Fire Fee,alpha-p3-003,30.50,,,Reviewed example amount
+City of Alpha,townhome,total,,,,831.00,yes,
+City of Alpha,apartment,line,Park Facilities Fee,alpha-p3-001,400.25,,,Reviewed example amount
+City of Alpha,apartment,line,Traffic Fee,alpha-p4-001,50.25,,,Reviewed example amount
+City of Alpha,apartment,line,Fire Fee,alpha-p3-003,15.25,,,Reviewed example amount
+City of Alpha,apartment,total,,,,465.75,yes,
 `;
 
 // ------------------------------------------------------------ the contract
@@ -876,7 +889,7 @@ const fetchOk = (text) => async (p) => {
   const { content, ctx, calls } = mount(async (p) => {
     if (p === EXAMPLES_PATH) return CATEGORY_EXAMPLES_CSV;
     assert.equal(p, SCHEDULES_PATH);
-    return csvOf(CATEGORY_ROWS);
+    return csvOf(CATEGORY_ROWS.map(r=>({...r,review_status:"verified", effective_date:"2020-07-01",date_as_printed:"Effective July 1, 2020"})));
   });
   renderSchedules(content, ctx);
   await settle();
@@ -917,7 +930,7 @@ const fetchOk = (text) => async (p) => {
   assert.ok(report.filters.some(({ label, value }) => label === "Category" && value === "Transportation"));
 
   byTag(summary(), "a")[0].fire("click");
-  assert.deepEqual(texts(byClass(content, "sched-ex-amount")), ["$300", "$100", "$50"]);
+  assert.deepEqual(texts(byClass(content, "sched-ex-amount")), ["$300.25", "$100.25", "$50.25"]);
   assert.ok(!content.textContent.includes("Park Facilities Fee"), "excluded fees do not appear on the agency schedule");
   assert.ok(!content.textContent.includes("Total with school fees"), "an excluded category cannot enter through the school estimate");
   assert.deepEqual((await download()).rows.map((r) => r.schedule_row_id), ["alpha-p4-001"]);
@@ -1077,7 +1090,7 @@ const fetchOk = (text) => async (p) => {
   assert.equal(seen.length, 1);
   assert.deepEqual(Object.keys(seen[0]), SELECTION_KEYS);
   for (const k of ["agency", "agencies", "category", "county", "type", "basis", "purpose", "status"]) assert.ok(SELECTION_KEYS.includes(k), k);
-  assert.deepEqual(Object.keys(SELECTION_PARTS).sort(), ["agencies", "basis", "category", "county", "entity", "fy", "purpose", "scope", "status", "type"]);
+  assert.deepEqual(Object.keys(SELECTION_PARTS).sort(), ["agencies", "basis", "category", "county", "entity", "fy", "pad", "pagency", "pbasis", "pcolumns", "pcomplete", "pcounty", "pfresh", "pissuer", "ppeer", "psd", "purpose", "scope", "status", "type"]);
   assert.equal(SELECTION_PARTS.type("capacity_charge"), true);
   assert.equal(SELECTION_PARTS.type("nonsense"), false);
   assert.equal(SELECTION_PARTS.basis(NO_BASIS), true);
