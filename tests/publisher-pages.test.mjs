@@ -5,7 +5,36 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsvObjects } from "../lib/csv.js";
 import { buildModel } from "../lib/model.js";
-import { attachPublisherPages, publisherPage, publisherRowUrl, manifestFiles, manifestDirectoryEntry } from "../lib/source-figures.js";
+import { attachPublisherPages, publisherPage, publisherRowUrl, manifestFiles, manifestDirectoryEntry, fetchManifestBoundText } from "../lib/source-figures.js";
+
+// A successful status and parseable shape do not establish a complete input.
+// Use exact raw response bytes, including UTF-8 BOM and CRLF, not re-encoding.
+{
+  const fixtures=[
+    ["data/fee-schedules.csv","\ufeffschedule_row_id,rate\r\na,2\r\n","schedule_row_id,rate\r\n"],
+    ["data/fee-schedule-examples.csv","agency,example\r\nA,detached_house\r\n","agency,example\r\n"],
+    ["data/regional-schedules.json",'["region"]','[]'],
+  ];
+  for (const [path,text,truncated] of fixtures) {
+    const bytes=new TextEncoder().encode(text),entry={path,bytes:bytes.byteLength,sha256:createHash("sha256").update(bytes).digest("hex")};
+    const raw={files:[entry],file_count:1,total_bytes:entry.bytes},manifest={...raw,files:manifestFiles(raw)};
+    let calls=0;const respond=body=>async p=>{assert.equal(p,path);calls++;return new Response(body);};
+    assert.equal(await fetchManifestBoundText(manifest,path,respond(bytes)),new TextDecoder().decode(bytes));
+    assert.equal(calls,1);
+    await assert.rejects(fetchManifestBoundText(manifest,path,respond(truncated)),/byte count mismatch/);
+    const tampered=bytes.slice();tampered[tampered.length-2]^=1;
+    await assert.rejects(fetchManifestBoundText(manifest,path,respond(tampered)),/SHA-256 mismatch/);
+    assert.equal(calls,3);
+    // Legacy uncounted manifests still protect any listed file.
+    const early={files:manifest.files};
+    await assert.rejects(fetchManifestBoundText(early,path,respond(truncated)),/byte count mismatch/);
+    let missingCalls=0;const missing=async()=>{missingCalls++;return new Response("historical");};
+    await assert.rejects(fetchManifestBoundText(manifest,"data/not-yet-published.csv",missing),/HTTP 404/);
+    assert.equal(missingCalls,0);
+    assert.equal(await fetchManifestBoundText(early,"data/legacy.csv",missing),"historical");
+    assert.equal(missingCalls,1);
+  }
+}
 
 {
   const entry={path:"data/known.json",sha256:"a".repeat(64),bytes:42};

@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, supportingEvidence, publisherPage, publisherRowUrl, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory, manifestFiles, manifestDirectoryEntry } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, supportingEvidence, publisherPage, publisherRowUrl, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory, manifestFiles, manifestDirectoryEntry, fetchManifestBoundText } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -637,6 +637,14 @@ async function fetchText(path) {
 
 async function fetchJson(path) {
   return JSON.parse(await fetchText(path));
+}
+
+// Only the fee schedule loader uses this large-file path. Read each file
+// once from the release selected at boot, and verify before handing it to
+// the schedule parser (including optional but manifest-listed inputs).
+async function fetchScheduleText(path) {
+  const manifest=await ensureManifest();
+  return fetchManifestBoundText(manifest,path,p=>dataFetch(dataUrl(p)));
 }
 
 function ensureManifest() {
@@ -4526,7 +4534,7 @@ function schedulesCtx() {
   return {
     ...libCtx(),
     release: /^[0-9a-f]{40}$/.test(cfg.ref) ? cfg.ref.slice(0,12) : "",
-    fetchText, verifiedSourceDirectory, releaseHasFile:async path=>Boolean(manifestDirectoryEntry(await ensureManifest(),path,{requireCompleteIndex:true})), officialUrl, openDoc, loadCoverage, barCell,
+    fetchText:fetchScheduleText, verifiedSourceDirectory, releaseHasFile:async path=>Boolean(manifestDirectoryEntry(await ensureManifest(),path,{requireCompleteIndex:true})), officialUrl, openDoc, loadCoverage, barCell,
     sourceById: model.sourceById,
     sourceIdBySha: new Map(model.sources.filter((x) => x.source_sha256).map((x) => [x.source_sha256, x.source_id])),
     agencyHref: (name) => hrefWith({ view: "schedules", ...scheduleFilters(), scagency: name }),
