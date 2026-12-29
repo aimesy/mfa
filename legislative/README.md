@@ -60,6 +60,23 @@ several recipients has no single Assembly or Senate district. Its original
 label remains available as an unmapped document. The viewer excludes
 these labels from its lists of agencies and geographic totals.
 
+Released schedule publications may use a different spelling or abbreviation of
+a geographic entity. For the reviewed variants, the source ID, content hash,
+printed recipient, county and type must agree with the existing boundary
+record. For example, the Groveland Community Service District draft study and
+state wastewater survey use a singular wording for Groveland Community Services
+District in Tuolumne County. Only their exact release identities are linked; a
+new or altered source still requires review. This mapping supplies geography,
+not a conclusion about the area liable for a fee.
+
+[The unmapped release census](./unmapped-release-agencies.json) records the
+exact source and rate identities without a reviewed boundary match as of the
+December 27, 2026 data release. They remain available as Not mapped, without
+inventing a district or inferring the county as a substitute. The release
+regression checks this set by source ID and content hash; each added or
+resolved identity requires an explicit review rather than a numerical
+exception threshold.
+
 ## Special district boundaries
 
 Where a district has a [Board of Equalization tax rate area](https://www.boe.ca.gov/proptaxes/sprdcont.htm)

@@ -384,10 +384,40 @@ if (existsSync(releaseCsv)) {
     if (!d.districtKeys(...where)) unmapped.push(e.name);
   }
   assert.ok(unmapped.length <= 1, `unmapped release agencies: ${unmapped.join("; ")}`);
+  // Keep a source-qualified census of release names for which the reviewed
+  // geographic directory has no reliable boundary. New or changed identities
+  // must fail this test and be reviewed, not become a guessed county proxy.
+  const holds = new Map();
+  const hold = (role, src, where, record) => {
+    const row = [role, src.receiving_entity || src.agency, where[1]?.county || "",
+      where[1]?.type || "", src.source_id, src.source_sha256,
+      record ? "boundary-unmapped" : "unreviewed-identity"];
+    assert.match(row[5], /^[0-9a-f]{64}$/, "held source must be content-addressed");
+    assert.ok(row[1] && row[4], "held source must have recipient and source ID");
+    assert.equal(d.districtKeys(...where), null, row[1]+" must be geographically withheld");
+    holds.set(JSON.stringify(row), row);
+  };
   for (const s of sources.rows) {
     const e = m.entityByName.get(s.receiving_entity);
-    const record = d.lookup(...documentDistrictAgency(s, e));
-    assert.ok(record, `source index name ${s.receiving_entity}`);
+    const where = documentDistrictAgency(s,e);
+    const record = d.lookup(...where);
+    if (!record || record.class !== "document" && !d.districtKeys(...where)) {
+      hold("source",s,where,record);
+      continue;
+    }
+    if (where[0] !== s.receiving_entity) {
+      // Source-qualified aliases were separately reviewed against schedule
+      // county/type and the existing geographic record. Wrong identity,
+      // county, type or source digest must not invoke the alias.
+      assert.equal(record.name,where[0]);
+      assert.equal(record.county,where[1].county);
+      assert.equal(record.type,where[1].type);
+      assert.ok(d.districtKeys(...where),s.receiving_entity);
+      for (const bad of [{...s,source_id:"unrelated"},{...s,source_sha256:"0".repeat(64)},
+          {...s,_whole:true},{...s,county:"Nonmatching county"},{...s,entity_type:"city"}])
+        assert.equal(documentDistrictAgency(bad,e)[0],s.receiving_entity,"no unqualified alias "+s.receiving_entity);
+      continue;
+    }
     if (record.class === "document") {
       assert.equal(record.basis, "unmapped");
       assert.equal(d.districtKeys(s.receiving_entity), null);
@@ -423,10 +453,34 @@ if (existsSync(releaseCsv)) {
   }
   const schedulesCsv = path.join(releaseRoot, "data/fee-schedules.csv");
   if (existsSync(schedulesCsv)) {
+    const checkedAliases = new Set();
     for (const r of parseCsvObjects(readFileSync(schedulesCsv, "utf8")).rows) {
-      assert.ok(d.districtKeys(...documentDistrictAgency(r)), `schedule agency ${r.agency}`);
+      const where=documentDistrictAgency(r);
+      if (!d.districtKeys(...where)) hold("schedule",r,where,d.lookup(...where));
+      if (where[0] !== r.agency && !checkedAliases.has(r.source_id+"~"+r.agency)) {
+        checkedAliases.add(r.source_id+"~"+r.agency);
+        assert.equal(d.lookup(...where).name,where[0]);
+        assert.equal(d.lookup(...where).county,r.county);
+        assert.equal(d.lookup(...where).type,r.entity_type);
+        for (const bad of [{...r,source_id:"unrelated"},{...r,source_sha256:"0".repeat(64)},
+            {...r,_whole:true},{...r,county:"Nonmatching county"},{...r,entity_type:"city"}])
+          assert.equal(documentDistrictAgency(bad)[0],r.agency,"no unqualified schedule alias "+r.agency);
+      }
     }
   }
+  // Reviewed holds are exact sets rather than a permissive exception count.
+  // A source name disappearing, becoming mappable, changing its digest or
+  // adding an unreviewed name all require an explicit review of this census.
+  const heldFile = JSON.parse(readFileSync(repo("legislative/unmapped-release-agencies.json"),"utf8"));
+  assert.match(heldFile.reviewed_release,/^[0-9a-f]{40}$/);
+  assert.equal(heldFile.columns.join("|"),"role|recipient|county|type|source_id|source_sha256|reason");
+  const expected = new Set(heldFile.holds.map(row=>JSON.stringify(row)));
+  assert.equal(expected.size,heldFile.holds.length,"duplicate reviewed holds");
+  const added=[...holds.keys()].filter(k=>!expected.has(k));
+  const removed=[...expected].filter(k=>!holds.has(k));
+  assert.ok(!added.length && !removed.length,
+    "Unmapped geographic release identities need review. Added: "+added.length+" "+added.slice(0,12).join("; ")+"; removed: "+removed.length+" "+removed.slice(0,12).join("; "));
+  console.log("Geographic source/rate holds: "+expected.size+" exact source-qualified identities; no inferred jurisdiction coverage.");
   const fundsCsv = path.join(releaseRoot, "data/fee-account-figures.csv");
   if (existsSync(fundsCsv)) {
     for (const r of parseCsvObjects(readFileSync(fundsCsv, "utf8")).rows) {
