@@ -91,11 +91,24 @@ for (const [field, value] of Object.entries({
   // The drift is structural, not repaired by hiding the affected program.
   assert.equal(price({},new Set(["c","d"]),drift),null,field);
 }
+// A multi-edition report can omit precise operative dates in both rows.
+// Keep their explicit printed vintages distinct, even under charge filters.
+const printedOnly = new Map([...rates].map(([id,r])=>[id,{...r,
+  effective_date:"",end_date:"",date_as_printed:"FY 2026–27"}]));
+assert.ok(price({},undefined,printedOnly));
+printedOnly.set("b",{...printedOnly.get("b"),date_as_printed:"FY 2025–26"});
+assert.equal(price({},undefined,printedOnly),null);
+assert.equal(price({},new Set(["c","d"]),printedOnly),null);
 const named = {...sample,cases:[sample.cases[0],
   {label:"West",lines:[{...line("b",20001),insteadOf:"a"},line("d",3000)]}]};
 const namedRates = new Map(rates);
 namedRates.set("b",{...rates.get("b"),fee_program:"alternate park fee"});
 assert.ok(priceProject(agency,house,named,namedRates,{today}));
+const namedPrint = new Map([...namedRates].map(([id,r])=>[id,{...r,
+  effective_date:"",end_date:"",date_as_printed:"FY 2026–27"}]));
+assert.ok(priceProject(agency,house,named,namedPrint,{today}));
+namedPrint.set("b",{...namedPrint.get("b"),date_as_printed:"FY 2025–26"});
+assert.equal(priceProject(agency,house,named,namedPrint,{today}),null);
 namedRates.set("b",{...namedRates.get("b"),effective_date:"2025-07-01"});
 assert.equal(priceProject(agency,house,named,namedRates,{today}),null);
 const expired = new Map(rates);
