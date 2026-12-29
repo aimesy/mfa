@@ -11,6 +11,7 @@
 //   THEMES_DIR      serve the shared aimesy/themes assets from this checkout
 //                   instead of aimesy.github.io (for sandboxes that cannot reach it)
 //   BROWSER_PROXY   passed to Chromium as --proxy-server
+//   BROWSER_EXECUTABLE  optional installed Chromium/Chrome binary
 //   SCREENSHOT_DIR  write screenshots here
 //   MFA_SCHEDULES_CSV  serve this file as data/fee-schedules.csv when the
 //                   release does not carry one (the Schedules tab otherwise
@@ -181,7 +182,7 @@ for (let tries = 1; !server; tries++) {
   });
 }
 const base = `http://127.0.0.1:${port}/mfa/?data=../mfa-data/`;
-const browser = await chromium.launch({ args: process.env.BROWSER_PROXY ? [`--proxy-server=${process.env.BROWSER_PROXY}`] : [] });
+const browser = await chromium.launch({ ...(process.env.BROWSER_EXECUTABLE ? { executablePath: process.env.BROWSER_EXECUTABLE } : {}), args: process.env.BROWSER_PROXY ? [`--proxy-server=${process.env.BROWSER_PROXY}`] : [] });
 const problems = [];
 
 async function newPage(viewport = { width: 1440, height: 900 }, init, options = {}) {
