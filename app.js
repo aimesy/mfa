@@ -676,17 +676,28 @@ function ensureFileMeta() {
 
 // The compact page directory avoids having to load the entire fund CSV.
 // Historic releases may omit it.
+const directoryPromises = new Map();
 async function verifiedSourceDirectory(path) {
   const manifest = await ensureManifest();
   const { files } = manifest;
   const entry = manifestDirectoryEntry(manifest,path,{requireCompleteIndex:path==="data/fee-schedule-confirmations.json"});
   if (!entry) return null;
-  const text = await fetchText(path);
-  const body = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", body);
-  const sha = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
-  if (sha !== entry.sha256 || body.byteLength !== entry.bytes) throw Error("Unverified directory " + path);
-  return [JSON.parse(text), files];
+  // Native rows and roster statements both use the same manifest-bound
+  // directory. Share its verified bytes/parse result, never a failed fetch.
+  const key = path + "@" + entry.sha256;
+  if (!directoryPromises.has(key)) {
+    const pending = (async () => {
+      const text = await fetchText(path);
+      const body = new TextEncoder().encode(text);
+      const digest = await crypto.subtle.digest("SHA-256", body);
+      const sha = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+      if (sha !== entry.sha256 || body.byteLength !== entry.bytes) throw Error("Unverified directory " + path);
+      return [JSON.parse(text), files];
+    })();
+    directoryPromises.set(key,pending);
+    pending.catch(() => { if (directoryPromises.get(key) === pending) directoryPromises.delete(key); });
+  }
+  return directoryPromises.get(key);
 }
 
 async function boot() {
@@ -4515,7 +4526,7 @@ function schedulesCtx() {
   return {
     ...libCtx(),
     release: /^[0-9a-f]{40}$/.test(cfg.ref) ? cfg.ref.slice(0,12) : "",
-    fetchText, verifiedSourceDirectory, officialUrl, openDoc, loadCoverage, barCell,
+    fetchText, verifiedSourceDirectory, releaseHasFile:async path=>Boolean(manifestDirectoryEntry(await ensureManifest(),path,{requireCompleteIndex:true})), officialUrl, openDoc, loadCoverage, barCell,
     sourceById: model.sourceById,
     sourceIdBySha: new Map(model.sources.filter((x) => x.source_sha256).map((x) => [x.source_sha256, x.source_id])),
     agencyHref: (name) => hrefWith({ view: "schedules", ...scheduleFilters(), scagency: name }),

@@ -642,11 +642,67 @@ const fetchOk = (text) => async (p) => {
   renderSchedules(content, ctx);
   await settle();
   assert.equal(calls.rerender, 0);
-  assert.equal(content.textContent, "Failed to load fee schedules: HTTP 500 reading data/fee-schedules.csv");
-  content.replaceChildren();
-  renderSchedules(content, ctx);
+  assert.match(content.textContent, /^Failed to load fee schedules: HTTP 500 reading data\/fee-schedules.csv/);
+  byTag(content,"button").find(b=>b.textContent==="Retry fee schedules").fire("click");
   await settle();
   assert.equal(asked, 2);
+}
+
+// Optional failure leaves printed rates available, distinctly from missing
+// historic optional files; a retry fetches only that failed directory.
+{
+  let schedules=0, examples=0, regional=0;
+  const {content,ctx}=mount(async p=>{
+    if (p===SCHEDULES_PATH) {schedules++;return csvOf(CATEGORY_ROWS);}
+    if(p===EXAMPLES_PATH) {examples++;return examples===1?"unexpected,html\ninvalid,body\n":CATEGORY_EXAMPLES_CSV;}
+    if(p==="data/regional-schedules.json") {regional++;return regional===1?'{"bad":true}':'[]';}
+    throw Error(`HTTP 404 reading ${p}`);
+  });
+  renderSchedules(content,ctx);await settle();
+  assert.match(content.textContent,/Sample project comparisons could not be loaded/);
+  assert.match(content.textContent,/Regional fee schedules directory could not be loaded/);
+  assert.equal((await exportSchedules(ctx)).rows.length,CATEGORY_ROWS.length);
+  await byTag(content,"button").find(b=>b.textContent==="Retry sample projects").onclick();
+  await settle();
+  assert.doesNotMatch(content.textContent,/Sample project comparisons could not be loaded/);
+  await byTag(content,"button").find(b=>b.textContent==="Retry regional fee schedules").onclick();
+  await settle();
+  assert.doesNotMatch(content.textContent,/Regional fee schedules directory could not be loaded/);
+  assert.deepEqual([schedules,examples,regional],[1,2,2]);
+}
+{
+  const {content,ctx}=mount(async p=>{
+    if(p===SCHEDULES_PATH) return csvOf(ROWS);
+    throw Error(`HTTP 404 reading ${p}`);
+  });
+  renderSchedules(content,ctx);await settle();
+  assert.doesNotMatch(content.textContent,/Sample project comparisons could not be loaded|Regional fee schedules directory could not be loaded/);
+}
+// A manifest-listed file returning 404 is not an unpublished release.
+{
+  const {content,ctx}=mount(async p=>{throw Error(`HTTP 404 reading ${p}`);},{releaseHasFile:async()=>true});
+  renderSchedules(content,ctx);await settle();
+  assert.match(content.textContent,/Failed to load fee schedules: HTTP 404/);
+  assert.ok(byTag(content,"button").some(b=>b.textContent==="Retry fee schedules"));
+}
+{
+  const {content,ctx}=mount(async p=>{
+    if(p===SCHEDULES_PATH) return csvOf(ROWS);
+    throw Error(`HTTP 404 reading ${p}`);
+  },{releaseHasFile:async path=>path===EXAMPLES_PATH});
+  renderSchedules(content,ctx);await settle();
+  assert.match(content.textContent,/Sample project comparisons could not be loaded/);
+  assert.doesNotMatch(content.textContent,/Regional fee schedules directory could not be loaded/);
+}
+// Debounced search from a removed input cannot overwrite the newer route.
+{
+  const {content,ctx}=mount(fetchOk(csvOf(ROWS)),{selection:{q:""}});
+  renderSchedules(content,ctx);await settle();
+  const old=byId(content,"sched-q");old.value="stale search";old.fire("input");
+  ctx.selection={agency:"City of Alpha",q:""};content.replaceChildren();renderSchedules(content,ctx);
+  await new Promise(r=>setTimeout(r,180));
+  assert.equal(byId(content,"sched-q").getAttribute("value"),"");
+  assert.doesNotMatch(content.textContent,/stale search/);
 }
 
 // A file whose columns do not match is a failure, not an empty schedule.
