@@ -412,3 +412,11 @@ await import("./san-diego-taxonomy.test.mjs");
 await import("./listing-scope-fixture.test.mjs");
 await import("./special-district-listing-scope.test.mjs");
 await import("./patterson-current-hold.test.mjs");
+
+// These are publication invariants, not optional manual QA. The Pages
+// workflow already runs this entry point on every release. Actual release
+// concordance checks also run here when MFA_DATA_ROOT is a full checkout.
+await import("./coverage-review.test.mjs");
+await import("./municipal-release-coverage.test.mjs");
+await import("./districts.test.mjs");
+await import("./viewer-evidence-switch.test.mjs");
