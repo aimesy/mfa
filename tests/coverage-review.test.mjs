@@ -529,13 +529,24 @@ if (process.env.MFA_DATA_ROOT) {
   assert.throws(()=>run("2025-26",[]),/Unknown fiscal year/);
 }
 
-// The public table and city/county index must agree even when several release
-// names, payment records and Controller filings cover the same fiscal year.
+// The inventory snapshot is a dated record of harvesting and processing, not
+// the current published municipal-year coverage. Compare its masks to the
+// exact reviewed release (never silently to a newer release). Independently
+// reconcile the currently mounted release against its own source ledger below.
 if (process.env.MFA_DATA_ROOT) {
   const {readFileSync} = await import("node:fs");
   const coverage = JSON.parse(readFileSync(new URL("../coverage/coverage.json", import.meta.url)));
   const reviewed = JSON.parse(readFileSync(new URL("../scripts/reviewed-reports.json", import.meta.url)));
-  const index = JSON.parse(readFileSync(process.env.MFA_DATA_ROOT + "/data/municipal-years.json"));
+  const {execFileSync} = await import("node:child_process");
+  const {createHash} = await import("node:crypto");
+  const {parseCsvObjects} = await import("../lib/csv.js");
+  const {municipalReleaseCoverage} = await import("../lib/municipal-release-coverage.js");
+  const root = process.env.MFA_DATA_ROOT;
+  assert.match(coverage.reviewed_release, /^[0-9a-f]{40}$/);
+  // MFA_DATA_ROOT is a data checkout. A shallow checkout needs the reviewed
+  // commit locally as well; never make a network fetch from a test.
+  const index = JSON.parse(execFileSync("git", ["-C", root, "show",
+    coverage.reviewed_release + ":data/municipal-years.json"], {maxBuffer:8*1024*1024, stdio:["ignore","pipe","inherit"]}));
   const rows = coverage.agencies.filter(row => coverage.classes[row[1]].key === "municipal");
   const byName = new Map(rows.map(row => [row[0], row]));
   const owner = new Map();
@@ -585,6 +596,92 @@ if (process.env.MFA_DATA_ROOT) {
   assert.equal(owner.get("Atwater city"), "Atwater city");
   assert.equal(owner.get("City of Atwater"), "Atwater city");
   assert.deepEqual(index["Atwater city"].years["2022-23"].slice(0, 2), [["City of Atwater"], ["Atwater city"]]);
+
+  // Current release checks: all index tuples must correspond to the
+  // manifest-pinned municipal CSV, and each publication/page must exist in
+  // the source registry and the correct underlying collection/fund ledger.
+  const manifest = JSON.parse(readFileSync(root + "/manifest.json"));
+  const files = new Map(manifest.files.map(r => [r.path, r]));
+  const verified = file => {
+    const bytes = readFileSync(root + "/" + file);
+    const rec = files.get(file);
+    assert.ok(rec, "manifest entry " + file);
+    assert.equal(bytes.length, rec.bytes, file + " byte length");
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), rec.sha256, file + " source hash");
+    return bytes.toString("utf8");
+  };
+  const csv = file => parseCsvObjects(verified(file)).rows;
+  const current = JSON.parse(verified("data/municipal-years.json"));
+  const all = rows.map(r => r[0]);
+  assert.deepEqual(Object.keys(current).sort(), [...all].sort(), "current municipal roster");
+  const currentRows = csv("data/municipal-years.csv");
+  const sourceRows = csv("data/municipal-sources.csv");
+  const key = (...values) => JSON.stringify(values);
+  const currentByKey = new Map(currentRows.map(r => [key(r.agency,r.fiscal_year),r]));
+  assert.equal(currentByKey.size, all.length * coverage.years.length, "one current tuple per jurisdiction-year");
+  assert.equal(currentByKey.size, currentRows.length, "no duplicate municipal-year CSV rows");
+  const registry = new Set(csv("sources/index.csv").map(r => key(r.source_id,r.source_sha256)));
+  const ledgerKeys = new Map(["reported-fee-collections","fee-account-figures"].map(table =>
+    [table,new Set(csv("data/"+table+".csv").map(r=>key(r.receiving_entity,r.fiscal_year,r.source_id,r.source_sha256,r.physical_pdf_page,r.measure)))]));
+  const sourcesByKey = new Map();
+  for (const r of sourceRows) {
+    assert.ok(registry.has(key(r.source_id,r.pdf_sha256)), r.source_id + " registered source hash");
+    const pages = r.pdf_pages.split(/[\s,]+/).filter(Boolean);
+    assert.ok(pages.length && pages.every(p => /^\d+$/.test(p)), r.source_id + " physical pages");
+    const ledger = ledgerKeys.get(r.table);
+    assert.ok(ledger, r.table);
+    for (const page of pages) assert.ok(ledger.has(key(r.release_name,r.fiscal_year,r.source_id,r.pdf_sha256,page,r.measure)),
+      [r.agency,r.fiscal_year,r.source_id,page,r.measure].join(" "));
+    const k = key(r.agency,r.fiscal_year,r.release_name,r.table);
+    const measures = sourcesByKey.get(k) || new Set();
+    measures.add(r.measure); sourcesByKey.set(k,measures);
+  }
+  const statusCounts = new Map();
+  const currentOwner = new Map();
+  for (const [name,entry] of Object.entries(current)) {
+    assert.deepEqual(Object.keys(entry.years), coverage.years, name);
+    for (const alias of entry.names) {
+      assert.equal(currentOwner.get(alias) ?? name,name,"release alias "+alias);
+      currentOwner.set(alias,name);
+    }
+    for (const [fy,t] of Object.entries(entry.years)) {
+      const k = key(name,fy); const r = currentByKey.get(k);
+      assert.ok(r,k);
+      assert.equal(r.county,coverage.counties[byName.get(name)[3]],k+" county");
+      for (const [i,col] of ["collection_names","fund_collection_names","other_fund_names"].entries()) {
+        assert.deepEqual(t[i], r[col] ? r[col].split(" | ") : [], k+" "+col);
+        for (const label of t[i]) {
+          if (i<2) assert.ok(label===name || entry.names.includes(label),k+" collection alias "+label);
+          // Other-fund-only records may retain a printed agency alias not
+          // promoted to the collection-name directory. Source rows still
+          // establish the ownership without inventing a collection link.
+          assert.equal(currentOwner.get(label) ?? name,name,k+" source-qualified owner "+label);
+          currentOwner.set(label,name);
+          const table = i===0 ? "reported-fee-collections" : "fee-account-figures";
+          const measures = sourcesByKey.get(key(name,fy,label,table));
+          assert.ok(measures,k+" source "+label);
+          if (i===1) assert.ok(measures.has("total_fees_collected"),k+" fund collection "+label);
+          if (i===2) assert.ok(!measures.has("total_fees_collected"),k+" other fund is not collection "+label);
+        }
+      }
+      assert.equal(t[4],r.pra_ledger==="1",k+" ledger flag");
+      assert.equal(t[5],r.status,k+" release evidence status");
+      const actual = t[0].length ? "collections" : t[1].length ? "fund collections" : t[2].length ? "other fund figures" :
+        t[4] ? "ledger" : t[3] ?? t[5];
+      assert.equal(t[5],actual,k+" evidence priority");
+      if (!(t[0].length || t[1].length || t[2].length || t[4] || t[3]))
+        assert.ok(["open","before","no fees"].includes(t[5]),k+" absent collection evidence");
+      statusCounts.set(t[5],(statusCounts.get(t[5])||0)+1);
+    }
+  }
+  const currentCoverage=municipalReleaseCoverage(current,all,coverage.years,all,coverage.years);
+  assert.ok(currentCoverage,"complete current municipal evidence tally");
+  for (const [status,count] of statusCounts) assert.equal(currentCoverage.total[status],count,"current tally "+status);
+  assert.equal(currentCoverage.total.strict,(statusCounts.get("collections")||0)+(statusCounts.get("fund collections")||0),
+    "strict collection years use only the two collection categories");
+  assert.equal(currentCoverage.total.applicable,currentRows.length-(statusCounts.get("before")||0));
+  console.log("Pinned inventory concordance and current municipal evidence verified:",currentCoverage.total.strict+"/"+currentCoverage.total.applicable,
+    "collection years; "+sourceRows.length+" source ledger references.");
 }
 
 // A city or county can have evidence outside the annual collection totals.
