@@ -56,7 +56,7 @@ class MarkerFixture {
   remove() {}
 }
 const root=__dirname;
-const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
+const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-retry','history-status','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
 const deferred=() => { let resolve; const promise=new Promise(r=>resolve=r); return {promise,resolve}; };
 const asset = name => new Response(fs.readFileSync(path.join(root,name)),{status:200});
 async function until(predicate) {
@@ -199,4 +199,33 @@ test('district layer-add failure is safe and the verified data panel remains usa
   assert.equal(map.getLayer(outline),undefined);
   switchMode('oakland'); await nodes.locate.click();
   assert.match(nodes.zone.textContent,/Zone \d · point only/);
+});
+
+test('historical Fallbrook is separately verified, never triggers parcel lookup, and clears both outlines on switching',async t=>{
+ const h=setup(t); const {nodes,map,switchMode}=h; map.emit('load'); switchMode('fallbrook');
+ await until(()=>map.getLayer('fallbrook-2019-sewer-outline')?.layout.visibility==='visible');
+ assert.equal(map.getLayer('fallbrook-2019-district-outline').layout.visibility,'visible');
+ assert.match(nodes['history-status'].textContent,/historical provider map/);
+ assert.equal(nodes['oakland-panel'].hidden,true); assert.equal(nodes['district-panel'].hidden,true);
+ map.emit('click',{lngLat:{lng:-117.25,lat:33.36}}); nodes.locate.click();
+ assert.equal(h.parcelRequests().length,0);
+ switchMode('district'); await until(()=>map.getLayer(outline)?.layout.visibility==='visible');
+ for(const id of ['fallbrook-2019-sewer-outline','fallbrook-2019-district-outline'])assert.equal(map.getLayer(id).layout.visibility,'none');
+ switchMode('fallbrook'); await until(()=>map.getLayer('fallbrook-2019-sewer-outline').layout.visibility==='visible');
+ assert.equal(map.getLayer(outline).layout.visibility,'none');
+ switchMode('oakland'); assert.equal(map.getLayer('fallbrook-2019-sewer-outline').layout.visibility,'none');
+});
+test('historical boundary mismatch fails closed and retries without touching Rainbow',async t=>{
+ let fail=true; const h=setup(t,{fetchOverride:url=>fail&&url.includes('fallbrook-2019-sewer')?new Response('{}'):undefined});
+ const {nodes,map,switchMode}=h; map.emit('load'); switchMode('fallbrook');
+ await until(()=>nodes['history-retry'].hidden===false); assert.equal(map.getLayer('fallbrook-2019-district-outline'),undefined);
+ fail=false; nodes['history-retry'].click(); await until(()=>map.getLayer('fallbrook-2019-sewer-outline')?.layout.visibility==='visible');
+ assert.equal(nodes['history-retry'].hidden,true); assert.equal(map.getLayer(outline),undefined);
+});
+
+test('historical map fallback describes source evidence, not an unavailable overlap table',async t=>{
+ const {nodes,switchMode}=setup(t,{mapFailure:true});
+ switchMode('fallbrook'); assert.match(nodes.map.textContent,/Historical boundary source information/);
+ await until(()=>nodes['history-status'].textContent.includes('source verified; map unavailable'));
+ assert.equal(nodes['oakland-panel'].hidden,true);
 });

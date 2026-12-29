@@ -294,6 +294,7 @@
   let mapMode = 'oakland', mapReady = false, districtRevision = 0;
   let districtLoad = null, districtModule = null, districtModuleAttempts = 0;
   let districtData = null, districtSource = null;
+  let historyLoad = null, historyData = null, historySources = [], historyModule = null, historyAttempts = 0;
   let map, marker, overlay = {type:'FeatureCollection',features:[]};
   function paint(feature) {
     overlay = {type:'FeatureCollection',features:feature ?
@@ -304,7 +305,8 @@
   }
   function mapFallback() {
     $('map').textContent = mapMode === 'district' ?
-      'Street map unavailable. District source and overlap information are displayed in the panel.' :
+      'Street map unavailable. District source and overlap information are displayed in the panel.' : mapMode === 'fallbrook' ?
+      'Street map unavailable. Historical boundary source information is displayed in the panel.' :
       'Street map unavailable. Enter coordinates to look up an Oakland location.';
   }
   function noMap() {
@@ -314,10 +316,11 @@
     const oldMarker = marker;
     map = marker = null;
     mapReady = false;
-    districtSource = null;
+    districtSource = null; historySources = [];
     try { oldMarker?.remove(); } catch { /* map already gone */ }
     try { old?.remove(); } catch { /* map already gone */ }
     mapFallback();
+    if (mapMode === 'fallbrook' && historyData) $('history-status').textContent = 'Historical source verified; map unavailable. No current service or fee conclusion.';
     if (mapMode === 'district' && districtData)
       $('district-status').textContent = 'District source verified; map unavailable. No service or fee conclusion.';
   }
@@ -338,6 +341,7 @@
           if (typeof bindMapTheme === 'function') bindMapTheme(current);
           mapReady = true;
           if (mapMode === 'district') displayDistrictLayer();
+          if (mapMode === 'fallbrook') displayHistoryLayer();
         } catch { noMap(); }
       });
       current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); });
@@ -415,27 +419,62 @@
       $('district-retry').hidden = false;
     }
   }
+  function getHistory() {
+    if (!historyLoad) historyLoad = (async () => {
+      if (!historyModule) historyModule = await import('./fallbrook-history.mjs' + (historyAttempts++ ? '?retry=' + historyAttempts : ''));
+      const bytes = await Promise.all(historyModule.SOURCES.map(s => districtBytes('/'+s.id+'.geojson')));
+      historyData = await historyModule.verifyFallbrook(bytes);
+      return historyData;
+    })().catch(e => { historyLoad = null; throw e; });
+    return historyLoad;
+  }
+  function displayHistoryLayer() {
+    if (mapMode !== 'fallbrook' || !map || !mapReady || !historyData) return;
+    try {
+      if (!historySources.length) historySources = historyModule.registerFallbrook(map,historyData);
+      for (const id of historySources) map.setLayoutProperty(id+'-outline','visibility','visible');
+      map.fitBounds(historyModule.BOUNDS,{padding:28,maxZoom:11,duration:0});
+      $('history-status').textContent = 'Verified historical provider map (2019 layer edit dates). No current service or fee conclusion.';
+    } catch { noMap(); }
+  }
+  async function loadHistoryPanel() {
+    const seq=++districtRevision;
+    $('history-status').textContent='Checking historical boundary sources…';
+    $('history-retry').hidden=true;
+    try {
+      await getHistory();
+      if(seq!==districtRevision || mapMode!=='fallbrook')return;
+      $('history-status').textContent='Historical source verified. No current service or fee conclusion.';
+      if(!map) $('history-status').textContent='Historical source verified; map unavailable. No current service or fee conclusion.';
+      displayHistoryLayer();
+    } catch {
+      if(seq!==districtRevision || mapMode!=='fallbrook')return;
+      $('history-status').textContent='Historical boundary unavailable or unverified. No current service or fee conclusion.';
+      $('history-retry').hidden=false;
+    }
+  }
   function changeMapMode(mode) {
-    if (!['oakland','district'].includes(mode) || mode === mapMode) return;
+    if (!['oakland','district','fallbrook'].includes(mode) || mode === mapMode) return;
     districtRevision++;
     reset(); // Abort pending Oakland lookups and clear previous calculation.
     mapMode = mode;
     $('oakland-panel').hidden = mode !== 'oakland';
     $('district-panel').hidden = mode !== 'district';
+    $('history-panel').hidden = mode !== 'fallbrook';
     $('map').setAttribute('aria-label', mode === 'district' ?
-      'Rainbow district jurisdiction boundary, not a water or sewer service map.' :
+      'Rainbow district jurisdiction boundary, not a water or sewer service map.' : mode === 'fallbrook' ? 'Fallbrook historical district and sewer district outlines, not current service or fee coverage.' :
       'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
     if (!map) mapFallback();
-    if (mode === 'oakland') {
-      if (map && mapReady) {
-        try {
-          if (districtSource) map.setLayoutProperty(districtSource+'-outline','visibility','none');
-          map.jumpTo(oaklandView);
-        } catch { noMap(); }
-      }
-      return;
+    if (map && mapReady) {
+      try {
+        if (districtSource) map.setLayoutProperty(districtSource+'-outline','visibility','none');
+        for (const id of historySources) map.setLayoutProperty(id+'-outline','visibility','none');
+        if(mode==='oakland')map.jumpTo(oaklandView);
+      } catch { noMap(); }
     }
-    void loadDistrictPanel();
+    if(mode==='oakland')return;
+    if(mode==='fallbrook')void loadHistoryPanel();
+    else void loadDistrictPanel();
   }
   async function loadZones() {
     const r = await fetch(ZONE_URL,{mode:'same-origin',credentials:'omit',redirect:'error',
@@ -574,6 +613,7 @@
   $('clear').onclick = () => { if (mapMode === 'oakland') reset(); };
   $('map-mode').addEventListener('change',e => changeMapMode(e.currentTarget.value));
   $('district-retry').onclick = () => { if (mapMode === 'district') void loadDistrictPanel(); };
+  $('history-retry').onclick = () => { if (mapMode === 'fallbrook') void loadHistoryPanel(); };
   reset();
   startMap();
   // Browsers may restore form state after a reload/back navigation. Align the

@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {readFileSync, writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {resolve} from "node:path";
+import {SOURCES} from "./fallbrook-history.mjs";
 import {SOURCE,validateDistrictSnapshot} from "./district-overlay.mjs";
 
 const digest = text => createHash("sha256").update(text).digest("hex");
@@ -16,6 +17,9 @@ const type = {
   "/district-overlay.mjs": "text/javascript",
   "/rainbow-district.geojson": "application/geo+json",
   "/rainbow-place-intersections.json": "application/json",
+  "/fallbrook-history.mjs":"text/javascript",
+  "/fallbrook-2019-district.geojson":"application/geo+json",
+  "/fallbrook-2019-sewer.geojson":"application/geo+json",
   "/health": "application/json",
 };
 export const zoneDigest = "4742fe4e272accfede1bafeae299ca6f40a318c3b738c6e566c7ac4d9fb44034";
@@ -33,6 +37,8 @@ export function build() {
   assert.equal(digest(districtFiles["/rainbow-district.geojson"]),SOURCE.sha256);
   assert.equal(digest(districtFiles["/rainbow-place-intersections.json"]),SOURCE.overlapSHA256);
   validateDistrictSnapshot(JSON.parse(districtFiles["/rainbow-district.geojson"]), JSON.parse(districtFiles["/rainbow-place-intersections.json"]));
+  districtFiles["/fallbrook-history.mjs"]=read("fallbrook-history.mjs");
+  for(const s of SOURCES) { const url="/"+s.id+".geojson"; districtFiles[url]=read(url.slice(1)); assert.equal(digest(districtFiles[url]),s.sha); }
   const js = read("app.js");
   const css = read("style.css");
   let html = read("index.html");

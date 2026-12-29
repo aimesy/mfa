@@ -32,7 +32,7 @@ test('reproducible build serves reviewed public files only', async () => {
 });
 test('GET/HEAD, revalidation, privacy and content types', async () => {
   for(const [path,type] of Object.entries({'/':'text/html','/style.css':'text/css','/app.js':'text/javascript',
-    '/oakland-fee-zones.geojson':'application/geo+json','/district-overlay.mjs':'text/javascript','/rainbow-district.geojson':'application/geo+json','/rainbow-place-intersections.json':'application/json','/health':'application/json'})) {
+    '/oakland-fee-zones.geojson':'application/geo+json','/district-overlay.mjs':'text/javascript','/rainbow-district.geojson':'application/geo+json','/rainbow-place-intersections.json':'application/json','/fallbrook-history.mjs':'text/javascript','/fallbrook-2019-district.geojson':'application/geo+json','/fallbrook-2019-sewer.geojson':'application/geo+json','/health':'application/json'})) {
     const res=await get(path);
     assert.equal(res.status,200);
     const tag=res.headers.get('etag');
@@ -80,4 +80,18 @@ test('district overlay source identity, scope and separate mode wiring',async()=
   assert.match(html,/id="district-retry"[^>]*hidden/);
   assert.equal(health.district_boundary,'reviewed-tax-fund-jurisdiction-only');
   assert.equal(health.zone_sha256,zoneDigest);
+});
+
+test('historical public geometry routes contain exact reviewed source bytes and no records',async()=>{
+ const {SOURCES}=await import('./fallbrook-history.mjs');
+ for(const s of SOURCES){
+  const r=await get('/'+s.id+'.geojson'); assert.equal(r.status,200);
+  const body=await r.text(); assert.equal(hash(body),s.sha);
+  const d=JSON.parse(body); assert.equal(d.features.length,1);
+  assert.deepEqual(d.features[0].properties,{OBJECTID:1});
+ }
+ const html=await (await get('/')).text();
+ assert.match(html,/last edited September 30, 2019/);
+ assert.match(html,/invalid 2026 county polygon remains withheld/);
+ for(const path of ['/73-metadata.json','/67-metadata.json','/4eb40ba418af482d99e8af06a3beb464.json','/audit-fallbrook.py'])assert.equal((await get(path)).status,404);
 });
