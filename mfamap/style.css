@@ -70,7 +70,25 @@ main {
   flex: 1;
   min-height: 0;
 }
-.map-view { position: relative; min-width: 0; min-height: 0; }
+/* The mode control precedes the map on mobile; no scrolling past the map
+   is needed to choose the district view. Keep the selection badge in canvas. */
+.map-view { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.map-toolbar {
+  display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem;
+  flex: none; min-width: 0; background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.map-toolbar label { flex: none; color: var(--ink-2); font-weight: 600; font-size: .78rem; }
+.map-toolbar select {
+  min-width: 0; max-width: 100%; padding: .45rem .55rem; color: var(--ink);
+  background: var(--plain); border: 1px solid var(--rule); border-radius: 3px; font: inherit;
+}
+.map-toolbar select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.map-canvas { position: relative; flex: 1; min-width: 0; min-height: 0; }
+#district-overlaps { margin: .65rem 0; padding-inline-start: 1.25rem; }
+#district-overlaps li { margin: .3rem 0; overflow-wrap: anywhere; }
+#district-retry { margin: .4rem 0; }
+/* Author display rules must never override hidden panels or retry controls. */
+[hidden] { display: none !important; }
 #mapZone {
   position: absolute;
   top: .7rem;
@@ -193,7 +211,9 @@ aside small, .hint { font-size: .77rem; color: var(--ink-2); }
   body { height: auto; min-height: 100vh; min-height: 100dvh; }
   .map-caption { display: none; }
   main { display: block; }
-  .map-view { height: 46vh; height: clamp(15rem, 46dvh, 28rem); border-bottom: 1px solid var(--rule); }
+  .map-view { border-bottom: 1px solid var(--rule); }
+  .map-toolbar select { flex: 1; min-height: 44px; font-size: 1rem; }
+  .map-canvas { flex: none; height: 46vh; height: clamp(15rem, 46dvh, 28rem); }
   aside { overflow: visible; padding: 1rem; border-left: none; }
   aside :is(input, select, button) { min-height: 44px; font-size: 1rem; }
   .status-strip :is(.theme-toggle, .bug-report-trigger) { min-height: 34px; min-width: 36px; }

@@ -32,7 +32,7 @@ test('reproducible build serves reviewed public files only', async () => {
 });
 test('GET/HEAD, revalidation, privacy and content types', async () => {
   for(const [path,type] of Object.entries({'/':'text/html','/style.css':'text/css','/app.js':'text/javascript',
-    '/oakland-fee-zones.geojson':'application/geo+json','/health':'application/json'})) {
+    '/oakland-fee-zones.geojson':'application/geo+json','/district-overlay.mjs':'text/javascript','/rainbow-district.geojson':'application/geo+json','/rainbow-place-intersections.json':'application/json','/health':'application/json'})) {
     const res=await get(path);
     assert.equal(res.status,200);
     const tag=res.headers.get('etag');
@@ -55,7 +55,7 @@ test('GET/HEAD, revalidation, privacy and content types', async () => {
   }
 });
 test('no arbitrary paths, private exports or write endpoints',async () => {
-  for(const path of ['/assessments','/private-oakland-pilot.json','/inputs','/.git/config','/worker.mjs','/__proto__','/constructor','/%2Fapp.js','/api','/build.mjs','/app.js/map']){
+  for(const path of ['/assessments','/324-raw-geometry.geojson','/private-oakland-pilot.json','/inputs','/.git/config','/worker.mjs','/__proto__','/constructor','/%2Fapp.js','/api','/build.mjs','/app.js/map']){
     assert.equal((await get(path)).status,404);
     assert.equal(await (await get(path,{method:'HEAD'})).text(),'');
   }
@@ -64,4 +64,20 @@ test('no arbitrary paths, private exports or write endpoints',async () => {
     assert.equal(res.status,405);
     assert.equal(res.headers.get('allow'),'GET, HEAD');
   }
+});
+
+test('district overlay source identity, scope and separate mode wiring',async()=>{
+  assert.equal(hash(await (await get('/rainbow-district.geojson')).text()),'021e687fa5cadcf37a4efc8ed8ebc3086464b5810b3fa4ea8b06c3557d6077fb');
+  assert.equal(hash(await (await get('/rainbow-place-intersections.json')).text()),'05cdc3bd2aed61349ef5b0dd7b65307b169d9184105ec5d151a8147b4825ff7a');
+  const html=await (await get('/')).text();
+  assert.match(html,/id="district-panel" hidden/);
+  assert.match(html,/id="oakland-panel"/);
+  assert.match(html,/id="map-mode"/);
+  assert.match(html,/Fallbrook Public Utility District boundary is held/);
+  const js=await (await get('/app.js')).text();
+  assert.match(js,/mapMode === 'oakland'\) lookup/);
+  assert.match(js,/async function lookup\(lng,lat\) \{\s+if \(mapMode !== 'oakland'\) return/);
+  assert.match(html,/id="district-retry"[^>]*hidden/);
+  assert.equal(health.district_boundary,'reviewed-tax-fund-jurisdiction-only');
+  assert.equal(health.zone_sha256,zoneDigest);
 });

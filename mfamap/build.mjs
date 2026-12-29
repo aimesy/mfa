@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {readFileSync, writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {resolve} from "node:path";
+import {SOURCE,validateDistrictSnapshot} from "./district-overlay.mjs";
 
 const digest = text => createHash("sha256").update(text).digest("hex");
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
@@ -12,6 +13,9 @@ const type = {
   "/app.js": "text/javascript",
   "/style.css": "text/css",
   "/oakland-fee-zones.geojson": "application/geo+json",
+  "/district-overlay.mjs": "text/javascript",
+  "/rainbow-district.geojson": "application/geo+json",
+  "/rainbow-place-intersections.json": "application/json",
   "/health": "application/json",
 };
 export const zoneDigest = "4742fe4e272accfede1bafeae299ca6f40a318c3b738c6e566c7ac4d9fb44034";
@@ -23,6 +27,12 @@ export function build() {
   const shape = JSON.parse(zones);
   assert.equal(shape.type, "FeatureCollection");
   assert.deepEqual(shape.features.map(f => f.properties.NAME).sort(), ["Fee Zone 1","Fee Zone 2","Fee Zone 3"]);
+  const districtFiles = Object.fromEntries(["district-overlay.mjs","rainbow-district.geojson","rainbow-place-intersections.json"].map(name=>["/"+name,read(name)]));
+  assert.equal(digest(districtFiles["/rainbow-district.geojson"]),"021e687fa5cadcf37a4efc8ed8ebc3086464b5810b3fa4ea8b06c3557d6077fb");
+  assert.equal(digest(districtFiles["/rainbow-place-intersections.json"]),"05cdc3bd2aed61349ef5b0dd7b65307b169d9184105ec5d151a8147b4825ff7a");
+  assert.equal(digest(districtFiles["/rainbow-district.geojson"]),SOURCE.sha256);
+  assert.equal(digest(districtFiles["/rainbow-place-intersections.json"]),SOURCE.overlapSHA256);
+  validateDistrictSnapshot(JSON.parse(districtFiles["/rainbow-district.geojson"]), JSON.parse(districtFiles["/rainbow-place-intersections.json"]));
   const js = read("app.js");
   const css = read("style.css");
   let html = read("index.html");
@@ -33,15 +43,15 @@ export function build() {
   assert.doesNotMatch(html, /<select\s+[^>]*id="zone"|select zone|confirm manually|challenge-platform|cf_chl/i);
   assert.match(js, /oakland-fee-zones\.geojson/);
   assert.ok(js.includes(zoneDigest));
-  const hash = digest([html, css, js, zones, fetchAsset.toString()].map(digest).join("\n")).slice(0,16);
+  const hash = digest([html, css, js, zones, ...Object.values(districtFiles), fetchAsset.toString()].map(digest).join("\n")).slice(0,16);
   for (const asset of ["/style.css","/app.js"]) {
     assert.equal(html.split('"' + asset + '"').length, 2);
     html = html.replace('"' + asset + '"','"' + asset + '?v=' + hash + '"');
   }
   const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published",
-    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest};
+    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"])};
   const contents = {
-    "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, "/health": JSON.stringify(health),
+    "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),
   };
   const result = Object.entries(contents).map(([url, body]) =>
     [url, {body, type:type[url] + "; charset=utf-8", tag:'"' + digest(body) + '"'}]);

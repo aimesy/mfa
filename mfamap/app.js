@@ -285,37 +285,147 @@
     render();
   }
 
-  // Preserve the selection when a coordinate lookup finishes before the map
-  // style loads. Only draw geometry, never parcel attributes or query results.
+  // Preserve a lookup which finishes before the style loads. The selected
+  // parcel and reviewed district have distinct sources, and only Oakland
+  // mode can initiate a parcel lookup.
+  const oaklandView = {center:[-122.2714,37.8002],zoom:15};
+  let mapMode = 'oakland', mapReady = false, districtRevision = 0;
+  let districtLoad = null, districtData = null, districtSource = null;
   let map, marker, overlay = {type:'FeatureCollection',features:[]};
   function paint(feature) {
     overlay = {type:'FeatureCollection',features:feature ?
       [{type:'Feature',properties:{},geometry:feature.geometry}] : []};
-    map?.getSource('selected')?.setData(overlay);
+    if (!mapReady || !map) return;
+    try { map.getSource('selected')?.setData(overlay); }
+    catch { noMap(); }
+  }
+  function mapFallback() {
+    $('map').textContent = mapMode === 'district' ?
+      'Street map unavailable. District source and overlap information are displayed in the panel.' :
+      'Street map unavailable. Enter coordinates to look up an Oakland location.';
   }
   function noMap() {
-    map?.remove();
+    // Clear state before removal: an error event emitted during teardown must
+    // not remove the same map again. The coordinate-only resolver still works.
+    const old = map;
+    const oldMarker = marker;
     map = marker = null;
-    $('map').textContent = 'Street map unavailable. Enter coordinates to look up an Oakland location.';
+    mapReady = false;
+    districtSource = null;
+    try { oldMarker?.remove(); } catch { /* map already gone */ }
+    try { old?.remove(); } catch { /* map already gone */ }
+    mapFallback();
+    if (mapMode === 'district' && districtData)
+      $('district-status').textContent = 'District source verified; map unavailable. No service or fee conclusion.';
   }
   function startMap() {
     try {
-      map = new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',
-        center:[-122.2714,37.8002],zoom:15,maxZoom:19,renderWorldCopies:false});
-      map.addControl(new maplibregl.NavigationControl(),'top-right');
-      map.on('load', () => {
-        map.addSource('selected',{type:'geojson',data:overlay});
-        map.addLayer({id:'parcel-fill', type:'fill', source:'selected',
-          paint:{'fill-color':'#e3a32f','fill-opacity':0.32}});
-        map.addLayer({id:'parcel-outline',type:'line',source:'selected',
-          paint:{'line-color':'#b27305','line-width':3}});
-        if (typeof bindMapTheme === 'function') bindMapTheme(map);
+      const current = new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',
+        ...oaklandView,maxZoom:19,renderWorldCopies:false});
+      map = current;
+      current.addControl(new maplibregl.NavigationControl(),'top-right');
+      current.on('load', () => {
+        if (map !== current) return;
+        try {
+          current.addSource('selected',{type:'geojson',data:overlay});
+          current.addLayer({id:'parcel-fill', type:'fill', source:'selected',
+            paint:{'fill-color':'#e3a32f','fill-opacity':0.32}});
+          current.addLayer({id:'parcel-outline',type:'line',source:'selected',
+            paint:{'line-color':'#b27305','line-width':3}});
+          if (typeof bindMapTheme === 'function') bindMapTheme(current);
+          mapReady = true;
+          if (mapMode === 'district') displayDistrictLayer();
+        } catch { noMap(); }
       });
-      map.on('click',e => lookup(e.lngLat.lng,e.lngLat.lat));
-      map.on('error',e => {
-        if (!e.sourceId && !e.tile && !map?.isStyleLoaded()) noMap();
+      current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); });
+      current.on('error',e => {
+        // A failing tile after startup must not clear an independently verified
+        // parcel or district. A failed initial style has no usable map.
+        if (map === current && !mapReady && !e.sourceId && !e.tile && !current.isStyleLoaded()) noMap();
       });
     } catch { noMap(); }
+  }
+  async function districtBytes(path) {
+    const r = await fetch(path,{mode:'same-origin',credentials:'omit',redirect:'error',
+      referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+    if (!r.ok) throw new Error('District source unavailable');
+    return new Uint8Array(await r.arrayBuffer());
+  }
+  function getDistrict() {
+    // A fast district→Oakland→district switch must share the same in-flight
+    // verification. Rejected requests are not cached; Retry starts a new one.
+    if (!districtLoad) districtLoad = (async () => {
+      const mod = await import('./district-overlay.mjs');
+      const [geometry,overlaps] = await Promise.all([districtBytes('/rainbow-district.geojson'),districtBytes('/rainbow-place-intersections.json')]);
+      const proof = await mod.loadDistrictOverlay(geometry,overlaps);
+      districtData = {proof,addDistrictOverlay:mod.addDistrictOverlay};
+      return districtData;
+    })().catch(error => {
+      districtLoad = null;
+      throw error;
+    });
+    return districtLoad;
+  }
+  function displayDistrictLayer() {
+    if (mapMode !== 'district' || !map || !mapReady || !districtData) return;
+    try {
+      if (!districtSource) districtSource = districtData.addDistrictOverlay(map,districtData.proof);
+      map.setLayoutProperty(districtSource+'-outline','visibility','visible');
+      map.fitBounds(districtData.proof.source.bounds,{padding:28,maxZoom:11,duration:0});
+      $('district-status').textContent = 'Reviewed district jurisdiction boundary. Map clicks do not perform fee or parcel lookups.';
+    } catch {
+      // If a source/layer API partially failed, abandon the map rather than
+      // displaying a stale or unlabeled jurisdiction with the Oakland panel.
+      noMap();
+    }
+  }
+  async function loadDistrictPanel() {
+    const seq = ++districtRevision;
+    $('district-status').textContent = 'Checking the reviewed district boundary…';
+    $('district-disclaimer').textContent = 'Geographic overlap does not establish service, fee applicability or an assessment.';
+    $('district-overlaps').replaceChildren();
+    $('district-retry').hidden = true;
+    try {
+      const {proof} = await getDistrict();
+      if (seq !== districtRevision || mapMode !== 'district') return;
+      $('district-disclaimer').textContent = proof.disclaimer;
+      for (const row of proof.overlap) {
+        const li=document.createElement('li');
+        const kind=row.areaKind==='incorporated_municipality'?'incorporated municipality':'census-designated place (not a municipality)';
+        li.textContent=row.name+' · '+kind+' · '+row.areaSquareMiles.toLocaleString('en-US',{maximumFractionDigits:4})+
+          ' sq mi · '+(row.relation==='edge_review'?'edge contact; review, not fee overlap':'area intersection (jurisdiction only)');
+        $('district-overlaps').append(li);
+      }
+      $('district-status').textContent = !map ? 'District source verified; map unavailable. No service or fee conclusion.' :
+        'Reviewed jurisdiction source verified. Map clicks do not perform fee or parcel lookups.';
+      displayDistrictLayer();
+    } catch {
+      if (seq !== districtRevision || mapMode !== 'district') return;
+      $('district-status').textContent = 'District boundary unavailable or unverified. No service or fee conclusion.';
+      $('district-retry').hidden = false;
+    }
+  }
+  function changeMapMode(mode) {
+    if (!['oakland','district'].includes(mode) || mode === mapMode) return;
+    districtRevision++;
+    reset(); // Abort pending Oakland lookups and clear previous calculation.
+    mapMode = mode;
+    $('oakland-panel').hidden = mode !== 'oakland';
+    $('district-panel').hidden = mode !== 'district';
+    $('map').setAttribute('aria-label', mode === 'district' ?
+      'Rainbow district jurisdiction boundary, not a water or sewer service map.' :
+      'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
+    if (!map) mapFallback();
+    if (mode === 'oakland') {
+      if (map && mapReady) {
+        try {
+          if (districtSource) map.setLayoutProperty(districtSource+'-outline','visibility','none');
+          map.jumpTo(oaklandView);
+        } catch { noMap(); }
+      }
+      return;
+    }
+    void loadDistrictPanel();
   }
   async function loadZones() {
     const r = await fetch(ZONE_URL,{mode:'same-origin',credentials:'omit',redirect:'error',
@@ -367,7 +477,7 @@
     revision++;
     active?.abort();
     active = null;
-    marker?.remove();
+    try { marker?.remove(); } catch { noMap(); }
     marker = null;
     paint(null);
     $('choices').replaceChildren();
@@ -377,6 +487,7 @@
     show('Locate a project', 'idle', 'Locate a project');
   }
   async function lookup(lng,lat) {
+    if (mapMode !== 'oakland') return;
     reset();
     const seq = revision;
     if (!Number.isFinite(lng) || !Number.isFinite(lat) || Math.abs(lng) > 180 || Math.abs(lat) > 90) {
@@ -394,8 +505,10 @@
       return;
     }
     if (map) {
-      marker = new maplibregl.Marker({color:'#155f59'}).setLngLat(point).addTo(map);
-      if (!map.getBounds().contains(point)) map.easeTo({center:point,zoom:15});
+      try {
+        marker = new maplibregl.Marker({color:'#155f59'}).setLngLat(point).addTo(map);
+        if (!map.getBounds().contains(point)) map.easeTo({center:point,zoom:15});
+      } catch { noMap(); }
     }
     $('state').textContent = 'Checking Oakland’s fee-zone boundaries…';
     show('Checking location…','lookup','Checking location…');
@@ -443,14 +556,19 @@
 
   for (const id of ['use','units','area','date','scope','smallest','removedUnits','removedArea']) $(id).addEventListener('input',render);
   for (const id of ['lat','lng']) {
-    $(id).addEventListener('input',reset);
+    $(id).addEventListener('input',() => { if (mapMode === 'oakland') reset(); });
     $(id).addEventListener('keydown',e => { if (e.key === 'Enter') $('locate').click(); });
   }
   $('date').value = oaklandDate(new Date());
   $('locate').onclick = () => lookup($('lng').valueAsNumber,$('lat').valueAsNumber);
-  $('clear').onclick = reset;
+  $('clear').onclick = () => { if (mapMode === 'oakland') reset(); };
+  $('map-mode').addEventListener('change',e => changeMapMode(e.currentTarget.value));
+  $('district-retry').onclick = () => { if (mapMode === 'district') void loadDistrictPanel(); };
   reset();
   startMap();
+  // Browsers may restore form state after a reload/back navigation. Align the
+  // selected mode and panels rather than leaving a district choice above Oakland.
+  changeMapMode($('map-mode').value);
 })();
 
 // Adapt only OpenFreeMap Positron vector paint. The parcel overlay, marker,
@@ -485,7 +603,7 @@ function bindMapTheme(map) {
       remember(layer, 'line-color', border ? '#2c3542' : major ? '#657481' : lines[source]);
     }
     if (layer.type === 'symbol' && layer.paint['text-color']) {
-      remember(layer, 'text-color', source.startsWith('water') ? '#b4defc' : '#f2f5fa');
+      remember(layer, 'text-color', source?.startsWith('water') ? '#b4defc' : '#f2f5fa');
       remember(layer, 'text-halo-color', '#141b24');
     }
   }
