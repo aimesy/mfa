@@ -679,7 +679,7 @@ const fetchOk = (text) => async (p) => {
   // The unpriced cell shows what is printed and is marked as having no amount.
   const unpriced = byClass(content, "sched-unpriced");
   assert.deepEqual(texts(unpriced), ["N/A"]);
-  assert.equal(unpriced[0].getAttribute("title"), "No amount printed in this cell");
+  assert.equal(unpriced[0].getAttribute("title"), "Printed text only; no usable numeric rate is recorded.");
   assert.equal(body.children[1].children[4].textContent, "$0");
 
   // Evidence: the release's copy when it holds the document, else the agency's file at that page.
@@ -1005,7 +1005,8 @@ const fetchOk = (text) => async (p) => {
     const badAsset = {...registry.sources[1],records:[{schedule_row_id:bad.schedule_row_id,source_native_locator:locator,raw_value:bad.rate_as_printed}]};
     assert.equal(nativeScheduleSources({version:1,sources:[badAsset]}).size,0);
   }
-  const {content,ctx,calls} = mount(async p=>p===NATIVE_SCHEDULE_SOURCES_PATH?JSON.stringify(registry):fetchOk(csv)(p),{
+  const {content,ctx,calls} = mount(fetchOk(csv),{
+    verifiedSourceDirectory: async p=>p===NATIVE_SCHEDULE_SOURCES_PATH ? [registry] : null,
     selection:{agency:"City of Alpha"},
     sourceById:new Map(native.map(r=>[r.source_id,{}])),
     officialUrl:(raw,page)=>page ? raw + "#page=" + page : raw
@@ -1037,6 +1038,16 @@ const fetchOk = (text) => async (p) => {
     assert.deepEqual(report.columns.find(c=>c.key==="official").value(x),
       {text:r.source_format.toUpperCase()+": "+r.source_native_locator,href:r.official_source_url});
   }
+  const unavailable=mount(async p=>{
+    if(p===NATIVE_SCHEDULE_SOURCES_PATH) throw Error("Do not load an unverified registry");
+    return fetchOk(csv)(p);
+  },{verifiedSourceDirectory:async p=>{if(p===NATIVE_SCHEDULE_SOURCES_PATH) throw Error("HTTP 429");return null;}});
+  renderSchedules(unavailable.content,unavailable.ctx);
+  await settle();
+  assert.match(unavailable.content.textContent,/native rate rows? withheld/);
+  const held=await exportSchedules(unavailable.ctx);
+  assert.ok(held.rows.every(r=>!r.source_native_locator));
+  assert.match(held.note,/manifest-verified native source binding/);
 }
 
 // One agency: grouped by purpose, then by program, with fund and authority columns.
@@ -1052,7 +1063,9 @@ const fetchOk = (text) => async (p) => {
   const grid = byClass(content, "sched-grid")[0];
   assert.deepEqual(texts(byTag(byTag(grid, "thead")[0], "th")), ["Fee", "Other", "Evidence"]);
   assert.deepEqual(texts(byTag(grid, "tbody")[0].children.map((tr) => tr.children[0])), ["Water", "Capacity ChargeCapacity charge"]);
-  assert.equal(byTag(grid, "tbody")[0].children[1].children[1].textContent, "$0 per meter");
+  const cell=byTag(grid, "tbody")[0].children[1].children[1];
+  assert.match(cell.textContent, /^\$0 per meter/);
+  assert.match(cell.textContent, /Applicability and conditions3\/4 inch meter/);
   // The printed cells, as before, behind the grid.
   const printed = byClass(content, "schedules-grid")[0];
   assert.deepEqual(texts(byTag(printed, "th")), ["Applies to", "Amount", "Per", "Dates", "Status", "Printed", "Evidence"]);
@@ -1070,6 +1083,24 @@ const fetchOk = (text) => async (p) => {
   assert.deepEqual(texts(byClass(content, "schedules-table-name")), ["Table 1 Fee Schedule", "Table 1 Fee Schedule", "Table 2"]);
   const traffic = byClass(content, "schedules-program")[1];
   assert.deepEqual(texts(byTag(traffic, "tbody")[0].children[0].children.slice(0, 3)), ["Other", "$300", "Basis not printed"]);
+}
+
+// Hesperia-type source note: printed amount preserved, historical collection
+// cessation visible in the collapsed cell, never promoted to a numeric price.
+{
+  const conditions = "City ceased collection of A-04 Drainage fees in 2025 pursuant to court order. Exact day unresolved.";
+  const r = row({fee_program:"A-04 Drainage DIF Fees",rate_status:"reported",rate:"",rate_as_printed:"$10,539.11",
+    row_as_printed:"$10,539.11 per unit",applicability_conditions:conditions});
+  const {content,ctx}=mount(fetchOk(csvOf([r])),{selection:{agency:r.agency}});
+  renderSchedules(content,ctx);
+  await settle();
+  const grid=byClass(content,"sched-grid")[0];
+  assert.match(grid.textContent,/Reported.*\$10,539\.11.*Printed only; no usable numeric rate.*Collection ceased; historical evidence only/s);
+  assert.ok(grid.textContent.includes(conditions));
+  assert.ok(byTag(grid,"summary").some(x=>x.textContent==="Collection ceased; historical evidence only."));
+  const exported=await exportSchedules(ctx);
+  assert.equal(exported.rows[0].rate,"");
+  assert.equal(exported.rows[0].rate_as_printed,"$10,539.11");
 }
 
 // The caller's selection (the address bar) decides each render; onSelect hears changes first.
@@ -1187,7 +1218,6 @@ if (contractPath && existsSync(contractPath)) {
   assert.deepEqual(programEvidenceCounts({}),{labels:0,verified:0,withRates:0,current:0,withMethods:0});
 }
 
-console.log("schedules tests passed");
 
 // Only complete, explicitly grouped rows with matching units are comparable.
 {
@@ -1588,6 +1618,12 @@ console.log("schedules tests passed");
   assert.equal(unavailable,null);
   for (const response of [{bad:"shape"},[[{}]],undefined])
     assert.equal(await loadScheduleConfirmations(async()=>response),null);
+  for (const patch of [
+    {observed_date:"2026-02-30"},{valid_through:"2026-02-30"},{valid_through:"2026-12-01"},
+    {schedule_row_ids:"archived-row"},{schedule_row_ids:[]},{schedule_row_ids:["archived-row","archived-row"]},
+    {required_page:"0"},{required_page:"1.5"},{required_effective_date:"2026-13-01"},
+    {fee_program:42},{dated_listing:"false"},{url:"https:///"},{source_id:1}
+  ]) assert.equal(await loadScheduleConfirmations(async()=>[[listing,{...listing,...patch}]]),null,JSON.stringify(patch));
   const records = confirmations => scheduleCoverage(roster,[archived,current],now,confirmations).records;
   assert.deepEqual(records(declared).map(scheduleCoverageStatus),["current","current","absent"]);
   assert.deepEqual(records(empty).map(scheduleCoverageStatus),["other","current","absent"]);
@@ -1597,3 +1633,26 @@ console.log("schedules tests passed");
   assert.ok(records(unavailable).every(r=>r.currentEvidenceUnavailable));
   assert.ok(records(empty).every(r=>!r.currentEvidenceUnavailable));
 }
+
+// Exact Hesperia A-04 identities remain printed historical records even if
+// a later current-listing capture repeats their source. Citywide Drainage
+// is not the A-04 overlay and must remain separately eligible.
+{
+  const {scheduleCoverage}=await import("../lib/schedules.js");
+  const agency="City of Hesperia",county="San Bernardino";
+  const roster=[{name:"Hesperia city",type:"city",county,cls:"municipal"}];
+  const rate={agency,county,entity_type:"city",rate_status:"reported",rate:"10539.11",fee_program:"A-04 Drainage DIF Fees",
+    review_status:"verified",source_id:"hesperia-c440b65fb3c4",source_sha256:"c440b65fb3c4f992db80637ee958dbc433b5ce788ac12288ee137e8013957133",
+    physical_pdf_page:"18",schedule_row_id:"hesperia-c440b65f-p18-s046",official_source_url:"https://example.gov/fees.pdf",date_as_printed:"",effective_date:"",end_date:""};
+  const ordinary={...rate,fee_program:"Drainage",schedule_row_id:"hesperia-c440b65f-p18-other"};
+  const listing={jurisdiction:agency,source_id:rate.source_id,source_sha256:rate.source_sha256,official_source_url:rate.official_source_url,
+    observed_date:"2026-12-20",heading:"Current listing",url:"https://example.gov/fees",capture_sha256:SHA_A,schedule_row_ids:[rate.schedule_row_id,ordinary.schedule_row_id]};
+  const current=new Set();
+  const result=scheduleCoverage(roster,[rate,ordinary],"2026-12-29",[listing],current);
+  assert.equal(result.records[0].rates,2);
+  assert.equal(result.records[0].dated,1);
+  assert.deepEqual([...current],[ordinary.schedule_row_id]);
+  assert.equal(rate.rate,"10539.11");
+}
+
+console.log("schedules tests passed");

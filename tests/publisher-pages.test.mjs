@@ -5,7 +5,15 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsvObjects } from "../lib/csv.js";
 import { buildModel } from "../lib/model.js";
-import { attachPublisherPages, publisherPage } from "../lib/source-figures.js";
+import { attachPublisherPages, publisherPage, manifestFiles } from "../lib/source-figures.js";
+
+{
+  const entry={path:"data/known.json",sha256:"a".repeat(64),bytes:42};
+  assert.equal(manifestFiles({files:[entry],file_count:1}).get(entry.path),entry);
+  for (const invalid of [null,{}, {files:[]},{files:[entry,entry]}, {files:[entry],file_count:2},
+      {files:[{...entry,sha256:"bad"}]},{files:[{...entry,bytes:-1}]}])
+    assert.throws(()=>manifestFiles(invalid), /Malformed release manifest/);
+}
 
 const paths = ["sources/index.csv", "data/reported-fee-collections.csv",
   "data/fee-account-figures.csv", "data/collection-scope.json"];

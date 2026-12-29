@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory, manifestFiles } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -42,7 +42,7 @@ import { renderSchedules, exportSchedules, SELECTION_KEYS as SCHEDULE_KEYS, SELE
 
 import { scheduleLandUseParam, attachScheduleStatements, attachNativeScheduleStatements, nativeScheduleSources, NATIVE_SCHEDULE_SOURCES_PATH } from "./lib/schedules.js";
 import { assessedLandUseTag, renderAssessedSummaryTable } from "./lib/fee-assessment-summary.js";
-import { municipalReleaseCoverage } from "./lib/municipal-release-coverage.js";
+import { municipalReleaseCoverage, municipalYearIndex } from "./lib/municipal-release-coverage.js";
 import { renderFeeSummaryTables } from "./lib/fee-summary.js";
 import { fiscalFeeTotals, renderFiscalFeeTotals } from "./lib/fiscal-fee-totals.js";
 import { captureSharedScope, decodeSharedScope, applySharedScope, putSharedScope, unsupportedSharedScope, dropUnavailableSharedScope } from "./lib/shared-scope.js";
@@ -642,9 +642,7 @@ async function fetchJson(path) {
 function ensureManifest() {
   if (!manifestPromise) {
     manifestPromise = fetchJson("manifest.json").then((m) => {
-      const files = new Map();
-      for (const f of m.files || []) files.set(f.path, f);
-      return { ...m, files };
+      return { ...m, files: manifestFiles(m) };
     });
     manifestPromise.catch(() => { manifestPromise = null; });
   }
@@ -1686,16 +1684,14 @@ const municipalYears = new Map();
 let municipalSummary;
 let municipalReleaseIndex = null;
 function indexMunicipalYears(index) {
+  municipalYears.clear();
+  municipalSummary = undefined;
+  municipalReleaseIndex = null;
+  const validated = municipalYearIndex(index, RECENT_FROM);
+  if (!validated) return;
   municipalReleaseIndex = index;
-  if (!index) return;
-  let open = 0, affected = 0;
-  for (const [agency, {names, years}] of Object.entries(index)) {
-    const gaps = Object.keys(years).filter(y => y >= RECENT_FROM && years[y][5] === "open");
-    open += gaps.length;
-    if (gaps.length) affected++;
-    for (const name of names) municipalYears.set(name, {agency, years});
-  }
-  municipalSummary = {open, affected};
+  for (const [name, entry] of validated.aliases) municipalYears.set(name, entry);
+  municipalSummary = validated.summary;
 }
 
 function yearLinks(e) {
@@ -2590,12 +2586,16 @@ function fiscalEstimateBlocker(coverage, filters) {
   return (f,fy)=>{
     const bit=yearBit.get(fy);
     if(!bit) return true;
-    const municipal=municipalYears.get(f.entity)?.years[fy];
-    if(municipal&&["no fees","before"].includes(municipal[5])) return true;
     const candidates=[...(byName.get(name(f.entity))||[])];
     // An unmatched/ambiguous issuer could hide a no-fee finding.
     if(candidates.length!==1) return true;
     const a=candidates[0];
+    if (a.cls === "municipal") {
+      // The dated static roster alone cannot rule out a newer no-fee or
+      // before-incorporation record. Check the canonical, verified snapshot.
+      const municipal=municipalReleaseIndex?.[a.name]?.years?.[fy];
+      if (!municipal || ["no fees","before"].includes(municipal[5])) return true;
+    }
     return Boolean((a.noFeeMask|a.excluded|(a.outsideInventory||0))&bit);
   };
 }
@@ -2605,7 +2605,8 @@ function fiscalTotalsPanel(figs, fiscal, filters) {
   const prior = figureRows({...filters,fy:""});
   const render=(coverage, estimateStatus) => shell.replaceChildren(renderFiscalFeeTotals(
     fiscalFeeTotals(figs,{reference:model.figures,priorFigures:prior,years:fiscal.map(v=>v.fy),
-      blocksEstimate:fiscalEstimateBlocker(coverage,filters)}),{estimateStatus}));
+      blocksEstimate:fiscalEstimateBlocker(coverage,filters)}),{estimateStatus:
+        estimateStatus === "checked" && !municipalReleaseIndex ? "unavailable" : estimateStatus}));
   if(filters.source || filters.arith) render(null,"filtered");
   else if(coverageData) render(coverageData,"checked");
   else {
