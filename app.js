@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory, manifestFiles, manifestDirectoryEntry } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, supportingEvidence, publisherPage, publisherRowUrl, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory, manifestFiles, manifestDirectoryEntry } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -1636,15 +1636,18 @@ function figureBadges(fig) {
 function evidenceCell(fig, list) {
   const p = fig.primary;
   const originalPage = publisherPage(model.sourceById.get(p._docKey || p.source_id), fig.page, p);
-  const off = officialUrl(p.official_source_url, originalPage);
+  const off = publisherRowUrl(p.official_source_url, originalPage);
   return el("td", { class: "col-evidence" },
-    el("span", { class: "ev-links" },
+    el("span", { class: off && !originalPage ? "ev-links page-unverified" : "ev-links" },
       el("button", {
         class: "pdf-btn", type: "button", text: fig.page ? `p.${fig.page}` : "page",
         title: `Open outlined page${fig.page ? ` (PDF page ${fig.page})` : ""}`,
         onclick: (e) => { e.stopPropagation(); openFigure(fig.id, { list }); },
       }),
-      off ? el("a", { class: "pdf-btn ext", href: off, target: "_blank", rel: "noopener", title: `Official source${originalPage ? `, page ${originalPage}` : ""}`, "aria-label": "Official source", text: "↗", onclick: (e) => e.stopPropagation() }) : null,
+      off ? el("a", { class: "pdf-btn ext", href: off, target: "_blank", rel: "noopener",
+        title: originalPage ? `Official source, page ${originalPage}` : "Official source; publisher page unverified",
+        "aria-label": originalPage ? "Official source" : "Official source; publisher page unverified", text: "↗", onclick: (e) => e.stopPropagation() }) : null,
+      off && !originalPage ? el("small",{class:"publisher-page-note",text:"Page unverified"}) : null,
     ));
 }
 
@@ -1849,8 +1852,8 @@ async function showSupportingEvidence(panel, id, tab, page) {
     if (!url || !/^[0-9a-f]{64}$/.test(hash)) return;
     const key = JSON.stringify(["support", id, tab, page]);
     if (panelKey === key && !panel.hidden) return;
-    const original = publisherPage(doc, match.page);
-    const official = officialUrl(row.official_source_url, original);
+    const original = publisherPage(doc, match.page, row);
+    const official = publisherRowUrl(row.official_source_url, original);
     const v = ensureViewer();
     v.prepare();
     panelKey = key;
@@ -1870,7 +1873,8 @@ async function showSupportingEvidence(panel, id, tab, page) {
       viewerRoot,
       el("div", { class:"ev-files" }, fileLink(row.outlined_figure_pdf, "Outlined PDF"),
         fileLink(row.source_pdf, "Original report"),
-        official ? el("a", { href:official, target:"_blank", rel:"noopener", text:"Official source ↗" }) : null));
+        official ? el("a", { href:official, target:"_blank", rel:"noopener",
+          text:original ? `Official source p.${original} ↗` : "Official source (page unverified) ↗" }) : null));
     v.show({ url, sha256:hash, bytes:outlined ? 0 : doc._bytes, page:outlined ? 1 : (page || match.page),
       paging:!outlined, outlineInFile:outlined, goToDocument:() => openDoc(doc._docKey, page || match.page) });
   } catch (error) {
@@ -4660,12 +4664,12 @@ function renderFigurePanel(panel, fig, list) {
   );
 
   const originalPage = publisherPage(model.sourceById.get(p._docKey || p.source_id), fig.page, p);
-  const off = officialUrl(p.official_source_url, originalPage);
+  const off = publisherRowUrl(p.official_source_url, originalPage);
   const links = el("div", { class: "ev-files" },
     fileLink(p.outlined_figure_pdf, "Outlined PDF"),
     fileLink(p.page_extract_pdf, "Page extract"),
     fileLink(p.source_pdf, "Original report"),
-    off ? el("a", { href: off, target: "_blank", rel: "noopener", text: `Official source${originalPage ? ` p.${originalPage}` : ""} ↗` }) : null,
+    off ? el("a", { href: off, target: "_blank", rel: "noopener", text: originalPage ? `Official source p.${originalPage} ↗` : "Official source (page unverified) ↗" }) : null,
   );
 
   panel.replaceChildren(
@@ -4886,7 +4890,7 @@ function figureDetails(fig) {
       ["Source id", mono(p.source_id)],
       ["SHA-256", mono(p.source_sha256)],
       ["Retrieved", p.retrieved_utc],
-      ["Official URL", p.official_source_url ? el("a", { href: officialUrl(p.official_source_url) || "#", target: "_blank", rel: "noopener", class: "wrap", text: p.official_source_url }) : ""],
+      ["Official URL", p.official_source_url ? el("a", { href: publisherRowUrl(p.official_source_url, null) || "#", target: "_blank", rel: "noopener", class: "wrap", text: p.official_source_url }) : ""],
       ["Outline", mono(p.outline_rect_pdf_points)],
     ])),
     section("Review", dl([
@@ -5023,6 +5027,10 @@ const officialLink = (text, raw, page) => {
   const href = officialUrl(raw, page);
   return href ? { text, href } : text;
 };
+const rowOfficialLink = (text, raw, page) => {
+  const href = publisherRowUrl(raw, page);
+  return href ? { text: page ? text : text + " (publisher page unverified)", href } : text;
+};
 
 // The four district columns every agency row carries in a CSV.
 function districtCsvColumns(agency) {
@@ -5099,7 +5107,7 @@ const FIGURE_REPORT_COLUMNS = [
   { key: "label", label: "Printed label", value: (f) => f.label },
   { key: "value", label: "Amount", kind: "usd", value: (f) => f.value },
   { key: "figure", label: "Figure", kind: "link", value: (f) => siteLink(`page ${f.primary.printed_page || f.page || ""}`.trim(), { view: "figures", f: f.id }) },
-  { key: "official", label: "Publisher's copy", kind: "link", value: (f) => officialLink(f.primary.publication_title || "report", f.primary.official_source_url, publisherPage(model.sourceById.get(f.primary._docKey || f.primary.source_id), f.page, f.primary)) },
+  { key: "official", label: "Publisher's copy", kind: "link", value: (f) => rowOfficialLink(f.primary.publication_title || "report", f.primary.official_source_url, publisherPage(model.sourceById.get(f.primary._docKey || f.primary.source_id), f.page, f.primary)) },
 ];
 
 function noFeeSummary(a, d, m) {

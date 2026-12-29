@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsvObjects } from "../lib/csv.js";
 import { buildModel } from "../lib/model.js";
-import { attachPublisherPages, publisherPage, manifestFiles, manifestDirectoryEntry } from "../lib/source-figures.js";
+import { attachPublisherPages, publisherPage, publisherRowUrl, manifestFiles, manifestDirectoryEntry } from "../lib/source-figures.js";
 
 {
   const entry={path:"data/known.json",sha256:"a".repeat(64),bytes:42};
@@ -22,6 +22,38 @@ import { attachPublisherPages, publisherPage, manifestFiles, manifestDirectoryEn
   assert.equal(manifestDirectoryEntry(early,entry.path,{requireCompleteIndex:true}),entry);
   assert.equal(manifestDirectoryEntry(early,"missing"),null);
   assert.throws(()=>manifestDirectoryEntry(early,"missing",{requireCompleteIndex:true}), /cannot verify omission/);
+}
+
+// Legacy fallback page offsets are allowed only for a row that belongs to the
+// exact registered PDF and publisher URL. No-row document views remain intact.
+{
+  const source={source_id:"report",source_sha256:"a".repeat(64),receiving_entity:"Agency A",source_pdf:"archived.pdf",
+    official_source_url:"https://example.gov/fee-2027.pdf",_pages:5,publication_title:"Council packet / packet pages 31–35"};
+  const row={...source,physical_pdf_page:"3"};
+  assert.equal(publisherPage(source,3,row),33);
+  assert.equal(publisherRowUrl(row.official_source_url,33),row.official_source_url+"#page=33");
+  // Schedule issuer attribution is different from a collection receiver.
+  assert.equal(publisherPage(source,3,{...row,receiving_entity:"",agency:"Water District"}),33);
+  const whole={...source,_whole:true,receiving_entity:"Agency A; Agency B"};
+  assert.equal(publisherPage(whole,3,{...row,receiving_entity:"Agency B"}),33);
+  for (const patch of [{source_id:"legacy-other"},{source_sha256:"b".repeat(64)},{source_pdf:"other.pdf"},
+    {physical_pdf_page:"2"},{receiving_entity:"Agency B"},{official_source_url:"https://example.gov/fee-2025.pdf"},
+    {official_source_url:""},{source_id:""}]) assert.equal(publisherPage(source,3,{...row,...patch}),null);
+  assert.equal(publisherPage({...source,official_source_url:""},3,{...row,official_source_url:""}),null);
+  assert.equal(publisherPage(null,3,row),null);
+  assert.equal(publisherPage(source,6,{...row,physical_pdf_page:"6"}),null);
+  const singleDoc={...source,_docKey:source.source_id};
+  assert.equal(publisherPage(singleDoc,3,{...row,receiving_entity:"Legacy Agency A label"}),33);
+  assert.equal(publisherPage(singleDoc,3,{...row,receiving_entity:"Legacy Agency A label",source_pdf:""}),null);
+  assert.equal(publisherPage({...source,_docKey:source.source_id+"~Agency A"},3,{...row,receiving_entity:"Agency B"}),null);
+  assert.equal(publisherPage(source,3),33);
+  assert.equal(publisherPage({...source,publication_title:"Full report"},3,row),3);
+  assert.equal(publisherRowUrl("https://example.gov/older.pdf#page=77",null),"https://example.gov/older.pdf");
+  assert.equal(publisherRowUrl("https://example.gov/older.pdf#view=Fit&page=77",null),"https://example.gov/older.pdf");
+  assert.equal(publisherRowUrl("https://example.gov/web#section",null),"https://example.gov/web#section");
+  assert.equal(publisherRowUrl("https://example.gov/fee-2027.pdf#page=1",33),"https://example.gov/fee-2027.pdf#page=33");
+  assert.equal(publisherRowUrl("https://example.gov/fee-2027.pdf?name=fee%20a#page=1",null),"https://example.gov/fee-2027.pdf?name=fee%20a");
+  for (const url of ["javascript:alert(1)","https://user:password@example.gov/a.pdf",""]) assert.equal(publisherRowUrl(url,null),null);
 }
 
 const paths = ["sources/index.csv", "data/reported-fee-collections.csv",

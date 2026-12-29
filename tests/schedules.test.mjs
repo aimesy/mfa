@@ -569,8 +569,9 @@ function mount(fetchText, over = {}) {
       renderSchedules(content, ctx);
     },
     openDoc: (id, page) => calls.opened.push([id, page]),
-    officialUrl: (raw, page) => (/^https?:\/\//.test(raw || "") ? `${raw}#page=${page}` : null),
-    sourceById: new Map([["alpha-fee-schedule", {}]]),
+    officialUrl: (raw, page) => (/^https?:\/\//.test(raw || "") ? page ? `${raw}#page=${page}` : raw : null),
+    sourceById: new Map([["alpha-fee-schedule", {source_id:"alpha-fee-schedule",source_sha256:SHA_A,
+      official_source_url:"https://example.org/alpha/fees.pdf",_pages:6}]]),
     agencyHref: (name) => `?view=schedules&agency=${encodeURIComponent(name)}`,
     ...over,
   };
@@ -694,9 +695,11 @@ const fetchOk = (text) => async (p) => {
   const betaTr = body.children[1];
   assert.equal(byTag(betaTr, "button").filter((b) => b.classes.includes("pdf-btn")).length, 0);
   const betaExt = byClass(betaTr, "ext")[0];
-  assert.equal(betaExt.getAttribute("href"), "https://example.org/beta/report.pdf#page=5");
+  assert.equal(betaExt.getAttribute("href"), "https://example.org/beta/report.pdf");
   assert.equal(betaExt.getAttribute("rel"), "noopener");
-  assert.equal(betaExt.textContent, "p.5 ↗");
+  assert.equal(betaExt.textContent, "↗");
+  assert.equal(betaExt.getAttribute("aria-label"), "Official source; publisher page unverified");
+  assert.ok(betaTr.textContent.includes("Page unverified"));
   assert.equal(byClass(body.children[0], "pdf-btn").length, 0, "no link when there is neither copy nor address");
 
   // The printed text behind a row.
@@ -803,7 +806,8 @@ const fetchOk = (text) => async (p) => {
       row_as_printed: "<img> Single Family Detached $1,200.50 per unit" };
     const sample = row(extras);
     const csv = csvOf([sample, ROWS[1]], [...SCHEDULE_COLUMNS, ...SCHEDULE_DETAIL_COLUMNS]);
-    const source = { _pages: 6, publication_title: "Council packet / packet pages 30–35" };
+    const source = { _pages: 6, publication_title: "Council packet / packet pages 30–35",
+      source_id:sample.source_id,source_sha256:sample.source_sha256,official_source_url:sample.official_source_url };
     const { content, ctx, calls } = mount(fetchOk(csv), {
       sourceById: new Map([[sample.source_id, source]]),
       officialUrl: (url, page) => page ? url + "#page=" + page : url,
@@ -849,7 +853,7 @@ const fetchOk = (text) => async (p) => {
     source._pages = 5;
     ctx.rerender();
     assert.equal(publisher().getAttribute("href"), sample.official_source_url);
-    assert.equal(publisher().textContent, "Document ↗");
+    assert.equal(publisher().textContent, "Page unverified ↗");
     const x = await exportSchedules(ctx);
     assert.equal(x.rows.length, 2);
     for (const k of SCHEDULE_DETAIL_COLUMNS) assert.ok(x.csv.some(col => col.key === k));
@@ -1101,6 +1105,31 @@ const fetchOk = (text) => async (p) => {
   const exported=await exportSchedules(ctx);
   assert.equal(exported.rows[0].rate,"");
   assert.equal(exported.rows[0].rate_as_printed,"$10,539.11");
+}
+
+// Two row URLs can name the same archive PDF; only a registry-bound URL
+// gets an exact publisher page. Retain independently verified archive links
+// and the alternate raw URL in data exports.
+{
+  const exact=row({schedule_row_id:"exact-rate"});
+  const alternate={...exact,schedule_row_id:"alias-rate",official_source_url:"https://example.org/older.pdf#page=77"};
+  const {content,ctx,calls}=mount(fetchOk(csvOf([exact,alternate])),{selection:{agency:exact.agency}});
+  renderSchedules(content,ctx);
+  await settle();
+  const grid=byClass(content,"sched-grid")[0];
+  const links=byClass(grid,"ext");
+  assert.deepEqual(new Set(links.map(a=>a.getAttribute("href"))),new Set([exact.official_source_url+"#page=3","https://example.org/older.pdf"]));
+  assert.ok(grid.textContent.includes("Page unverified"));
+  const noPage=links.find(a=>a.getAttribute("href")==="https://example.org/older.pdf");
+  assert.equal(noPage.getAttribute("aria-label"),"Official source; publisher page unverified");
+  const btn=byTag(noPage.parentNode,"button")[0];
+  btn.fire("click");
+  assert.deepEqual(calls.opened,[[exact.source_id,3]]);
+  const report=await exportSchedules(ctx);
+  const official=report.columns.find(c=>c.key==="official");
+  assert.deepEqual(official.value(alternate),{text:"document (publisher page unverified)",href:"https://example.org/older.pdf"});
+  assert.deepEqual(official.value(exact),{text:"p.3",href:exact.official_source_url+"#page=3"});
+  assert.equal(report.csv.find(c=>c.key==="official_source_url").value(alternate),alternate.official_source_url);
 }
 
 // A direct agency route must recover a roster outage without a navigation

@@ -381,7 +381,8 @@ a.badge.tag:hover { border-color: var(--ink-3); background: var(--paper-3); text
 .badge.b-restated, .badge.b-thousands { color: var(--warn-ink); border-color: var(--warn-border); background: var(--warn-bg); }
 
 .ev-links { display: inline-flex; gap: 0.2rem; align-items: center; flex-wrap: nowrap; }
-.ev-links.native-evidence { flex-wrap: wrap; white-space: normal; }
+.ev-links.native-evidence, .ev-links.page-unverified { flex-wrap: wrap; white-space: normal; }
+.publisher-page-note { flex-basis: 100%; font-size: 0.64rem; color: var(--ink-3); }
 .native-coordinate { max-width: 23ch; overflow-wrap: anywhere; font-size: 0.68rem; }
 .pdf-btn {
   display: inline-flex;
