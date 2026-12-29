@@ -140,11 +140,20 @@ export function validateDistrictSnapshot(fc, rows) {
   };
 }
 const reviewed = new WeakSet();
+// A verified proof must not be editable after the digest gate. MapLibre gets
+// a clone so its internal GeoJSON lifecycle never mutates retained evidence.
+function freezeDeep(value) {
+  if (value && typeof value === 'object') {
+    for (const child of Object.values(value)) freezeDeep(child);
+    Object.freeze(value);
+  }
+  return value;
+}
 export async function loadDistrictOverlay(geometryBytes, intersectionsBytes) {
   const [fc, rows] = await Promise.all([
     pinnedJSON(geometryBytes, SOURCE.sha256), pinnedJSON(intersectionsBytes, SOURCE.overlapSHA256),
   ]);
-  const overlay = validateDistrictSnapshot(fc, rows);
+  const overlay = freezeDeep(validateDistrictSnapshot(fc, rows));
   reviewed.add(overlay);
   return overlay;
 }
@@ -156,7 +165,7 @@ export function addDistrictOverlay(map, overlay) {
   const layerId = id + '-outline';
   if (map.getSource(id) || map.getLayer(layerId)) throw new Error('District overlay already registered');
   try {
-    map.addSource(id, {type: 'geojson', data: overlay.data});
+    map.addSource(id, {type: 'geojson', data: structuredClone(overlay.data)});
     if (!map.getSource(id)) throw new Error('District overlay source unavailable');
     map.addLayer({
       id: layerId, type: 'line', source: id,

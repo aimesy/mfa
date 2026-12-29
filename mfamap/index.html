@@ -47,7 +47,7 @@
   <div class="map-view">
     <div class="map-toolbar">
       <label for="map-mode">Map view</label>
-      <select id="map-mode"><option value="oakland">Oakland impact-fee estimate</option><option value="district">Rainbow district jurisdiction</option><option value="fallbrook">Fallbrook historical boundaries (2019)</option></select>
+      <select id="map-mode" aria-controls="map oakland-panel district-panel history-panel"><option value="oakland">Oakland impact-fee estimate</option><option value="district">Rainbow district jurisdiction</option><option value="fallbrook">Fallbrook historical (2019)</option></select>
     </div>
     <div class="map-canvas"><div id="map" role="region" aria-label="Interactive street map. Click a location to look up public Oakland parcel boundaries."></div><div id="mapZone" aria-hidden="true" hidden></div></div>
   </div>
@@ -55,7 +55,7 @@
 <section id="district-panel" hidden aria-label="Rainbow district jurisdiction">
 <span class="pill">SAN DIEGO COUNTY · JURISDICTION ONLY</span>
 <h1>Rainbow Municipal Water District</h1>
-<p id="district-status" aria-live="polite">Select the district view to load the reviewed boundary.</p>
+<p id="district-status" aria-live="polite" tabindex="-1">Select the district view to load the reviewed boundary.</p>
 <button id="district-retry" type="button" class="secondary" hidden>Retry district boundary</button>
 <p id="district-disclaimer"></p><ul id="district-overlaps"></ul>
 <p><a href="https://gis-public.sandiegocounty.gov/arcgis/rest/services/LAFCO/lafco_special_dist/MapServer/364" target="_blank" rel="noopener">County boundary source</a> · <a href="https://www.rainbowmwd.ca.gov/about-the-district" target="_blank" rel="noopener">District information</a></p>
@@ -63,10 +63,14 @@
 </section>
 <section id="history-panel" hidden aria-label="Fallbrook historical boundaries">
 <span class="pill">SAN DIEGO COUNTY · HISTORICAL ONLY</span><h1>Fallbrook Public Utility District</h1>
-<p id="history-status" aria-live="polite">Select the historical view to check the provider's boundary layers.</p>
+<p id="history-status" aria-live="polite" tabindex="-1">Select the historical view to check the provider's boundary layers.</p>
 <button id="history-retry" type="button" class="secondary" hidden>Retry historical boundaries</button>
-<p>Blue dashed outline: provider's district boundary (44.006 sq mi). Brown dotted outline: provider's separately mapped sewer district boundary (6.668 sq mi).</p>
-<p>Both layers were last edited September 30, 2019; their effective dates are unavailable. These historical outlines do not establish current jurisdiction, availability of water or sewer service, fee liability, assessment, payment or a zero charge. A small edge discrepancy is not reconciled; the invalid 2026 county polygon remains withheld and has not been repaired or replaced.</p>
+<div id="history-details" hidden>
+<p>Verified historical source areas: district boundary (44.006 sq mi); separately mapped sewer district boundary (6.668 sq mi). Both layers were last edited September 30, 2019; their effective dates are unavailable.</p>
+<p id="history-legend" hidden>Blue dashed outline: district boundary. Brown dotted outline: sewer district boundary.</p>
+<p>A small edge discrepancy is not reconciled.</p>
+</div>
+<p>Historical boundaries do not establish current jurisdiction, availability of water or sewer service, fee liability, assessment, payment or a zero charge. The invalid 2026 county polygon remains withheld and has not been repaired or replaced.</p>
 <p><a href="https://www.fpud.com/services" target="_blank" rel="noopener">District source page</a> · <a href="https://services.arcgis.com/y3aN2XEf58kqhq6M/arcgis/rest/services/WATER_GENERAL/FeatureServer/73" target="_blank" rel="noopener">Historical district layer</a> · <a href="https://services.arcgis.com/y3aN2XEf58kqhq6M/arcgis/rest/services/WATER_GENERAL/FeatureServer/67" target="_blank" rel="noopener">Historical sewer layer</a></p>
 </section>
 <section id="oakland-panel"><span class="pill">OAKLAND · EARLY PREVIEW</span><h1>Explore a location</h1><p>Click the map or enter coordinates. The city's live public parcel layer is used for this limited preview.</p><div class="row"><div><label for="lat">Latitude</label><input id="lat" type="number" step="any" value="37.8002"></div><div><label for="lng">Longitude</label><input id="lng" type="number" step="any" value="-122.2714"></div></div><div class="row actions"><button id="locate">Look up point</button><button id="clear" class="secondary">Clear</button></div><div class="card" aria-live="polite"><strong id="place">No parcel selected</strong><p class="coords" id="coord"></p><p id="state">Select an Oakland location.</p><div id="choices"></div></div><h2>Actual fees assessed</h2><p id="actual">Not available in this public preview. A missing record is not a zero charge.</p><h2>Estimate for new housing</h2><p>Estimate three published Oakland impact fees. The zone comes from the City of Oakland’s <a href="https://gismaps.oaklandca.gov/server/rest/services/Planning_and_Zoning_Controls/FeatureServer/21" target="_blank" rel="noopener">Impact Fee Zones</a> layer.</p><label for="zone">Impact fee zone</label><output id="zone" aria-live="polite">Locate a project</output><label for="use">Housing type</label>

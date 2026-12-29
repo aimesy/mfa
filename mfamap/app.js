@@ -296,6 +296,40 @@
   let districtData = null, districtSource = null;
   let historyLoad = null, historyData = null, historySources = [], historyModule = null, historyAttempts = 0;
   let map, marker, overlay = {type:'FeatureCollection',features:[]};
+  let boundaryRender = null;
+  const reviewedSources = new Set(['reviewed-rainbow-district-boundary','fallbrook-2019-district','fallbrook-2019-sewer']);
+  const mapLabel = text => $('map').setAttribute('aria-label',text);
+  const clearBoundaryRender = () => { if(boundaryRender)clearTimeout(boundaryRender.timer); boundaryRender=null; };
+  function confirmBoundaryRender(current) {
+    const job=boundaryRender;
+    if(!job||map!==current||job.mode!==mapMode||job.revision!==districtRevision)return;
+    try {
+      if(!job.ids.every(id=>current.getLayer(id+'-outline')&&current.getLayoutProperty(id+'-outline','visibility')==='visible'&&current.isSourceLoaded(id)&&current.queryRenderedFeatures({layers:[id+'-outline']}).length>0))return;
+      clearBoundaryRender();
+      if(job.mode==='district'){
+        $('district-status').textContent='Reviewed district jurisdiction boundary. Map clicks do not perform fee or parcel lookups.';
+        mapLabel('Rainbow district jurisdiction boundary displayed, not a water or sewer service map. No parcel lookup.');
+      } else {
+        $('history-status').textContent='Verified historical provider map (2019 layer edit dates). No current service or fee conclusion.';
+        $('history-legend').hidden=false;
+        mapLabel('Fallbrook historical district and sewer district outlines displayed, not current service or fee coverage.');
+      }
+    } catch { noMap(); }
+  }
+  function waitForBoundaryRender(mode,ids) {
+    clearBoundaryRender();const current=map;
+    boundaryRender={mode,ids,revision:districtRevision,timer:setTimeout(()=>{
+      if(boundaryRender?.mode===mode&&mapMode===mode&&map===current&&boundaryRender.revision===districtRevision)noMap();
+    },12000)};
+    if(mode==='district'){
+      $('district-status').textContent='Reviewed jurisdiction source verified; rendering district outline…';
+      mapLabel('Rainbow district source verified; outline rendering pending. No parcel lookup.');
+    } else {
+      $('history-status').textContent='Historical source verified; rendering district outlines…';$('history-legend').hidden=true;
+      mapLabel('Fallbrook historical sources verified; outline rendering pending. No parcel lookup.');
+    }
+    confirmBoundaryRender(current);
+  }
   function paint(feature) {
     overlay = {type:'FeatureCollection',features:feature ?
       [{type:'Feature',properties:{},geometry:feature.geometry}] : []};
@@ -305,9 +339,10 @@
   }
   function mapFallback() {
     $('map').textContent = mapMode === 'district' ?
-      'Street map unavailable. District source and overlap information are displayed in the panel.' : mapMode === 'fallbrook' ?
-      'Street map unavailable. Historical boundary source information is displayed in the panel.' :
+      'Street map unavailable. See the district panel for source verification and overlap status.' : mapMode === 'fallbrook' ?
+      'Street map unavailable. See the historical panel for source verification status.' :
       'Street map unavailable. Enter coordinates to look up an Oakland location.';
+    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
   }
   function noMap() {
     // Clear state before removal: an error event emitted during teardown must
@@ -315,12 +350,13 @@
     const old = map;
     const oldMarker = marker;
     map = marker = null;
-    mapReady = false;
+    mapReady = false; clearBoundaryRender();
     districtSource = null; historySources = [];
+    $('history-legend').hidden=true;
     try { oldMarker?.remove(); } catch { /* map already gone */ }
     try { old?.remove(); } catch { /* map already gone */ }
     mapFallback();
-    if (mapMode === 'fallbrook' && historyData) $('history-status').textContent = 'Historical source verified; map unavailable. No current service or fee conclusion.';
+    if (mapMode === 'fallbrook' && historyData) { $('history-details').hidden=false; $('history-status').textContent = 'Historical source verified; map unavailable. No current service or fee conclusion.'; }
     if (mapMode === 'district' && districtData)
       $('district-status').textContent = 'District source verified; map unavailable. No service or fee conclusion.';
   }
@@ -344,11 +380,16 @@
           if (mapMode === 'fallbrook') displayHistoryLayer();
         } catch { noMap(); }
       });
+      current.on('render',()=>confirmBoundaryRender(current));
+      current.on('idle',()=>confirmBoundaryRender(current));
       current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); });
       current.on('error',e => {
-        // A failing tile after startup must not clear an independently verified
-        // parcel or district. A failed initial style has no usable map.
-        if (map === current && !mapReady && !e.sourceId && !e.tile && !current.isStyleLoaded()) noMap();
+        if(map!==current)return;
+        // Basemap tiles may fail independently. A reviewed GeoJSON source
+        // failure cannot leave a visible or cached supposedly verified layer.
+        const sourceId=e?.sourceId||e?.source?.id;
+        if(reviewedSources.has(sourceId)){noMap();return;}
+        if (!mapReady && !sourceId && !e.tile && !current.isStyleLoaded()) noMap();
       });
     } catch { noMap(); }
   }
@@ -386,7 +427,7 @@
       if (!districtSource) districtSource = districtData.addDistrictOverlay(map,districtData.proof);
       map.setLayoutProperty(districtSource+'-outline','visibility','visible');
       map.fitBounds(districtData.proof.source.bounds,{padding:28,maxZoom:11,duration:0});
-      $('district-status').textContent = 'Reviewed district jurisdiction boundary. Map clicks do not perform fee or parcel lookups.';
+      waitForBoundaryRender('district',[districtSource]);
     } catch {
       // If a source/layer API partially failed, abandon the map rather than
       // displaying a stale or unlabeled jurisdiction with the Oakland panel.
@@ -395,7 +436,9 @@
   }
   async function loadDistrictPanel() {
     const seq = ++districtRevision;
+    clearBoundaryRender();
     $('district-status').textContent = 'Checking the reviewed district boundary…';
+    if(map)mapLabel('Rainbow district view; boundary verification pending, no verified outline displayed.');
     $('district-disclaimer').textContent = 'Geographic overlap does not establish service, fee applicability or an assessment.';
     $('district-overlaps').replaceChildren();
     $('district-retry').hidden = true;
@@ -411,11 +454,13 @@
         $('district-overlaps').append(li);
       }
       $('district-status').textContent = !map ? 'District source verified; map unavailable. No service or fee conclusion.' :
-        'Reviewed jurisdiction source verified. Map clicks do not perform fee or parcel lookups.';
+        'Reviewed jurisdiction source verified; waiting for the street map. Map clicks do not perform fee or parcel lookups.';
+      if(map&&!mapReady)mapLabel('Rainbow district source verified; map loading, no outline displayed.');
       displayDistrictLayer();
     } catch {
       if (seq !== districtRevision || mapMode !== 'district') return;
       $('district-status').textContent = 'District boundary unavailable or unverified. No service or fee conclusion.';
+      if(map)mapLabel('Rainbow boundary unavailable or unverified; no district outline displayed.');
       $('district-retry').hidden = false;
     }
   }
@@ -434,35 +479,42 @@
       if (!historySources.length) historySources = historyModule.registerFallbrook(map,historyData);
       for (const id of historySources) map.setLayoutProperty(id+'-outline','visibility','visible');
       map.fitBounds(historyModule.BOUNDS,{padding:28,maxZoom:11,duration:0});
-      $('history-status').textContent = 'Verified historical provider map (2019 layer edit dates). No current service or fee conclusion.';
+      waitForBoundaryRender('fallbrook',historySources);
     } catch { noMap(); }
   }
   async function loadHistoryPanel() {
     const seq=++districtRevision;
+    clearBoundaryRender();$('history-details').hidden=true;$('history-legend').hidden=true;
     $('history-status').textContent='Checking historical boundary sources…';
+    if(map)mapLabel('Fallbrook historical view; boundary verification pending, no verified outlines displayed.');
     $('history-retry').hidden=true;
     try {
       await getHistory();
       if(seq!==districtRevision || mapMode!=='fallbrook')return;
-      $('history-status').textContent='Historical source verified. No current service or fee conclusion.';
+      $('history-details').hidden=false;
+      $('history-status').textContent='Historical source verified; waiting for the street map. No current service or fee conclusion.';
       if(!map) $('history-status').textContent='Historical source verified; map unavailable. No current service or fee conclusion.';
+      else if(!mapReady)mapLabel('Fallbrook historical sources verified; map loading, no outlines displayed.');
       displayHistoryLayer();
     } catch {
       if(seq!==districtRevision || mapMode!=='fallbrook')return;
       $('history-status').textContent='Historical boundary unavailable or unverified. No current service or fee conclusion.';
+      if(map)mapLabel('Fallbrook historical boundary unavailable or unverified; no outlines displayed.');
+      $('history-details').hidden=true;$('history-legend').hidden=true;
       $('history-retry').hidden=false;
     }
   }
   function changeMapMode(mode) {
     if (!['oakland','district','fallbrook'].includes(mode) || mode === mapMode) return;
-    districtRevision++;
+    districtRevision++; clearBoundaryRender();
+    $('history-details').hidden=true;$('history-legend').hidden=true;
     reset(); // Abort pending Oakland lookups and clear previous calculation.
     mapMode = mode;
     $('oakland-panel').hidden = mode !== 'oakland';
     $('district-panel').hidden = mode !== 'district';
     $('history-panel').hidden = mode !== 'fallbrook';
-    $('map').setAttribute('aria-label', mode === 'district' ?
-      'Rainbow district jurisdiction boundary, not a water or sewer service map.' : mode === 'fallbrook' ? 'Fallbrook historical district and sewer district outlines, not current service or fee coverage.' :
+    mapLabel(mode === 'district' ?
+      'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' :
       'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
     if (!map) mapFallback();
     if (map && mapReady) {
@@ -612,8 +664,8 @@
   $('locate').onclick = () => lookup($('lng').valueAsNumber,$('lat').valueAsNumber);
   $('clear').onclick = () => { if (mapMode === 'oakland') reset(); };
   $('map-mode').addEventListener('change',e => changeMapMode(e.currentTarget.value));
-  $('district-retry').onclick = () => { if (mapMode === 'district') void loadDistrictPanel(); };
-  $('history-retry').onclick = () => { if (mapMode === 'fallbrook') void loadHistoryPanel(); };
+  $('district-retry').onclick = () => { if (mapMode === 'district') { $('district-status').focus?.({preventScroll:true});void loadDistrictPanel(); } };
+  $('history-retry').onclick = () => { if (mapMode === 'fallbrook') { $('history-status').focus?.({preventScroll:true});void loadHistoryPanel(); } };
   reset();
   startMap();
   // Browsers may restore form state after a reload/back navigation. Align the

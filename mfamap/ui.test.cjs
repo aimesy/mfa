@@ -21,9 +21,10 @@ class Element {
   }
   fire(event) { this.handlers[event]?.({currentTarget:this}); }
   click() { return this.onclick?.(); }
+  focus() { this.focused=true; }
 }
 class MapFixture {
-  constructor() { this.events = {}; this.sources = new global.Map(); this.layers = new global.Map(); this.removed = false; }
+  constructor() { this.events = {}; this.sources = new global.Map(); this.layers = new global.Map(); this.removed = false; this.renderReady=true; }
   on(event, fn) { this.events[event] = fn; }
   emit(event, payload={}) { this.events[event]?.(payload); }
   addControl() {}
@@ -44,6 +45,9 @@ class MapFixture {
     if (this.failHide && value === 'none') throw new Error('hide failed');
     this.layers.get(id).layout[key] = value;
   }
+  getLayoutProperty(id,key) { return this.layers.get(id)?.layout?.[key]; }
+  isSourceLoaded(id) { return this.sources.has(id); }
+  queryRenderedFeatures({layers}) { return this.renderReady&&layers.every(id=>this.getLayoutProperty(id,'visibility')==='visible')?[{}]:[]; }
   fitBounds(bounds) { assert.ok(Array.isArray(bounds) && bounds.length===2); this.bounds = bounds; }
   jumpTo(view) { this.view = view; }
   isStyleLoaded() { return false; }
@@ -56,7 +60,7 @@ class MarkerFixture {
   remove() {}
 }
 const root=__dirname;
-const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-retry','history-status','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
+const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-details','history-legend','history-retry','history-status','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
 const deferred=() => { let resolve; const promise=new Promise(r=>resolve=r); return {promise,resolve}; };
 const asset = name => new Response(fs.readFileSync(path.join(root,name)),{status:200});
 async function until(predicate) {
@@ -74,7 +78,7 @@ function setup(t, {fetchOverride, mapFailure=false, defaultMode='oakland'}={}) {
   Object.assign(nodes.units,{value:'6'}); Object.assign(nodes.area,{value:'12000'});
   Object.assign(nodes.smallest,{value:'8000'}); Object.assign(nodes.lat,{value:'37.8002'});
   Object.assign(nodes.lng,{value:'-122.2714'});
-  nodes['district-panel'].hidden=true;
+  nodes['district-panel'].hidden=true; nodes['history-details'].hidden=true; nodes['history-legend'].hidden=true;
   global.document={getElementById:id=>nodes[id],createElement:()=>new Element()};
   let map;
   global.maplibregl={Map:class extends MapFixture{constructor(){super(); if(mapFailure) throw Error('no webgl'); map=this;}},Marker:MarkerFixture,NavigationControl:class {}};
@@ -154,7 +158,7 @@ test('missing map shows accurate fallback in either mode and keeps the Oakland r
   const {nodes,switchMode}=h;
   assert.match(nodes.map.textContent,/Enter coordinates/);
   switchMode('district');
-  assert.match(nodes.map.textContent,/District source and overlap/);
+  assert.match(nodes.map.textContent,/district panel for source verification and overlap status/);
   await until(()=>nodes['district-overlaps'].children.length===5);
   assert.match(nodes['district-status'].textContent,/source verified; map unavailable/);
   switchMode('oakland'); await nodes.locate.click();
@@ -218,14 +222,29 @@ test('historical Fallbrook is separately verified, never triggers parcel lookup,
 test('historical boundary mismatch fails closed and retries without touching Rainbow',async t=>{
  let fail=true; const h=setup(t,{fetchOverride:url=>fail&&url.includes('fallbrook-2019-sewer')?new Response('{}'):undefined});
  const {nodes,map,switchMode}=h; map.emit('load'); switchMode('fallbrook');
- await until(()=>nodes['history-retry'].hidden===false); assert.equal(map.getLayer('fallbrook-2019-district-outline'),undefined);
+ await until(()=>nodes['history-retry'].hidden===false); assert.equal(map.getLayer('fallbrook-2019-district-outline'),undefined);assert(nodes['history-details'].hidden);assert(nodes['history-legend'].hidden);assert.match(nodes.map.attributes['aria-label'],/unavailable or unverified/);
  fail=false; nodes['history-retry'].click(); await until(()=>map.getLayer('fallbrook-2019-sewer-outline')?.layout.visibility==='visible');
  assert.equal(nodes['history-retry'].hidden,true); assert.equal(map.getLayer(outline),undefined);
 });
 
 test('historical map fallback describes source evidence, not an unavailable overlap table',async t=>{
  const {nodes,switchMode}=setup(t,{mapFailure:true});
- switchMode('fallbrook'); assert.match(nodes.map.textContent,/Historical boundary source information/);
+ switchMode('fallbrook'); assert.match(nodes.map.textContent,/historical panel for source verification status/);
  await until(()=>nodes['history-status'].textContent.includes('source verified; map unavailable'));
  assert.equal(nodes['oakland-panel'].hidden,true);
+});
+
+// Delayed source proofs and render events from a previous mode must not
+// announce or revive stale outlines or metadata.
+test('rapid three-mode switches expose source details only after verification and legend only after rendered outlines',async t=>{
+ const district=deferred(),history=deferred();const h=setup(t,{fetchOverride:url=>url.startsWith('/rainbow-')?district.promise.then(()=>asset(url.slice(1))):url.startsWith('/fallbrook-')?history.promise.then(()=>asset(url.slice(1))):undefined});const {nodes,map,switchMode}=h;map.emit('load');map.renderReady=false;
+ switchMode('fallbrook');await until(()=>h.requests.filter(x=>x.url.startsWith('/fallbrook-')).length===2);assert(nodes['history-details'].hidden);assert(nodes['history-legend'].hidden);assert.match(nodes.map.attributes['aria-label'],/verification pending/);
+ switchMode('district');await until(()=>h.districtRequests().length===2);switchMode('oakland');switchMode('fallbrook');district.resolve();await new Promise(r=>setTimeout(r,20));assert.equal(nodes['district-overlaps'].children.length,0);assert.match(nodes.map.attributes['aria-label'],/Fallbrook historical view/);history.resolve();await until(()=>!nodes['history-details'].hidden);assert(nodes['history-legend'].hidden);assert.match(nodes['history-status'].textContent,/rendering district outlines/);
+ switchMode('district');await until(()=>nodes['district-overlaps'].children.length===5);assert(nodes['history-details'].hidden);assert(nodes['history-legend'].hidden);assert.match(nodes['district-status'].textContent,/rendering district outline/);map.renderReady=true;map.emit('render');assert.match(nodes['district-status'].textContent,/Reviewed district jurisdiction boundary/);assert.match(nodes.map.attributes['aria-label'],/Rainbow.*displayed/);assert(nodes['history-legend'].hidden);
+ switchMode('fallbrook');await until(()=>!nodes['history-legend'].hidden);assert.match(nodes.map.attributes['aria-label'],/Fallbrook.*displayed/);assert.equal(map.getLayer(outline).layout.visibility,'none');assert.equal(h.parcelRequests().length,0);assert.equal(h.districtRequests().length,2);assert.equal(h.requests.filter(x=>x.url.startsWith('/fallbrook-')).length,2);
+});
+test('reviewed source errors abandon map and remove a rendered legend; basemap tile errors do not',async t=>{
+ const h=setup(t);const {nodes,map,switchMode}=h;map.emit('load');switchMode('fallbrook');await until(()=>!nodes['history-legend'].hidden);map.emit('error',{sourceId:'openmaptiles',tile:{}});assert.equal(map.removed,false);assert(!nodes['history-legend'].hidden);
+ map.emit('error',{sourceId:'fallbrook-2019-sewer'});assert.equal(map.removed,true);assert(nodes['history-legend'].hidden);assert(!nodes['history-details'].hidden);assert.match(nodes['history-status'].textContent,/source verified; map unavailable/);assert.match(nodes.map.attributes['aria-label'],/no Fallbrook outlines displayed/);
+ map.emit('render');switchMode('district');await until(()=>nodes['district-overlaps'].children.length===5);assert.match(nodes['district-status'].textContent,/source verified; map unavailable/);assert.match(nodes.map.attributes['aria-label'],/no Rainbow outline displayed/);assert.equal(h.parcelRequests().length,0);
 });

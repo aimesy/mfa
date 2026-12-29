@@ -150,3 +150,8 @@ test('registration rollback and retry after thrown or silently failed layer addi
     assert.doesNotThrow(() => addDistrictOverlay(map, overlay));
   }
 });
+
+test('verified Rainbow proof is deeply immutable; map receives an independent mutable clone',async()=>{
+ const o=await loadDistrictOverlay(raw,intersections);assert(Object.isFrozen(o.data.features[0].geometry.coordinates[0][0]));assert.throws(()=>{o.data.features[0].geometry.coordinates=[];},TypeError);assert.throws(()=>{o.overlap[0].name='wrong';},TypeError);
+ const first=mapFixture(),second=mapFixture(),id=addDistrictOverlay(first.map,o);first.sources.get(id).data.features[0].geometry.coordinates=[];addDistrictOverlay(second.map,o);assert.deepEqual(second.sources.get(id).data.features[0].geometry,fc.features[0].geometry);
+});

@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {readFileSync, writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {resolve} from "node:path";
-import {SOURCES} from "./fallbrook-history.mjs";
+import {SOURCES,validateFallbrookSnapshot} from "./fallbrook-history.mjs";
 import {SOURCE,validateDistrictSnapshot} from "./district-overlay.mjs";
 
 const digest = text => createHash("sha256").update(text).digest("hex");
@@ -38,7 +38,7 @@ export function build() {
   assert.equal(digest(districtFiles["/rainbow-place-intersections.json"]),SOURCE.overlapSHA256);
   validateDistrictSnapshot(JSON.parse(districtFiles["/rainbow-district.geojson"]), JSON.parse(districtFiles["/rainbow-place-intersections.json"]));
   districtFiles["/fallbrook-history.mjs"]=read("fallbrook-history.mjs");
-  for(const s of SOURCES) { const url="/"+s.id+".geojson"; districtFiles[url]=read(url.slice(1)); assert.equal(digest(districtFiles[url]),s.sha); }
+  for(const [i,s] of SOURCES.entries()) { const url="/"+s.id+".geojson"; districtFiles[url]=read(url.slice(1)); assert.equal(digest(districtFiles[url]),s.sha); validateFallbrookSnapshot(JSON.parse(districtFiles[url]),i); }
   const js = read("app.js");
   const css = read("style.css");
   let html = read("index.html");
