@@ -5,14 +5,23 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsvObjects } from "../lib/csv.js";
 import { buildModel } from "../lib/model.js";
-import { attachPublisherPages, publisherPage, manifestFiles } from "../lib/source-figures.js";
+import { attachPublisherPages, publisherPage, manifestFiles, manifestDirectoryEntry } from "../lib/source-figures.js";
 
 {
   const entry={path:"data/known.json",sha256:"a".repeat(64),bytes:42};
-  assert.equal(manifestFiles({files:[entry],file_count:1}).get(entry.path),entry);
+  const raw={files:[entry],file_count:1,total_bytes:42};
+  assert.equal(manifestFiles(raw).get(entry.path),entry);
   for (const invalid of [null,{}, {files:[]},{files:[entry,entry]}, {files:[entry],file_count:2},
+      {files:[entry],file_count:null},{files:[entry],total_bytes:null},{files:[entry],total_bytes:41},
       {files:[{...entry,sha256:"bad"}]},{files:[{...entry,bytes:-1}]}])
     assert.throws(()=>manifestFiles(invalid), /Malformed release manifest/);
+  const manifest={...raw,files:manifestFiles(raw)};
+  assert.equal(manifestDirectoryEntry(manifest,entry.path,{requireCompleteIndex:true}),entry);
+  assert.equal(manifestDirectoryEntry(manifest,"missing",{requireCompleteIndex:true}),null);
+  const early={files:manifestFiles({files:[entry]})};
+  assert.equal(manifestDirectoryEntry(early,entry.path,{requireCompleteIndex:true}),entry);
+  assert.equal(manifestDirectoryEntry(early,"missing"),null);
+  assert.throws(()=>manifestDirectoryEntry(early,"missing",{requireCompleteIndex:true}), /cannot verify omission/);
 }
 
 const paths = ["sources/index.csv", "data/reported-fee-collections.csv",

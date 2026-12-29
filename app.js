@@ -31,7 +31,7 @@ import { PdfViewer } from "./lib/viewer.js";
 import { checkOutline, readPageText, setDataFetch } from "./lib/evidence.js";
 import { readPageLines, figureColumn, namesFromPage } from "./lib/pagelines.js";
 import { el, svg } from "./lib/dom.js";
-import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory, manifestFiles } from "./lib/source-figures.js";
+import { sourceFigureOccurrences, supportingEvidence, publisherPage, attachPublisherPages, attachAccountSources, accountStatementMatches, sourceInventory, manifestFiles, manifestDirectoryEntry } from "./lib/source-figures.js";
 import {
   emptyPermitsState, readPermitsState, permitsParams, permitsKey, permitsToolbar, syncPermitsToolbar, renderPermits, renderEntityPermits,
   exportPermits,
@@ -677,8 +677,9 @@ function ensureFileMeta() {
 // The compact page directory avoids having to load the entire fund CSV.
 // Historic releases may omit it.
 async function verifiedSourceDirectory(path) {
-  const { files } = await ensureManifest();
-  const entry = files.get(path);
+  const manifest = await ensureManifest();
+  const { files } = manifest;
+  const entry = manifestDirectoryEntry(manifest,path,{requireCompleteIndex:path==="data/fee-schedule-confirmations.json"});
   if (!entry) return null;
   const text = await fetchText(path);
   const body = new TextEncoder().encode(text);

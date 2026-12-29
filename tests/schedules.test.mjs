@@ -1103,6 +1103,37 @@ const fetchOk = (text) => async (p) => {
   assert.equal(exported.rows[0].rate_as_printed,"$10,539.11");
 }
 
+// A direct agency route must recover a roster outage without a navigation
+// or refresh. Empty rosters cannot establish absence of current listings.
+{
+  let requests=0;
+  const {content,ctx,calls}=mount(fetchOk(csvOf(ROWS)),{
+    selection:{agency:"City of Alpha"},
+    verifiedSourceDirectory:async()=>null,
+    loadCoverage:async()=>{
+      requests++;
+      if(requests===1) throw Error("HTTP 503");
+      if(requests===2) return {agencies:[]};
+      return {agencies:[{name:"City of Alpha",county:"Example",type:"city",cls:"municipal"}]};
+    }
+  });
+  renderSchedules(content,ctx);
+  await settle();
+  const retry=()=>byTag(content,"button").filter(b=>b.textContent.includes("jurisdiction roster")||b.textContent.includes("Jurisdiction roster still"));
+  assert.equal(retry().length,1);
+  assert.equal(retry()[0].textContent,"Retry jurisdiction roster");
+  assert.equal(requests,1);
+  await retry()[0].onclick();
+  assert.equal(retry().length,1);
+  assert.equal(retry()[0].textContent,"Jurisdiction roster still unavailable; retry");
+  assert.equal(requests,2);
+  await retry()[0].onclick();
+  await settle();
+  assert.equal(retry().length,0);
+  assert.equal(requests,3);
+  assert.equal(calls.rerender,2); // initial load and exactly one recovery
+}
+
 // The caller's selection (the address bar) decides each render; onSelect hears changes first.
 {
   const sel = { agency: "City of Alpha" };
