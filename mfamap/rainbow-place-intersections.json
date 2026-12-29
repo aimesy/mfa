@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Bonsall",
+    "geoid": "0607498",
+    "lsad": "57",
+    "sqmi": 13.711268778522342,
+    "percent_district": 17.084473875942976,
+    "percent_place": 99.37918733653585
+  },
+  {
+    "name": "Rainbow",
+    "geoid": "0659248",
+    "lsad": "57",
+    "sqmi": 11.045485249410575,
+    "percent_district": 13.76286230244881,
+    "percent_place": 100.0000000000001
+  },
+  {
+    "name": "Fallbrook",
+    "geoid": "0623462",
+    "lsad": "57",
+    "sqmi": 3.8386939086007956,
+    "percent_district": 4.7830778360906345,
+    "percent_place": 21.861876127202308
+  },
+  {
+    "name": "Oceanside",
+    "geoid": "0653322",
+    "lsad": "25",
+    "sqmi": 1.3438439568654907,
+    "percent_district": 1.6744524044613311,
+    "percent_place": 3.1867471157792453
+  },
+  {
+    "name": "Temecula",
+    "geoid": "0678120",
+    "lsad": "25",
+    "sqmi": 0.0007758379128818237,
+    "percent_district": 0.0009667072222636497,
+    "percent_place": 0.0020871859677280592
+  }
+]
