@@ -187,6 +187,8 @@
     if (scope === 'removed') {
       if (!whole(removedUnits) || !whole(removedArea))
         return {message:'Enter removed homes and area'};
+      if (removedUnits > removedArea)
+        return {message:'Check the removed homes and area'};
       if (removedUnits >= units || removedArea >= area)
         return {message:'Project review needed', detail:'This estimate requires a net increase in both homes and residential area.'};
       net -= removedArea;
@@ -204,14 +206,14 @@
       reason = 'Two to four homes';
       detail = 'Two to four homes on one parcel are exempt from the affordable housing fee outside a planned unit development.';
     } else if (units > 4) {
-      if (!whole(smallest) || smallest * units > 4 * area || smallest > net) {
+      if (!whole(smallest) || smallest < 4 || smallest * units > 4 * area || smallest > net) {
         const missing = smallest === null;
-        const conflict = whole(smallest) && smallest * units <= 4 * area && smallest > net;
+        const conflict = whole(smallest) && smallest >= 4 && smallest * units <= 4 * area && smallest > net;
         const message = missing ? 'Enter the four smallest homes’ area' :
           conflict ? 'Project review needed' : 'Check the four smallest homes’ area';
         detail = missing ? 'The housing fee needs the actual combined area of the four smallest homes. No subtotal is shown.' :
           conflict ? 'The four-home deduction exceeds the net additional area. Confirm the housing fee with Oakland.' :
-          'Use whole square feet. The four smallest homes cannot average more than all the homes together.';
+          'Use at least four whole square feet total. The four smallest homes cannot average more than all the homes together.';
         return {message, detail, prices, areas:[net,net,null],
           fees:[net * prices[0], net * prices[1], null]};
       }
@@ -256,7 +258,7 @@
       removedArea:$('removedArea').valueAsNumber, removedUnits:$('removedUnits').valueAsNumber
     }) : {message:resultPrompt};
     $('note').textContent = (pointOnly ? 'Point estimate only. The full parcel is unverified. ' : '') +
-      (result.detail || 'Other city, utility and school charges are excluded.');
+      (result.detail ? result.detail + ' ' : '') + 'Other city, utility and school charges are excluded.';
     $('result').textContent = result.message || money(result.total);
     if (result.fees) result.fees.forEach((fee,i) => {
       const row = $('fees').insertRow();
@@ -290,7 +292,8 @@
   // mode can initiate a parcel lookup.
   const oaklandView = {center:[-122.2714,37.8002],zoom:15};
   let mapMode = 'oakland', mapReady = false, districtRevision = 0;
-  let districtLoad = null, districtData = null, districtSource = null;
+  let districtLoad = null, districtModule = null, districtModuleAttempts = 0;
+  let districtData = null, districtSource = null;
   let map, marker, overlay = {type:'FeatureCollection',features:[]};
   function paint(feature) {
     overlay = {type:'FeatureCollection',features:feature ?
@@ -355,7 +358,14 @@
     // A fast district→Oakland→district switch must share the same in-flight
     // verification. Rejected requests are not cached; Retry starts a new one.
     if (!districtLoad) districtLoad = (async () => {
-      const mod = await import('./district-overlay.mjs');
+      // A browser may cache a rejected module fetch for this document.
+      // Only explicit retry after failure attempts a new module URL; a data
+      // failure reuses the already loaded module.
+      if (!districtModule) {
+        const suffix = districtModuleAttempts++ ? '?retry=' + districtModuleAttempts : '';
+        districtModule = await import('./district-overlay.mjs' + suffix);
+      }
+      const mod = districtModule;
       const [geometry,overlaps] = await Promise.all([districtBytes('/rainbow-district.geojson'),districtBytes('/rainbow-place-intersections.json')]);
       const proof = await mod.loadDistrictOverlay(geometry,overlaps);
       districtData = {proof,addDistrictOverlay:mod.addDistrictOverlay};

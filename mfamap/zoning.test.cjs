@@ -121,7 +121,7 @@ test('2–4 homes on a parcel retain full capital/transportation at correct clas
  }
 });
 test('no invented total on a missing, fractional or impossible four-home input',()=>{
- for(const smallest of [null,undefined,NaN,0,-1,0.25,8001,10000,12001]){
+ for(const smallest of [null,undefined,NaN,0,1,2,3,-1,0.25,8001,10000,12001]){
   const r=query('1',{smallest});
   assert.equal(r.total,undefined);assert.deepEqual(r.fees,[2280000,1368000,null]);
  }
@@ -134,7 +134,7 @@ test('qualifying removal offsets gross square feet once, without reducing the fo
  const r=query('1',opt);
  assert.deepEqual(r.areas,[11000,11000,3000]);assert.deepEqual(r.fees,[2090000,1254000,11205000]);
  assert.deepEqual(query('1',{...opt,units:3}).fees,[2090000,1254000,0]);
- for(const overrides of [{removedUnits:6},{removedUnits:7},{removedUnits:0},{removedArea:null},{removedArea:12000},{removedArea:4001}]){
+ for(const overrides of [{removedUnits:6},{removedUnits:7},{removedUnits:0},{removedUnits:2,removedArea:1},{removedArea:null},{removedArea:12000},{removedArea:4001}]){
   assert.equal(query('1',{...opt,...overrides}).total,undefined);
  }
  assert.deepEqual(query('1',{...opt,scope:'new'}).areas,[12000,12000,4000]);
