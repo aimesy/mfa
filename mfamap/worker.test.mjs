@@ -13,8 +13,8 @@ test('reproducible build serves reviewed public files only', async () => {
   const version = health.release.split('-').at(-1);
   assert.equal(version.length,16);
   const html = await (await get('/')).text();
-  assert.ok(html.includes('/app.js?v='+version));
-  assert.ok(html.includes('/style.css?v='+version));
+  assert.match(html,/\/assets\/[a-f0-9]{64}\/app.js" integrity="sha256-/);
+  assert.match(html,/\/assets\/[a-f0-9]{64}\/style.css" integrity="sha256-/);
   assert.match(html,/<output id="zone"/);
   assert.doesNotMatch(html, /<select [^>]*id="zone"|<option [^>]*>Zone \d/);
   assert.ok(html.includes('data-theme-toggle'));
@@ -25,7 +25,8 @@ test('reproducible build serves reviewed public files only', async () => {
   assert.equal(health.zone_sha256,zoneDigest);
   for(const file of ['app.js','style.css','oakland-fee-zones.geojson']) {
     const body=Buffer.from(await (await get('/'+file+'?v='+version)).arrayBuffer());
-    assert.equal(hash(body),hash(readFileSync(new URL(file,import.meta.url))));
+    if(file!=='app.js')assert.equal(hash(body),hash(readFileSync(new URL(file,import.meta.url))));
+    const addressed=await get('/assets/'+hash(body)+'/'+file);assert.equal(addressed.status,200);assert.deepEqual(Buffer.from(await addressed.arrayBuffer()),body);assert.equal(addressed.headers.get('cache-control'),'public, max-age=31536000, immutable');
     if (file==='app.js') assert.match(body.toString(), /function bindMapTheme\(map\)/);
     if (file.endsWith('.geojson')) assert.equal(hash(body),zoneDigest);
   }
@@ -42,7 +43,7 @@ test('GET/HEAD, revalidation, privacy and content types', async () => {
     assert.equal(res.headers.get('X-Robots-Tag'),'noindex');
     assert.equal(res.headers.get('X-Content-Type-Options'),'nosniff');
     assert.equal(res.headers.get('X-Frame-Options'),'DENY');
-    assert.equal(res.headers.get('cache-control'),path==='/health'?'no-store':'public, max-age=0, must-revalidate');
+    assert.equal(res.headers.get('cache-control'),'no-store');
     assert.equal(res.headers.get('set-cookie'),null);
     const head=await get(path,{method:'HEAD'});
     assert.equal(head.status,200);
@@ -95,3 +96,28 @@ test('historical public geometry routes contain exact reviewed source bytes and 
  assert.match(html,/invalid 2026 county polygon remains withheld/);
  for(const path of ['/73-metadata.json','/67-metadata.json','/4eb40ba418af482d99e8af06a3beb464.json','/audit-fallbrook.py'])assert.equal((await get(path)).status,404);
 });
+
+ test('content-addressed routing, native retry and exact HTML integrity',async()=>{
+   const html=await (await get('/')).text();
+   for(const file of ['app.js','style.css']){
+     const match=html.match(new RegExp('(?:src|href)="(/assets/([a-f0-9]{64})/'+file+')" integrity="sha256-([^"]+)"'));
+     assert.ok(match);const data=Buffer.from(await (await get(match[1])).arrayBuffer());assert.equal(hash(data),match[2]);
+     assert.equal(createHash('sha256').update(data).digest('base64'),match[3]);
+   }
+   const app=await (await get('/app.js')).text();const paths=JSON.parse(app.match(/const ASSET_PATHS = Object.freeze\(([^;]+)\);/)[1]);
+   assert.equal(Object.keys(paths).length,7);
+   for(const [canonical,address] of Object.entries(paths)){
+     const ordinary=await get(canonical);const bytes=Buffer.from(await ordinary.arrayBuffer());
+     assert.equal(address,'/assets/'+hash(bytes)+canonical);
+     const versioned=await get(address);assert.equal(versioned.status,200);assert.deepEqual(Buffer.from(await versioned.arrayBuffer()),bytes);
+     assert.equal((await get(address,{method:'HEAD'})).headers.get('etag'),ordinary.headers.get('etag'));
+     assert.equal((await get(address,{headers:{'If-None-Match':ordinary.headers.get('etag')}})).status,304);
+     const wrong=await get('/assets/'+'0'.repeat(64)+canonical);assert.equal(wrong.status,404);assert.equal(wrong.headers.get('cache-control'),'no-store');
+     assert.equal((await get(address+'?unexpected=1')).status,404);
+     if(canonical.endsWith('.mjs')){
+       const retry=await get(address+'?retry=2');assert.equal(retry.status,200);assert.equal(retry.headers.get('cache-control'),'no-store');assert.deepEqual(Buffer.from(await retry.arrayBuffer()),bytes);
+       assert.equal((await get(address+'?retry=1')).status,404);
+     }
+   }
+   for(const path of ['/', '/health','/build.mjs','/private.json'])assert.equal((await get('/assets/'+'0'.repeat(64)+path)).status,404);
+ });

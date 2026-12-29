@@ -39,7 +39,12 @@ export function build() {
   validateDistrictSnapshot(JSON.parse(districtFiles["/rainbow-district.geojson"]), JSON.parse(districtFiles["/rainbow-place-intersections.json"]));
   districtFiles["/fallbrook-history.mjs"]=read("fallbrook-history.mjs");
   for(const [i,s] of SOURCES.entries()) { const url="/"+s.id+".geojson"; districtFiles[url]=read(url.slice(1)); assert.equal(digest(districtFiles[url]),s.sha); validateFallbrookSnapshot(JSON.parse(districtFiles[url]),i); }
-  const js = read("app.js");
+  const staticPaths = Object.fromEntries(Object.entries({[zoneFile]:zones, ...districtFiles})
+    .map(([path,body])=>[path, '/assets/'+digest(body)+path]));
+  const sourceJS = read("app.js");
+  const marker = "const ASSET_PATHS = null; // BUILD_ASSET_PATHS";
+  assert.equal(sourceJS.split(marker).length,2);
+  const js = sourceJS.replace(marker, "const ASSET_PATHS = Object.freeze("+JSON.stringify(staticPaths)+");");
   const css = read("style.css");
   let html = read("index.html");
   for (const name of ["theme.css","theme-bar.css","bug-report.css","theme.js","bug-report.js"]) {
@@ -52,7 +57,10 @@ export function build() {
   const hash = digest([html, css, js, zones, ...Object.values(districtFiles), fetchAsset.toString()].map(digest).join("\n")).slice(0,16);
   for (const asset of ["/style.css","/app.js"]) {
     assert.equal(html.split('"' + asset + '"').length, 2);
-    html = html.replace('"' + asset + '"','"' + asset + '?v=' + hash + '"');
+    const body = asset === "/app.js" ? js : css;
+    const versionPath = "/assets/" + digest(body) + asset;
+    const sri = createHash("sha256").update(body).digest("base64");
+    html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
   const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published",
     map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"])};
@@ -60,7 +68,7 @@ export function build() {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),
   };
   const result = Object.entries(contents).map(([url, body]) =>
-    [url, {body, type:type[url] + "; charset=utf-8", tag:'"' + digest(body) + '"'}]);
+    [url, {body, type:type[url] + "; charset=utf-8", digest:digest(body), tag:'"' + digest(body) + '"'}]);
   const source = "const assets = new Map(" + JSON.stringify(result) + ");\n" +
     fetchAsset.toString() + "\nexport default { fetch: fetchAsset };\n";
   return { source, health };
@@ -79,12 +87,19 @@ function fetchAsset(request) {
   if (request.method !== "GET" && !head) {
     return new Response("Method not allowed", {status:405,headers:{...headers, Allow:"GET, HEAD"}});
   }
-  const path = new URL(request.url).pathname;
-  const file = assets.get(path);
+  const url = new URL(request.url), path = url.pathname;
+  // A path (not a query alone) prevents query-normalizing intermediary cache
+  // policies from mixing releases. Old version paths never alias new bytes.
+  const versionMatch = /^\/assets\/([0-9a-f]{64})(\/[a-z0-9-]+\.(?:js|mjs|css|geojson|json))$/.exec(path);
+  const candidate = versionMatch ? assets.get(versionMatch[2]) : assets.get(path);
+  const retry = versionMatch && url.search && versionMatch[2].endsWith(".mjs") && /^\?retry=(?:[2-9]|[1-9][0-9]+)$/.test(url.search);
+  const file = versionMatch && (candidate?.digest !== versionMatch[1] || (url.search && !retry)) ? null : candidate;
   if (!file) return new Response(head ? null : "Not found", {status:404,headers});
   headers["Content-Type"] = file.type;
   headers["ETag"] = file.tag;
-  if (path !== "/health") headers["Cache-Control"] = "public, max-age=0, must-revalidate";
+  // Canonical compatibility routes and explicit retries never create a fresh
+  // shared cache entry. Only exact content-addressed no-query URLs are immutable.
+  if (versionMatch && !url.search) headers["Cache-Control"] = "public, max-age=31536000, immutable";
   if (request.headers.get("If-None-Match") === file.tag) {
     return new Response(null, {status:304,headers});
   }

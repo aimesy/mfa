@@ -4,7 +4,16 @@
   // Oakland Planning and Zoning Controls, layer 21. This is the unchanged
   // WGS84 FeatureCollection, checked against the city's Impact Fee Zones map.
   const ZONE_SHA256 = '4742fe4e272accfede1bafeae299ca6f40a318c3b738c6e566c7ac4d9fb44034';
-  const ZONE_URL = '/oakland-fee-zones.geojson';
+  // Build substitutes exact content-addressed public asset paths. The null
+  // marker permits the unbundled source to run in existing local unit tests.
+  const ASSET_PATHS = null; // BUILD_ASSET_PATHS
+  const assetPath = path => {
+    if (!ASSET_PATHS) return path;
+    const pinned = ASSET_PATHS[path];
+    if (typeof pinned !== 'string') throw new Error('Unpinned public asset');
+    return pinned;
+  };
+  const ZONE_URL = assetPath('/oakland-fee-zones.geojson');
   const PARCEL_URL = 'https://services.arcgis.com/9tC74aDHuml0x5Yz/ArcGIS/rest/services/Oakland_Parcels_Public/FeatureServer/0/query';
   const MARGIN = 50; // Approximate feet on either side of every fee-zone outline.
   const LIMIT = 8;
@@ -394,7 +403,7 @@
     } catch { noMap(); }
   }
   async function districtBytes(path) {
-    const r = await fetch(path,{mode:'same-origin',credentials:'omit',redirect:'error',
+    const r = await fetch(assetPath(path),{mode:'same-origin',credentials:'omit',redirect:'error',
       referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
     if (!r.ok) throw new Error('District source unavailable');
     return new Uint8Array(await r.arrayBuffer());
@@ -408,7 +417,7 @@
       // failure reuses the already loaded module.
       if (!districtModule) {
         const suffix = districtModuleAttempts++ ? '?retry=' + districtModuleAttempts : '';
-        districtModule = await import('./district-overlay.mjs' + suffix);
+        districtModule = await import((ASSET_PATHS ? assetPath('/district-overlay.mjs') : './district-overlay.mjs') + suffix);
       }
       const mod = districtModule;
       const [geometry,overlaps] = await Promise.all([districtBytes('/rainbow-district.geojson'),districtBytes('/rainbow-place-intersections.json')]);
@@ -466,7 +475,7 @@
   }
   function getHistory() {
     if (!historyLoad) historyLoad = (async () => {
-      if (!historyModule) historyModule = await import('./fallbrook-history.mjs' + (historyAttempts++ ? '?retry=' + historyAttempts : ''));
+      if (!historyModule) historyModule = await import((ASSET_PATHS ? assetPath('/fallbrook-history.mjs') : './fallbrook-history.mjs') + (historyAttempts++ ? '?retry=' + historyAttempts : ''));
       const bytes = await Promise.all(historyModule.SOURCES.map(s => districtBytes('/'+s.id+'.geojson')));
       historyData = await historyModule.verifyFallbrook(bytes);
       return historyData;
