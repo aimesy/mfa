@@ -4,7 +4,7 @@ import { describe, priceProject, projectBenchmarks, sortProjects, countyAllowed,
   eligibleSubtotal, projectIssuer } from "../lib/project-analysis.js";
 import { geography } from "../lib/project-places.js";
 import { multiple, toUnit, usd } from "../lib/project-graphic.js";
-import { PROJECT_PARTS, projectColumns } from "../lib/project-table.js";
+import { PROJECT_PARTS, projectColumns, parseProjectBound } from "../lib/project-table.js";
 
 const [house, town] = EXAMPLES;
 const agency = "Sample City", today = "2026-12-23";
@@ -40,6 +40,26 @@ assert.equal(price({total:null}),null);
 assert.equal(price({basis:"base"}),null);
 assert.equal(price({cases:[sample.cases[0],sample.cases[0]]}),null);
 assert.equal(price({cases:[...sample.cases].reverse()}),null);
+// Even a reconciled total must not turn a simple printed rate into an
+// arbitrary computed charge. Label-sensitive checks preserve complex fees.
+const directRows = new Map(rates);
+directRows.set("a",{...rates.get("a"),rate:"0.00125",basis:"per_square_foot"});
+const direct = {totalCount:1,total:2.5,basis:"scenario",complete:true,
+  scenario:"Fixed home area",notIncluded:[],
+  lines:[{rowId:"a",program:"park facilities",amount:2.5,how:"rate x unit sq ft"}]};
+assert.equal(priceProject(agency,house,direct,directRows,{today}).anchor,250);
+assert.equal(priceProject(agency,house,{...direct,total:2.51,
+  lines:[{...direct.lines[0],amount:2.51}]},directRows,{today}),null);
+const centsRounding = new Map(rates);
+centsRounding.set("a",{...rates.get("a"),rate:"0.0025",basis:"per_other_unit"});
+const perThousand = {...direct,total:0.01,lines:[{...direct.lines[0],amount:0.01,how:"rate x unit sq ft / 1,000"}]};
+assert.equal(priceProject(agency,house,perThousand,centsRounding,{today}).anchor,1);
+const single = {...direct,total:100,lines:[{...direct.lines[0],amount:100,how:"rate per dwelling unit"}]};
+assert.equal(priceProject(agency,house,single,rates,{today}).anchor,10000);
+const wrongUnit = new Map(rates);
+wrongUnit.set("a",{...rates.get("a"),basis:"per_square_foot"});
+assert.equal(priceProject(agency,house,single,wrongUnit,{today}),null);
+assert.equal(priceProject(agency,house,{...single,total:111,lines:[{...single.lines[0],amount:111}]},rates,{today}),null);
 for (const [field,value] of Object.entries({
   agency:"Sample utility district", county:"Other", entity_type:"county", physical_pdf_page:0, rate_status:"proposed",
   review_status:"unchecked", rate:"", source_sha256:"e", source_id:"", basis:"acres_per_dwelling_unit",
@@ -59,8 +79,27 @@ assert.equal(priceProject("City of Hesperia",town,h,hesperiaRates,{today}),null)
 assert.equal(priceProject("City of Hesperia",town,h,hesperiaRates,{today,selected:new Set([hesperiaIds[0]])}),null);
 assert.ok(priceProject("City of Hesperia",house,h,hesperiaRates,{today}));
 assert.ok(priceProject("City of Hesperia",town,{...h,cases:[{label:"Reviewed classification case",lines:hesperiaIds.map(id=>line(id,100))}]},hesperiaRates,{today}));
+// A geographic comparison cannot replace a fee with the same label from
+// another publication or effective vintage, even if a rate is plausible.
+for (const [field, value] of Object.entries({
+  source_id:"other publication", source_sha256:"b".repeat(64),
+  effective_date:"2025-07-01", end_date:"2026-11-30", rate_status:"reported"
+})) {
+  const drift = new Map(rates);
+  drift.set("b",{...rates.get("b"),[field]:value});
+  assert.equal(price({},undefined,drift),null,field);
+  // The drift is structural, not repaired by hiding the affected program.
+  assert.equal(price({},new Set(["c","d"]),drift),null,field);
+}
+const named = {...sample,cases:[sample.cases[0],
+  {label:"West",lines:[{...line("b",20001),insteadOf:"a"},line("d",3000)]}]};
+const namedRates = new Map(rates);
+namedRates.set("b",{...rates.get("b"),fee_program:"alternate park fee"});
+assert.ok(priceProject(agency,house,named,namedRates,{today}));
+namedRates.set("b",{...namedRates.get("b"),effective_date:"2025-07-01"});
+assert.equal(priceProject(agency,house,named,namedRates,{today}),null);
 const expired = new Map(rates);
-expired.set("b",{...rates.get("b"), end_date:"2026-11-30"});
+for (const id of ["a","b"]) expired.set(id,{...rates.get(id), end_date:"2026-11-30"});
 assert.equal(price({},undefined,expired).freshness,"ended");
 assert.equal(price({},new Set(["c","d"]),expired).freshness,"current");
 assert.equal(priceProject(agency,house,sample,rates,{today,current:new Set(),currentEvidenceUnavailable:true}).freshness,"unknown");
@@ -110,6 +149,11 @@ const area=geography(row,{districtsFor:()=>({ad:[{n:22}],sd:[10]})});
 assert.deepEqual(area.areas,["county/Test","ad/22","sd/10"]);
 assert.ok(area.areas.every(PROJECT_PARTS.ppeer));
 assert.ok(["sd/41","ad/81","ad/00","district/","district/water-1","https://example.org"].every(x=>!PROJECT_PARTS.ppeer(x)));
+for (const [raw,value] of [["0",0],["1234.5",1234.5],["-.25",-.25],["999999999999.123456",999999999999.123456]]) {
+  assert.equal(parseProjectBound(raw),value,raw);
+}
+for (const raw of ["", "1e3", "1,000", "1000000000000", "0.0000001", "Infinity", "NaN", " 1 "])
+  assert.equal(parseProjectBound(raw),null,raw);
 const cols=projectColumns({area:"state",areaLabel:"Statewide",statistic:"median",measure:"multiple",unit:"home"});
 assert.equal(new Set(cols.map(v=>v.key)).size,cols.length);
 assert.equal(cols.find(v=>v.key==="comparison").read(compare()),"1.2× statewide median");
