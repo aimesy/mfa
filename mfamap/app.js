@@ -426,6 +426,20 @@
     "water-city-palo-alto-ca4310009":"City of Palo Alto — municipal drinking-water system",
     "water-city-fairfield-ca4810003":"City of Fairfield — municipal drinking-water system",
     "water-city-tracy-ca3910011":"City of Tracy — municipal drinking-water system",
+    "water-city-los-angeles-dwp-ca1910067":"City of Los Angeles — DWP municipal drinking-water system",
+    "water-city-riverside-ca3310031":"City of Riverside — municipal drinking-water system",
+    "water-city-san-bernardino-ca3610039":"City of San Bernardino — municipal drinking-water system",
+    "water-city-santa-rosa-ca4910009":"City of Santa Rosa — municipal drinking-water system",
+    "water-city-santa-clara-ca4310012":"City of Santa Clara — municipal drinking-water system",
+    "water-sacramento-suburban-ca3410001":"Sacramento Suburban Water District — drinking-water system",
+    "water-city-milpitas-ca4310005":"City of Milpitas — municipal drinking-water system",
+    "water-city-pleasanton-ca0110008":"City of Pleasanton — municipal drinking-water system",
+    "water-city-inglewood-ca1910051":"City of Inglewood — municipal drinking-water system",
+    "water-city-alhambra-ca1910001":"City of Alhambra — municipal drinking-water system",
+    "water-city-azusa-ca1910007":"City of Azusa — Light and Water municipal drinking-water system",
+    "water-city-dixon-ca4810009":"City of Dixon — municipal drinking-water system",
+    "water-city-millbrae-ca4110018":"City of Millbrae — municipal drinking-water system",
+    "water-city-signal-hill-ca1910149":"City of Signal Hill — municipal drinking-water system",
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();

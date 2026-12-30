@@ -2719,7 +2719,7 @@
           "edge_contact_review": false
         },
         {
-          "name": "La Ca\u00f1ada Flintridge city",
+          "name": "La Cañada Flintridge city",
           "geoid": "0639003",
           "lsadc": "25",
           "place_kind": "incorporated municipality",
@@ -6385,6 +6385,1346 @@
           "layer": 30,
           "sha256": "48ec9d224af11842660cf53b93f534cbf090c3306e688bab08f7957974e8d2c3",
           "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.54875254978788%2C37.66178451527253%2C-121.18741476955408%2C38.05847946999576&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-los-angeles-dwp-ca1910067",
+      "pwsid": "CA1910067",
+      "geometrySha256": "dfd2eb3bd9a08ad7b43400a310b0869e14cd3352254ce3f194d2353862e18714",
+      "areaSqmi": 478.9716370473417,
+      "places": [
+        {
+          "name": "Los Angeles city",
+          "geoid": "0644000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 472.3867643461141,
+          "percent_system_area": 98.62520613082216,
+          "percent_place_area": 94.1000600118622,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Ladera Heights CDP",
+          "geoid": "0639108",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 1.472740641942794,
+          "percent_system_area": 0.30747971863670664,
+          "percent_place_area": 49.66485068703055,
+          "edge_contact_review": false
+        },
+        {
+          "name": "West Hollywood city",
+          "geoid": "0684410",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.248055755972173,
+          "percent_system_area": 0.26056986665555204,
+          "percent_place_area": 66.12498510666786,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Culver City city",
+          "geoid": "0617568",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.4072730012113657,
+          "percent_system_area": 0.08503071366021424,
+          "percent_place_area": 7.924730752408876,
+          "edge_contact_review": false
+        },
+        {
+          "name": "West Carson CDP",
+          "geoid": "0684144",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.21234619244451058,
+          "percent_system_area": 0.04433377177687084,
+          "percent_place_area": 9.318678462387119,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Burbank city",
+          "geoid": "0608954",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.18304828118459854,
+          "percent_system_area": 0.03821693541459241,
+          "percent_place_area": 1.0548566367760221,
+          "edge_contact_review": false
+        },
+        {
+          "name": "View Park-Windsor Hills CDP",
+          "geoid": "0682667",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.1434347998472332,
+          "percent_system_area": 0.02994640783563893,
+          "percent_place_area": 7.787108688753816,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Carson city",
+          "geoid": "0611530",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.13252992312727108,
+          "percent_system_area": 0.027669680807043646,
+          "percent_place_area": 0.6987294862984725,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Willowbrook CDP",
+          "geoid": "0685614",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.1259584651515952,
+          "percent_system_area": 0.026297687672713996,
+          "percent_place_area": 7.496953967813842,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Marina del Rey CDP",
+          "geoid": "0645806",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.10726812290976034,
+          "percent_system_area": 0.02239550624981118,
+          "percent_place_area": 7.373715928172103,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Florence-Graham CDP",
+          "geoid": "0624477",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.0892154858543607,
+          "percent_system_area": 0.01862646531730701,
+          "percent_place_area": 2.542221680921835,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Long Beach city",
+          "geoid": "0643000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.08129870675720105,
+          "percent_system_area": 0.0169735951920605,
+          "percent_place_area": 0.10442969418836202,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Santa Monica city",
+          "geoid": "0670000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.04607773908665377,
+          "percent_system_area": 0.009620139382512003,
+          "percent_place_area": 0.2683261007645905,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Calabasas city",
+          "geoid": "0609598",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.03330927082243534,
+          "percent_system_area": 0.0069543305377689916,
+          "percent_place_area": 0.24237378220768077,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Lomita city",
+          "geoid": "0642468",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.032923402273660814,
+          "percent_system_area": 0.006873768659167318,
+          "percent_place_area": 1.721701788254954,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Inglewood city",
+          "geoid": "0636546",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.025839586635689523,
+          "percent_system_area": 0.0053948051694625776,
+          "percent_place_area": 0.284218345715673,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Lynwood city",
+          "geoid": "0644574",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.02261397873846841,
+          "percent_system_area": 0.004721360721456089,
+          "percent_place_area": 0.4671669028456591,
+          "edge_contact_review": false
+        },
+        {
+          "name": "El Segundo city",
+          "geoid": "0622412",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.021220135362817846,
+          "percent_system_area": 0.004430353223758934,
+          "percent_place_area": 0.1974487995932491,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Glendale city",
+          "geoid": "0630000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.010609006049933065,
+          "percent_system_area": 0.002214954963791409,
+          "percent_place_area": 0.034662845462478276,
+          "edge_contact_review": false
+        },
+        {
+          "name": "West Athens CDP",
+          "geoid": "0684116",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.00913734055056862,
+          "percent_system_area": 0.0019076997140992469,
+          "percent_place_area": 0.6834570054374709,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Beverly Hills city",
+          "geoid": "0606308",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.00856469087287316,
+          "percent_system_area": 0.0017881415537819463,
+          "percent_place_area": 0.14994944714036887,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Fernando city",
+          "geoid": "0666140",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.008353268496723004,
+          "percent_system_area": 0.0017440006569527547,
+          "percent_place_area": 0.3518087470712178,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Torrance city",
+          "geoid": "0680000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.008309677717420139,
+          "percent_system_area": 0.0017348997465999867,
+          "percent_place_area": 0.03376321795262874,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Hidden Hills city",
+          "geoid": "0633518",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.007873215843575023,
+          "percent_system_area": 0.001643774961730528,
+          "percent_place_area": 0.46630617063470725,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Vernon city",
+          "geoid": "0682422",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.007841327277001979,
+          "percent_system_area": 0.0016371172467205906,
+          "percent_place_area": 0.15204097296995847,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Rancho Palos Verdes city",
+          "geoid": "0659514",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.007689147759320461,
+          "percent_system_area": 0.0016053451111887995,
+          "percent_place_area": 0.019367965098530084,
+          "edge_contact_review": false
+        },
+        {
+          "name": "East Los Angeles CDP",
+          "geoid": "0620802",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.005828304283402668,
+          "percent_system_area": 0.0012168370384792945,
+          "percent_place_area": 0.078154621391588,
+          "edge_contact_review": false
+        },
+        {
+          "name": "West Rancho Dominguez CDP",
+          "geoid": "0684780",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.005819441616308194,
+          "percent_system_area": 0.0012149866852623258,
+          "percent_place_area": 0.146356932390428,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Topanga CDP",
+          "geoid": "0678960",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.003647040208695883,
+          "percent_system_area": 0.0007614313513798748,
+          "percent_place_area": 0.019059722917921684,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Westmont CDP",
+          "geoid": "0684592",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.0026547779758014987,
+          "percent_system_area": 0.0005542662175503932,
+          "percent_place_area": 0.14372403502648787,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Gardena city",
+          "geoid": "0628168",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.002018127785281583,
+          "percent_system_area": 0.00042134598986330184,
+          "percent_place_area": 0.03440787122991025,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Hawthorne city",
+          "geoid": "0632548",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.001429360556234524,
+          "percent_system_area": 0.0002984227970252956,
+          "percent_place_area": 0.023435871702022104,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Del Aire CDP",
+          "geoid": "0618352",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.0014272621346324258,
+          "percent_system_area": 0.00029798468724179483,
+          "percent_place_area": 0.14154907139930356,
+          "edge_contact_review": false
+        },
+        {
+          "name": "South Pasadena city",
+          "geoid": "0673220",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0013661823386266387,
+          "percent_system_area": 0.0002852324089686348,
+          "percent_place_area": 0.03996098059803492,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Pasadena city",
+          "geoid": "0656000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0006391314476571875,
+          "percent_system_area": 0.00013343826611470432,
+          "percent_place_area": 0.0027666297310081126,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Alhambra city",
+          "geoid": "0600884",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0002949946424484087,
+          "percent_system_area": 6.158916721393491e-05,
+          "percent_place_area": 0.003865348420664045,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Simi Valley city",
+          "geoid": "0672016",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.00014887269131390416,
+          "percent_system_area": 3.108173424039085e-05,
+          "percent_place_area": 0.0003523697868962497,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Monterey Park city",
+          "geoid": "0648914",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 3.5046305430186916e-05,
+          "percent_system_area": 7.316989717018031e-06,
+          "percent_place_area": 0.00045326227657382847,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Huntington Park city",
+          "geoid": "0636056",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.3463690863010634e-05,
+          "percent_system_area": 2.810957856713315e-06,
+          "percent_place_area": 0.0004471571622774132,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Bell Canyon CDP",
+          "geoid": "0604938",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 5.155362006964325e-06,
+          "percent_system_area": 1.0763397262403592e-06,
+          "percent_place_area": 0.0001416791237171776,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Commerce city",
+          "geoid": "0614974",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.888780121175214e-06,
+          "percent_system_area": 3.943407030985692e-07,
+          "percent_place_area": 2.8899685272893544e-05,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "32e3caec364b3657cab7b8173380ddf07d79ec5ace5ba205d4ada95fcb8199de",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-118.66818000031861%2C33.70365000020934%2C-118.10818035734717%2C34.3373700003671&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "4eb93852a0739fef0dfba6138fbb7271346762bdd37d090325670148e009784c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-118.66818000031861%2C33.70365000020934%2C-118.10818035734717%2C34.3373700003671&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-riverside-ca3310031",
+      "pwsid": "CA3310031",
+      "geometrySha256": "39abb7180615edb43b27833fd893adbb740eb02accacd79270ed79475871a9b6",
+      "areaSqmi": 74.2406436160196,
+      "places": [
+        {
+          "name": "Riverside city",
+          "geoid": "0662000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 70.4230418407326,
+          "percent_system_area": 94.85780080917398,
+          "percent_place_area": 86.45451550874597,
+          "edge_contact_review": false
+        },
+        {
+          "name": "El Sobrante CDP",
+          "geoid": "0622457",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 1.698735440965327,
+          "percent_system_area": 2.288147513579442,
+          "percent_place_area": 23.486019254239622,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Home Gardens CDP",
+          "geoid": "0634302",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.7702352318567389,
+          "percent_system_area": 1.0374845830276964,
+          "percent_place_area": 50.31832064389483,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Highgrove CDP",
+          "geoid": "0633574",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.5057660873531343,
+          "percent_system_area": 0.6812522935132536,
+          "percent_place_area": 15.720225483833977,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Woodcrest CDP",
+          "geoid": "0686244",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.1277220929474393,
+          "percent_system_area": 0.17203796562975854,
+          "percent_place_area": 1.1198655410651162,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Norco city",
+          "geoid": "0651560",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.05873013422235461,
+          "percent_system_area": 0.07910779239214713,
+          "percent_place_area": 0.41719997818624005,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Corona city",
+          "geoid": "0616350",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.04050502628282793,
+          "percent_system_area": 0.05455909904596756,
+          "percent_place_area": 0.1014539144285273,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Jurupa Valley city",
+          "geoid": "0637692",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.022228597935524102,
+          "percent_system_area": 0.02994127859463712,
+          "percent_place_area": 0.050910216553647,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Colton city",
+          "geoid": "0614890",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0025175909735860574,
+          "percent_system_area": 0.003391122235695184,
+          "percent_place_area": 0.01566234471412743,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Grand Terrace city",
+          "geoid": "0630658",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0021679501936641495,
+          "percent_system_area": 0.0029201662163342978,
+          "percent_place_area": 0.06184398850104609,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "92de5e973ddd5660cfe5641af0f7d1430e0ed04436e1c76814c6110b15276715",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.52370892079678%2C33.87180462947036%2C-117.20876724481386%2C34.24765238953577&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "353e18d578f8f3236db4cf17f9c03a9ab8fa419ffa6b1c7d79b01593e8923f41",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.52370892079678%2C33.87180462947036%2C-117.20876724481386%2C34.24765238953577&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-san-bernardino-ca3610039",
+      "pwsid": "CA3610039",
+      "geometrySha256": "74034111f2e4e196496676cf650cddc18a58d4eb2cb332e8971e6eaf07846214",
+      "areaSqmi": 57.59349402061025,
+      "places": [
+        {
+          "name": "San Bernardino city",
+          "geoid": "0665000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 54.62760923433231,
+          "percent_system_area": 94.85031280578919,
+          "percent_place_area": 86.68563018259461,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Muscoy CDP",
+          "geoid": "0650132",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.9963583475483268,
+          "percent_system_area": 1.729984201326234,
+          "percent_place_area": 32.80010033602452,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Colton city",
+          "geoid": "0614890",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.22862426321242882,
+          "percent_system_area": 0.3969619608954685,
+          "percent_place_area": 1.4223088889399618,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Loma Linda city",
+          "geoid": "0642370",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.004865992097487261,
+          "percent_system_area": 0.008448857254164733,
+          "percent_place_area": 0.05428178886076879,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Redlands city",
+          "geoid": "0659962",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0025945899293885613,
+          "percent_system_area": 0.0045050052501764675,
+          "percent_place_area": 0.007153638415440354,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Rialto city",
+          "geoid": "0660466",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.001960802740676622,
+          "percent_system_area": 0.0034045559728932825,
+          "percent_place_area": 0.008133847800791386,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Highland city",
+          "geoid": "0633588",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0005400875297707683,
+          "percent_system_area": 0.0009377578821272662,
+          "percent_place_area": 0.002891657863012125,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "92de5e973ddd5660cfe5641af0f7d1430e0ed04436e1c76814c6110b15276715",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.52370892079678%2C33.87180462947036%2C-117.20876724481386%2C34.24765238953577&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "353e18d578f8f3236db4cf17f9c03a9ab8fa419ffa6b1c7d79b01593e8923f41",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.52370892079678%2C33.87180462947036%2C-117.20876724481386%2C34.24765238953577&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-santa-rosa-ca4910009",
+      "pwsid": "CA4910009",
+      "geometrySha256": "6bcc199de3446cf1bcde464d428dfe3bec2da9524dce69ccc43f9d49e00b12b2",
+      "areaSqmi": 44.76142173168179,
+      "places": [
+        {
+          "name": "Santa Rosa city",
+          "geoid": "0670098",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 38.04324262758696,
+          "percent_system_area": 84.99114003937066,
+          "percent_place_area": 88.92643344279841,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "203aa48affe54c711e5bf23a3110268169ae9ac76f58ba3b8d2f6012a85e316c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-122.77530670061097%2C38.372347240229864%2C-122.5665664707158%2C38.50814669024931&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "0aa41e402c962bfefacc175a6f989bc13a56cc400561bc5c59c9fdc2e589536a",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-122.77530670061097%2C38.372347240229864%2C-122.5665664707158%2C38.50814669024931&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-santa-clara-ca4310012",
+      "pwsid": "CA4310012",
+      "geometrySha256": "c8575e7e0753bb2de90481182f1ee14c2ef92d8718806f0579c724de6a0b2ac4",
+      "areaSqmi": 18.314281545329333,
+      "places": [
+        {
+          "name": "Santa Clara city",
+          "geoid": "0669084",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 18.10056892946132,
+          "percent_system_area": 98.83308217502797,
+          "percent_place_area": 99.03736912776846,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Sunnyvale city",
+          "geoid": "0677000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.10101145369950246,
+          "percent_system_area": 0.5515447245336429,
+          "percent_place_area": 0.4434613468461007,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Jose city",
+          "geoid": "0668000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.09878311747197834,
+          "percent_system_area": 0.5393775192735905,
+          "percent_place_area": 0.054556235348344896,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Cupertino city",
+          "geoid": "0617610",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.009651243386598457,
+          "percent_system_area": 0.05269790880254214,
+          "percent_place_area": 0.08508474015141147,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "c4a61a7ab4ecfdcbe3b73801932d8c481df454f9230600012586a4f9a58ca245",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-122.00492500025574%2C37.323083000195126%2C-121.83778860870905%2C37.46679854862993&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "7504479c6e6c84a2432e22466955795103bfef5af9e3f41cd24dac49a36cba37",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-122.00492500025574%2C37.323083000195126%2C-121.83778860870905%2C37.46679854862993&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-sacramento-suburban-ca3410001",
+      "pwsid": "CA3410001",
+      "geometrySha256": "b1c5e67db01ac819ab6a0c9549c4d86c4c587e01134233e45fe454c2ec53a5fb",
+      "areaSqmi": 37.0196472787611,
+      "places": [
+        {
+          "name": "Arden-Arcade CDP",
+          "geoid": "0602553",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 11.95321494646026,
+          "percent_system_area": 32.28884072409316,
+          "percent_place_area": 74.13842829829439,
+          "edge_contact_review": false
+        },
+        {
+          "name": "North Highlands CDP",
+          "geoid": "0651924",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 8.42084357710945,
+          "percent_system_area": 22.746957888873926,
+          "percent_place_area": 95.60579853141925,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Carmichael CDP",
+          "geoid": "0611390",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 5.953798572035692,
+          "percent_system_area": 16.082807400089692,
+          "percent_place_area": 38.24730185933691,
+          "edge_contact_review": false
+        },
+        {
+          "name": "McClellan Park CDP",
+          "geoid": "0644760",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 4.058001729815933,
+          "percent_system_area": 10.961751470128373,
+          "percent_place_area": 99.75322626334363,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Antelope CDP",
+          "geoid": "0602210",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.395677624450626,
+          "percent_system_area": 6.471368045219257,
+          "percent_place_area": 35.04389717026052,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Foothill Farms CDP",
+          "geoid": "0624722",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.2678741035522956,
+          "percent_system_area": 6.126136444453429,
+          "percent_place_area": 53.99147565751976,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Sacramento city",
+          "geoid": "0664000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.1441000687094713,
+          "percent_system_area": 3.090521257791303,
+          "percent_place_area": 1.135688291798699,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Citrus Heights city",
+          "geoid": "0613588",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.7456418189033072,
+          "percent_system_area": 2.0141786151784773,
+          "percent_place_area": 5.244926282170842,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Rio Linda CDP",
+          "geoid": "0660942",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.0340424726601919,
+          "percent_system_area": 0.09195785255285978,
+          "percent_place_area": 0.34293363900932167,
+          "edge_contact_review": false
+        },
+        {
+          "name": "La Riviera CDP",
+          "geoid": "0640410",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.03354112036453939,
+          "percent_system_area": 0.09060356548502987,
+          "percent_place_area": 1.64236670936946,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Rancho Cordova city",
+          "geoid": "0659444",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0023201713686293968,
+          "percent_system_area": 0.006267405389247252,
+          "percent_place_area": 0.006652573343264906,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Roseville city",
+          "geoid": "0662938",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0003551811716128478,
+          "percent_system_area": 0.0009594396427883371,
+          "percent_place_area": 0.0008056359989057863,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "34c1d0cc4eb03f8cac680343a494ad7c05be49288d4bb8699939aaec1fdd40f3",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-121.43293882024125%2C38.56694264956518%2C-121.30831324837476%2C38.7247582776256&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "4f3cad18389e5462cfe6dd6ea356aa9d10dc7e74bbff5883a153f098bbfb78c0",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.43293882024125%2C38.56694264956518%2C-121.30831324837476%2C38.7247582776256&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-milpitas-ca4310005",
+      "pwsid": "CA4310005",
+      "geometrySha256": "0b400ef65673d2371337e54ae5e84fc3395a16d86d6d19e7b4d1d82512698aea",
+      "areaSqmi": 13.56489219035762,
+      "places": [
+        {
+          "name": "Milpitas city",
+          "geoid": "0647766",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 13.46864666611722,
+          "percent_system_area": 99.29048072856183,
+          "percent_place_area": 99.62538270637367,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Jose city",
+          "geoid": "0668000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.040076184763367745,
+          "percent_system_area": 0.29544049595805294,
+          "percent_place_area": 0.022133395095920706,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Fremont city",
+          "geoid": "0626000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.006922163019531337,
+          "percent_system_area": 0.051029989198527075,
+          "percent_place_area": 0.007844410357747673,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "c4a61a7ab4ecfdcbe3b73801932d8c481df454f9230600012586a4f9a58ca245",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-122.00492500025574%2C37.323083000195126%2C-121.83778860870905%2C37.46679854862993&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "7504479c6e6c84a2432e22466955795103bfef5af9e3f41cd24dac49a36cba37",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-122.00492500025574%2C37.323083000195126%2C-121.83778860870905%2C37.46679854862993&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-pleasanton-ca0110008",
+      "pwsid": "CA0110008",
+      "geometrySha256": "8c7f40b02e7bbbe798ec3d159312e4929d471c83caf271684ebfd4d7dfe05654",
+      "areaSqmi": 29.801789094895312,
+      "places": [
+        {
+          "name": "Pleasanton city",
+          "geoid": "0657792",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 24.244515958962385,
+          "percent_system_area": 81.35255196177191,
+          "percent_place_area": 99.8190910965792,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Sunol CDP",
+          "geoid": "0677042",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 3.137693695476967,
+          "percent_system_area": 10.528541375438486,
+          "percent_place_area": 10.973385549706402,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Hayward city",
+          "geoid": "0633000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.8017551379304395,
+          "percent_system_area": 2.6902919666248177,
+          "percent_place_area": 1.250285637697569,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Dublin city",
+          "geoid": "0620018",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.01914590971726529,
+          "percent_system_area": 0.06424416217529959,
+          "percent_place_area": 0.1256280298030058,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Livermore city",
+          "geoid": "0641992",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0005097117597219385,
+          "percent_system_area": 0.001710339463509746,
+          "percent_place_area": 0.0019180802707357838,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "7519626b9e1bc904c7382e2c143542f69c47f4a09743999be996da166dcc402a",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-121.9692963266808%2C37.597078099225804%2C-121.7989347928213%2C37.70301836463592&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "748412906793f7c9b2872889355d784b17230bd8b6faab0d10ef63543777736e",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.9692963266808%2C37.597078099225804%2C-121.7989347928213%2C37.70301836463592&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-inglewood-ca1910051",
+      "pwsid": "CA1910051",
+      "geometrySha256": "b40c664637d7eebc07e9cc4ddd1e7549153158154dd68e18fefebbc7e3aed613",
+      "areaSqmi": 7.558063079799742,
+      "places": [
+        {
+          "name": "Inglewood city",
+          "geoid": "0636546",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 7.544829660256954,
+          "percent_system_area": 99.82490990875485,
+          "percent_place_area": 82.98813115620696,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Los Angeles city",
+          "geoid": "0644000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.013196572854846154,
+          "percent_system_area": 0.17460257628857748,
+          "percent_place_area": 0.0026287745367100904,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Hawthorne city",
+          "geoid": "0632548",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 3.684668795327828e-05,
+          "percent_system_area": 0.0004875149567322024,
+          "percent_place_area": 0.0006041402554106773,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "32e3caec364b3657cab7b8173380ddf07d79ec5ace5ba205d4ada95fcb8199de",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-118.66818000031861%2C33.70365000020934%2C-118.10818035734717%2C34.3373700003671&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "4eb93852a0739fef0dfba6138fbb7271346762bdd37d090325670148e009784c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-118.66818000031861%2C33.70365000020934%2C-118.10818035734717%2C34.3373700003671&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-alhambra-ca1910001",
+      "pwsid": "CA1910001",
+      "geometrySha256": "29bdc81f7918f9ca4102cfe04f28750438cf9c4d371fd562ad62b2dc382f16aa",
+      "areaSqmi": 7.510633349561093,
+      "places": [
+        {
+          "name": "Alhambra city",
+          "geoid": "0600884",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 7.496187083079481,
+          "percent_system_area": 99.80765581530542,
+          "percent_place_area": 98.2233936931616,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Gabriel city",
+          "geoid": "0667042",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.008625071956877643,
+          "percent_system_area": 0.11483814420766092,
+          "percent_place_area": 0.20809356046299418,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Los Angeles city",
+          "geoid": "0644000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.004222811309796344,
+          "percent_system_area": 0.05622443691840072,
+          "percent_place_area": 0.000841189524479265,
+          "edge_contact_review": false
+        },
+        {
+          "name": "South Pasadena city",
+          "geoid": "0673220",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0006239031325234671,
+          "percent_system_area": 0.008306931033451752,
+          "percent_place_area": 0.018249233845963983,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Monterey Park city",
+          "geoid": "0648914",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0005441630381687435,
+          "percent_system_area": 0.007245235026691102,
+          "percent_place_area": 0.007037791130338281,
+          "edge_contact_review": true
+        },
+        {
+          "name": "San Marino city",
+          "geoid": "0668224",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.00043031704425605465,
+          "percent_system_area": 0.005729437508505212,
+          "percent_place_area": 0.011407988250959594,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "32e3caec364b3657cab7b8173380ddf07d79ec5ace5ba205d4ada95fcb8199de",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-118.66818000031861%2C33.70365000020934%2C-118.10818035734717%2C34.3373700003671&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "4eb93852a0739fef0dfba6138fbb7271346762bdd37d090325670148e009784c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-118.66818000031861%2C33.70365000020934%2C-118.10818035734717%2C34.3373700003671&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-azusa-ca1910007",
+      "pwsid": "CA1910007",
+      "geometrySha256": "fd97fe5131ca1332ad14f09c6e12451f956359c2580459cedddb16babee075c5",
+      "areaSqmi": 14.165557902814648,
+      "places": [
+        {
+          "name": "Azusa city",
+          "geoid": "0603386",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 7.2315975499391,
+          "percent_system_area": 51.05056644823149,
+          "percent_place_area": 74.7569532430158,
+          "edge_contact_review": false
+        },
+        {
+          "name": "West Covina city",
+          "geoid": "0684200",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.6092299089188713,
+          "percent_system_area": 11.360159055924814,
+          "percent_place_area": 10.004838199349898,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Covina city",
+          "geoid": "0616742",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.524129651694489,
+          "percent_system_area": 10.759404339391743,
+          "percent_place_area": 21.625814899861776,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Vincent CDP",
+          "geoid": "0682815",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 1.4728211479011684,
+          "percent_system_area": 10.397198317254585,
+          "percent_place_area": 100.00000000000024,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Irwindale city",
+          "geoid": "0636826",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.891302340053803,
+          "percent_system_area": 6.292038380477089,
+          "percent_place_area": 9.274058784511555,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Citrus CDP",
+          "geoid": "0613560",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.8389745422765175,
+          "percent_system_area": 5.922636778815582,
+          "percent_place_area": 95.60364532148003,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Glendora city",
+          "geoid": "0630014",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.22565087082755644,
+          "percent_system_area": 1.5929543500910783,
+          "percent_place_area": 1.147480080660871,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Baldwin Park city",
+          "geoid": "0603666",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.015618056957533995,
+          "percent_system_area": 0.11025373701963931,
+          "percent_place_area": 0.2301254374951618,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "9fb3aa7ea473f2cae685928267318fda5f7bda1a8b9af144b44fcc950d12c08e",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.946293281943%2C34.072363613918725%2C-117.88122524086249%2C34.167628041191335&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "2578e89419e36dd362b72c907fe6ac9758cc9f6c511eb9540ff8f287bd6c6308",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.946293281943%2C34.072363613918725%2C-117.88122524086249%2C34.167628041191335&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-dixon-ca4810009",
+      "pwsid": "CA4810009",
+      "geometrySha256": "ecb393d1d43b3a9d7c7e06a11f63d89aae4cee659a68290ef576ae912871f72a",
+      "areaSqmi": 1.6667655238154169,
+      "places": [
+        {
+          "name": "Dixon city",
+          "geoid": "0619402",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.6642042055732644,
+          "percent_system_area": 99.84633002029648,
+          "percent_place_area": 23.125075715552292,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "6d1e1a5721199c53cf6b60b6bab87e5fc52299631f30d784d5c56c5cf005a1dc",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-121.84090415296396%2C38.434666943190415%2C-121.81147806704983%2C38.45833376939934&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.84090415296396%2C38.434666943190415%2C-121.81147806704983%2C38.45833376939934&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-millbrae-ca4110018",
+      "pwsid": "CA4110018",
+      "geometrySha256": "358fc2d2fb59434a4f06abc28eceb8098da0a96aedb217c20b2abbf86d1f6af0",
+      "areaSqmi": 3.3679649480165876,
+      "places": [
+        {
+          "name": "Millbrae city",
+          "geoid": "0647486",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 3.1567577695904223,
+          "percent_system_area": 93.72893775065722,
+          "percent_place_area": 95.87729595121873,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Bruno city",
+          "geoid": "0665028",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.06098131994224218,
+          "percent_system_area": 1.8106281057988565,
+          "percent_place_area": 1.1110670248121226,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Burlingame city",
+          "geoid": "0609066",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.004565857535237227,
+          "percent_system_area": 0.13556725220451254,
+          "percent_place_area": 0.07561105760153303,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "93280fb2779187d98a5841db25fad866d88fa6199aded74baf0dc30168b4e5f2",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-122.4281811718771%2C37.58213042578409%2C-122.37446426877783%2C37.6150160351556&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-122.4281811718771%2C37.58213042578409%2C-122.37446426877783%2C37.6150160351556&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-city-signal-hill-ca1910149",
+      "pwsid": "CA1910149",
+      "geometrySha256": "532dd9acf26af59fa46b2d85cb2fe57d7ef4da995df4ac40e0e978e12edf10fc",
+      "areaSqmi": 2.198804653069134,
+      "places": [
+        {
+          "name": "Signal Hill city",
+          "geoid": "0671876",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 2.168683023477096,
+          "percent_system_area": 98.63009069268645,
+          "percent_place_area": 98.98190447228828,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Long Beach city",
+          "geoid": "0643000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.030121629592036653,
+          "percent_system_area": 1.3699093073135125,
+          "percent_place_area": 0.038691790954877424,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "d2ca4de4c32afa2758cf4f3f05094d849453cbd11a4c247050c0f202ec6279ff",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-118.24892791546432%2C33.72299976076558%2C-118.04150965981599%2C33.885462903312956&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "b54b8349d4b9ece810ed750df1dd509d6bc26c93dce719111c477072e015755a",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-118.24892791546432%2C33.72299976076558%2C-118.04150965981599%2C33.885462903312956&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
         }
       ]
     }

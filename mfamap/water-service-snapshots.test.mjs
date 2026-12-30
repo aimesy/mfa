@@ -10,9 +10,9 @@ function fixture(failLayer=false){
   const sources=new Map(),layers=new Map();
   return {sources,layers,map:{getSource:id=>sources.get(id),getLayer:id=>layers.get(id),addSource:(id,d)=>sources.set(id,d),addLayer:l=>{layers.set(l.id,l);if(failLayer)throw Error("controlled layer failure");},removeSource:id=>sources.delete(id),removeLayer:id=>layers.delete(id)}};
 }
-test("exact one-hundred-nineteen active, verified water-service snapshots and typed place rows",async()=>{
-  assert.equal(WATER_SNAPSHOTS.length,119);
-  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,119);
+test("exact one-hundred-thirty-three active, verified water-service snapshots and typed place rows",async()=>{
+  assert.equal(WATER_SNAPSHOTS.length,133);
+  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,133);
   assert.equal(WATER_OVERLAPS_SHA256.length,64);
   assert.match(WATER_DISCLAIMER,/^Selected verified drinking-water service-area records from the statewide dataset/);
   assert.match(WATER_DISCLAIMER,/not effective legal or current boundaries/);
@@ -36,6 +36,9 @@ test("exact one-hundred-nineteen active, verified water-service snapshots and ty
     if(s.pwsid==="CA3310076")assert.match(s.precisionNote,/not Rainbow Municipal Water District/);
     if(s.pwsid==="CA3310048")assert.match(s.precisionNote,/separate jurisdictional record and invalid Cove Community water polygon not substituted or merged/);
     if(s.id.startsWith("water-city-"))assert.match(s.precisionNote,/not the incorporated city jurisdiction or proof of citywide service or fee applicability/);
+    if(s.pwsid==="CA1910067")assert.match(s.precisionNote,/LA County Waterworks districts/);
+    if(s.pwsid==="CA3410001")assert.match(s.precisionNote,/separate from Sacramento city invalid raw main and SCWA records/);
+    if(s.pwsid==="CA4810009")assert.match(s.precisionNote,/CA4810002 California Water Service Dixon separate/);
     if(s.pwsid==="CA3910012")assert.match(s.precisionNote,/not separate California Water Service Stockton/);
     if(s.pwsid==="CA1910075")assert(p.places.some(x=>x.name==="Los Angeles city"&&x.area_sqmi>0&&x.area_sqmi<.0001&&x.edge_contact_review));
     if(s.pwsid==="CA2701515")assert(p.places.some(x=>x.name==="Prunedale CDP"&&x.area_sqmi>0&&x.area_sqmi<.001&&x.edge_contact_review));
