@@ -4,17 +4,28 @@ The public [Oakland calculator](https://mfamap.amyc.us/) looks up points against
 
 ## Build and test
 
-Use Node 22 in this directory. The output filename must be new.
+Use Node 22 in this directory. The Worker filename and static asset directory must both be new. Use an isolated output location, never the repository root.
 
 ```sh
-node --test zoning.test.cjs worker.test.mjs ui.test.cjs district-overlay.test.mjs
-node build.mjs /tmp/mfamap-worker.mjs
+node --test zoning.test.cjs worker.test.mjs ui.test.cjs district-overlay.test.mjs fallbrook-history.test.mjs water-service-snapshots.test.mjs
+node build.mjs /tmp/mfamap-worker.mjs /tmp/mfamap-static-water
 node --check /tmp/mfamap-worker.mjs
 ```
 
-The generated file is a single ES module for the existing Cloudflare Worker `mfamap-preview` with compatibility date 2026-12-22. It needs no bindings. Stage a version before activating it. Check the current production version and hostname binding have not changed. After release verify the build id returned by `/health` and the SHA-256 of the active module against the build output. Check a new parcel selection, the three zone fees, a boundary, the map with no parcel response, both map modes, district source failure/retry, and the shared themes on desktop and mobile. The UI regression harness exercises the actual entrypoint with controlled map, parcel and district responses; it makes no network requests. To roll back, activate the preceding known-good Worker version.
+The generated ES module and exact reviewed water geometry assets belong to the same version of the existing Cloudflare Worker `mfamap-preview` with compatibility date 2026-12-22. The module requires only the version-local Workers Static Assets binding named `ASSETS` (no paid plan, extra domain, external storage or proxy). The generated `mfamap-worker.mjs.assets.json` inventory is **not** a public asset. Copy only the module, an exact Wrangler configuration and the generated geometry directory into a fresh isolated upload directory. Confirm that the asset directory contains exactly the listed regular files and no unrelated modules or assets. Configure:
 
-The build packages the public HTML, stylesheet, JavaScript, fee-zone geometry, reviewed district geometry and source intersections, and health response. It never reads the private pilot, assessments, parcel files or email. Parcel queries go directly to the city's service. OpenFreeMap serves vector tiles. Shared theme and issue-report controls use the same hosted assets as the main MFA viewer.
+```toml
+[assets]
+directory = "./static-water"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+not_found_handling = "none"
+```
+
+The Worker validates method and exact digest-addressed public path before fetching the version-bound private backing path. Direct backing URLs are not served. It retains the same public SHA ETags, security and cache headers; binding errors fail closed, and incomplete response bodies must not complete. The browser still verifies all exact GeoJSON bytes before display. The build emits only exact original water geometry bytes, not simplified or normalized geometry. Keep within Free static asset file/count and Worker bundle limits. Stage a version before activating it. Check the current production version and hostname binding have not changed; verify the staged module, version-local asset configuration and exact generated inventory before activation. After release verify the build id returned by `/health` and the SHA-256 of the active module against the build output. Check a new parcel selection, the three zone fees, a boundary, the map with no parcel response, both map modes, district source failure/retry, and the shared themes on desktop and mobile. The UI regression harness exercises the actual entrypoint with controlled map, parcel and district responses; it makes no network requests. To roll back, activate the preceding known-good Worker version.
+
+The build embeds the public HTML, stylesheet, JavaScript, fee-zone geometry, reviewed district and historical geometry, source intersections, snapshot verifiers and health response; only the reviewed water geometry bodies live in the version-bound asset directory. It never reads the private pilot, assessments, parcel files or email. Parcel queries go directly to the city's service. OpenFreeMap serves vector tiles. Shared theme and issue-report controls use the same hosted assets as the main MFA viewer.
 
 The source geometry was queried with `where=1=1`, `orderByFields=OBJECTID ASC`, `outFields=OBJECTID,ID,NAME`, `outSR=4326`, `returnGeometry=true` and `f=geojson`. The browser and build both check the SHA-256 of the original response. Review any revised boundaries before updating either digest.
 

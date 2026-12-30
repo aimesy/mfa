@@ -3,10 +3,19 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {build,zoneDigest} from './build.mjs';
+import {WATER_SNAPSHOTS,verifyWaterSnapshot} from './water-service-snapshots.mjs';
 
-const {source,health} = build();
+const {source,health,externalAssets} = build();
 const worker = (await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'))).default;
-const get = async (path,settings) => worker.fetch(new Request('https://mfamap.amyc.us'+path,settings));
+const byStorage=new Map([...externalAssets.values()].map(a=>[a.assetPath,a]));
+const env={ASSETS:{fetch:async request=>{
+  const u=new URL(request.url),a=byStorage.get(u.pathname);assert(a,"Only reviewed storage asset");
+  assert.equal(u.origin,"https://assets.local");assert.equal(u.search,"");
+  assert.deepEqual([...request.headers],[["accept-encoding","identity"]]);
+  assert.ok(["GET","HEAD"].includes(request.method));
+  return new Response(request.method==="HEAD"?null:a.body,{headers:{"Content-Length":String(a.bytes),"ETag":"provider-only"}});
+}}};
+const get = async (path,settings,bindings=env) => worker.fetch(new Request('https://mfamap.amyc.us'+path,settings),bindings);
 const hash = x => createHash('sha256').update(x).digest('hex');
 test('reproducible build serves reviewed public files only', async () => {
   assert.equal(hash(build().source),hash(source));
@@ -105,7 +114,7 @@ test('historical public geometry routes contain exact reviewed source bytes and 
      assert.equal(createHash('sha256').update(data).digest('base64'),match[3]);
    }
    const app=await (await get('/app.js')).text();const paths=JSON.parse(app.match(/const ASSET_PATHS = Object.freeze\(([^;]+)\);/)[1]);
-   assert.equal(Object.keys(paths).length,12);
+   assert.equal(Object.keys(paths).length,9+WATER_SNAPSHOTS.length);
    for(const [canonical,address] of Object.entries(paths)){
      const ordinary=await get(canonical);const bytes=Buffer.from(await ordinary.arrayBuffer());
      assert.equal(address,'/assets/'+hash(bytes)+canonical);
@@ -136,4 +145,57 @@ test('selected drinking-water snapshot assets are pinned, scoped, and not a fee 
   }
   assert.equal(hash(await(await get('/water-service-place-overlaps.json')).text()),WATER_OVERLAPS_SHA256);
   for(const path of ['/elsinore.geojson','/north-marin-main.geojson','/water-service-snapshots.test.mjs','/snapshot-descriptors.json','/source-planning-proof.json'])assert.equal((await get(path)).status,404);
+});
+
+test('external storage contains only exact selected official geometry, no direct binding paths',async()=>{
+  assert.equal(externalAssets.size,WATER_SNAPSHOTS.length);
+  assert.equal(health.water_asset_storage,'version-bound-static-assets-v1');
+  for(const s of WATER_SNAPSHOTS){
+    const p='/'+s.id+'.geojson',a=externalAssets.get(p);
+    assert.ok(a);assert.equal(a.assetPath,'/_map-static/'+s.sha256+p);
+    assert.equal(a.bytes,s.bytes);assert.equal(hash(a.body),s.sha256);
+    assert.deepEqual(a.body,readFileSync(new URL(p.slice(1),import.meta.url)));
+    assert.ok(!source.includes(JSON.stringify(a.body.toString('utf8'))),'Geometry is not embedded in Worker code');
+    assert.equal((await get(a.assetPath)).status,404);
+  }
+});
+test('binding requests are exact, sanitized, and errors never carry immutable success headers',async()=>{
+  const a=[...externalAssets.values()][0],p='/assets/'+a.sha256+a.path;let calls=0;
+  const bind=fn=>({ASSETS:{fetch:async r=>{calls++;return fn(r);}}});
+  const verified=bind(r=>{assert.equal(new URL(r.url).pathname,a.assetPath);assert.deepEqual([...r.headers],[["accept-encoding","identity"]]);assert.equal(r.method,"GET");return new Response(a.body,{headers:{"Content-Length":String(a.bytes),"Access-Control-Allow-Origin":"*","Set-Cookie":"should-not-forward","Location-Extra":"ignored","ETag":"provider"}});});
+  const ok=await get(p,{headers:{Range:"bytes=0-3",Origin:"https://other.example",Cookie:"ignore",Authorization:"ignore","If-None-Match":'"not-old"'}},verified);
+  assert.equal(ok.status,200);assert.equal(hash(new Uint8Array(await ok.arrayBuffer())),a.sha256);assert.equal(ok.headers.get("etag"),'"'+a.sha256+'"');assert.equal(ok.headers.get("access-control-allow-origin"),null);assert.equal(ok.headers.get("set-cookie"),null);assert.equal(calls,1);
+  for(const badPath of [a.assetPath,'/assets/'+'0'.repeat(64)+a.path,p+'?bad=1','/assets/'+a.sha256+'/private.geojson']){
+    const r=await get(badPath,{},verified);assert.equal(r.status,404);assert.equal(r.headers.get("cache-control"),"no-store");
+  }
+  assert.equal((await get(p,{method:"POST"},verified)).status,405);assert.equal(calls,1);
+  for(const [name,binding] of [
+    ["missing",{}],["throws",bind(()=>{throw Error("unavailable");})],
+    ["404",bind(()=>new Response("missing",{status:404}))],
+    ["redirect",bind(()=>new Response(null,{status:302,headers:{Location:"https://other.example"}}))],
+    ["unexpected location",bind(()=>new Response(a.body,{headers:{Location:"https://other.example"}}))],
+    ["encoded",bind(()=>new Response(a.body,{headers:{"Content-Encoding":"gzip"}}))],
+    ["size",bind(()=>new Response(a.body,{headers:{"Content-Length":String(a.bytes+1)}}))],
+    ["empty",bind(()=>new Response(null,{status:200}))],
+  ]){
+    const r=await get(p,{},binding);assert.equal(r.status,503,name);assert.equal(r.headers.get("cache-control"),"no-store",name);assert.equal(r.headers.get("etag"),null,name);
+  }
+  for(const headers of [{},{"If-None-Match":'"'+a.sha256+'"'}]){
+    const r=await get(p,{method:"HEAD",headers},bind(()=>new Response(null,{status:200})));
+    assert.equal(r.status,503);assert.equal(r.headers.get("cache-control"),"no-store");assert.equal(await r.text(),"");
+  }
+});
+test('external body length is enforced before stream completion; browser remains digest gate',async()=>{
+  const a=[...externalAssets.values()][0],p='/assets/'+a.sha256+a.path;
+  const bind=body=>({ASSETS:{fetch:async()=>new Response(body,{headers:{"Content-Length":String(a.bytes)}})}});
+  for(const body of [a.body.subarray(0,a.bytes-1),Buffer.concat([a.body,Buffer.from([1])])]){
+    const r=await get(p,{},bind(body));assert.equal(r.status,200);
+    await assert.rejects(r.arrayBuffer());
+  }
+  // A same-length wrong payload cannot establish reviewed map geometry even
+  // if a storage provider were to mis-serve it at an immutable version path.
+  const bad=Buffer.from(a.body);bad[0]^=1;
+  const r=await get(p,{},bind(bad));const bytes=new Uint8Array(await r.arrayBuffer());
+  const id=a.path.slice(1,-'.geojson'.length);const overlap=readFileSync(new URL('./water-service-place-overlaps.json',import.meta.url));
+  await assert.rejects(verifyWaterSnapshot(id,bytes,new Uint8Array(overlap)));
 });

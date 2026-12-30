@@ -1,15 +1,19 @@
-// Build the asset-only MFAMap Worker with Node 22. The module has no runtime bindings.
+// Build the asset-only MFAMap Worker with Node 22. Water geometry uses a version-bound static asset binding.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFileSync, writeFileSync} from "node:fs";
+import {readFileSync, writeFileSync, mkdirSync, lstatSync} from "node:fs";
 import {fileURLToPath} from "node:url";
-import {resolve} from "node:path";
+import {resolve, dirname, sep} from "node:path";
 import {SOURCES,validateFallbrookSnapshot} from "./fallbrook-history.mjs";
 import {SOURCE,validateDistrictSnapshot} from "./district-overlay.mjs";
 import {WATER_SNAPSHOTS,WATER_OVERLAPS_SHA256,validateWaterSnapshot} from "./water-service-snapshots.mjs";
 
 const digest = text => createHash("sha256").update(text).digest("hex");
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
+const STATIC_STORAGE = "version-bound-static-assets-v1";
+const STATIC_MAX_BYTES = 25 * 1024 * 1024;
+const STATIC_MAX_FILES = 20000;
+const staticRoute = (path,sha) => "/_map-static/"+sha+path;
 const type = {
   "/": "text/html",
   "/app.js": "text/javascript",
@@ -47,13 +51,27 @@ export function build() {
   districtFiles["/water-service-place-overlaps.json"]=read("water-service-place-overlaps.json");
   assert.equal(digest(districtFiles["/water-service-place-overlaps.json"]),WATER_OVERLAPS_SHA256);
   const waterOverlap=JSON.parse(districtFiles["/water-service-place-overlaps.json"]);
+  const externalAssets = new Map();
   for(const s of WATER_SNAPSHOTS){
-    const url="/"+s.id+".geojson";districtFiles[url]=read(url.slice(1));
-    assert.equal(Buffer.byteLength(districtFiles[url]),s.bytes);assert.equal(digest(districtFiles[url]),s.sha256);
-    validateWaterSnapshot(s.id,JSON.parse(districtFiles[url]),waterOverlap);
+    const url="/"+s.id+".geojson";
+    // Exact reviewed source bytes, not JSON reserialization. Keep the full
+    // source validation at build time and reuse the pinned browser digest.
+    assert.match(url,/^\/water-[a-z0-9-]+\.geojson$/);
+    const input=new URL(url.slice(1),import.meta.url);
+    assert.ok(lstatSync(input).isFile()&&!lstatSync(input).isSymbolicLink(),"Geometry input must be a regular file");
+    const body=readFileSync(input);
+    assert.equal(body.length,s.bytes);assert.equal(digest(body),s.sha256);
+    assert.ok(body.length>0&&body.length<=STATIC_MAX_BYTES,"Static asset exceeds Free per-file bound");
+    const text=new TextDecoder("utf-8",{fatal:true}).decode(body);
+    validateWaterSnapshot(s.id,JSON.parse(text),waterOverlap);
+    assert.ok(!externalAssets.has(url),"Duplicate static geometry path");
+    externalAssets.set(url,{path:url,assetPath:staticRoute(url,s.sha256),sha256:s.sha256,bytes:body.length,body});
   }
-  const staticPaths = Object.fromEntries(Object.entries({[zoneFile]:zones, ...districtFiles})
-    .map(([path,body])=>[path, '/assets/'+digest(body)+path]));
+  assert.ok(externalAssets.size<=STATIC_MAX_FILES,"Too many Free static assets");
+  const staticPaths = Object.fromEntries([
+    ...Object.entries({[zoneFile]:zones, ...districtFiles}).map(([path,body])=>[path, '/assets/'+digest(body)+path]),
+    ...Array.from(externalAssets,([path,a])=>[path,'/assets/'+a.sha256+path]),
+  ]);
   const sourceJS = read("app.js");
   const marker = "const ASSET_PATHS = null; // BUILD_ASSET_PATHS";
   assert.equal(sourceJS.split(marker).length,2);
@@ -67,7 +85,9 @@ export function build() {
   assert.doesNotMatch(html, /<select\s+[^>]*id="zone"|select zone|confirm manually|challenge-platform|cf_chl/i);
   assert.match(js, /oakland-fee-zones\.geojson/);
   assert.ok(js.includes(zoneDigest));
-  const hash = digest([html, css, js, zones, ...Object.values(districtFiles), fetchAsset.toString()].map(digest).join("\n")).slice(0,16);
+  const hash = digest([html, css, js, zones, ...Object.values(districtFiles), STATIC_STORAGE,
+    ...Array.from(externalAssets.values(),a=>JSON.stringify([a.path,a.assetPath,a.sha256,a.bytes])),
+    exactAssetBody.toString(), fetchAsset.toString()].map(digest).join("\n")).slice(0,16);
   for (const asset of ["/style.css","/app.js"]) {
     assert.equal(html.split('"' + asset + '"').length, 2);
     const body = asset === "/app.js" ? js : css;
@@ -76,19 +96,52 @@ export function build() {
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
   const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published",
-    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256]))};
+    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256]))};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),
   };
   const result = Object.entries(contents).map(([url, body]) =>
     [url, {body, type:type[url] + "; charset=utf-8", digest:digest(body), tag:'"' + digest(body) + '"'}]);
+  for(const [url,a] of externalAssets) result.push([url,{assetPath:a.assetPath,bytes:a.bytes,type:type[url]+"; charset=utf-8",digest:a.sha256,tag:'"'+a.sha256+'"'}]);
   const source = "const assets = new Map(" + JSON.stringify(result) + ");\n" +
-    fetchAsset.toString() + "\nexport default { fetch: fetchAsset };\n";
-  return { source, health };
+    exactAssetBody.toString()+"\n"+fetchAsset.toString() + "\nexport default { fetch: fetchAsset };\n";
+  return { source, health, externalAssets };
+
 }
 
 // Only these public routes exist. No general file server, private records, proxy or query logging.
-function fetchAsset(request) {
+// Enforce exact length even if the binding omits Content-Length. Retain
+// the final chunk until EOF so an oversized/truncated stream cannot complete.
+// The version-specific asset manifest binds source SHA at build/upload time;
+// the browser independently verifies every GeoJSON byte before display.
+function exactAssetBody(body,expected,signal) {
+  const reader=body.getReader();let seen=0,pending=null,finished=false;
+  const stop=()=>{void reader.cancel().catch(()=>{});};
+  const cleanup=()=>signal?.removeEventListener("abort",stop);
+  signal?.addEventListener("abort",stop,{once:true});
+  return new ReadableStream({
+    async pull(controller){
+      try{
+        for(;;){
+          if(signal?.aborted)throw Error("Asset request canceled");
+          const {done,value}=await reader.read();
+          if(signal?.aborted)throw Error("Asset request canceled");
+          if(done){
+            if(seen!==expected||!pending)throw Error("Incomplete asset body");
+            controller.enqueue(pending);pending=null;finished=true;cleanup();reader.releaseLock();controller.close();return;
+          }
+          if(!(value instanceof Uint8Array))throw Error("Unexpected asset chunk");
+          if(!value.byteLength)continue;
+          seen+=value.byteLength;if(seen>expected)throw Error("Oversized asset body");
+          const prev=pending;pending=value;
+          if(prev){controller.enqueue(prev);return;}
+        }
+      }catch(e){finished=true;cleanup();try{await reader.cancel();}catch{}try{reader.releaseLock();}catch{}controller.error(e);}
+    },
+    async cancel(){if(!finished){finished=true;cleanup();try{await reader.cancel();}finally{reader.releaseLock();}}}
+  },{highWaterMark:0});
+}
+async function fetchAsset(request,env) {
   const headers = {
     "X-Content-Type-Options":"nosniff",
     "Referrer-Policy":"no-referrer",
@@ -113,15 +166,62 @@ function fetchAsset(request) {
   // Canonical compatibility routes and explicit retries never create a fresh
   // shared cache entry. Only exact content-addressed no-query URLs are immutable.
   if (versionMatch && !url.search) headers["Cache-Control"] = "public, max-age=31536000, immutable";
-  if (request.headers.get("If-None-Match") === file.tag) {
-    return new Response(null, {status:304,headers});
+  const notModified = request.headers.get("If-None-Match") === file.tag;
+  if (file.assetPath) {
+    // Only the already-allowlisted path maps to the version-local binding.
+    // Never forward caller headers, Range, Origin, cookies or credentials.
+    const fail = () => new Response(head ? null : "Verified asset unavailable", {status:503,headers:{
+      "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer",
+      "X-Frame-Options":"DENY","X-Robots-Tag":"noindex","Cache-Control":"no-store",
+      "Content-Type":"text/plain; charset=utf-8",
+    }});
+    let upstream;
+    try {
+      if (!env?.ASSETS || typeof env.ASSETS.fetch !== "function" || request.signal.aborted) return fail();
+      upstream=await env.ASSETS.fetch(new Request("https://assets.local"+file.assetPath,{
+        method:head||notModified?"HEAD":"GET",headers:{"Accept-Encoding":"identity"},redirect:"manual",signal:request.signal,
+      }));
+      const len=upstream.headers.get("Content-Length"), encoding=upstream.headers.get("Content-Encoding");
+      if(upstream.status!==200||upstream.headers.has("Location")||(encoding&&encoding.toLowerCase()!=="identity")||
+         (len!==null&&len!==String(file.bytes))||request.signal.aborted){
+        await upstream.body?.cancel();return fail();
+      }
+      if(head||notModified){
+        // A conditional success must not certify a missing or wrong-size
+        // backing object. Static asset HEAD is expected to advertise size.
+        if(len!==String(file.bytes)){await upstream.body?.cancel();return fail();}
+        await upstream.body?.cancel();return new Response(null,{status:notModified?304:200,headers});
+      }
+      if(!upstream.body)return fail();
+      return new Response(exactAssetBody(upstream.body,file.bytes,request.signal),{headers});
+    } catch { try{await upstream?.body?.cancel();}catch{}return fail(); }
   }
+  if (notModified) return new Response(null, {status:304,headers});
   return new Response(head ? null : file.body, {headers});
 }
 
+// The generated asset inventory is intentionally outside the public asset
+// directory. Only exact reviewed source geometry files are copied there.
+export function writeBuild(output,assetDirectory) {
+  const {source,health,externalAssets}=build();
+  const out=resolve(output),dir=resolve(assetDirectory),manifestPath=out+".assets.json";
+  assert.ok(out!==dir&&!out.startsWith(dir+sep)&&!dir.startsWith(out+sep),"Output directory overlaps Worker");
+  mkdirSync(dir,{recursive:false});
+  const entries=[];
+  for(const a of externalAssets.values()){
+    const path=resolve(dir,a.assetPath.slice(1));
+    assert.ok(path.startsWith(dir+sep));
+    mkdirSync(dirname(path),{recursive:true});writeFileSync(path,a.body,{flag:"wx"});
+    assert.equal(digest(readFileSync(path)),a.sha256);
+    entries.push({canonicalPath:a.path,versionPath:"/assets/"+a.sha256+a.path,bindingPath:a.assetPath,sha256:a.sha256,bytes:a.bytes});
+  }
+  const manifest={storage:STATIC_STORAGE,release:health.release,worker_sha256:digest(source),file_count:entries.length,total_bytes:entries.reduce((n,a)=>n+a.bytes,0),files:entries};
+  writeFileSync(out,source,{flag:"wx"});
+  writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
+  return {source,health,manifest};
+}
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  assert.equal(process.argv.length, 3, "node build.mjs <output-worker.mjs>");
-  const {source,health} = build();
-  writeFileSync(process.argv[2], source, {flag:"wx"});
-  console.log(health.release, digest(source));
+  assert.equal(process.argv.length,4,"node build.mjs <output-worker.mjs> <fresh-static-asset-directory>");
+  const {source,health,manifest}=writeBuild(process.argv[2],process.argv[3]);
+  console.log(health.release,digest(source),manifest.file_count+" static assets",manifest.total_bytes+" bytes");
 }

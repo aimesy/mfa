@@ -343,6 +343,25 @@
     "water-san-lorenzo-ca4410014":"San Lorenzo Valley Water District",
     "water-groveland-ca5510009":"Groveland Community Services District",
     "water-el-toro-ca3010079":"El Toro Water District",
+    "water-big-bear-city-ca3610008":"Big Bear City Community Services District",
+    "water-mammoth-ca2610001":"Mammoth Community Water District",
+    "water-crescenta-ca1910028":"Crescenta Valley Water District",
+    "water-burney-ca4510003":"Burney Water District",
+    "water-hamilton-branch-ca3210010":"Hamilton Branch Community Services District",
+    "water-castroville-ca2710005":"Castroville Community Services District",
+    "water-winton-ca2410010":"Winton Water & Sanitary District",
+    "water-grizzly-lake-crocker-ca3200107":"Grizzly Lake Community Services District — Crocker/Welch water system",
+    "water-sierra-lakes-ca3110017":"Sierra Lakes County Water District",
+    "water-santa-nella-ca2410018":"Santa Nella County Water District",
+    "water-olivehurst-ca5810003":"Olivehurst Public Utility District",
+    "water-hidden-valley-lake-ca1710015":"Hidden Valley Lake CSD",
+    "water-rubidoux-ca3310044":"Rubidoux Community Services District",
+    "water-alpine-springs-ca3110029":"Alpine Springs County Water District — Placer system",
+    "water-boron-ca1510002":"Boron Community Services District",
+    "water-sunnyslope-ca3510003":"Sunnyslope County Water District",
+    "water-truckee-hirschdale-ca2910010":"Truckee-Donner Public Utility District — Hirschdale water system",
+    "water-mojave-ca1510014":"Mojave Public Utility District",
+    "water-lake-hemet-garner-ca3310052":"Lake Hemet Municipal Water District — Garner Valley water system",
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
@@ -582,7 +601,7 @@
     return waterLoads.get(id);
   }
   function clearWaterPanel(){
-    $('water-details').hidden=true;$('water-legend').hidden=true;$('water-overlaps').replaceChildren();
+    $('water-details').hidden=true;$('water-legend').hidden=true;$('water-overlaps').replaceChildren();$('water-overlaps-empty').hidden=true;
     $('water-meta').textContent='';$('water-source').setAttribute('href','');
   }
   function showWaterProof(proof){
@@ -592,6 +611,7 @@
     $('water-disclaimer').textContent=proof.disclaimer;
     $('water-source').setAttribute('href',s.sourceUrl);
     $('water-overlaps').replaceChildren();
+    $('water-overlaps-empty').hidden=proof.places.length!==0;
     for(const place of proof.places){
       const li=document.createElement('li');
       li.textContent=place.name+' · '+place.place_kind+' · '+(place.area_sqmi<.0001?'<0.0001':place.area_sqmi.toLocaleString('en-US',{maximumFractionDigits:4}))+' sq mi · '+(place.edge_contact_review?'edge contact; review, not fee overlap':'geometric area intersection only');

@@ -61,7 +61,7 @@ class MarkerFixture {
   remove() {}
 }
 const root=__dirname;
-const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-details','history-legend','history-retry','history-status','water-panel','water-title','water-status','water-retry','water-details','water-legend','water-meta','water-source','water-disclaimer','water-overlaps','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
+const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-details','history-legend','history-retry','history-status','water-panel','water-title','water-status','water-retry','water-details','water-legend','water-meta','water-source','water-disclaimer','water-overlaps','water-overlaps-empty','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
 const deferred=() => { let resolve; const promise=new Promise(r=>resolve=r); return {promise,resolve}; };
 const asset = name => new Response(fs.readFileSync(path.join(root,name)),{status:200});
 async function until(predicate) {
