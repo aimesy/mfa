@@ -1091,6 +1091,626 @@
           "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.37078999996186%2C33.4436899999556%2C-116.93421999992252%2C33.596740000071144&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
         }
       ]
+    },
+    {
+      "id": "water-carmichael-ca3410004",
+      "pwsid": "CA3410004",
+      "geometrySha256": "bc256c452f19d4a411b685443170e6d0c196b8b451a83a9f7ed16c9b58af453b",
+      "areaSqmi": 8.525431393171058,
+      "places": [
+        {
+          "name": "Carmichael CDP",
+          "geoid": "0611390",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 8.470830057235112,
+          "percent_system_area": 99.35954752999733,
+          "percent_place_area": 54.41675432553972,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Rancho Cordova city",
+          "geoid": "0659444",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.054265687190703675,
+          "percent_system_area": 0.6365154405461634,
+          "percent_place_area": 0.15559474137985152,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Arden-Arcade CDP",
+          "geoid": "0602553",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.0002659299508091634,
+          "percent_system_area": 0.0031192550681033633,
+          "percent_place_area": 0.001649399653460809,
+          "edge_contact_review": true
+        },
+        {
+          "name": "Fair Oaks CDP",
+          "geoid": "0623294",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 6.971879443812135e-05,
+          "percent_system_area": 0.0008177743884487381,
+          "percent_place_area": 0.0006205010570552121,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "ffac52beb7c9a25bb233297e53f790e7c0d7c4f4b9b816d37df8488d34f9ea51",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-121.35530516922097%2C38.58854460382972%2C-121.29164885486395%2C38.65869400388583&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "2366c1d9ed56f20f5260bdae69ec5d3316b0cc701ecfd107635af42a17e4f09b",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.35530516922097%2C38.58854460382972%2C-121.29164885486395%2C38.65869400388583&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-valley-of-the-moon-ca4910013",
+      "pwsid": "CA4910013",
+      "geometrySha256": "7bf1dca7d418abca39a698e4bc2e96e991cc4d0f5495b690e771079750aed34f",
+      "areaSqmi": 11.97723204977321,
+      "places": [
+        {
+          "name": "Fetters Hot Springs-Agua Caliente CDP",
+          "geoid": "0623973",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 1.1745948216308244,
+          "percent_system_area": 9.806897092329988,
+          "percent_place_area": 80.4009474109523,
+          "edge_contact_review": false
+        },
+        {
+          "name": "El Verano CDP",
+          "geoid": "0622510",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 1.1407764617860707,
+          "percent_system_area": 9.524541705841555,
+          "percent_place_area": 99.67318214778467,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Boyes Hot Springs CDP",
+          "geoid": "0607848",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 1.0603848443116717,
+          "percent_system_area": 8.85333806596617,
+          "percent_place_area": 99.99999999999994,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Glen Ellen CDP",
+          "geoid": "0630028",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.7161684635932712,
+          "percent_system_area": 5.979415449388674,
+          "percent_place_area": 34.08893939761937,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Eldridge CDP",
+          "geoid": "0621894",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.6132700845525264,
+          "percent_system_area": 5.12029893053745,
+          "percent_place_area": 94.06163018520996,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Temelec CDP",
+          "geoid": "0678126",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.40574286079648975,
+          "percent_system_area": 3.3876179330112626,
+          "percent_place_area": 25.55365388626506,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Sonoma city",
+          "geoid": "0672646",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.038764810911793804,
+          "percent_system_area": 0.3236541694333109,
+          "percent_place_area": 1.4129252076427787,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "bbafc506e53007c51f1f02cc03caef42d4c71c6497c374e4554b6ad49d016d88",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-122.54917500057698%2C38.257594999654515%2C-122.46261900008383%2C38.38750899978971&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "ab19ca3a4b9c75dfda31fb0e2ce0c759069496c3e3e638822478786ba7629d44",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-122.54917500057698%2C38.257594999654515%2C-122.46261900008383%2C38.38750899978971&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-mission-springs-ca3310008",
+      "pwsid": "CA3310008",
+      "geometrySha256": "e238513c260159378591db0ec66a035ccf0bd3de78d86cb08215b702cfbede40",
+      "areaSqmi": 130.9396616541684,
+      "places": [
+        {
+          "name": "Desert Hot Springs city",
+          "geoid": "0618996",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 25.948156317914737,
+          "percent_system_area": 19.81688053116234,
+          "percent_place_area": 85.11629609697879,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Whitewater CDP",
+          "geoid": "0685208",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 7.983969922733822,
+          "percent_system_area": 6.097441998758714,
+          "percent_place_area": 80.8343215682006,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Palm Springs city",
+          "geoid": "0655254",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 5.518047563124632,
+          "percent_system_area": 4.214191096429314,
+          "percent_place_area": 5.828242761980503,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Garnet CDP",
+          "geoid": "0629112",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.504577636388319,
+          "percent_system_area": 1.9127723447180507,
+          "percent_place_area": 31.80233974144689,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Desert Edge CDP",
+          "geoid": "0618986",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.8420375223366922,
+          "percent_system_area": 0.6430729327532873,
+          "percent_place_area": 37.13403252054199,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Morongo Valley CDP",
+          "geoid": "0649348",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.0053302288377889305,
+          "percent_system_area": 0.0040707519558641275,
+          "percent_place_area": 0.02113573592636549,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Sky Valley CDP",
+          "geoid": "0672156",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.00337063176140987,
+          "percent_system_area": 0.002574187010130072,
+          "percent_place_area": 0.013860142446938072,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "4e791869f719a982726b311664e5e154205e05c40e1b2183bf0487f6a37e49b1",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-116.75480600011281%2C33.89837900036648%2C-116.42289199981778%2C34.034084000042625&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "631e607f1d5fc8823a8bbf6ec3a2422108ca9d736f64f5e29774caba5522976a",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-116.75480600011281%2C33.89837900036648%2C-116.42289199981778%2C34.034084000042625&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-east-valley-ca3610064",
+      "pwsid": "CA3610064",
+      "geometrySha256": "ccb20e4a355acd248bd45b5956eae7d19890df75285a67ab36ba3b7933b7c896",
+      "areaSqmi": 30.060187894625084,
+      "places": [
+        {
+          "name": "Highland city",
+          "geoid": "0633588",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 16.82850217934885,
+          "percent_system_area": 55.982691253762496,
+          "percent_place_area": 90.10071139817784,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Bernardino city",
+          "geoid": "0665000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 7.989257707035347,
+          "percent_system_area": 26.577537489257903,
+          "percent_place_area": 12.677725581119779,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Redlands city",
+          "geoid": "0659962",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.002117034530988288,
+          "percent_system_area": 0.007042652356031429,
+          "percent_place_area": 0.005836953029128771,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "e3f72b09d8c884c0405a828d3f41ee426de585761e0b99f878a29781c095f519",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.27870411970002%2C34.07678925980275%2C-117.06020878858887%2C34.172151769794176&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "753b00fa4762f6d2fe6487664d29e3e45cd1e77628004b0aa0cb2f85a9d36275",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.27870411970002%2C34.07678925980275%2C-117.06020878858887%2C34.172151769794176&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-south-coast-ca3010042",
+      "pwsid": "CA3010042",
+      "geometrySha256": "fdc882a8665d09923adc086e1347cca56fcf17563a8dc36a63ba077937a42d4e",
+      "areaSqmi": 8.821277741440625,
+      "places": [
+        {
+          "name": "Dana Point city",
+          "geoid": "0617946",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 6.1939675372319725,
+          "percent_system_area": 70.21621718284567,
+          "percent_place_area": 91.69181556262355,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Laguna Beach city",
+          "geoid": "0639178",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.9325200592296021,
+          "percent_system_area": 21.907484560326264,
+          "percent_place_area": 21.662633593142516,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Clemente city",
+          "geoid": "0665084",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.4300911415261422,
+          "percent_system_area": 4.87561047427017,
+          "percent_place_area": 2.343222952001498,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Juan Capistrano city",
+          "geoid": "0668028",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.10028807386799864,
+          "percent_system_area": 1.136888292235319,
+          "percent_place_area": 0.6949817533454395,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Laguna Niguel city",
+          "geoid": "0639248",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.09996875191148408,
+          "percent_system_area": 1.1332683863002133,
+          "percent_place_area": 0.6759491970847605,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "cd7e9da23a2829acd56be2b4f8b784acadeb4b458b17567d47f974bb87ece339",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.76297592166244%2C33.44057342411531%2C-117.64486492594817%2C33.52709320090472&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "bcc66b23d0d97f00ce1d065102000bcff001ce0f7803490145d43c60f130dd25",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.76297592166244%2C33.44057342411531%2C-117.64486492594817%2C33.52709320090472&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-citrus-heights-ca3410006",
+      "pwsid": "CA3410006",
+      "geometrySha256": "02bd1dfb297d436194a70debb087e7e3f40330efed5e496b881dc1815d883c30",
+      "areaSqmi": 12.864060443370052,
+      "places": [
+        {
+          "name": "Citrus Heights city",
+          "geoid": "0613588",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 9.305942224688701,
+          "percent_system_area": 72.3406288835097,
+          "percent_place_area": 65.45901761038779,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Orangevale CDP",
+          "geoid": "0654092",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.230052001818719,
+          "percent_system_area": 17.335521794505055,
+          "percent_place_area": 19.217125963257534,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Fair Oaks CDP",
+          "geoid": "0623294",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.5901494292086684,
+          "percent_system_area": 4.587582838300661,
+          "percent_place_area": 5.252361972057877,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Carmichael CDP",
+          "geoid": "0611390",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.45139043297288306,
+          "percent_system_area": 3.5089265551882804,
+          "percent_place_area": 2.8997397102783857,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Roseville city",
+          "geoid": "0662938",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.08131333841711269,
+          "percent_system_area": 0.6320969866013059,
+          "percent_place_area": 0.1844381342697987,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "7b603ec6c86805269ae7ac3ff77bbe551a5ab0022d0eaceed5a63df8a408ee8b",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-121.31800599932349%2C38.658659000160064%2C-121.21557300022563%2C38.72586999878439&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "5f38808fc2a959bfbfca85664f3a9f47e61b90ec2de012f3d43f7d2bc0bf7f82",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.31800599932349%2C38.658659000160064%2C-121.21557300022563%2C38.72586999878439&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-san-juan-ca3410021",
+      "pwsid": "CA3410021",
+      "geometrySha256": "dd3f02dc2d45a76ed25a776c788afb1b0355c6c42e35d202b6ba3f8bcfa0b0a8",
+      "areaSqmi": 16.848681055895582,
+      "places": [
+        {
+          "name": "Granite Bay CDP",
+          "geoid": "0630693",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 11.414194398460685,
+          "percent_system_area": 67.74532891087462,
+          "percent_place_area": 52.86411922434785,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Orangevale CDP",
+          "geoid": "0654092",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.6781148175297735,
+          "percent_system_area": 15.895100682629781,
+          "percent_place_area": 23.078237525655585,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Folsom city",
+          "geoid": "0624638",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 1.5016752951824295,
+          "percent_system_area": 8.912717204394898,
+          "percent_place_area": 4.980550249940386,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Roseville city",
+          "geoid": "0662938",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.6448857041284565,
+          "percent_system_area": 3.8275144623430455,
+          "percent_place_area": 1.4627552920848497,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "6b32234f7a06f8cc4ea199d9fbff4df7a2195b8e66c6e4df621d15fabf64fefb",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-121.24237004339162%2C38.66486241035704%2C-121.1457020940207%2C38.77328488045891&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "4cc3385aaec7c3ce10690ca2ba0078ad21123d9a701f0c0cca93c71135da58cc",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.24237004339162%2C38.66486241035704%2C-121.1457020940207%2C38.77328488045891&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-marina-coast-ca2710017",
+      "pwsid": "CA2710017",
+      "geometrySha256": "d175ef3c161f563e476db43b6ff15064f87cf9e5b1da270da71d60cdfa030a77",
+      "areaSqmi": 49.75507116141582,
+      "places": [
+        {
+          "name": "Marina city",
+          "geoid": "0645778",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 8.924151866685508,
+          "percent_system_area": 17.936165416654113,
+          "percent_place_area": 90.96234763128793,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Seaside city",
+          "geoid": "0670742",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 6.315769090985651,
+          "percent_system_area": 12.693719340679827,
+          "percent_place_area": 69.70568588051569,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Del Rey Oaks city",
+          "geoid": "0618688",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.5622614748404381,
+          "percent_system_area": 1.1300586286297223,
+          "percent_place_area": 53.222843627807706,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Monterey city",
+          "geoid": "0648872",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.21293539881077492,
+          "percent_system_area": 0.42796722794339515,
+          "percent_place_area": 1.736711499232054,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Sand City city",
+          "geoid": "0665112",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 3.9022816275982754e-05,
+          "percent_system_area": 7.84298270811122e-05,
+          "percent_place_area": 0.0013406736173317516,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "a7214d9410631d68a2a820a2f9ea7741355aec514c27bc8aee64d5d8aa49914d",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-121.84221746655314%2C36.56964146202648%2C-121.68694511957396%2C36.72896430664364&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-121.84221746655314%2C36.56964146202648%2C-121.68694511957396%2C36.72896430664364&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-lake-hemet-ca3310022",
+      "pwsid": "CA3310022",
+      "geometrySha256": "b58c25aa6464035b7ab3e3aaa583b321b6e578c31338cf4f4b77beb2afa8ba87",
+      "areaSqmi": 19.99818709336828,
+      "places": [
+        {
+          "name": "Valle Vista CDP",
+          "geoid": "0681708",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 6.946729113706659,
+          "percent_system_area": 34.73679429677056,
+          "percent_place_area": 98.24425739720965,
+          "edge_contact_review": false
+        },
+        {
+          "name": "East Hemet CDP",
+          "geoid": "0620697",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 4.825007366424209,
+          "percent_system_area": 24.12722385232739,
+          "percent_place_area": 92.80892268681346,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Hemet city",
+          "geoid": "0633182",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 3.1425688627567756,
+          "percent_system_area": 15.714268738884346,
+          "percent_place_area": 10.739535152895566,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Jacinto city",
+          "geoid": "0667112",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.9853303044928154,
+          "percent_system_area": 4.927098140908817,
+          "percent_place_area": 3.784747874613839,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "83696e613d68fa9dc354c64e6d2415491c5825d0997aad688ddb87a638094bac",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-116.98048653387177%2C33.70429014700372%2C-116.82356331336906%2C33.76931446535238&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "d2c6914acecea877160722fd2f91fcbbd5f44014d6fea2e4dc8a59474b55f88f",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-116.98048653387177%2C33.70429014700372%2C-116.82356331336906%2C33.76931446535238&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
     }
   ]
 }

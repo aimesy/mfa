@@ -316,6 +316,15 @@
     'water-marin-ca2110002':'Marin Municipal Water District',
     'water-palmdale-ca1910102':'Palmdale Water District',
     'water-rancho-california-ca3310038':'Rancho California Water District',
+    "water-carmichael-ca3410004":"Carmichael Water District",
+    "water-valley-of-the-moon-ca4910013":"Valley of the Moon Water District",
+    "water-mission-springs-ca3310008":"Mission Springs Water District",
+    "water-east-valley-ca3610064":"East Valley Water District",
+    "water-south-coast-ca3010042":"South Coast Water District",
+    "water-citrus-heights-ca3410006":"Citrus Heights Water District",
+    "water-san-juan-ca3410021":"San Juan Water District",
+    "water-marina-coast-ca2710017":"Marina Coast Water District",
+    "water-lake-hemet-ca3310022":"Lake Hemet Municipal Water District — main water system",
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
