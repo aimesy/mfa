@@ -10,9 +10,9 @@ function fixture(failLayer=false){
   const sources=new Map(),layers=new Map();
   return {sources,layers,map:{getSource:id=>sources.get(id),getLayer:id=>layers.get(id),addSource:(id,d)=>sources.set(id,d),addLayer:l=>{layers.set(l.id,l);if(failLayer)throw Error("controlled layer failure");},removeSource:id=>sources.delete(id),removeLayer:id=>layers.delete(id)}};
 }
-test("exact seventy-one active, verified water-service snapshots and typed place rows",async()=>{
-  assert.equal(WATER_SNAPSHOTS.length,71);
-  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,71);
+test("exact ninety-five active, verified water-service snapshots and typed place rows",async()=>{
+  assert.equal(WATER_SNAPSHOTS.length,95);
+  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,95);
   assert.equal(WATER_OVERLAPS_SHA256.length,64);
   assert.match(WATER_DISCLAIMER,/^Selected verified drinking-water service-area records from the statewide dataset/);
   assert.match(WATER_DISCLAIMER,/not effective legal or current boundaries/);
@@ -30,10 +30,13 @@ test("exact seventy-one active, verified water-service snapshots and typed place
     if(s.pwsid==="CA2710017")assert.match(s.precisionNote,/not groundwater, wastewater or annexation territory/);
     if(s.pwsid==="CA4410014")assert(s.bytes===3798082 && s.precisionNote.includes("separate jurisdictional record not included"));
     if(s.pwsid==="CA3310021")assert(p.places.some(x=>x.name==="Riverside city"&&x.area_sqmi>0&&x.area_sqmi<.0001&&x.edge_contact_review));
-    assert.equal(p.places.length===0,["CA3110017","CA3110029","CA2910010","CA3310052","CA3110035"].includes(s.pwsid));
+    assert.equal(p.places.length===0,["CA3110017","CA3110029","CA2910010","CA3310052","CA3110035","CA2700773","CA2700771","CA5500363","CA3110044","CA0910012","CA3100029","CA3110043","CA3110042"].includes(s.pwsid));
     if(s.pwsid==="CA3310044")assert(p.places.some(x=>x.name==="Bloomington CDP"&&x.area_sqmi>0&&x.area_sqmi<.0001&&x.edge_contact_review));
     if(s.pwsid==="CA3310049")assert.equal(s.id,"water-western-ca3310049");
     if(s.pwsid==="CA3310076")assert.match(s.precisionNote,/not Rainbow Municipal Water District/);
+    if(s.pwsid==="CA3310048")assert.match(s.precisionNote,/separate jurisdictional record and invalid Cove Community water polygon not substituted or merged/);
+    if(s.pwsid==="CA2701515")assert(p.places.some(x=>x.name==="Prunedale CDP"&&x.area_sqmi>0&&x.area_sqmi<.001&&x.edge_contact_review));
+    if(s.id.startsWith("water-tahoe-city-"))assert.match(s.precisionNote,/California Census geometries only; agency fee records do not establish applicability across systems/);
     if(s.pwsid==="CA3710008")assert.match(s.precisionNote,/distinct from 2019 provider district\/sewer outlines and withheld invalid 2026 county legal jurisdiction/);
   }
 });
