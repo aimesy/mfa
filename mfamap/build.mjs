@@ -6,6 +6,7 @@ import {fileURLToPath} from "node:url";
 import {resolve} from "node:path";
 import {SOURCES,validateFallbrookSnapshot} from "./fallbrook-history.mjs";
 import {SOURCE,validateDistrictSnapshot} from "./district-overlay.mjs";
+import {WATER_SNAPSHOTS,WATER_OVERLAPS_SHA256,validateWaterSnapshot} from "./water-service-snapshots.mjs";
 
 const digest = text => createHash("sha256").update(text).digest("hex");
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
@@ -20,6 +21,9 @@ const type = {
   "/fallbrook-history.mjs":"text/javascript",
   "/fallbrook-2019-district.geojson":"application/geo+json",
   "/fallbrook-2019-sewer.geojson":"application/geo+json",
+  "/water-service-snapshots.mjs":"text/javascript",
+  "/water-service-place-overlaps.json":"application/json",
+  ...Object.fromEntries(WATER_SNAPSHOTS.map(s=>["/"+s.id+".geojson","application/geo+json"])),
   "/health": "application/json",
 };
 export const zoneDigest = "4742fe4e272accfede1bafeae299ca6f40a318c3b738c6e566c7ac4d9fb44034";
@@ -39,6 +43,15 @@ export function build() {
   validateDistrictSnapshot(JSON.parse(districtFiles["/rainbow-district.geojson"]), JSON.parse(districtFiles["/rainbow-place-intersections.json"]));
   districtFiles["/fallbrook-history.mjs"]=read("fallbrook-history.mjs");
   for(const [i,s] of SOURCES.entries()) { const url="/"+s.id+".geojson"; districtFiles[url]=read(url.slice(1)); assert.equal(digest(districtFiles[url]),s.sha); validateFallbrookSnapshot(JSON.parse(districtFiles[url]),i); }
+  districtFiles["/water-service-snapshots.mjs"]=read("water-service-snapshots.mjs");
+  districtFiles["/water-service-place-overlaps.json"]=read("water-service-place-overlaps.json");
+  assert.equal(digest(districtFiles["/water-service-place-overlaps.json"]),WATER_OVERLAPS_SHA256);
+  const waterOverlap=JSON.parse(districtFiles["/water-service-place-overlaps.json"]);
+  for(const s of WATER_SNAPSHOTS){
+    const url="/"+s.id+".geojson";districtFiles[url]=read(url.slice(1));
+    assert.equal(Buffer.byteLength(districtFiles[url]),s.bytes);assert.equal(digest(districtFiles[url]),s.sha256);
+    validateWaterSnapshot(s.id,JSON.parse(districtFiles[url]),waterOverlap);
+  }
   const staticPaths = Object.fromEntries(Object.entries({[zoneFile]:zones, ...districtFiles})
     .map(([path,body])=>[path, '/assets/'+digest(body)+path]));
   const sourceJS = read("app.js");
@@ -63,7 +76,7 @@ export function build() {
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
   const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published",
-    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"])};
+    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256]))};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),
   };

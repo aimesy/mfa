@@ -1,0 +1,456 @@
+{
+  "vintage": "ACS 2026 January 1, 2026",
+  "areaCrs": "EPSG:3310",
+  "overlays": [
+    {
+      "id": "water-otay-ca3710034",
+      "pwsid": "CA3710034",
+      "geometrySha256": "fd826c7ca00096d02aa46c647c53f630f73d6868214f05d5ec7970a6caa6ca30",
+      "areaSqmi": 123.68819980908374,
+      "places": [
+        {
+          "name": "Chula Vista city",
+          "geoid": "0613392",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 34.353340332923125,
+          "percent_system_area": 27.77414529918657,
+          "percent_place_area": 66.0250689803413,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Jamul CDP",
+          "geoid": "0637120",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 14.077390366324648,
+          "percent_system_area": 11.381352779047235,
+          "percent_place_area": 83.62987507038493,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Rancho San Diego CDP",
+          "geoid": "0659550",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 7.661844099722634,
+          "percent_system_area": 6.194482668151779,
+          "percent_place_area": 88.12954176938567,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Diego city",
+          "geoid": "0666000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 6.273823390446872,
+          "percent_system_area": 5.0722893534958855,
+          "percent_place_area": 1.8325332497798938,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Spring Valley CDP",
+          "geoid": "0673696",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 3.98604040984136,
+          "percent_system_area": 3.222652133343299,
+          "percent_place_area": 54.02829045067887,
+          "edge_contact_review": false
+        },
+        {
+          "name": "La Presa CDP",
+          "geoid": "0640326",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 3.5399319609007764,
+          "percent_system_area": 2.8619803395673653,
+          "percent_place_area": 58.816399386549236,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Crest CDP",
+          "geoid": "0617106",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.5252279306000437,
+          "percent_system_area": 0.4246386732208472,
+          "percent_place_area": 8.042915101761121,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Casa de Oro-Mount Helix CDP",
+          "geoid": "0611691",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.2671764010492041,
+          "percent_system_area": 0.21600799547701274,
+          "percent_place_area": 3.898309877176237,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Bonita CDP",
+          "geoid": "0607414",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.06814918192027669,
+          "percent_system_area": 0.0550975614694586,
+          "percent_place_area": 1.3226516261911323,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Granite Hills CDP",
+          "geoid": "0630703",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.026676196475784297,
+          "percent_system_area": 0.021567293013367295,
+          "percent_place_area": 0.9551139209951313,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Lemon Grove city",
+          "geoid": "0641124",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.001952335203879323,
+          "percent_system_area": 0.0015784328714402896,
+          "percent_place_area": 0.05035617808657431,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "23ea7049fbab63a46c5e61863a8b098b089041094eaadfcb7463b7ee3c0cb9b6",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.05405164939324%2C32.54522382964783%2C-116.77143469996412%2C32.794591948693565&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "bbad82eb2e26fb074abb82a02860988eebdd4a9c29e5b440ee5aef2e55efcb6a",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.05405164939324%2C32.54522382964783%2C-116.77143469996412%2C32.794591948693565&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-eastern-ca3310009",
+      "pwsid": "CA3310009",
+      "geometrySha256": "af6a44915d258c038f786464d68630bca4febe52da3ad6ecc387b736b194f6b3",
+      "areaSqmi": 557.5917845783397,
+      "places": [
+        {
+          "name": "Moreno Valley city",
+          "geoid": "0649270",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 50.79590100807397,
+          "percent_system_area": 9.10987256501397,
+          "percent_place_area": 98.34481403176238,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Menifee city",
+          "geoid": "0646842",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 45.1229670281006,
+          "percent_system_area": 8.09247343237371,
+          "percent_place_area": 96.80995610399313,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Perris city",
+          "geoid": "0656700",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 31.53363020633381,
+          "percent_system_area": 5.655325469004188,
+          "percent_place_area": 99.56320247823857,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Hemet city",
+          "geoid": "0633182",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 29.261684216467113,
+          "percent_system_area": 5.247868606707557,
+          "percent_place_area": 100.00000000000013,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Temecula city",
+          "geoid": "0678120",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 29.102554144624296,
+          "percent_system_area": 5.219329794579405,
+          "percent_place_area": 78.29269704557488,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Jacinto city",
+          "geoid": "0667112",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 25.771838768168355,
+          "percent_system_area": 4.6219904024693355,
+          "percent_place_area": 98.99209590729373,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Murrieta city",
+          "geoid": "0650076",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 18.352353972154866,
+          "percent_system_area": 3.291360181361572,
+          "percent_place_area": 51.79232781241651,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Mead Valley CDP",
+          "geoid": "0646646",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 17.180521553956314,
+          "percent_system_area": 3.0812006254626785,
+          "percent_place_area": 90.016844224508,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Good Hope CDP",
+          "geoid": "0630410",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 11.143398767350208,
+          "percent_system_area": 1.9984868994755784,
+          "percent_place_area": 99.26945548346478,
+          "edge_contact_review": false
+        },
+        {
+          "name": "French Valley CDP",
+          "geoid": "0626067",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 10.877217693378286,
+          "percent_system_area": 1.950749274687363,
+          "percent_place_area": 100.00000000000013,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Beaumont city",
+          "geoid": "0604758",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 10.820351207880952,
+          "percent_system_area": 1.94055068728523,
+          "percent_place_area": 34.67677256040375,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Sage CDP",
+          "geoid": "0664056",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 10.033132841010355,
+          "percent_system_area": 1.7993688426736016,
+          "percent_place_area": 14.697586800871116,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Winchester CDP",
+          "geoid": "0685894",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 8.028831660838781,
+          "percent_system_area": 1.4399121154394912,
+          "percent_place_area": 99.99999999999987,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Valle Vista CDP",
+          "geoid": "0681708",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 6.970316270217766,
+          "percent_system_area": 1.2500751379414308,
+          "percent_place_area": 98.57783923660702,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Nuevo CDP",
+          "geoid": "0652624",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 6.768919251934209,
+          "percent_system_area": 1.2139560587416078,
+          "percent_place_area": 99.99999999999994,
+          "edge_contact_review": false
+        },
+        {
+          "name": "East Hemet CDP",
+          "geoid": "0620697",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 5.198861517557256,
+          "percent_system_area": 0.9323777109608461,
+          "percent_place_area": 100.00000000000004,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Homeland CDP",
+          "geoid": "0634316",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 4.270660361629736,
+          "percent_system_area": 0.7659116363881295,
+          "percent_place_area": 99.99999999999993,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Lakeview CDP",
+          "geoid": "0639836",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 3.2597839963507487,
+          "percent_system_area": 0.5846183689409721,
+          "percent_place_area": 99.99999999999991,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Romoland CDP",
+          "geoid": "0662756",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.6606059542525853,
+          "percent_system_area": 0.4771601784385292,
+          "percent_place_area": 99.99999999999996,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Green Acres CDP",
+          "geoid": "0630944",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 1.403034808535173,
+          "percent_system_area": 0.25162401013425467,
+          "percent_place_area": 99.99999999999996,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Riverside city",
+          "geoid": "0662000",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.8779387603687285,
+          "percent_system_area": 0.1574518822999949,
+          "percent_place_area": 1.0777973826476488,
+          "edge_contact_review": false
+        },
+        {
+          "name": "March ARB CDP",
+          "geoid": "0645680",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.3347600398010228,
+          "percent_system_area": 0.06003675969762969,
+          "percent_place_area": 2.7983399699435445,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Canyon Lake city",
+          "geoid": "0610928",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.19294032345718828,
+          "percent_system_area": 0.03460243296143486,
+          "percent_place_area": 4.170220672656844,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Lake Elsinore city",
+          "geoid": "0639486",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.03629023632778543,
+          "percent_system_area": 0.006508387915942612,
+          "percent_place_area": 0.08334503045954281,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Meadowbrook CDP",
+          "geoid": "0646520",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.006845337003003371,
+          "percent_system_area": 0.0012276610223337365,
+          "percent_place_area": 0.1009884609592559,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Wildomar city",
+          "geoid": "0685446",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.001751339211929725,
+          "percent_system_area": 0.00031408985217637616,
+          "percent_place_area": 0.007375987786551808,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "e9fa1c89312da016c86770b3fcf3f4ce05cbd05ae39fc6ba0b1f2b5fa39b17ee",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.32235218497028%2C33.441651974090746%2C-116.58698308548328%2C33.997257942134574&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "43efc60014d4e1174e159825b2e7353d1159822cad812132eb9907b11a3c5206",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.32235218497028%2C33.441651974090746%2C-116.58698308548328%2C33.997257942134574&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    },
+    {
+      "id": "water-point-reyes-ca2110006",
+      "pwsid": "CA2110006",
+      "geometrySha256": "03412c08bcad1b68658ece4013e97e4124aa10c2342e71e8f4e4df3397cb6f50",
+      "areaSqmi": 12.008135760430978,
+      "places": [
+        {
+          "name": "Inverness CDP",
+          "geoid": "0636616",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 4.160169556275069,
+          "percent_system_area": 34.644591294375566,
+          "percent_place_area": 60.85412453564641,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Point Reyes Station CDP",
+          "geoid": "0657960",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.2525054098076587,
+          "percent_system_area": 18.75816075656039,
+          "percent_place_area": 62.300800954985995,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-122.86383753496682%2C38.01403857819041%2C-122.7518285443476%2C38.09542927398461&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        },
+        {
+          "layer": 30,
+          "sha256": "41fde3272d9904dc6080728c1a710109994f6a63cc8f7181d34d2a51f8ed0d36",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-122.86383753496682%2C38.01403857819041%2C-122.7518285443476%2C38.09542927398461&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson"
+        }
+      ]
+    }
+  ]
+}

@@ -47,7 +47,7 @@
   <div class="map-view">
     <div class="map-toolbar">
       <label for="map-mode">Map view</label>
-      <select id="map-mode" aria-controls="map oakland-panel district-panel history-panel"><option value="oakland">Oakland impact-fee estimate</option><option value="district">Rainbow district jurisdiction</option><option value="fallbrook">Fallbrook historical (2019)</option></select>
+      <select id="map-mode" aria-controls="map oakland-panel district-panel history-panel water-panel"><option value="oakland">Oakland impact-fee estimate</option><option value="district">Rainbow district jurisdiction</option><option value="fallbrook">Fallbrook historical (2019)</option><option value="water-otay-ca3710034">Otay water snapshot</option><option value="water-eastern-ca3310009">Eastern MWD water snapshot</option><option value="water-point-reyes-ca2110006">Point Reyes water snapshot</option></select>
     </div>
     <div class="map-canvas"><div id="map" role="region" aria-label="Interactive street map. Click a location to look up public Oakland parcel boundaries."></div><div id="mapZone" aria-hidden="true" hidden></div></div>
   </div>
@@ -72,6 +72,17 @@
 </div>
 <p>Historical boundaries do not establish current jurisdiction, availability of water or sewer service, fee liability, assessment, payment or a zero charge. The invalid 2026 county polygon remains withheld and has not been repaired or replaced.</p>
 <p><a href="https://www.fpud.com/services" target="_blank" rel="noopener">District source page</a> · <a href="https://services.arcgis.com/y3aN2XEf58kqhq6M/arcgis/rest/services/WATER_GENERAL/FeatureServer/73" target="_blank" rel="noopener">Historical district layer</a> · <a href="https://services.arcgis.com/y3aN2XEf58kqhq6M/arcgis/rest/services/WATER_GENERAL/FeatureServer/67" target="_blank" rel="noopener">Historical sewer layer</a></p>
+</section>
+<section id="water-panel" hidden aria-label="Selected drinking-water service-area snapshot">
+<span class="pill">DRINKING WATER · REVIEWED RECORD SNAPSHOT</span>
+<h1 id="water-title">Selected water system</h1>
+<p id="water-status" aria-live="polite" tabindex="-1">Select a drinking-water snapshot to verify the source record.</p>
+<button id="water-retry" type="button" class="secondary" hidden>Retry selected source</button>
+<div id="water-details" hidden><p id="water-meta"></p>
+<p id="water-legend" hidden>Dashed outline: selected drinking-water source snapshot only, not a legal or confirmed parcel service boundary.</p>
+<h2>Place intersections (ACS 2026)</h2><p class="hint">Geometric area intersections, not a list of customers or a finding of service or fee coverage.</p><ul id="water-overlaps"></ul>
+<p><a id="water-source" target="_blank" rel="noopener noreferrer">Exact state source query</a> · <a href="https://gispublic.waterboards.ca.gov/portal/sharing/rest/content/items/fbba842bf134497c9d611ad506ec48cc/info/metadata/metadata.xml?format=default&amp;output=html" target="_blank" rel="noopener noreferrer">Source metadata</a></p></div>
+<p id="water-disclaimer">Selected verified drinking-water service-area records from the statewide dataset. A geographic overlap does not establish service availability or fee liability.</p>
 </section>
 <section id="oakland-panel"><span class="pill">OAKLAND · EARLY PREVIEW</span><h1>Explore a location</h1><p>Click the map or enter coordinates. The city's live public parcel layer is used for this limited preview.</p><div class="row"><div><label for="lat">Latitude</label><input id="lat" type="number" step="any" value="37.8002"></div><div><label for="lng">Longitude</label><input id="lng" type="number" step="any" value="-122.2714"></div></div><div class="row actions"><button id="locate">Look up point</button><button id="clear" class="secondary">Clear</button></div><div class="card" aria-live="polite"><strong id="place">No parcel selected</strong><p class="coords" id="coord"></p><p id="state">Select an Oakland location.</p><div id="choices"></div></div><h2>Actual fees assessed</h2><p id="actual">Not available in this public preview. A missing record is not a zero charge.</p><h2>Estimate for new housing</h2><p>Estimate three published Oakland impact fees. The zone comes from the City of Oakland’s <a href="https://gismaps.oaklandca.gov/server/rest/services/Planning_and_Zoning_Controls/FeatureServer/21" target="_blank" rel="noopener">Impact Fee Zones</a> layer.</p><label for="zone">Impact fee zone</label><output id="zone" aria-live="polite">Locate a project</output><label for="use">Housing type</label>
 <select id="use">

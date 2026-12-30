@@ -105,7 +105,7 @@ test('historical public geometry routes contain exact reviewed source bytes and 
      assert.equal(createHash('sha256').update(data).digest('base64'),match[3]);
    }
    const app=await (await get('/app.js')).text();const paths=JSON.parse(app.match(/const ASSET_PATHS = Object.freeze\(([^;]+)\);/)[1]);
-   assert.equal(Object.keys(paths).length,7);
+   assert.equal(Object.keys(paths).length,12);
    for(const [canonical,address] of Object.entries(paths)){
      const ordinary=await get(canonical);const bytes=Buffer.from(await ordinary.arrayBuffer());
      assert.equal(address,'/assets/'+hash(bytes)+canonical);
@@ -121,3 +121,19 @@ test('historical public geometry routes contain exact reviewed source bytes and 
    }
    for(const path of ['/', '/health','/build.mjs','/private.json'])assert.equal((await get('/assets/'+'0'.repeat(64)+path)).status,404);
  });
+
+test('selected drinking-water snapshot assets are pinned, scoped, and not a fee resolver',async()=>{
+  const {WATER_SNAPSHOTS,WATER_OVERLAPS_SHA256}=await import('./water-service-snapshots.mjs');
+  assert.equal(health.water_snapshots,'selected-verified-drinking-water-source-records');
+  assert.deepEqual(health.water_snapshot_sha256,Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])));
+  const html=await(await get('/')).text(),js=await(await get('/app.js')).text();
+  assert.match(html,/id="water-panel" hidden/);assert.match(html,/Geometric area intersections, not a list of customers/);
+  for(const s of WATER_SNAPSHOTS){
+    const r=await get('/'+s.id+'.geojson'),body=await r.text();
+    assert.equal(hash(body),s.sha256);assert.equal(r.headers.get('Content-Type'),'application/geo+json; charset=utf-8');
+    assert.equal(JSON.parse(body).features[0].properties.BOUNDARY_TYPE,'Water Service Area');
+    assert.ok(html.includes('value="'+s.id+'"'));assert.ok(js.includes('/assets/'+s.sha256+'/'+s.id+'.geojson'));
+  }
+  assert.equal(hash(await(await get('/water-service-place-overlaps.json')).text()),WATER_OVERLAPS_SHA256);
+  for(const path of ['/elsinore.geojson','/north-marin-main.geojson','/water-service-snapshots.test.mjs','/snapshot-descriptors.json','/source-planning-proof.json'])assert.equal((await get(path)).status,404);
+});

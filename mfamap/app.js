@@ -306,7 +306,15 @@
   let historyLoad = null, historyData = null, historySources = [], historyModule = null, historyAttempts = 0;
   let map, marker, overlay = {type:'FeatureCollection',features:[]};
   let boundaryRender = null;
-  const reviewedSources = new Set(['reviewed-rainbow-district-boundary','fallbrook-2019-district','fallbrook-2019-sewer']);
+  const waterModes = Object.freeze({
+    'water-otay-ca3710034':'Otay Water District',
+    'water-eastern-ca3310009':'Eastern Municipal Water District',
+    'water-point-reyes-ca2110006':'North Marin Water District — Point Reyes water system',
+  });
+  const isWaterMode = mode => Object.hasOwn(waterModes,mode);
+  const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
+  let waterModuleLoad = null, waterModuleAttempts = 0;
+  const reviewedSources = new Set(['reviewed-rainbow-district-boundary','fallbrook-2019-district','fallbrook-2019-sewer',...Object.keys(waterModes)]);
   const mapLabel = text => $('map').setAttribute('aria-label',text);
   const clearBoundaryRender = () => { if(boundaryRender)clearTimeout(boundaryRender.timer); boundaryRender=null; };
   function confirmBoundaryRender(current) {
@@ -318,6 +326,10 @@
       if(job.mode==='district'){
         $('district-status').textContent='Reviewed district jurisdiction boundary. Map clicks do not perform fee or parcel lookups.';
         mapLabel('Rainbow district jurisdiction boundary displayed, not a water or sewer service map. No parcel lookup.');
+      } else if(isWaterMode(job.mode)) {
+        $('water-status').textContent='Verified selected drinking-water source snapshot displayed. No service availability or fee conclusion.';
+        $('water-legend').hidden=false;
+        mapLabel(waterModes[job.mode]+' drinking-water service-area snapshot displayed; no parcel lookup or fee conclusion.');
       } else {
         $('history-status').textContent='Verified historical provider map (2019 layer edit dates). No current service or fee conclusion.';
         $('history-legend').hidden=false;
@@ -333,6 +345,9 @@
     if(mode==='district'){
       $('district-status').textContent='Reviewed jurisdiction source verified; rendering district outline…';
       mapLabel('Rainbow district source verified; outline rendering pending. No parcel lookup.');
+    } else if(isWaterMode(mode)) {
+      $('water-status').textContent='Selected source verified; rendering drinking-water snapshot outline…';$('water-legend').hidden=true;
+      mapLabel(waterModes[mode]+' source verified; outline rendering pending. No parcel lookup.');
     } else {
       $('history-status').textContent='Historical source verified; rendering district outlines…';$('history-legend').hidden=true;
       mapLabel('Fallbrook historical sources verified; outline rendering pending. No parcel lookup.');
@@ -349,9 +364,10 @@
   function mapFallback() {
     $('map').textContent = mapMode === 'district' ?
       'Street map unavailable. See the district panel for source verification and overlap status.' : mapMode === 'fallbrook' ?
-      'Street map unavailable. See the historical panel for source verification status.' :
+      'Street map unavailable. See the historical panel for source verification status.' : isWaterMode(mapMode) ?
+      'Street map unavailable. See the drinking-water snapshot panel for source verification status.' :
       'Street map unavailable. Enter coordinates to look up an Oakland location.';
-    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
+    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterModes[mapMode]+' drinking-water outline displayed. See snapshot panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
   }
   function noMap() {
     // Clear state before removal: an error event emitted during teardown must
@@ -360,14 +376,18 @@
     const oldMarker = marker;
     map = marker = null;
     mapReady = false; clearBoundaryRender();
-    districtSource = null; historySources = [];
-    $('history-legend').hidden=true;
+    districtSource = null; historySources = [];waterSources.clear();
+    $('history-legend').hidden=true;$('water-legend').hidden=true;
     try { oldMarker?.remove(); } catch { /* map already gone */ }
     try { old?.remove(); } catch { /* map already gone */ }
     mapFallback();
     if (mapMode === 'fallbrook' && historyData) { $('history-details').hidden=false; $('history-status').textContent = 'Historical source verified; map unavailable. No current service or fee conclusion.'; }
     if (mapMode === 'district' && districtData)
       $('district-status').textContent = 'District source verified; map unavailable. No service or fee conclusion.';
+    if (isWaterMode(mapMode) && waterData.has(mapMode)) {
+      showWaterProof(waterData.get(mapMode).proof);
+      $('water-status').textContent='Selected source verified; map unavailable. No service availability or fee conclusion.';
+    }
   }
   function startMap() {
     try {
@@ -387,6 +407,7 @@
           mapReady = true;
           if (mapMode === 'district') displayDistrictLayer();
           if (mapMode === 'fallbrook') displayHistoryLayer();
+          if (isWaterMode(mapMode)) displayWaterLayer(mapMode);
         } catch { noMap(); }
       });
       current.on('render',()=>confirmBoundaryRender(current));
@@ -513,28 +534,94 @@
       $('history-retry').hidden=false;
     }
   }
+  function getWaterModule() {
+    if(!waterModuleLoad)waterModuleLoad=import((ASSET_PATHS?assetPath('/water-service-snapshots.mjs'):'./water-service-snapshots.mjs')+(waterModuleAttempts++?'?retry='+waterModuleAttempts:'')).catch(e=>{waterModuleLoad=null;throw e;});
+    return waterModuleLoad;
+  }
+  function getWater(id){
+    if(!isWaterMode(id))return Promise.reject(Error('Unreviewed water snapshot'));
+    if(!waterLoads.has(id))waterLoads.set(id,(async()=>{
+      const mod=await getWaterModule();
+      const [geometry,overlaps]=await Promise.all([districtBytes('/'+id+'.geojson'),districtBytes('/water-service-place-overlaps.json')]);
+      const proof=await mod.verifyWaterSnapshot(id,geometry,overlaps);
+      const entry={proof,register:mod.registerWaterSnapshot};waterData.set(id,entry);return entry;
+    })().catch(e=>{waterLoads.delete(id);throw e;}));
+    return waterLoads.get(id);
+  }
+  function clearWaterPanel(){
+    $('water-details').hidden=true;$('water-legend').hidden=true;$('water-overlaps').replaceChildren();
+    $('water-meta').textContent='';$('water-source').setAttribute('href','');
+  }
+  function showWaterProof(proof){
+    const s=proof.source;
+    $('water-title').textContent=s.label;
+    $('water-meta').textContent='DDW system '+s.pwsid+' · Water Service Area record · '+s.areaSqmi.toLocaleString('en-US',{maximumFractionDigits:3})+' sq mi mapped area. Source verified '+s.verifiedUtc.slice(0,10)+'; edited '+s.lastEditedUtc.slice(0,10)+'; snapshot retrieved '+s.retrievedUtc.slice(0,10)+' (UTC dates). These are record dates, not effective legal dates.';
+    $('water-disclaimer').textContent=proof.disclaimer;
+    $('water-source').setAttribute('href',s.sourceUrl);
+    $('water-overlaps').replaceChildren();
+    for(const place of proof.places){
+      const li=document.createElement('li');
+      li.textContent=place.name+' · '+place.place_kind+' · '+place.area_sqmi.toLocaleString('en-US',{maximumFractionDigits:4})+' sq mi · '+(place.edge_contact_review?'edge contact; review, not fee overlap':'geometric area intersection only');
+      $('water-overlaps').append(li);
+    }
+    $('water-details').hidden=false;
+  }
+  function displayWaterLayer(id){
+    if(mapMode!==id||!map||!mapReady||!waterData.has(id))return;
+    try{
+      const {proof,register}=waterData.get(id);
+      if(!waterSources.has(id)){if(register(map,proof)!==id)throw Error('Unexpected water source');waterSources.add(id);}
+      map.setLayoutProperty(id+'-outline','visibility','visible');
+      map.fitBounds(proof.source.bounds,{padding:28,maxZoom:11,duration:0});
+      waitForBoundaryRender(id,[id]);
+    }catch{noMap();}
+  }
+  async function loadWaterPanel(id){
+    const seq=++districtRevision;
+    clearBoundaryRender();clearWaterPanel();
+    $('water-title').textContent=waterModes[id];$('water-status').textContent='Checking selected drinking-water source snapshot…';
+    $('water-disclaimer').textContent='Selected verified drinking-water service-area records from the statewide dataset. A geographic overlap does not establish service availability or fee liability.';
+    $('water-retry').hidden=true;
+    if(map)mapLabel(waterModes[id]+' view; source verification pending, no verified outline displayed.');
+    try{
+      const {proof}=await getWater(id);
+      if(seq!==districtRevision||mapMode!==id)return;
+      showWaterProof(proof);
+      $('water-status').textContent=!map?'Selected source verified; map unavailable. No service availability or fee conclusion.':'Selected source verified; waiting for the street map. No parcel lookup.';
+      if(map&&!mapReady)mapLabel(waterModes[id]+' source verified; map loading, no outline displayed.');
+      displayWaterLayer(id);
+    }catch{
+      if(seq!==districtRevision||mapMode!==id)return;
+      clearWaterPanel();$('water-status').textContent='Selected drinking-water source unavailable or unverified. No service availability or fee conclusion.';
+      if(map)mapLabel(waterModes[id]+' source unavailable or unverified; no water outline displayed.');
+      $('water-retry').hidden=false;
+    }
+  }
   function changeMapMode(mode) {
-    if (!['oakland','district','fallbrook'].includes(mode) || mode === mapMode) return;
+    if ((!['oakland','district','fallbrook'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
     districtRevision++; clearBoundaryRender();
-    $('history-details').hidden=true;$('history-legend').hidden=true;
+    $('history-details').hidden=true;$('history-legend').hidden=true;clearWaterPanel();
     reset(); // Abort pending Oakland lookups and clear previous calculation.
     mapMode = mode;
     $('oakland-panel').hidden = mode !== 'oakland';
     $('district-panel').hidden = mode !== 'district';
     $('history-panel').hidden = mode !== 'fallbrook';
+    $('water-panel').hidden = !isWaterMode(mode);
     mapLabel(mode === 'district' ?
-      'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' :
+      'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' : isWaterMode(mode)?waterModes[mode]+' view; source verification pending, no verified outline displayed.':
       'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
     if (!map) mapFallback();
     if (map && mapReady) {
       try {
         if (districtSource) map.setLayoutProperty(districtSource+'-outline','visibility','none');
         for (const id of historySources) map.setLayoutProperty(id+'-outline','visibility','none');
+        for (const id of waterSources) map.setLayoutProperty(id+'-outline','visibility','none');
         if(mode==='oakland')map.jumpTo(oaklandView);
       } catch { noMap(); }
     }
     if(mode==='oakland')return;
     if(mode==='fallbrook')void loadHistoryPanel();
+    else if(isWaterMode(mode))void loadWaterPanel(mode);
     else void loadDistrictPanel();
   }
   async function loadZones() {
@@ -675,6 +762,7 @@
   $('map-mode').addEventListener('change',e => changeMapMode(e.currentTarget.value));
   $('district-retry').onclick = () => { if (mapMode === 'district') { $('district-status').focus?.({preventScroll:true});void loadDistrictPanel(); } };
   $('history-retry').onclick = () => { if (mapMode === 'fallbrook') { $('history-status').focus?.({preventScroll:true});void loadHistoryPanel(); } };
+  $('water-retry').onclick = () => { if (isWaterMode(mapMode)) { $('water-status').focus?.({preventScroll:true});void loadWaterPanel(mapMode); } };
   reset();
   startMap();
   // Browsers may restore form state after a reload/back navigation. Align the

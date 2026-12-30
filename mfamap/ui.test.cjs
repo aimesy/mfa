@@ -35,6 +35,7 @@ class MapFixture {
   getSource(id) { return this.sources.get(id); }
   addLayer(layer) {
     if(this.failDistrictLayer && layer.id.startsWith('reviewed-rainbow')) throw new Error('layer failed');
+    if(this.failWaterLayer && layer.id.startsWith('water-'))throw Error('water layer failed');
     if(this.layers.has(layer.id)) throw new Error('duplicate layer');
     this.layers.set(layer.id,layer);
   }
@@ -60,7 +61,7 @@ class MarkerFixture {
   remove() {}
 }
 const root=__dirname;
-const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-details','history-legend','history-retry','history-status','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
+const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-details','history-legend','history-retry','history-status','water-panel','water-title','water-status','water-retry','water-details','water-legend','water-meta','water-source','water-disclaimer','water-overlaps','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
 const deferred=() => { let resolve; const promise=new Promise(r=>resolve=r); return {promise,resolve}; };
 const asset = name => new Response(fs.readFileSync(path.join(root,name)),{status:200});
 async function until(predicate) {
@@ -78,7 +79,7 @@ function setup(t, {fetchOverride, mapFailure=false, defaultMode='oakland'}={}) {
   Object.assign(nodes.units,{value:'6'}); Object.assign(nodes.area,{value:'12000'});
   Object.assign(nodes.smallest,{value:'8000'}); Object.assign(nodes.lat,{value:'37.8002'});
   Object.assign(nodes.lng,{value:'-122.2714'});
-  nodes['district-panel'].hidden=true; nodes['history-details'].hidden=true; nodes['history-legend'].hidden=true;
+  nodes['district-panel'].hidden=true; nodes['history-details'].hidden=true; nodes['history-legend'].hidden=true; nodes['water-panel'].hidden=true; nodes['water-details'].hidden=true; nodes['water-legend'].hidden=true;
   global.document={getElementById:id=>nodes[id],createElement:()=>new Element()};
   let map;
   global.maplibregl={Map:class extends MapFixture{constructor(){super(); if(mapFailure) throw Error('no webgl'); map=this;}},Marker:MarkerFixture,NavigationControl:class {}};
@@ -247,4 +248,48 @@ test('reviewed source errors abandon map and remove a rendered legend; basemap t
  const h=setup(t);const {nodes,map,switchMode}=h;map.emit('load');switchMode('fallbrook');await until(()=>!nodes['history-legend'].hidden);map.emit('error',{sourceId:'openmaptiles',tile:{}});assert.equal(map.removed,false);assert(!nodes['history-legend'].hidden);
  map.emit('error',{sourceId:'fallbrook-2019-sewer'});assert.equal(map.removed,true);assert(nodes['history-legend'].hidden);assert(!nodes['history-details'].hidden);assert.match(nodes['history-status'].textContent,/source verified; map unavailable/);assert.match(nodes.map.attributes['aria-label'],/no Fallbrook outlines displayed/);
  map.emit('render');switchMode('district');await until(()=>nodes['district-overlaps'].children.length===5);assert.match(nodes['district-status'].textContent,/source verified; map unavailable/);assert.match(nodes.map.attributes['aria-label'],/no Rainbow outline displayed/);assert.equal(h.parcelRequests().length,0);
+});
+
+const waterIds=['water-otay-ca3710034','water-eastern-ca3310009','water-point-reyes-ca2110006'];
+test('three water modes display only exact chosen source, typed places, and no Oakland parcel/fee lookup',async t=>{
+ const h=setup(t),{nodes,map,switchMode}=h;map.emit('load');
+ for(const id of waterIds){
+  switchMode(id);await until(()=>!nodes['water-legend'].hidden);
+  assert.equal(nodes['oakland-panel'].hidden,true);assert.equal(nodes['district-panel'].hidden,true);assert.equal(nodes['history-panel'].hidden,true);
+  assert.equal(nodes['water-panel'].hidden,false);assert.match(nodes['water-meta'].textContent,/DDW system.*Water Service Area record/);
+  assert.match(nodes['water-disclaimer'].textContent,/Selected verified drinking-water.*approximately 100% geometric overlap/);
+  assert.match(nodes['water-source'].attributes.href,/waterboards\.ca\.gov/);
+  assert.equal(map.getLayer(id+'-outline').layout.visibility,'visible');
+  for(const previous of waterIds.filter(x=>x!==id)){if(map.getLayer(previous+'-outline'))assert.equal(map.getLayer(previous+'-outline').layout.visibility,'none');}
+  map.emit('click',{lngLat:{lng:-117,lat:33}});nodes.locate.click();assert.equal(h.parcelRequests().length,0);
+ }
+ assert.equal(nodes['water-overlaps'].children.length,2);assert(nodes['water-overlaps'].children.every(li=>li.textContent.includes('not a municipality')));
+ switchMode('district');await until(()=>map.getLayer(outline)?.layout.visibility==='visible');
+ assert(nodes['water-panel'].hidden);assert(nodes['water-details'].hidden);assert(nodes['water-legend'].hidden);
+ for(const id of waterIds)assert.equal(map.getLayer(id+'-outline').layout.visibility,'none');
+ switchMode('fallbrook');await until(()=>!nodes['history-legend'].hidden);
+ switchMode('oakland');assert(!nodes['oakland-panel'].hidden);assert(nodes['water-panel'].hidden);
+ assert.equal(h.parcelRequests().length,0);
+});
+test('water verification and render races never expose stale details or legend after switching',async t=>{
+ const slow=deferred();const h=setup(t,{fetchOverride:url=>url.includes(waterIds[0])?slow.promise.then(()=>asset(url.slice(1))):undefined});const {nodes,map,switchMode}=h;map.emit('load');map.renderReady=false;
+ switchMode(waterIds[0]);await until(()=>h.requests.some(x=>x.url.includes(waterIds[0])));assert(nodes['water-details'].hidden);assert(nodes['water-legend'].hidden);
+ switchMode(waterIds[1]);await until(()=>!nodes['water-details'].hidden);assert.match(nodes['water-title'].textContent,/Eastern/);assert(nodes['water-legend'].hidden);
+ slow.resolve();await new Promise(r=>setTimeout(r,20));assert.match(nodes['water-title'].textContent,/Eastern/);assert.equal(map.getLayer(waterIds[0]+'-outline'),undefined);
+ map.renderReady=true;map.emit('render');assert(!nodes['water-legend'].hidden);
+ switchMode(waterIds[0]);await until(()=>!nodes['water-legend'].hidden);assert.match(nodes['water-title'].textContent,/Otay/);
+ assert.equal(map.getLayer(waterIds[1]+'-outline').layout.visibility,'none');
+ switchMode('oakland');assert(nodes['water-details'].hidden);assert(nodes['water-legend'].hidden);assert.equal(h.parcelRequests().length,0);
+});
+test('bad water source bytes fail visibly; explicit retry recovers, known source render error abandons map',async t=>{
+ let fail=true;const h=setup(t,{fetchOverride:url=>fail&&url.includes(waterIds[2])?new Response('{}'):undefined});const {nodes,map,switchMode}=h;map.emit('load');
+ switchMode(waterIds[2]);await until(()=>!nodes['water-retry'].hidden);assert(nodes['water-details'].hidden);assert(nodes['water-legend'].hidden);assert.match(nodes.map.attributes['aria-label'],/unverified/);assert.equal(map.getLayer(waterIds[2]+'-outline'),undefined);
+ fail=false;nodes['water-retry'].click();await until(()=>!nodes['water-legend'].hidden);assert(nodes['water-status'].focused);
+ map.emit('error',{sourceId:'openmaptiles',tile:{}});assert.equal(map.removed,false);assert(!nodes['water-legend'].hidden);
+ map.emit('error',{sourceId:waterIds[2]});assert.equal(map.removed,true);assert(nodes['water-legend'].hidden);assert(!nodes['water-details'].hidden);assert.match(nodes['water-status'].textContent,/map unavailable/);assert.match(nodes.map.attributes['aria-label'],/no .*drinking-water outline displayed/);
+ switchMode('oakland');assert(!nodes['oakland-panel'].hidden);assert.equal(h.parcelRequests().length,0);
+});
+test('water registration failure or unavailable map retains verified source only, never claims outline',async t=>{
+ const h=setup(t);const {nodes,map,switchMode}=h;map.emit('load');map.failWaterLayer=true;switchMode(waterIds[0]);await until(()=>map.removed);
+ assert(!nodes['water-details'].hidden);assert(nodes['water-legend'].hidden);assert.match(nodes['water-status'].textContent,/map unavailable/);assert.equal(h.parcelRequests().length,0);
 });
