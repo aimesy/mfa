@@ -185,6 +185,19 @@ test('binding requests are exact, sanitized, and errors never carry immutable su
     assert.equal(r.status,503);assert.equal(r.headers.get("cache-control"),"no-store");assert.equal(await r.text(),"");
   }
 });
+test('HEAD without provider length falls back to one bounded GET before HEAD or 304',async()=>{
+  const a=[...externalAssets.values()][0],p='/assets/'+a.sha256+a.path,tag='"'+a.sha256+'"';
+  for(const settings of [{method:"HEAD"},{headers:{"If-None-Match":tag}}]){
+    for(const [body,status] of [[a.body,settings.method?200:304],[a.body.subarray(0,a.bytes-1),503],[Buffer.concat([a.body,Buffer.from([1])]),503]]){
+      const methods=[],binding={ASSETS:{fetch:async r=>{methods.push(r.method);return new Response(r.method==="HEAD"?null:body);}}};
+      const result=await get(p,settings,binding);assert.equal(result.status,status);assert.deepEqual(methods,["HEAD","GET"]);
+      if(status===503){assert.equal(result.headers.get("cache-control"),"no-store");assert.equal(result.headers.get("etag"),null);}
+      else {assert.equal(result.headers.get("etag"),tag);assert.equal(await result.text(),"");}
+    }
+    const methods=[],binding={ASSETS:{fetch:async r=>{methods.push(r.method);return new Response(null,{headers:{"Content-Length":String(a.bytes+1)}});}}};
+    assert.equal((await get(p,settings,binding)).status,503);assert.deepEqual(methods,["HEAD"]);
+  }
+});
 test('external body length is enforced before stream completion; browser remains digest gate',async()=>{
   const a=[...externalAssets.values()][0],p='/assets/'+a.sha256+a.path;
   const bind=body=>({ASSETS:{fetch:async()=>new Response(body,{headers:{"Content-Length":String(a.bytes)}})}});

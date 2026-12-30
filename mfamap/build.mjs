@@ -178,19 +178,29 @@ async function fetchAsset(request,env) {
     let upstream;
     try {
       if (!env?.ASSETS || typeof env.ASSETS.fetch !== "function" || request.signal.aborted) return fail();
-      upstream=await env.ASSETS.fetch(new Request("https://assets.local"+file.assetPath,{
-        method:head||notModified?"HEAD":"GET",headers:{"Accept-Encoding":"identity"},redirect:"manual",signal:request.signal,
+      const fromBinding=method=>env.ASSETS.fetch(new Request("https://assets.local"+file.assetPath,{
+        method,headers:{"Accept-Encoding":"identity"},redirect:"manual",signal:request.signal,
       }));
-      const len=upstream.headers.get("Content-Length"), encoding=upstream.headers.get("Content-Encoding");
-      if(upstream.status!==200||upstream.headers.has("Location")||(encoding&&encoding.toLowerCase()!=="identity")||
-         (len!==null&&len!==String(file.bytes))||request.signal.aborted){
-        await upstream.body?.cancel();return fail();
-      }
+      const acceptable=r=>{
+        const len=r.headers.get("Content-Length"),encoding=r.headers.get("Content-Encoding");
+        return r.status===200&&!r.headers.has("Location")&&(!encoding||encoding.toLowerCase()==="identity")&&
+          (len===null||len===String(file.bytes))&&!request.signal.aborted;
+      };
+      upstream=await fromBinding(head||notModified?"HEAD":"GET");
+      if(!acceptable(upstream)){await upstream.body?.cancel();return fail();}
       if(head||notModified){
-        // A conditional success must not certify a missing or wrong-size
-        // backing object. Static asset HEAD is expected to advertise size.
-        if(len!==String(file.bytes)){await upstream.body?.cancel();return fail();}
-        await upstream.body?.cancel();return new Response(null,{status:notModified?304:200,headers});
+        // Some static bindings omit HEAD Content-Length. Only a successful
+        // no-length HEAD warrants one sanitized GET; consume bounded chunks
+        // without buffering, proving size before returning HEAD/304.
+        if(upstream.headers.get("Content-Length")===null){
+          await upstream.body?.cancel();upstream=await fromBinding("GET");
+          if(!acceptable(upstream)||!upstream.body){await upstream.body?.cancel();return fail();}
+          const reader=exactAssetBody(upstream.body,file.bytes,request.signal).getReader();
+          try {while(!(await reader.read()).done) { /* discard verified-size chunks */ }}
+          finally {reader.releaseLock();}
+          if(request.signal.aborted)return fail();
+        }else await upstream.body?.cancel();
+        return new Response(null,{status:notModified?304:200,headers});
       }
       if(!upstream.body)return fail();
       return new Response(exactAssetBody(upstream.body,file.bytes,request.signal),{headers});
