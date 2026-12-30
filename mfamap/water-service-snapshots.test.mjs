@@ -10,9 +10,9 @@ function fixture(failLayer=false){
   const sources=new Map(),layers=new Map();
   return {sources,layers,map:{getSource:id=>sources.get(id),getLayer:id=>layers.get(id),addSource:(id,d)=>sources.set(id,d),addLayer:l=>{layers.set(l.id,l);if(failLayer)throw Error("controlled layer failure");},removeSource:id=>sources.delete(id),removeLayer:id=>layers.delete(id)}};
 }
-test("exact eighteen active, verified water-service snapshots and typed place rows",async()=>{
-  assert.equal(WATER_SNAPSHOTS.length,18);
-  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,18);
+test("exact thirty-six active, verified water-service snapshots and typed place rows",async()=>{
+  assert.equal(WATER_SNAPSHOTS.length,36);
+  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,36);
   assert.equal(WATER_OVERLAPS_SHA256.length,64);
   assert.match(WATER_DISCLAIMER,/^Selected verified drinking-water service-area records from the statewide dataset/);
   assert.match(WATER_DISCLAIMER,/not effective legal or current boundaries/);
@@ -25,9 +25,11 @@ test("exact eighteen active, verified water-service snapshots and typed place ro
     assert(p.places.every(r=>["21","25","43"].includes(r.lsadc)?r.place_kind==="incorporated municipality":r.lsadc==="57"&&r.place_kind.includes("not a municipality")));
     if(s.id.includes("point-reyes"))assert(p.places.every(r=>r.lsadc==="57"));
     if(s.id.includes("marin-ca2110002"))assert(p.places.some(r=>r.lsadc==="43"&&r.place_kind==="incorporated municipality"));
-    if(s.precisionNote && !["CA2710017","CA3310022"].includes(s.pwsid))assert.match(s.precisionNote,/not interpret this outline at parcel scale/);
+    if(s.precisionNote && !["CA2710017","CA3310022","CA2710020","CA4410014","CA5510009"].includes(s.pwsid))assert.match(s.precisionNote,/not interpret this outline at parcel scale/);
     if(s.pwsid==="CA3310022")assert.match(s.precisionNote,/separate Garner Valley and campground systems are not included/);
     if(s.pwsid==="CA2710017")assert.match(s.precisionNote,/not groundwater, wastewater or annexation territory/);
+    if(s.pwsid==="CA4410014")assert(s.bytes===3798082 && s.precisionNote.includes("separate jurisdictional record not included"));
+    if(s.pwsid==="CA3310021")assert(p.places.some(x=>x.name==="Riverside city"&&x.area_sqmi>0&&x.area_sqmi<.0001&&x.edge_contact_review));
   }
 });
 test("wrong IDs, invalid/unknown jurisdiction and changed source bytes fail closed",async()=>{

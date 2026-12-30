@@ -325,6 +325,24 @@
     "water-san-juan-ca3410021":"San Juan Water District",
     "water-marina-coast-ca2710017":"Marina Coast Water District",
     "water-lake-hemet-ca3310022":"Lake Hemet Municipal Water District — main water system",
+    "water-pajaro-ca2710020":"Pajaro/Sunny Mesa Community Services District — Pajaro water system",
+    "water-indian-wells-ca1510017":"Indian Wells Valley Water District",
+    "water-rancho-murieta-ca3410005":"Rancho Murieta Community Services District",
+    "water-jurupa-ca3310021":"Jurupa Community Services District",
+    "water-montara-ca4110010":"Montara Water and Sanitary District",
+    "water-walnut-valley-ca1910234":"Walnut Valley Water District",
+    "water-kirkwood-ca0210002":"Kirkwood Meadows Public Utility District",
+    "water-grizzly-lake-delleker-ca3200104":"Grizzly Lake Community Services District — Delleker water system",
+    "water-coastside-ca4110011":"Coastside County Water District",
+    "water-fair-oaks-ca3410009":"Fair Oaks Water District",
+    "water-plumas-eureka-ca3210011":"Plumas Eureka Community Services District",
+    "water-idyllwild-ca3310019":"Idyllwild Water District",
+    "water-mariposa-ca2210001":"Mariposa Public Utility District",
+    "water-chester-ca3210009":"Chester Public Utility District",
+    "water-truckee-donner-main-ca2910003":"Truckee-Donner Public Utility District — main water system",
+    "water-san-lorenzo-ca4410014":"San Lorenzo Valley Water District",
+    "water-groveland-ca5510009":"Groveland Community Services District",
+    "water-el-toro-ca3010079":"El Toro Water District",
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
@@ -576,7 +594,7 @@
     $('water-overlaps').replaceChildren();
     for(const place of proof.places){
       const li=document.createElement('li');
-      li.textContent=place.name+' · '+place.place_kind+' · '+place.area_sqmi.toLocaleString('en-US',{maximumFractionDigits:4})+' sq mi · '+(place.edge_contact_review?'edge contact; review, not fee overlap':'geometric area intersection only');
+      li.textContent=place.name+' · '+place.place_kind+' · '+(place.area_sqmi<.0001?'<0.0001':place.area_sqmi.toLocaleString('en-US',{maximumFractionDigits:4}))+' sq mi · '+(place.edge_contact_review?'edge contact; review, not fee overlap':'geometric area intersection only');
       $('water-overlaps').append(li);
     }
     $('water-details').hidden=false;
