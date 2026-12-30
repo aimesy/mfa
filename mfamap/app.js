@@ -453,6 +453,23 @@
     "water-city-davis-ca5710001":"City of Davis — municipal drinking-water system",
     "water-city-san-jose-evg-edv-coy-ca4310020":"City of San Jose — EVG/EDV/COY municipal drinking-water system",
     "water-city-san-jose-nsj-alviso-ca4310019":"City of San Jose — NSJ/Alviso municipal drinking-water system",
+    "water-city-corona-ca3310037":"City of Corona — municipal drinking-water system",
+    "water-city-redwood-city-ca4110022":"City of Redwood City — municipal drinking-water system",
+    "water-city-rialto-ca3610038":"City of Rialto — municipal drinking-water system",
+    "water-city-chino-ca3610012":"City of Chino — municipal drinking-water system",
+    "water-city-watsonville-ca4410011":"City of Watsonville — municipal drinking-water system",
+    "water-city-upland-ca3610050":"City of Upland — municipal drinking-water system",
+    "water-city-yuba-city-ca5110002":"City of Yuba City — municipal drinking-water system",
+    "water-city-burlingame-ca4110003":"City of Burlingame — municipal drinking-water system",
+    "water-city-norco-ca3310025":"City of Norco — municipal drinking-water system",
+    "water-monte-vista-ca3610029":"Monte Vista Water District — drinking-water system",
+    "water-sweetwater-springs-guerneville-ca4910004":"Sweetwater Springs County Water District — Guerneville drinking-water system",
+    "water-sweetwater-springs-monte-rio-ca4910028":"Sweetwater Springs County Water District — Monte Rio drinking-water system",
+    "water-pcwa-monte-vista-ca3110124":"Placer County Water Agency — Monte Vista drinking-water system",
+    "water-ebmud-camanche-south-shore-ca0510012":"East Bay Municipal Utility District — Camanche South Shore drinking-water system",
+    "water-vcwwd-1-moorpark-ca5610018":"Ventura County Waterworks District No. 1 — Moorpark drinking-water system",
+    "water-vcwwd-38-lake-sherwood-ca5610069":"Ventura County Waterworks District No. 38 — Lake Sherwood drinking-water system",
+    "water-vcwwd-17-bell-canyon-ca5610003":"Ventura County Waterworks District No. 17 — Bell Canyon drinking-water system",
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
