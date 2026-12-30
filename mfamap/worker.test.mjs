@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {build,zoneDigest} from './build.mjs';
 import {WATER_SNAPSHOTS,verifyWaterSnapshot} from './water-service-snapshots.mjs';
+import {RETAIL_SNAPSHOTS,RETAIL_OVERLAPS_SHA256,RETAIL_SOURCE_KIND} from './retail-water-snapshots.mjs';
 
 const {source,health,externalAssets} = build();
 const worker = (await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'))).default;
@@ -114,7 +115,7 @@ test('historical public geometry routes contain exact reviewed source bytes and 
      assert.equal(createHash('sha256').update(data).digest('base64'),match[3]);
    }
    const app=await (await get('/app.js')).text();const paths=JSON.parse(app.match(/const ASSET_PATHS = Object.freeze\(([^;]+)\);/)[1]);
-   assert.equal(Object.keys(paths).length,9+WATER_SNAPSHOTS.length);
+   assert.equal(Object.keys(paths).length,11+WATER_SNAPSHOTS.length+RETAIL_SNAPSHOTS.length);
    for(const [canonical,address] of Object.entries(paths)){
      const ordinary=await get(canonical);const bytes=Buffer.from(await ordinary.arrayBuffer());
      assert.equal(address,'/assets/'+hash(bytes)+canonical);
@@ -148,7 +149,7 @@ test('selected drinking-water snapshot assets are pinned, scoped, and not a fee 
 });
 
 test('external storage contains only exact selected official geometry, no direct binding paths',async()=>{
-  assert.equal(externalAssets.size,WATER_SNAPSHOTS.length);
+  assert.equal(externalAssets.size,WATER_SNAPSHOTS.length+RETAIL_SNAPSHOTS.length);
   assert.equal(health.water_asset_storage,'version-bound-static-assets-v1');
   for(const s of WATER_SNAPSHOTS){
     const p='/'+s.id+'.geojson',a=externalAssets.get(p);
@@ -211,4 +212,20 @@ test('external body length is enforced before stream completion; browser remains
   const r=await get(p,{},bind(bad));const bytes=new Uint8Array(await r.arrayBuffer());
   const id=a.path.slice(1,-'.geojson'.length);const overlap=readFileSync(new URL('./water-service-place-overlaps.json',import.meta.url));
   await assert.rejects(verifyWaterSnapshot(id,bytes,new Uint8Array(overlap)));
+});
+
+test('separate regional retail source health and hidden static routes',async()=>{
+  assert.equal(health.regional_retail_water_snapshots,RETAIL_SOURCE_KIND);
+  assert.equal(health.regional_retail_water_overlap_sha256,RETAIL_OVERLAPS_SHA256);
+  assert.deepEqual(health.regional_retail_water_snapshot_sha256,Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>[s.id,s.sha256])));
+  assert.deepEqual(health.water_snapshot_sha256,Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])));
+  assert.equal(WATER_SNAPSHOTS.length,163);assert.equal(RETAIL_SNAPSHOTS.length,2);
+  const html=await(await get('/')).text();assert.match(html,/MWDOC regional retail water — dated 2022 snapshots/);
+  for(const s of RETAIL_SNAPSHOTS){
+    const p='/'+s.id+'.geojson',a=externalAssets.get(p);assert.ok(a);assert.equal(a.bytes,s.bytes);assert.equal(hash(a.body),s.sha256);
+    const r=await get('/assets/'+s.sha256+p);assert.equal(r.status,200);assert.equal(hash(new Uint8Array(await r.arrayBuffer())),s.sha256);assert.equal(r.headers.get('cache-control'),'public, max-age=31536000, immutable');assert.equal((await get(a.assetPath)).status,404);
+    assert.equal((await get('/assets/'+'0'.repeat(64)+p)).status,404);assert.ok(html.includes('value="'+s.id+'"'));
+  }
+  assert.equal(hash(await(await get('/retail-water-place-overlaps.json')).text()),RETAIL_OVERLAPS_SHA256);
+  assert.equal((await get('/retail-mwdoc-irvine-ranch-oid45.geojson')).status,404);
 });

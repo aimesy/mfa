@@ -32,3 +32,7 @@ The source geometry was queried with `where=1=1`, `orderByFields=OBJECTID ASC`, 
 ## District mode
 
 The separate Rainbow jurisdiction view does not identify water/sewer service or calculate district fees. The reviewed source and overlap table must both match pinned bytes before the outline is displayed. Switching back clears the district outline and any previous Oakland selection; changing views cancels pending parcel queries. A district data failure offers Retry, and a map failure continues to show the verified source panel or coordinate-only Oakland resolver.
+
+### Separate dated MWDOC regional retail source snapshots
+
+The two `retail-mwdoc-...-oid...` raw files and `retail-water-snapshots.mjs` / `retail-water-place-overlaps.json` are a distinct source kind (`regional_published_retail_water_service_area`), not DDW Verified or a legal/current service/fee boundary. MWDOC layer last-data-edit December 8, 2022, exact OID38 (Moulton Niguel) and OID34 (Santa Margarita). The DDW registry and all its existing objects remain separate. No shared category merged, invalid source records withheld. Both source classes use exact version-bound static assets and independent browser verification; health lists retail and DDW digests separately. No parcel lookup or fee inference in either mode.

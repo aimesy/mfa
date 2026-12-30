@@ -7,6 +7,7 @@ import {resolve, dirname, sep} from "node:path";
 import {SOURCES,validateFallbrookSnapshot} from "./fallbrook-history.mjs";
 import {SOURCE,validateDistrictSnapshot} from "./district-overlay.mjs";
 import {WATER_SNAPSHOTS,WATER_OVERLAPS_SHA256,validateWaterSnapshot} from "./water-service-snapshots.mjs";
+import {RETAIL_SNAPSHOTS,RETAIL_OVERLAPS_SHA256,RETAIL_SOURCE_KIND,validateRetailSnapshot} from "./retail-water-snapshots.mjs";
 
 const digest = text => createHash("sha256").update(text).digest("hex");
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
@@ -28,6 +29,9 @@ const type = {
   "/water-service-snapshots.mjs":"text/javascript",
   "/water-service-place-overlaps.json":"application/json",
   ...Object.fromEntries(WATER_SNAPSHOTS.map(s=>["/"+s.id+".geojson","application/geo+json"])),
+  "/retail-water-snapshots.mjs":"text/javascript",
+  "/retail-water-place-overlaps.json":"application/json",
+  ...Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>["/"+s.id+".geojson","application/geo+json"])),
   "/health": "application/json",
 };
 export const zoneDigest = "4742fe4e272accfede1bafeae299ca6f40a318c3b738c6e566c7ac4d9fb44034";
@@ -67,6 +71,24 @@ export function build() {
     assert.ok(!externalAssets.has(url),"Duplicate static geometry path");
     externalAssets.set(url,{path:url,assetPath:staticRoute(url,s.sha256),sha256:s.sha256,bytes:body.length,body});
   }
+  districtFiles["/retail-water-snapshots.mjs"]=read("retail-water-snapshots.mjs");
+  districtFiles["/retail-water-place-overlaps.json"]=read("retail-water-place-overlaps.json");
+  assert.equal(digest(districtFiles["/retail-water-place-overlaps.json"]),RETAIL_OVERLAPS_SHA256);
+  const retailOverlap=JSON.parse(districtFiles["/retail-water-place-overlaps.json"]);
+  assert.deepEqual(RETAIL_SNAPSHOTS.map(s=>s.id).sort(),["retail-mwdoc-moulton-niguel-oid38","retail-mwdoc-santa-margarita-oid34"]);
+  for(const s of RETAIL_SNAPSHOTS){
+    const url="/"+s.id+".geojson";
+    assert.equal(s.source_kind,RETAIL_SOURCE_KIND);
+    const input=new URL(url.slice(1),import.meta.url);
+    assert.ok(lstatSync(input).isFile()&&!lstatSync(input).isSymbolicLink(),"Retail geometry input must be a regular file");
+    const body=readFileSync(input);
+    assert.equal(body.length,s.bytes);assert.equal(digest(body),s.sha256);
+    assert.ok(body.length>0&&body.length<=STATIC_MAX_BYTES,"Static retail asset exceeds Free per-file bound");
+    const text=new TextDecoder("utf-8",{fatal:true}).decode(body);
+    validateRetailSnapshot(s.id,JSON.parse(text),retailOverlap);
+    assert.ok(!externalAssets.has(url),"Duplicate static geometry path");
+    externalAssets.set(url,{path:url,assetPath:staticRoute(url,s.sha256),sha256:s.sha256,bytes:body.length,body});
+  }
   assert.ok(externalAssets.size<=STATIC_MAX_FILES,"Too many Free static assets");
   const staticPaths = Object.fromEntries([
     ...Object.entries({[zoneFile]:zones, ...districtFiles}).map(([path,body])=>[path, '/assets/'+digest(body)+path]),
@@ -96,7 +118,7 @@ export function build() {
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
   const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published",
-    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256]))};
+    map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])),regional_retail_water_snapshots:RETAIL_SOURCE_KIND,regional_retail_water_snapshot_sha256:Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>[s.id,s.sha256])),regional_retail_water_overlap_sha256:RETAIL_OVERLAPS_SHA256};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),
   };

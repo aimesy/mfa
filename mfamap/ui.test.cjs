@@ -61,7 +61,7 @@ class MarkerFixture {
   remove() {}
 }
 const root=__dirname;
-const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-details','history-legend','history-retry','history-status','water-panel','water-title','water-status','water-retry','water-details','water-legend','water-meta','water-source','water-disclaimer','water-overlaps','water-overlaps-empty','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
+const ids=['date','use','scope','units','area','smallest','removedArea','removedUnits','unitCount','removals','smallestField','fees','note','result','zone','mapZone','map','history-panel','history-details','history-legend','history-retry','history-status','water-panel','water-kind','water-metadata-source','water-title','water-status','water-retry','water-details','water-legend','water-meta','water-source','water-disclaimer','water-overlaps','water-overlaps-empty','district-status','district-disclaimer','district-overlaps','district-retry','oakland-panel','district-panel','choices','place','coord','state','lng','lat','locate','clear','map-mode'];
 const deferred=() => { let resolve; const promise=new Promise(r=>resolve=r); return {promise,resolve}; };
 const asset = name => new Response(fs.readFileSync(path.join(root,name)),{status:200});
 async function until(predicate) {
@@ -292,4 +292,25 @@ test('bad water source bytes fail visibly; explicit retry recovers, known source
 test('water registration failure or unavailable map retains verified source only, never claims outline',async t=>{
  const h=setup(t);const {nodes,map,switchMode}=h;map.emit('load');map.failWaterLayer=true;switchMode(waterIds[0]);await until(()=>map.removed);
  assert(!nodes['water-details'].hidden);assert(nodes['water-legend'].hidden);assert.match(nodes['water-status'].textContent,/map unavailable/);assert.equal(h.parcelRequests().length,0);
+});
+
+test('regional retail source kind remains distinct through rapid DDW switch and stale source completion',async t=>{
+  const retail='retail-mwdoc-moulton-niguel-oid38',ddw='water-otay-ca3710034',slow=deferred();
+  const h=setup(t,{fetchOverride:url=>url===('/'+retail+'.geojson')?slow.promise.then(()=>asset(url.slice(1))):undefined});
+  const {nodes,map,switchMode}=h;map.emit('load');switchMode(retail);
+  assert.match(nodes['water-kind'].textContent,/MWDOC/);assert.match(nodes['water-status'].textContent,/Checking MWDOC-published/);assert.match(nodes['water-disclaimer'].textContent,/Not a DDW Verified/);assert(nodes['water-legend'].hidden);
+  await until(()=>h.requests.some(r=>r.url===('/'+retail+'.geojson')));switchMode(ddw);
+  await until(()=>!nodes['water-legend'].hidden);assert.match(nodes['water-kind'].textContent,/DRINKING WATER/);assert.match(nodes['water-meta'].textContent,/^DDW system/);assert.match(nodes['water-source'].textContent,/Exact state source query/);
+  slow.resolve();await until(()=>h.requests.some(r=>r.url==='/retail-water-place-overlaps.json'));
+  await new Promise(r=>setTimeout(r,30));assert.match(nodes['water-meta'].textContent,/^DDW system/);assert(!map.getLayer(retail+'-outline'));
+  switchMode(retail);map.emit('click',{lngLat:{lng:-117.7,lat:33.5}});assert.equal(h.parcelRequests().length,0);
+  await until(()=>!nodes['water-legend'].hidden);assert.match(nodes['water-meta'].textContent,/MWDOC-published regional retail water service-area snapshot/);assert.doesNotMatch(nodes['water-meta'].textContent,/DDW system/);assert.match(nodes['water-status'].textContent,/MWDOC-published.*displayed/);assert.equal(map.getLayoutProperty(ddw+'-outline','visibility'),'none');assert.equal(map.getLayoutProperty(retail+'-outline','visibility'),'visible');
+  switchMode('oakland');assert(nodes['water-panel'].hidden);assert.equal(map.getLayoutProperty(retail+'-outline','visibility'),'none');assert.equal(h.parcelRequests().length,0);
+});
+test('regional retail digest failure stays unreviewed and explicit retry recovers correct source class',async t=>{
+  const retail='retail-mwdoc-santa-margarita-oid34';let bad=true;
+  const h=setup(t,{fetchOverride:url=>url===('/'+retail+'.geojson')&&bad?new Response('{}',{status:200}):undefined});
+  const {nodes,map,switchMode}=h;map.emit('load');switchMode(retail);await until(()=>!nodes['water-retry'].hidden);
+  assert.match(nodes['water-status'].textContent,/MWDOC.*unavailable or unreviewed/);assert(nodes['water-details'].hidden&&nodes['water-legend'].hidden);assert.equal(nodes['water-source'].attributes.href,'');assert(!map.getLayer(retail+'-outline'));
+  bad=false;nodes['water-retry'].click();await until(()=>!nodes['water-legend'].hidden);assert.match(nodes['water-status'].textContent,/MWDOC-published.*displayed/);assert.match(nodes['water-meta'].textContent,/OID 34/);assert.equal(h.parcelRequests().length,0);
 });

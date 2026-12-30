@@ -1,0 +1,277 @@
+{
+  "vintage": "ACS 2026 January 1, 2026",
+  "areaCrs": "EPSG:3310",
+  "source_kind": "regional_published_retail_water_service_area",
+  "overlays": [
+    {
+      "id": "retail-mwdoc-moulton-niguel-oid38",
+      "source_kind": "regional_published_retail_water_service_area",
+      "objectId": 38,
+      "geometrySha256": "9c328c22888b1020d71ebe149076f30ccf8fe5949882716df4d1e21353ac2894",
+      "areaSqmi": 37.612713635159245,
+      "places": [
+        {
+          "name": "Laguna Niguel city",
+          "geoid": "0639248",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 14.758351505596771,
+          "percent_source_area": 39.23766747794847,
+          "percent_place_area": 99.79014101662307,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Aliso Viejo city",
+          "geoid": "0600947",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 6.785299484648305,
+          "percent_source_area": 18.039909458448665,
+          "percent_place_area": 97.97367280418999,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Mission Viejo city",
+          "geoid": "0648256",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 6.695954258974874,
+          "percent_source_area": 17.80236949645583,
+          "percent_place_area": 37.13862024146025,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Laguna Hills city",
+          "geoid": "0639220",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 4.848720999679157,
+          "percent_source_area": 12.891175698492322,
+          "percent_place_area": 73.76681458500617,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Juan Capistrano city",
+          "geoid": "0668028",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.5423355524992055,
+          "percent_source_area": 1.4418942428877197,
+          "percent_place_area": 3.758306433061693,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Dana Point city",
+          "geoid": "0617946",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.35966946854686666,
+          "percent_source_area": 0.9562444019212117,
+          "percent_place_area": 5.324333131433237,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Ladera Ranch CDP",
+          "geoid": "0639114",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.3176533038242318,
+          "percent_source_area": 0.8445370544264555,
+          "percent_place_area": 6.423501822481943,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Laguna Woods city",
+          "geoid": "0639259",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.08983122993402705,
+          "percent_source_area": 0.23883208961040098,
+          "percent_place_area": 2.697675261088286,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Laguna Beach city",
+          "geoid": "0639178",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0040762282722939325,
+          "percent_source_area": 0.010837368214995247,
+          "percent_place_area": 0.045692586259577186,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Lake Forest city",
+          "geoid": "0639496",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.0013343538395522783,
+          "percent_source_area": 0.003547613853377928,
+          "percent_place_area": 0.007946223941103213,
+          "edge_contact_review": false
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.761108216577%2C33.4517092510542%2C-117.509221345834%2C33.6752666959572&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson",
+          "sha256": "b17a090132687b64178fe46824a492d3d1091bf2881efa40aa2ca0a6d615aa00",
+          "bytes": 441032,
+          "retrievedUtc": "2026-12-30T04:46:18.238146+00:00"
+        },
+        {
+          "layer": 30,
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.761108216577%2C33.4517092510542%2C-117.509221345834%2C33.6752666959572&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson",
+          "sha256": "94265edb493424646c7fa3594e7851f5312656468bb0613afba3db8b4c85924e",
+          "bytes": 116512,
+          "retrievedUtc": "2026-12-30T04:46:19.123964+00:00"
+        }
+      ]
+    },
+    {
+      "id": "retail-mwdoc-santa-margarita-oid34",
+      "source_kind": "regional_published_retail_water_service_area",
+      "objectId": 34,
+      "geometrySha256": "e67fc530fe7035b98e33db750e4396cc082fb5460848992fe85737939e87115b",
+      "areaSqmi": 110.91947519879214,
+      "places": [
+        {
+          "name": "Rancho Mission Viejo CDP",
+          "geoid": "0659503",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 36.51969402630097,
+          "percent_source_area": 32.92451029077592,
+          "percent_place_area": 96.36395219841317,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Juan Capistrano city",
+          "geoid": "0668028",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 13.876526222567739,
+          "percent_source_area": 12.510450664951259,
+          "percent_place_area": 96.16230676837658,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Mission Viejo city",
+          "geoid": "0648256",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 10.352318331531126,
+          "percent_source_area": 9.333183656862323,
+          "percent_place_area": 57.418375972045986,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Rancho Santa Margarita city",
+          "geoid": "0659587",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 10.007179799900982,
+          "percent_source_area": 9.022022311200004,
+          "percent_place_area": 77.36836363653141,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Coto de Caza CDP",
+          "geoid": "0616580",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 7.8182138717170355,
+          "percent_source_area": 7.048549281093401,
+          "percent_place_area": 99.96210180942626,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Ladera Ranch CDP",
+          "geoid": "0639114",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 4.627520101629797,
+          "percent_source_area": 4.171963573877591,
+          "percent_place_area": 93.57649817751809,
+          "edge_contact_review": false
+        },
+        {
+          "name": "San Clemente city",
+          "geoid": "0665084",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 3.9454325167686064,
+          "percent_source_area": 3.5570241472000497,
+          "percent_place_area": 21.495509058986965,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Las Flores CDP",
+          "geoid": "0640526",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 2.5539203838988267,
+          "percent_source_area": 2.3024995198738893,
+          "percent_place_area": 100.00000000000004,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Laguna Niguel city",
+          "geoid": "0639248",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.02208746678735523,
+          "percent_source_area": 0.019913064633392492,
+          "percent_place_area": 0.14934672240150246,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Lake Forest city",
+          "geoid": "0639496",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.007020911564009845,
+          "percent_source_area": 0.006329737452712272,
+          "percent_place_area": 0.04181030091465304,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Dana Point city",
+          "geoid": "0617946",
+          "lsadc": "25",
+          "place_kind": "incorporated municipality",
+          "area_sqmi": 0.004394300316067268,
+          "percent_source_area": 0.003961703125796181,
+          "percent_place_area": 0.0650506112093187,
+          "edge_contact_review": false
+        },
+        {
+          "name": "Trabuco Canyon CDP",
+          "geoid": "0680210",
+          "lsadc": "57",
+          "place_kind": "census-designated place (not a municipality)",
+          "area_sqmi": 0.00012748252079799517,
+          "percent_source_area": 0.0001149324954608002,
+          "percent_place_area": 0.0017505304974625112,
+          "edge_contact_review": true
+        }
+      ],
+      "sourcePlaceLayers": [
+        {
+          "layer": 28,
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/28/query?where=STATE%3D%2706%27&geometry=-117.761108216577%2C33.4517092510542%2C-117.509221345834%2C33.6752666959572&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson",
+          "sha256": "b17a090132687b64178fe46824a492d3d1091bf2881efa40aa2ca0a6d615aa00",
+          "bytes": 441032,
+          "retrievedUtc": "2026-12-30T04:46:18.238146+00:00"
+        },
+        {
+          "layer": 30,
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2026/MapServer/30/query?where=STATE%3D%2706%27&geometry=-117.761108216577%2C33.4517092510542%2C-117.509221345834%2C33.6752666959572&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CLSADC%2CSTATE&returnGeometry=true&outSR=4326&f=geojson",
+          "sha256": "94265edb493424646c7fa3594e7851f5312656468bb0613afba3db8b4c85924e",
+          "bytes": 116512,
+          "retrievedUtc": "2026-12-30T04:46:19.123964+00:00"
+        }
+      ]
+    }
+  ]
+}

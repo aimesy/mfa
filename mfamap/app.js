@@ -471,10 +471,20 @@
     "water-vcwwd-38-lake-sherwood-ca5610069":"Ventura County Waterworks District No. 38 — Lake Sherwood drinking-water system",
     "water-vcwwd-17-bell-canyon-ca5610003":"Ventura County Waterworks District No. 17 — Bell Canyon drinking-water system",
   });
-  const isWaterMode = mode => Object.hasOwn(waterModes,mode);
+  const retailModes = Object.freeze({
+    'retail-mwdoc-moulton-niguel-oid38':'Moulton Niguel Water District',
+    'retail-mwdoc-santa-margarita-oid34':'Santa Margarita Water District',
+  });
+  const isRetailMode = mode => Object.hasOwn(retailModes,mode);
+  const isWaterMode = mode => Object.hasOwn(waterModes,mode)||isRetailMode(mode);
+  const waterLabel = mode => isRetailMode(mode)?retailModes[mode]:waterModes[mode];
+  const retailDate = 'Dec 8, 2022 source last-data-edit';
+  const retailPendingDisclaimer = 'MWDOC-published regional retail water service-area snapshot — Dec 8, 2022 last-data-edit, not an effective date. Not a DDW Verified record or legal boundary. No current service, parcel connection, wastewater, wholesale or fee conclusion.';
+  const waterNoMapStatus = id => isRetailMode(id)?'Reviewed MWDOC source bytes; map unavailable. '+retailDate+'. No service or fee conclusion.':'Selected source verified; map unavailable. No service availability or fee conclusion.';
+  const waterPendingLabel = id => waterLabel(id)+(isRetailMode(id)?' — MWDOC regional retail source verification pending, no reviewed outline displayed.':' view; source verification pending, no verified outline displayed.');
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
-  let waterModuleLoad = null, waterModuleAttempts = 0;
-  const reviewedSources = new Set(['reviewed-rainbow-district-boundary','fallbrook-2019-district','fallbrook-2019-sewer',...Object.keys(waterModes)]);
+  let waterModuleLoad = null, waterModuleAttempts = 0, retailModuleLoad = null, retailModuleAttempts = 0;
+  const reviewedSources = new Set(['reviewed-rainbow-district-boundary','fallbrook-2019-district','fallbrook-2019-sewer',...Object.keys(waterModes),...Object.keys(retailModes)]);
   const mapLabel = text => $('map').setAttribute('aria-label',text);
   const clearBoundaryRender = () => { if(boundaryRender)clearTimeout(boundaryRender.timer); boundaryRender=null; };
   function confirmBoundaryRender(current) {
@@ -487,9 +497,9 @@
         $('district-status').textContent='Reviewed district jurisdiction boundary. Map clicks do not perform fee or parcel lookups.';
         mapLabel('Rainbow district jurisdiction boundary displayed, not a water or sewer service map. No parcel lookup.');
       } else if(isWaterMode(job.mode)) {
-        $('water-status').textContent='Verified selected drinking-water source snapshot displayed. No service availability or fee conclusion.';
+        $('water-status').textContent=isRetailMode(job.mode)?'MWDOC-published regional retail water service-area snapshot displayed — '+retailDate+'. Not a DDW Verified record; no service or fee conclusion.':'Verified selected drinking-water source snapshot displayed. No service availability or fee conclusion.';
         $('water-legend').hidden=false;
-        mapLabel(waterModes[job.mode]+' drinking-water service-area snapshot displayed; no parcel lookup or fee conclusion.');
+        mapLabel(waterLabel(job.mode)+(isRetailMode(job.mode)?' MWDOC regional retail water source snapshot displayed; '+retailDate+'; no parcel lookup or fee conclusion.':' drinking-water service-area snapshot displayed; no parcel lookup or fee conclusion.'));
       } else {
         $('history-status').textContent='Verified historical provider map (2019 layer edit dates). No current service or fee conclusion.';
         $('history-legend').hidden=false;
@@ -506,8 +516,8 @@
       $('district-status').textContent='Reviewed jurisdiction source verified; rendering district outline…';
       mapLabel('Rainbow district source verified; outline rendering pending. No parcel lookup.');
     } else if(isWaterMode(mode)) {
-      $('water-status').textContent='Selected source verified; rendering drinking-water snapshot outline…';$('water-legend').hidden=true;
-      mapLabel(waterModes[mode]+' source verified; outline rendering pending. No parcel lookup.');
+      $('water-status').textContent=isRetailMode(mode)?'Reviewed MWDOC source bytes; rendering dated regional retail outline… No parcel lookup.':'Selected source verified; rendering drinking-water snapshot outline…';$('water-legend').hidden=true;
+      mapLabel(waterLabel(mode)+(isRetailMode(mode)?' MWDOC regional retail source bytes reviewed; outline rendering pending. No parcel lookup.':' source verified; outline rendering pending. No parcel lookup.'));
     } else {
       $('history-status').textContent='Historical source verified; rendering district outlines…';$('history-legend').hidden=true;
       mapLabel('Fallbrook historical sources verified; outline rendering pending. No parcel lookup.');
@@ -525,9 +535,9 @@
     $('map').textContent = mapMode === 'district' ?
       'Street map unavailable. See the district panel for source verification and overlap status.' : mapMode === 'fallbrook' ?
       'Street map unavailable. See the historical panel for source verification status.' : isWaterMode(mapMode) ?
-      'Street map unavailable. See the drinking-water snapshot panel for source verification status.' :
+      (isRetailMode(mapMode)?'Street map unavailable. See the MWDOC regional retail snapshot panel for source review status.':'Street map unavailable. See the drinking-water snapshot panel for source verification status.') :
       'Street map unavailable. Enter coordinates to look up an Oakland location.';
-    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterModes[mapMode]+' drinking-water outline displayed. See snapshot panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
+    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterLabel(mapMode)+(isRetailMode(mapMode)?' MWDOC regional retail outline displayed. See snapshot panel.':' drinking-water outline displayed. See snapshot panel.'):'Street map unavailable; enter Oakland coordinates in the panel.');
   }
   function noMap() {
     // Clear state before removal: an error event emitted during teardown must
@@ -546,7 +556,7 @@
       $('district-status').textContent = 'District source verified; map unavailable. No service or fee conclusion.';
     if (isWaterMode(mapMode) && waterData.has(mapMode)) {
       showWaterProof(waterData.get(mapMode).proof);
-      $('water-status').textContent='Selected source verified; map unavailable. No service availability or fee conclusion.';
+      $('water-status').textContent=waterNoMapStatus(mapMode);
     }
   }
   function startMap() {
@@ -694,30 +704,46 @@
       $('history-retry').hidden=false;
     }
   }
-  function getWaterModule() {
+  function getWaterModule(id) {
+    if(isRetailMode(id)){
+      if(!retailModuleLoad)retailModuleLoad=import((ASSET_PATHS?assetPath('/retail-water-snapshots.mjs'):'./retail-water-snapshots.mjs')+(retailModuleAttempts++?'?retry='+retailModuleAttempts:'')).catch(e=>{retailModuleLoad=null;throw e;});
+      return retailModuleLoad;
+    }
     if(!waterModuleLoad)waterModuleLoad=import((ASSET_PATHS?assetPath('/water-service-snapshots.mjs'):'./water-service-snapshots.mjs')+(waterModuleAttempts++?'?retry='+waterModuleAttempts:'')).catch(e=>{waterModuleLoad=null;throw e;});
     return waterModuleLoad;
   }
   function getWater(id){
     if(!isWaterMode(id))return Promise.reject(Error('Unreviewed water snapshot'));
     if(!waterLoads.has(id))waterLoads.set(id,(async()=>{
-      const mod=await getWaterModule();
-      const [geometry,overlaps]=await Promise.all([districtBytes('/'+id+'.geojson'),districtBytes('/water-service-place-overlaps.json')]);
-      const proof=await mod.verifyWaterSnapshot(id,geometry,overlaps);
-      const entry={proof,register:mod.registerWaterSnapshot};waterData.set(id,entry);return entry;
+      const retail=isRetailMode(id),mod=await getWaterModule(id);
+      const [geometry,overlaps]=await Promise.all([districtBytes('/'+id+'.geojson'),districtBytes(retail?'/retail-water-place-overlaps.json':'/water-service-place-overlaps.json')]);
+      const proof=retail?await mod.verifyRetailSnapshot(id,geometry,overlaps):await mod.verifyWaterSnapshot(id,geometry,overlaps);
+      if(proof.source.id!==id||(retail?proof.source.source_kind!=='regional_published_retail_water_service_area':Object.hasOwn(proof.source,'source_kind')))throw Error('Unexpected source kind');
+      const entry={proof,register:retail?mod.registerRetailSnapshot:mod.registerWaterSnapshot};waterData.set(id,entry);return entry;
     })().catch(e=>{waterLoads.delete(id);throw e;}));
     return waterLoads.get(id);
   }
   function clearWaterPanel(){
     $('water-details').hidden=true;$('water-legend').hidden=true;$('water-overlaps').replaceChildren();$('water-overlaps-empty').hidden=true;
-    $('water-meta').textContent='';$('water-source').setAttribute('href','');
+    $('water-meta').textContent='';$('water-source').setAttribute('href','');$('water-metadata-source').setAttribute('href','');
+  }
+  function setWaterKind(id){
+    const retail=isRetailMode(id);
+    $('water-kind').textContent=retail?'MWDOC · DATED REGIONAL RETAIL WATER SNAPSHOT':'DRINKING WATER · REVIEWED RECORD SNAPSHOT';
+    $('water-panel').setAttribute('aria-label',retail?'MWDOC-published regional retail water service-area snapshot':'Selected drinking-water service-area snapshot');
+    $('water-source').textContent=retail?'Exact MWDOC source query':'Exact state source query';
+    $('water-metadata-source').textContent=retail?'MWDOC layer metadata':'Source metadata';
+    $('water-legend').textContent=retail?'Dashed outline: MWDOC regional retail water source snapshot (Dec 8, 2022 last-data-edit), not a legal or confirmed parcel service boundary.':'Dashed outline: selected drinking-water source snapshot only, not a legal or confirmed parcel service boundary.';
+    $('water-disclaimer').textContent=retail?retailPendingDisclaimer:'Selected verified drinking-water service-area records from the statewide dataset. A geographic overlap does not establish service availability or fee liability.';
   }
   function showWaterProof(proof){
-    const s=proof.source;
+    const s=proof.source,retail=isRetailMode(s.id);
+    setWaterKind(s.id);
     $('water-title').textContent=s.label;
-    $('water-meta').textContent='DDW system '+s.pwsid+' · Water Service Area record · '+s.areaSqmi.toLocaleString('en-US',{maximumFractionDigits:3})+' sq mi mapped area. Source verified '+s.verifiedUtc.slice(0,10)+'; edited '+s.lastEditedUtc.slice(0,10)+'; snapshot retrieved '+s.retrievedUtc.slice(0,10)+' (UTC dates). These are record dates, not effective legal dates.'+(s.precisionNote?' '+s.precisionNote:'');
+    $('water-meta').textContent=retail?'MWDOC-published regional retail water service-area snapshot · OID '+s.objectId+' · '+s.areaSqmi.toLocaleString('en-US',{maximumFractionDigits:3})+' sq mi mapped area. Source last data edit Dec 8, 2022; snapshot retrieved '+s.retrievedUtc.slice(0,10)+' (UTC). Source dates, not effective or verified current service dates.':'DDW system '+s.pwsid+' · Water Service Area record · '+s.areaSqmi.toLocaleString('en-US',{maximumFractionDigits:3})+' sq mi mapped area. Source verified '+s.verifiedUtc.slice(0,10)+'; edited '+s.lastEditedUtc.slice(0,10)+'; snapshot retrieved '+s.retrievedUtc.slice(0,10)+' (UTC dates). These are record dates, not effective legal dates.'+(s.precisionNote?' '+s.precisionNote:'');
     $('water-disclaimer').textContent=proof.disclaimer;
     $('water-source').setAttribute('href',s.sourceUrl);
+    $('water-metadata-source').setAttribute('href',retail?s.metadataUrl:'https://gispublic.waterboards.ca.gov/portal/sharing/rest/content/items/fbba842bf134497c9d611ad506ec48cc/info/metadata/metadata.xml?format=default&output=html');
     $('water-overlaps').replaceChildren();
     $('water-overlaps-empty').hidden=proof.places.length!==0;
     for(const place of proof.places){
@@ -740,21 +766,21 @@
   async function loadWaterPanel(id){
     const seq=++districtRevision;
     clearBoundaryRender();clearWaterPanel();
-    $('water-title').textContent=waterModes[id];$('water-status').textContent='Checking selected drinking-water source snapshot…';
-    $('water-disclaimer').textContent='Selected verified drinking-water service-area records from the statewide dataset. A geographic overlap does not establish service availability or fee liability.';
+    setWaterKind(id);
+    $('water-title').textContent=waterLabel(id);$('water-status').textContent=isRetailMode(id)?'Checking MWDOC-published regional retail water source snapshot — '+retailDate+'…':'Checking selected drinking-water source snapshot…';
     $('water-retry').hidden=true;
-    if(map)mapLabel(waterModes[id]+' view; source verification pending, no verified outline displayed.');
+    if(map)mapLabel(waterPendingLabel(id));
     try{
       const {proof}=await getWater(id);
       if(seq!==districtRevision||mapMode!==id)return;
       showWaterProof(proof);
-      $('water-status').textContent=!map?'Selected source verified; map unavailable. No service availability or fee conclusion.':'Selected source verified; waiting for the street map. No parcel lookup.';
-      if(map&&!mapReady)mapLabel(waterModes[id]+' source verified; map loading, no outline displayed.');
+      $('water-status').textContent=!map?waterNoMapStatus(id):isRetailMode(id)?'Reviewed MWDOC source bytes; waiting for the street map. No parcel lookup.':'Selected source verified; waiting for the street map. No parcel lookup.';
+      if(map&&!mapReady)mapLabel(waterLabel(id)+(isRetailMode(id)?' MWDOC source bytes reviewed; map loading, no outline displayed.':' source verified; map loading, no outline displayed.'));
       displayWaterLayer(id);
     }catch{
       if(seq!==districtRevision||mapMode!==id)return;
-      clearWaterPanel();$('water-status').textContent='Selected drinking-water source unavailable or unverified. No service availability or fee conclusion.';
-      if(map)mapLabel(waterModes[id]+' source unavailable or unverified; no water outline displayed.');
+      clearWaterPanel();$('water-status').textContent=isRetailMode(id)?'Selected MWDOC regional retail source unavailable or unreviewed. No service or fee conclusion.':'Selected drinking-water source unavailable or unverified. No service availability or fee conclusion.';
+      if(map)mapLabel(waterLabel(id)+(isRetailMode(id)?' MWDOC regional retail source unavailable or unreviewed; no retail outline displayed.':' source unavailable or unverified; no water outline displayed.'));
       $('water-retry').hidden=false;
     }
   }
@@ -769,7 +795,7 @@
     $('history-panel').hidden = mode !== 'fallbrook';
     $('water-panel').hidden = !isWaterMode(mode);
     mapLabel(mode === 'district' ?
-      'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' : isWaterMode(mode)?waterModes[mode]+' view; source verification pending, no verified outline displayed.':
+      'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' : isWaterMode(mode)?waterPendingLabel(mode):
       'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
     if (!map) mapFallback();
     if (map && mapReady) {
