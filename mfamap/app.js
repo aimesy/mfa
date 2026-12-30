@@ -310,6 +310,12 @@
     'water-otay-ca3710034':'Otay Water District',
     'water-eastern-ca3310009':'Eastern Municipal Water District',
     'water-point-reyes-ca2110006':'North Marin Water District — Point Reyes water system',
+    'water-santa-clarita-ca1910240':'Santa Clarita Valley Water Agency',
+    'water-las-virgenes-ca1910225':'Las Virgenes Municipal Water District',
+    'water-alameda-ca0110001':'Alameda County Water District',
+    'water-marin-ca2110002':'Marin Municipal Water District',
+    'water-palmdale-ca1910102':'Palmdale Water District',
+    'water-rancho-california-ca3310038':'Rancho California Water District',
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
@@ -555,7 +561,7 @@
   function showWaterProof(proof){
     const s=proof.source;
     $('water-title').textContent=s.label;
-    $('water-meta').textContent='DDW system '+s.pwsid+' · Water Service Area record · '+s.areaSqmi.toLocaleString('en-US',{maximumFractionDigits:3})+' sq mi mapped area. Source verified '+s.verifiedUtc.slice(0,10)+'; edited '+s.lastEditedUtc.slice(0,10)+'; snapshot retrieved '+s.retrievedUtc.slice(0,10)+' (UTC dates). These are record dates, not effective legal dates.';
+    $('water-meta').textContent='DDW system '+s.pwsid+' · Water Service Area record · '+s.areaSqmi.toLocaleString('en-US',{maximumFractionDigits:3})+' sq mi mapped area. Source verified '+s.verifiedUtc.slice(0,10)+'; edited '+s.lastEditedUtc.slice(0,10)+'; snapshot retrieved '+s.retrievedUtc.slice(0,10)+' (UTC dates). These are record dates, not effective legal dates.'+(s.precisionNote?' '+s.precisionNote:'');
     $('water-disclaimer').textContent=proof.disclaimer;
     $('water-source').setAttribute('href',s.sourceUrl);
     $('water-overlaps').replaceChildren();

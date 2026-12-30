@@ -10,9 +10,9 @@ function fixture(failLayer=false){
   const sources=new Map(),layers=new Map();
   return {sources,layers,map:{getSource:id=>sources.get(id),getLayer:id=>layers.get(id),addSource:(id,d)=>sources.set(id,d),addLayer:l=>{layers.set(l.id,l);if(failLayer)throw Error("controlled layer failure");},removeSource:id=>sources.delete(id),removeLayer:id=>layers.delete(id)}};
 }
-test("exact three active, verified water-service snapshots and typed place rows",async()=>{
-  assert.equal(WATER_SNAPSHOTS.length,3);
-  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,3);
+test("exact nine active, verified water-service snapshots and typed place rows",async()=>{
+  assert.equal(WATER_SNAPSHOTS.length,9);
+  assert.equal(new Set(WATER_SNAPSHOTS.map(s=>s.id)).size,9);
   assert.equal(WATER_OVERLAPS_SHA256.length,64);
   assert.match(WATER_DISCLAIMER,/^Selected verified drinking-water service-area records from the statewide dataset/);
   assert.match(WATER_DISCLAIMER,/not effective legal or current boundaries/);
@@ -22,8 +22,10 @@ test("exact three active, verified water-service snapshots and typed place rows"
     assert.equal(p.source,s); assert.equal(p.data.features[0].properties.system,s.pwsid);
     assert.equal(p.placeVintage,"ACS 2026 January 1, 2026");
     assert(Object.isFrozen(p)&&Object.isFrozen(p.source.bounds[0])&&Object.isFrozen(p.data.features[0].geometry.coordinates[0]));
-    assert(p.places.every(r=>r.lsadc==="25"?r.place_kind==="incorporated municipality":r.lsadc==="57"&&r.place_kind.includes("not a municipality")));
+    assert(p.places.every(r=>["21","25","43"].includes(r.lsadc)?r.place_kind==="incorporated municipality":r.lsadc==="57"&&r.place_kind.includes("not a municipality")));
     if(s.id.includes("point-reyes"))assert(p.places.every(r=>r.lsadc==="57"));
+    if(s.id.includes("marin-ca2110002"))assert(p.places.some(r=>r.lsadc==="43"&&r.place_kind==="incorporated municipality"));
+    if(s.precisionNote)assert.match(s.precisionNote,/not interpret this outline at parcel scale/);
   }
 });
 test("wrong IDs, invalid/unknown jurisdiction and changed source bytes fail closed",async()=>{
