@@ -362,6 +362,22 @@
     "water-truckee-hirschdale-ca2910010":"Truckee-Donner Public Utility District — Hirschdale water system",
     "water-mojave-ca1510014":"Mojave Public Utility District",
     "water-lake-hemet-garner-ca3310052":"Lake Hemet Municipal Water District — Garner Valley water system",
+    "water-scwa-laguna-vineyard-ca3410029":"Sacramento County Water Agency — Laguna/Vineyard water system",
+    "water-scwa-mather-sunrise-ca3410704":"Sacramento County Water Agency — Mather/Sunrise water system",
+    "water-scwa-arden-park-vista-ca3410002":"Sacramento County Water Agency — Arden Park Vista water system",
+    "water-tud-sonora-jamestown-ca5510001":"Tuolumne Utilities District — Sonora/Jamestown water system",
+    "water-tud-upper-basin-ca5510012":"Tuolumne Utilities District — Upper Basin water system",
+    "water-tud-tuolumne-ca5510003":"Tuolumne Utilities District — Tuolumne water system",
+    "water-ccwd-ebbetts-pass-ca0510016":"Calaveras County Water District — Ebbetts Pass water system",
+    "water-ccwd-jenny-lind-ca0510006":"Calaveras County Water District — Jenny Lind water system",
+    "water-ccwd-copper-cove-ca0510017":"Calaveras County Water District — Copper Cove water system",
+    "water-pcwa-weimar-ca3110035":"Placer County Water Agency — Weimar water system",
+    "water-hesperia-ca3610024":"Hesperia Water District — selected drinking-water system",
+    "water-western-ca3310049":"Western Municipal Water District — CA3310049 selected water system",
+    "water-western-murrieta-ca3310036":"Western Municipal Water District — Murrieta Division water system",
+    "water-western-id-a-rainbow-ca3310076":"Western Municipal Water District — ID-A Rainbow water system",
+    "water-desert-water-ca3310005":"Desert Water Agency — selected drinking-water system",
+    "water-fallbrook-ddw-ca3710008":"Fallbrook Public Utility District — 2024-verified DDW water system",
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
