@@ -440,6 +440,19 @@
     "water-city-dixon-ca4810009":"City of Dixon — municipal drinking-water system",
     "water-city-millbrae-ca4110018":"City of Millbrae — municipal drinking-water system",
     "water-city-signal-hill-ca1910149":"City of Signal Hill — municipal drinking-water system",
+    "water-coachella-authority-ca3310007":"Coachella Water Authority — drinking-water system",
+    "water-la-habra-heights-ca1910218":"La Habra Heights County Water District — drinking-water system",
+    "water-cottonwood-ca4510007":"Cottonwood Water District — drinking-water system",
+    "water-inyo-lone-pine-ca1410009":"Inyo County Public Works Department — Lone Pine drinking-water system",
+    "water-riverside-csa122-mesa-verde-ca3310028":"Riverside County CSA #122 — Mesa Verde drinking-water system",
+    "water-city-glendale-ca1910043":"City of Glendale — municipal drinking-water system",
+    "water-city-garden-grove-ca3010062":"City of Garden Grove — municipal drinking-water system",
+    "water-city-ventura-ca5610017":"City of Ventura — municipal drinking-water system",
+    "water-city-redding-ca4510005":"City of Redding — municipal drinking-water system",
+    "water-city-petaluma-ca4910006":"City of Petaluma — municipal drinking-water system",
+    "water-city-davis-ca5710001":"City of Davis — municipal drinking-water system",
+    "water-city-san-jose-evg-edv-coy-ca4310020":"City of San Jose — EVG/EDV/COY municipal drinking-water system",
+    "water-city-san-jose-nsj-alviso-ca4310019":"City of San Jose — NSJ/Alviso municipal drinking-water system",
   });
   const isWaterMode = mode => Object.hasOwn(waterModes,mode);
   const waterLoads = new Map(), waterData = new Map(), waterSources = new Set();
