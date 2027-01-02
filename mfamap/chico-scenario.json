@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "71c76b4d5601417c626532824e575324f15b28fe",
+    "manifest_sha256": "55fd6c8d04763fdff1d45c906d4635bf403069a891963a0ca3e7ce0b52c676c0",
+    "schedule_csv_sha256": "b1120c52294245b47f95c63ce5bf174d686ed85c7ed55ede467a054c5f7910ad"
+  },
+  "cities": [
+    {
+      "geoid": "0613014",
+      "agency": "City of Chico",
+      "geometry": {
+        "name": "Chico",
+        "geoid": "0613014",
+        "source": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip",
+        "source_zip_sha256": "4f1475be8db892b1d4894011846c5c857fe445bf876e470003170cd333d68032",
+        "source_member_sha256": {
+          "tl_2026_06_place.shp": "9fd3070effe253be88865f50844de2e9444117a5cdf68ad860dc967a57ec44ca",
+          "tl_2026_06_place.dbf": "254081db19b8de3141e7836c2b9ab2d9e356ec3d07deb86e67d35d4db73627f9",
+          "tl_2026_06_place.shx": "6b3f51f710e188b70fa6c6a184ac030b4622f2c6c58baaae448dfbde16f3c0d6",
+          "tl_2026_06_place.prj": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+          "tl_2026_06_place.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+        },
+        "source_crs": "EPSG:4269",
+        "output_crs": "EPSG:4326",
+        "no_simplification": true,
+        "approximate_city_boundary_not_parcel_or_zoning": true,
+        "geometry_file": "0613014.geojson",
+        "geometry_sha256": "8adf55a3c2ef870f4d69f52a0a972bcb705948546e91b6e34d82889d127cef9a",
+        "geometry_bytes": 37275,
+        "inside_lnglat": [
+          -121.8177197,
+          39.7589514
+        ],
+        "outside_lnglat": [
+          -121.962217,
+          39.637536000000004
+        ],
+        "inside_boundary_distance_m": 1691.04
+      },
+      "scenario": "Selected municipal impact-fee components only",
+      "eligibility": "One or more net-new detached market-rate single-family homes, no existing/replacement dwelling, no change of use or credits, no fee deferral, no affordable or ADU exemptions; point confidently inside approximate city outline. User must affirm conditions; does not establish parcel entitlement.",
+      "start_date": "2026-07-06",
+      "review_window_end": "2027-06-30",
+      "end_note": "FY 2026/2027 printed; conservatively bound the example to that FY, not legal expiry/repeal. Do not extrapolate.",
+      "components": [
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p23-001",
+          "name": "Street Facility Improvement Fees",
+          "cents_per_dwelling_unit": 1218800,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 23,
+          "printed_page": "22",
+          "printed_row": "Single Family 12,188.00 Per Dwelling Unit"
+        },
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p23-007",
+          "name": "Street Maintenance Equipment Fees",
+          "cents_per_dwelling_unit": 31350,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 23,
+          "printed_page": "22",
+          "printed_row": "Single Family 313.50 Per Dwelling Unit"
+        },
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p23-013",
+          "name": "Bikeway Improvement Fees",
+          "cents_per_dwelling_unit": 84300,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 23,
+          "printed_page": "22",
+          "printed_row": "Single Family 843.00 Per Dwelling Unit"
+        },
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p26-018",
+          "name": "Park Facility Fees",
+          "cents_per_dwelling_unit": 542200,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 26,
+          "printed_page": "25",
+          "printed_row": "Single Family 5,422.00 Per Dwelling Unit"
+        },
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p26-020",
+          "name": "Bidwell Park Land Acquisition Fee",
+          "cents_per_dwelling_unit": 7700,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 26,
+          "printed_page": "25",
+          "printed_row": "Single Family 77.00 Per Dwelling Unit"
+        },
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p27-022",
+          "name": "Administration Building Fee",
+          "cents_per_dwelling_unit": 5800,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 27,
+          "printed_page": "26",
+          "printed_row": "Single Family 58.00 Per Dwelling Unit"
+        },
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p27-027",
+          "name": "Fire Protection Building & Equipment Fee",
+          "cents_per_dwelling_unit": 45400,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 27,
+          "printed_page": "26",
+          "printed_row": "Single Family 454.00 Per Dwelling Unit"
+        },
+        {
+          "schedule_row_id": "chico-d6be98cdc93c-p27-032",
+          "name": "Police Protection Building & Equipment Fee",
+          "cents_per_dwelling_unit": 51900,
+          "source_id": "chico-d6be98cdc93c",
+          "source_sha256": "d6be98cdc93c12b8f7369bcb8831b75ff0a6952601259047f5149f9eb425afb7",
+          "official_source_url": "https://catapultfilemanager-prod.s3.us-west-2.amazonaws.com/e12a7475-6d0d-4986-a8bb-538a9e5496e0/FY%202026-2027%20MASTER%20FEE%20SCHEDULE%20-%20Updated%2007-06-2026.pdf",
+          "physical_pdf_page": 27,
+          "printed_page": "26",
+          "printed_row": "Single Family 519.00 Per Dwelling Unit"
+        }
+      ],
+      "subtotal_cents_per_unit": 1987450,
+      "worked_examples": [
+        {
+          "units": 1,
+          "subtotal_cents": 1987450
+        },
+        {
+          "units": 2,
+          "subtotal_cents": 3974900
+        }
+      ],
+      "not_included": "Storm drain basin acreage fees, sewer treatment/trunk/lift station, utility or regional/school fees, building permit and plan checks, other exactions, credits, deferral, exemptions and unverified additional fees. Not all development costs.",
+      "actual_assessment": null
+    }
+  ]
+}

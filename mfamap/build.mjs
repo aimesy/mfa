@@ -94,7 +94,14 @@ export function build() {
     ...Object.entries({[zoneFile]:zones, ...districtFiles}).map(([path,body])=>[path, '/assets/'+digest(body)+path]),
     ...Array.from(externalAssets,([path,a])=>[path,'/assets/'+a.sha256+path]),
   ]);
-  const sourceJS = read("app.js");
+  const chicoScenario = read("chico-scenario.json"), chicoGeometry = read("0613014.geojson");
+  assert.equal(digest(chicoScenario), "53e091a3dd53c0cef9820c2d4f6edde8b6d20c1815cc14394f4c3340ab5a1596");
+  assert.equal(digest(chicoGeometry), "8adf55a3c2ef870f4d69f52a0a972bcb705948546e91b6e34d82889d127cef9a");
+  const petalumaScenario=read("petaluma-scenario.json"),petalumaGeometry=read("0656784.geojson");
+  assert.equal(digest(petalumaScenario),"63018d702a6034a1b03d89e0206981ca069c5d680746b35d0ed5eeff7b4a3929");
+  assert.equal(digest(petalumaGeometry),"643bc38f7a9ca20991a1f9dfb59f1ba0f4a86daec846ca2651e9e4b11c15005e");
+  const sourceJS = read("app.js")
+    .replace("const CHICO = null; // BUILD_CHICO", "const CHICO = Object.freeze(" + JSON.stringify({chico:{scenario:JSON.parse(chicoScenario).cities[0],boundary:JSON.parse(chicoGeometry)},petaluma:{scenario:JSON.parse(petalumaScenario).cities[0],boundary:JSON.parse(petalumaGeometry)}}) + ");");
   const marker = "const ASSET_PATHS = null; // BUILD_ASSET_PATHS";
   assert.equal(sourceJS.split(marker).length,2);
   const js = sourceJS.replace(marker, "const ASSET_PATHS = Object.freeze("+JSON.stringify(staticPaths)+");");
@@ -117,7 +124,7 @@ export function build() {
     const sri = createHash("sha256").update(body).digest("base64");
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
-  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published",
+  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published", point_estimates:{oakland:"three impact fees; parcel or point as labeled",chico:"eight selected city components; point only",petaluma:"three selected city components; point only"},
     map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])),regional_retail_water_snapshots:RETAIL_SOURCE_KIND,regional_retail_water_snapshot_sha256:Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>[s.id,s.sha256])),regional_retail_water_overlap_sha256:RETAIL_OVERLAPS_SHA256};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),

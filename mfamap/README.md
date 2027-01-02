@@ -36,3 +36,9 @@ The separate Rainbow jurisdiction view does not identify water/sewer service or 
 ### Separate dated MWDOC regional retail source snapshots
 
 The two `retail-mwdoc-...-oid...` raw files and `retail-water-snapshots.mjs` / `retail-water-place-overlaps.json` are a distinct source kind (`regional_published_retail_water_service_area`), not DDW Verified or a legal/current service/fee boundary. MWDOC layer last-data-edit December 8, 2022, exact OID38 (Moulton Niguel) and OID34 (Santa Margarita). The DDW registry and all its existing objects remain separate. No shared category merged, invalid source records withheld. Both source classes use exact version-bound static assets and independent browser verification; health lists retail and DDW digests separately. No parcel lookup or fee inference in either mode.
+
+## Reviewed city point estimates
+
+The shared city estimator checks approximate full unsimplified 2026 TIGER place geometries for Chico (0613014) and Petaluma (0656784), with a conservative 50m boundary uncertainty buffer. The build pins both source-backed scenario JSON files and exact geometry bytes; the application bundle is integrity-bound. No parcel identity, entitlement, actual assessment, payment or full project cost is asserted. The user must acknowledge the exact scenario eligibility; date and units are guarded and unsupported points/dates yield no estimate. Current reviewed FY26-27 scope: Chico eight net-new detached-single-family municipal components ($19,874.50/DU), Petaluma three new detached-single-family components ($29,101/DU). Official page links and exclusions appear with each estimate. See the scenario artifacts for exact source identifiers, printed rate rows, authorities, raw hashes and worked examples. No private Oakland ledger is embedded. The map-mode search preserves the active view until explicitly changed.
+
+Run `node --test *.test.*` for the full local suite, including exact inside/outside/edge and eligibility cases.

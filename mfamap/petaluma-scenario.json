@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "71c76b4d5601417c626532824e575324f15b28fe",
+    "manifest_sha256": "55fd6c8d04763fdff1d45c906d4635bf403069a891963a0ca3e7ce0b52c676c0",
+    "schedule_csv_sha256": "b1120c52294245b47f95c63ce5bf174d686ed85c7ed55ede467a054c5f7910ad"
+  },
+  "cities": [
+    {
+      "geoid": "0656784",
+      "agency": "City of Petaluma",
+      "geometry": {
+        "name": "Petaluma",
+        "geoid": "0656784",
+        "source": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip",
+        "source_zip_sha256": "4f1475be8db892b1d4894011846c5c857fe445bf876e470003170cd333d68032",
+        "source_member_sha256": {
+          "tl_2026_06_place.shp": "9fd3070effe253be88865f50844de2e9444117a5cdf68ad860dc967a57ec44ca",
+          "tl_2026_06_place.dbf": "254081db19b8de3141e7836c2b9ab2d9e356ec3d07deb86e67d35d4db73627f9",
+          "tl_2026_06_place.shx": "6b3f51f710e188b70fa6c6a184ac030b4622f2c6c58baaae448dfbde16f3c0d6",
+          "tl_2026_06_place.prj": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+          "tl_2026_06_place.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+        },
+        "source_crs": "EPSG:4269",
+        "output_crs": "EPSG:4326",
+        "no_simplification": true,
+        "approximate_city_boundary_not_parcel_or_zoning": true,
+        "geometry_file": "0656784.geojson",
+        "geometry_sha256": "643bc38f7a9ca20991a1f9dfb59f1ba0f4a86daec846ca2651e9e4b11c15005e",
+        "geometry_bytes": 24426,
+        "inside_lnglat": [
+          -122.6286125,
+          38.2419831
+        ],
+        "outside_lnglat": [
+          -122.732404,
+          38.155269000000004
+        ],
+        "inside_boundary_distance_m": 1631.85
+      },
+      "scenario": "Selected municipal impact-fee components only",
+      "eligibility": "One or more new detached non-ADU market-rate single-family homes on vacant land, no prior-use or demolition credit, no reconstruction or additions, no transit-oriented housing fee reduction under GC66005.1, no public/educational/supportive or qualifying nonprofit affordable exemption; no mixed use. User must affirm conditions; point inside approximate city outline does not establish parcel, entitlement or traffic reduction eligibility.",
+      "start_date": "2026-07-01",
+      "review_window_end": "2027-06-30",
+      "end_note": "Conservative printed FY 2026\u201327 window; not an assertion of legal repeal.",
+      "components": [
+        {
+          "schedule_row_id": "petaluma-5f36aee8f389-p1-001",
+          "name": "City Facilities Development Impact Fee",
+          "cents_per_dwelling_unit": 806600,
+          "official_source_url": "https://storage.googleapis.com/proudcity/petalumaca/2025/07/fy2026-development_impact_and_capacity_fee_schedule-final-8b2ed2ac.pdf",
+          "physical_pdf_page": 1,
+          "source_id": "petaluma-5f36aee8f389",
+          "source_sha256": "5f36aee8f389dc536cab92a52532e1185263fe92ae66447b10f08a918b5a53ad",
+          "printed_row": "City Facilities Single Family Residential $8,066 Unit",
+          "authority": {
+            "sha256": "82de563ce5b1d63d0a695dd4b26df7bcb73769b7ac7c77927577b6987c9f49a7",
+            "official_source_url": "https://storage.googleapis.com/proudcity/petalumaca/2025/07/fy2026-development_impact_and_capacity_fees_booklet-final-f63dc6aa.pdf",
+            "physical_pdf_page": 4
+          }
+        },
+        {
+          "schedule_row_id": "petaluma-5f36aee8f389-p1-010",
+          "name": "Open Space Acquisition Fee",
+          "cents_per_dwelling_unit": 57300,
+          "official_source_url": "https://storage.googleapis.com/proudcity/petalumaca/2025/07/fy2026-development_impact_and_capacity_fee_schedule-final-8b2ed2ac.pdf",
+          "physical_pdf_page": 1,
+          "source_id": "petaluma-5f36aee8f389",
+          "source_sha256": "5f36aee8f389dc536cab92a52532e1185263fe92ae66447b10f08a918b5a53ad",
+          "printed_row": "Open Space Acquisition Single Family Residential $573 Unit",
+          "authority": {
+            "sha256": "82de563ce5b1d63d0a695dd4b26df7bcb73769b7ac7c77927577b6987c9f49a7",
+            "official_source_url": "https://storage.googleapis.com/proudcity/petalumaca/2025/07/fy2026-development_impact_and_capacity_fees_booklet-final-f63dc6aa.pdf",
+            "physical_pdf_page": 9
+          }
+        },
+        {
+          "schedule_row_id": "petaluma-5f36aee8f389-p1-022",
+          "name": "Traffic Development Impact Fee",
+          "cents_per_dwelling_unit": 2046200,
+          "official_source_url": "https://storage.googleapis.com/proudcity/petalumaca/2025/07/fy2026-development_impact_and_capacity_fee_schedule-final-8b2ed2ac.pdf",
+          "physical_pdf_page": 1,
+          "source_id": "petaluma-5f36aee8f389",
+          "source_sha256": "5f36aee8f389dc536cab92a52532e1185263fe92ae66447b10f08a918b5a53ad",
+          "printed_row": "Traffic Development Single Family Residential $20,462 Unit",
+          "authority": {
+            "sha256": "82de563ce5b1d63d0a695dd4b26df7bcb73769b7ac7c77927577b6987c9f49a7",
+            "official_source_url": "https://storage.googleapis.com/proudcity/petalumaca/2025/07/fy2026-development_impact_and_capacity_fees_booklet-final-f63dc6aa.pdf",
+            "physical_pdf_page": 18
+          }
+        }
+      ],
+      "subtotal_cents_per_unit": 2910100,
+      "worked_examples": [
+        {
+          "units": 1,
+          "subtotal_cents": 2910100
+        },
+        {
+          "units": 2,
+          "subtotal_cents": 5820200
+        }
+      ],
+      "not_included": "Park land acquisition, park development, wastewater, school/ regional/district, permits, plan checks, all other exactions, credits, reductions and exemptions; this is not total cost.",
+      "actual_assessment": null
+    }
+  ]
+}

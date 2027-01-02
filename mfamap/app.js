@@ -15,6 +15,7 @@
   };
   const ZONE_URL = assetPath('/oakland-fee-zones.geojson');
   const PARCEL_URL = 'https://services.arcgis.com/9tC74aDHuml0x5Yz/ArcGIS/rest/services/Oakland_Parcels_Public/FeatureServer/0/query';
+  const CHICO = null; // BUILD_CHICO
   const MARGIN = 50; // Approximate feet on either side of every fee-zone outline.
   const LIMIT = 8;
   const inBounds = (x, y) => Number.isFinite(x) && Number.isFinite(y) &&
@@ -134,6 +135,26 @@
     if (index.edges.some(s => !apart(s, box, MARGIN) && near(p, s, MARGIN))) return {kind:'edge'};
     return matches.length ? {kind:'point', zone:matches[0][0]} : {kind:'outside'};
   }
+  // TIGER place geometry is an approximate municipal context, not a parcel.
+  // A conservative 50m buffer on all rings with rounded-down meter scales
+  // withholds an estimate near any boundary.
+  function chicoPoint(boundary, lng, lat, geoid='0613014') {
+    if (!Number.isFinite(lng) || !Number.isFinite(lat) || lng < -125 || lng > -114 || lat < 32 || lat > 42) return 'outside';
+    const f = boundary?.features?.[0];
+    if (boundary?.features?.length !== 1 || f?.properties?.GEOID !== geoid) return 'unavailable';
+    const g = f.geometry, raw = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+    const project = ([x,y]) => [(x + 122)*80000,(y-39)*110000], p = project([lng,lat]);
+    const polygons = raw.map(poly => poly.map(ring => ring.slice(1).map((c,j)=>segment(project(ring[j]),project(c)))));
+    if (!polygons.length || polygons.some(poly=>!poly.length || poly.some(ring=>ring.length<3))) return 'unavailable';
+    if (polygons.flat(2).some(edge=>near(p,edge,50))) return 'edge';
+    return polygons.some(poly=>contains(p,poly)) ? 'inside' : 'outside';
+  }
+  function chicoEstimate(scenario, {point, units, date, affirmed}) {
+    if (point !== 'inside' || !affirmed || !Number.isSafeInteger(units) || units < 1 || units > 999999 ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < scenario.start_date || date > scenario.review_window_end) return null;
+    const components = scenario.components.map(row=>({...row,cents:row.cents_per_dwelling_unit * units}));
+    return {components,total:components.reduce((sum,c)=>sum+c.cents,0)};
+  }
   function parcelZone(index, point, zone, data) {
     if (!data || data.error || data.type !== 'FeatureCollection' || !Array.isArray(data.features))
       return {kind:'unavailable'};
@@ -240,7 +261,7 @@
     return ['year','month','day'].map(k => parts.find(p => p.type === k).value).join('-');
   }
   if (typeof document === 'undefined') {
-    module.exports = {zoneIndex, pointZone, parcelZone, estimate, oaklandDate, inBounds, ZONE_SHA256};
+    module.exports = {chicoPoint, chicoEstimate, zoneIndex, pointZone, parcelZone, estimate, oaklandDate, inBounds, ZONE_SHA256};
     return;
   }
 
@@ -536,8 +557,8 @@
       'Street map unavailable. See the district panel for source verification and overlap status.' : mapMode === 'fallbrook' ?
       'Street map unavailable. See the historical panel for source verification status.' : isWaterMode(mapMode) ?
       (isRetailMode(mapMode)?'Street map unavailable. See the MWDOC regional retail snapshot panel for source review status.':'Street map unavailable. See the drinking-water snapshot panel for source verification status.') :
-      'Street map unavailable. Enter coordinates to look up an Oakland location.';
-    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterLabel(mapMode)+(isRetailMode(mapMode)?' MWDOC regional retail outline displayed. See snapshot panel.':' drinking-water outline displayed. See snapshot panel.'):'Street map unavailable; enter Oakland coordinates in the panel.');
+      isCityEstimate(mapMode) ? 'Street map unavailable; enter coordinates in the city panel.' : 'Street map unavailable. Enter coordinates to look up an Oakland location.';
+    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterLabel(mapMode)+(isRetailMode(mapMode)?' MWDOC regional retail outline displayed. See snapshot panel.':' drinking-water outline displayed. See snapshot panel.'):isCityEstimate(mapMode)?'Street map unavailable; enter coordinates in the city panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
   }
   function noMap() {
     // Clear state before removal: an error event emitted during teardown must
@@ -574,6 +595,13 @@
           current.addLayer({id:'parcel-outline',type:'line',source:'selected',
             paint:{'line-color':'#b27305','line-width':3}});
           if (typeof bindMapTheme === 'function') bindMapTheme(current);
+          if (CHICO) {
+            for(const [mode,entry] of Object.entries(CHICO)){
+              current.addSource(mode+'-city',{type:'geojson',data:entry.boundary});
+              current.addLayer({id:mode+'-city-outline',type:'line',source:mode+'-city',layout:{visibility:mapMode===mode?'visible':'none'},paint:{'line-color':'#155f59','line-width':2,'line-dasharray':[3,2]}});
+            }
+            if(activeCity())current.jumpTo({center:activeCity().scenario.geometry.inside_lnglat,zoom:12});
+          }
           mapReady = true;
           if (mapMode === 'district') displayDistrictLayer();
           if (mapMode === 'fallbrook') displayHistoryLayer();
@@ -582,13 +610,13 @@
       });
       current.on('render',()=>confirmBoundaryRender(current));
       current.on('idle',()=>confirmBoundaryRender(current));
-      current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); });
+      current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); else if(map === current && isCityEstimate(mapMode)) chicoLookup(e.lngLat.lng,e.lngLat.lat); });
       current.on('error',e => {
         if(map!==current)return;
         // Basemap tiles may fail independently. A reviewed GeoJSON source
         // failure cannot leave a visible or cached supposedly verified layer.
         const sourceId=e?.sourceId||e?.source?.id;
-        if(reviewedSources.has(sourceId)){noMap();return;}
+        if(reviewedSources.has(sourceId)||sourceId==='chico-city'||sourceId==='petaluma-city'){noMap();return;}
         if (!mapReady && !sourceId && !e.tile && !current.isStyleLoaded()) noMap();
       });
     } catch { noMap(); }
@@ -785,31 +813,94 @@
     }
   }
   function changeMapMode(mode) {
-    if ((!['oakland','district','fallbrook'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
+    if ((!['oakland','district','fallbrook','chico','petaluma'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
     districtRevision++; clearBoundaryRender();
     $('history-details').hidden=true;$('history-legend').hidden=true;clearWaterPanel();
     reset(); // Abort pending Oakland lookups and clear previous calculation.
     mapMode = mode;
     $('oakland-panel').hidden = mode !== 'oakland';
+    if ($('chico-panel')) { $('chico-panel').hidden = !isCityEstimate(mode); if(isCityEstimate(mode)) initCityPanel(); else chicoReset(); }
     $('district-panel').hidden = mode !== 'district';
     $('history-panel').hidden = mode !== 'fallbrook';
     $('water-panel').hidden = !isWaterMode(mode);
     mapLabel(mode === 'district' ?
       'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' : isWaterMode(mode)?waterPendingLabel(mode):
-      'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
+      isCityEstimate(mode) ? activeCity()?.scenario.geometry.name+': click a point to check the approximate city outline.' : 'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
     if (!map) mapFallback();
     if (map && mapReady) {
       try {
         if (districtSource) map.setLayoutProperty(districtSource+'-outline','visibility','none');
         for (const id of historySources) map.setLayoutProperty(id+'-outline','visibility','none');
         for (const id of waterSources) map.setLayoutProperty(id+'-outline','visibility','none');
+        if(CHICO)for(const key of estimateModes)map.setLayoutProperty(key+'-city-outline','visibility', mode===key?'visible':'none');
         if(mode==='oakland')map.jumpTo(oaklandView);
+        if(activeCity())map.jumpTo({center:activeCity().scenario.geometry.inside_lnglat,zoom:12});
       } catch { noMap(); }
     }
-    if(mode==='oakland')return;
+    if(mode==='oakland'||isCityEstimate(mode))return;
     if(mode==='fallbrook')void loadHistoryPanel();
     else if(isWaterMode(mode))void loadWaterPanel(mode);
     else void loadDistrictPanel();
+  }
+  const estimateModes = ['chico','petaluma'];
+  const activeCity = () => CHICO?.[mapMode];
+  const isCityEstimate = mode => estimateModes.includes(mode);
+  let chicoSelection = null;
+  function initCityPanel() {
+    const entry=activeCity(); if (!entry || !$('chico-panel')) return;
+    const s=entry.scenario, name=s.geometry.name, point=s.geometry.inside_lnglat;
+    $('city-pill').textContent=name.toUpperCase()+' - POINT ONLY';
+    $('city-heading').textContent='Estimate selected '+name+' fees';
+    $('chico-lat').value=point[1]; $('chico-lng').value=point[0];
+    $('chico-date').min=s.start_date; $('chico-date').max=s.review_window_end;
+    $('city-date-note').textContent='Reviewed FY 2026-27 schedule window: '+s.start_date+' to '+s.review_window_end+'. No extrapolation.';
+    $('city-scope').textContent=s.eligibility;
+    $('city-fee-label').textContent=s.components.length+' selected municipal fees - partial estimate';
+    $('city-exclusions').textContent=s.not_included;
+    $('city-schedule-link').textContent='Explore '+name+' schedules on MFA';
+    $('city-schedule-link').href='https://mfa.amyc.us/?view=schedules&scagencies='+encodeURIComponent(s.agency);
+    chicoReset();
+  }
+  function chicoReset() {
+    chicoSelection = null;
+    if (!$('chico-panel')) return;
+    if(isCityEstimate(mapMode)){ try { marker?.remove(); } catch{noMap();} marker=null; }
+    $('chico-status').textContent = 'Choose a point inside the selected city.';
+    $('chico-affirm').checked = false;
+    chicoRender();
+  }
+  function chicoRender() {
+    if (!$('chico-panel')) return;
+    const rows = $('chico-fees'); rows.replaceChildren();
+    const answer = activeCity() && chicoEstimate(activeCity().scenario,{point:chicoSelection,units:$('chico-units').valueAsNumber,date:$('chico-date').value,affirmed:$('chico-affirm').checked});
+    $('chico-result').textContent = answer ? money(answer.total) : 'No estimate';
+    if (!answer) return;
+    for (const fee of answer.components) {
+      const row = rows.insertRow(), label = row.insertCell(), price = row.insertCell(), link = document.createElement('a');
+      link.href = fee.official_source_url + '#page=' + fee.physical_pdf_page;
+      link.target='_blank'; link.rel='noopener noreferrer';
+      link.textContent=fee.name + ' (p. ' + (fee.printed_page || fee.physical_pdf_page) + ')'; label.append(link);
+      if(fee.authority){ const authority=document.createElement('a');authority.href=fee.authority.official_source_url+'#page='+fee.authority.physical_pdf_page;authority.target='_blank';authority.rel='noopener noreferrer';authority.textContent=' Fee rules';label.append(authority); }
+      price.textContent=money(fee.cents);
+    }
+  }
+  function chicoLookup(lng,lat) {
+    const city=activeCity(); if (!city) return;
+    chicoReset();
+    $('chico-lat').value=Number.isFinite(lat)?lat.toFixed(8):'';
+    $('chico-lng').value=Number.isFinite(lng)?lng.toFixed(8):'';
+    chicoSelection=chicoPoint(city.boundary,lng,lat,city.scenario.geoid);
+    $('chico-status').textContent=({inside:'Selected point lies inside the approximate 2026 '+city.scenario.geometry.name+' city boundary; parcel identity and eligibility are unverified.',edge:'Within the 50 m uncertainty buffer: no estimate.',outside:'Outside the checked city boundary: no estimate.',unavailable:'City boundary unavailable: no estimate.'})[chicoSelection];
+    if (map && Number.isFinite(lng)&&Number.isFinite(lat)) try {
+      marker?.remove(); marker=new maplibregl.Marker({color:'#155f59'}).setLngLat([lng,lat]).addTo(map);
+    } catch { noMap(); }
+    chicoRender();
+  }
+  if ($('chico-panel')) {
+    $('chico-date').value=oaklandDate(new Date());
+    $('chico-locate').onclick=()=>chicoLookup($('chico-lng').valueAsNumber,$('chico-lat').valueAsNumber);
+    for(const id of ['chico-units','chico-date','chico-affirm']) $(id).addEventListener('input',chicoRender);
+    for(const id of ['chico-lng','chico-lat']) $(id).addEventListener('input',chicoReset);
   }
   async function loadZones() {
     const r = await fetch(ZONE_URL,{mode:'same-origin',credentials:'omit',redirect:'error',
@@ -947,6 +1038,42 @@
   $('locate').onclick = () => lookup($('lng').valueAsNumber,$('lat').valueAsNumber);
   $('clear').onclick = () => { if (mapMode === 'oakland') reset(); };
   $('map-mode').addEventListener('change',e => changeMapMode(e.currentTarget.value));
+  // Filtering retains the current map selection and never triggers requests.
+  // Rebuild options rather than rely on hidden/disabled native mobile options.
+  const modeSearch = $('map-search'), modeMenu = $('map-mode'), modeCount = $('map-search-count');
+  if (modeSearch && modeMenu.options) {
+    const original = Array.from(modeMenu.options, option => ({
+      value: option.value, label: option.textContent, group: option.parentElement.tagName === "OPTGROUP" ? option.parentElement.label : ""
+    }));
+    const words = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().match(/[a-z0-9]+/g) || [];
+    function filterModes() {
+      const active = modeMenu.value;
+      const terms = words(modeSearch.value);
+      const matches = original.filter(option => terms.every(term => words(option.label + ' ' + option.value).some(word => word.includes(term))));
+      const visible = original.filter(option => option.value === active || matches.includes(option));
+      const nodes = [], groups = new Map();
+      for (const option of visible) {
+        const node = document.createElement('option');
+        node.value = option.value;
+        node.textContent = option.label + (matches.includes(option) ? '' : ' (current view)');
+        if (option.group) {
+          if (!groups.has(option.group)) {
+            const group = document.createElement('optgroup');
+            group.label = option.group;
+            groups.set(option.group, group); nodes.push(group);
+          }
+          groups.get(option.group).append(node);
+        } else nodes.push(node);
+      }
+      modeMenu.replaceChildren(...nodes);
+      modeMenu.value = active;
+      modeCount.textContent = matches.length + ' matching views' + (matches.some(option => option.value === active) ? '' : ' - current view retained');
+    }
+    modeSearch.addEventListener('input', filterModes);
+    modeMenu.addEventListener('change', filterModes);
+    filterModes();
+  }
+
   $('district-retry').onclick = () => { if (mapMode === 'district') { $('district-status').focus?.({preventScroll:true});void loadDistrictPanel(); } };
   $('history-retry').onclick = () => { if (mapMode === 'fallbrook') { $('history-status').focus?.({preventScroll:true});void loadHistoryPanel(); } };
   $('water-retry').onclick = () => { if (isWaterMode(mapMode)) { $('water-status').focus?.({preventScroll:true});void loadWaterPanel(mapMode); } };

@@ -233,3 +233,18 @@ aside small, .hint { font-size: .77rem; color: var(--ink-2); }
   aside .row:has(input[type="date"]) { display: block; }
   #fees td:last-child { white-space: normal; }
 }
+
+/* Keep the original mode menu and never activate a view while filtering. */
+.map-toolbar { flex-wrap: wrap; }
+.map-view-search { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; flex: 1 1 14rem; min-width: 0; }
+.map-view-search input { flex: 1; min-width: 8rem; max-width: 100%; padding: .45rem .55rem; font: inherit; color: var(--ink); background: var(--plain); border: 1px solid var(--rule); border-radius: 3px; }
+.map-view-search small { flex-basis: 100%; color: var(--ink-2); font-size: .72rem; }
+.map-toolbar select { flex: 1 1 12rem; }
+@media (max-width: 720px) { .map-view-search { flex: 1 1 100%; } .map-view-search input { min-height: 44px; font-size: 1rem; } }
+@media (max-width: 420px) { .map-view-search { flex: none; } .map-toolbar select { flex: none; width: 100%; } }
+
+.chico-scope { display:flex; align-items:flex-start; gap:.5rem; line-height:1.4; }
+.chico-scope input { flex:none; width:1.15rem; height:1.15rem; min-height:0; margin:.15rem 0; }
+#chico-fees { width:100%; border-collapse:collapse; }
+#chico-fees td { padding:.35rem .15rem; border-bottom:1px solid var(--rule-2); }
+#chico-fees td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
