@@ -253,3 +253,6 @@ aside small, .hint { font-size: .77rem; color: var(--ink-2); }
 .ventura-table-scroll table { width:100%; border-collapse:collapse; }
 .ventura-table-scroll th,.ventura-table-scroll td { text-align:left; padding:.35rem; border-bottom:1px solid var(--rule-2); vertical-align:top; }
 .ventura-table-scroll th:nth-child(2),.ventura-table-scroll td:nth-child(2) { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+.context-city-key,.context-county-key { display:inline-block; width:1.3rem; border-top:3px dashed #13776f; vertical-align:middle; }
+.context-county-key { border-color:#7c5a9e; }

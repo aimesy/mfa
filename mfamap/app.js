@@ -569,6 +569,7 @@
     mapReady = false; clearBoundaryRender();
     districtSource = null; historySources = [];waterSources.clear();
     $('history-legend').hidden=true;$('water-legend').hidden=true;
+    if ($('context-legend')){$('context-legend').hidden=true;$('context-zoom').hidden=true;}
     try { oldMarker?.remove(); } catch { /* map already gone */ }
     try { old?.remove(); } catch { /* map already gone */ }
     mapFallback();
@@ -595,6 +596,11 @@
           current.addLayer({id:'parcel-outline',type:'line',source:'selected',
             paint:{'line-color':'#b27305','line-width':3}});
           if (typeof bindMapTheme === 'function') bindMapTheme(current);
+          if($('context-panel')){
+            current.addSource('context-selected',{type:'geojson',data:contextGeometry});
+            current.addLayer({id:'context-county-line',type:'line',source:'context-selected',filter:['==',['get','kind'],'county'],paint:{'line-color':'#7c5a9e','line-width':2,'line-dasharray':[5,3]}});
+            current.addLayer({id:'context-city-line',type:'line',source:'context-selected',filter:['==',['get','kind'],'city'],paint:{'line-color':'#13776f','line-width':3,'line-dasharray':[3,2]}});
+          }
           if (CHICO) {
             for(const [mode,entry] of Object.entries(CHICO)){
               current.addSource(mode+'-city',{type:'geojson',data:entry.boundary});
@@ -605,6 +611,7 @@
             if(mapMode==='ventura')current.jumpTo({center:[-119.23635,34.2641],zoom:12});
           }
           mapReady = true;
+          paintContext();
           if (mapMode === 'district') displayDistrictLayer();
           if (mapMode === 'fallbrook') displayHistoryLayer();
           if (isWaterMode(mapMode)) displayWaterLayer(mapMode);
@@ -618,7 +625,7 @@
         // Basemap tiles may fail independently. A reviewed GeoJSON source
         // failure cannot leave a visible or cached supposedly verified layer.
         const sourceId=e?.sourceId||e?.source?.id;
-        if(reviewedSources.has(sourceId)||sourceId==='chico-city'||sourceId==='petaluma-city'){noMap();return;}
+        if(reviewedSources.has(sourceId)||sourceId==='chico-city'||sourceId==='petaluma-city'||sourceId==='context-selected'){noMap();return;}
         if (!mapReady && !sourceId && !e.tile && !current.isStyleLoaded()) noMap();
       });
     } catch { noMap(); }
@@ -848,11 +855,29 @@
     else if(isWaterMode(mode))void loadWaterPanel(mode);
     else void loadDistrictPanel();
   }
-  let contextRevision=0,contextModule,contextIndex,contextModuleAttempts=0;
+  let contextRevision=0,contextModule,contextIndex,contextModuleAttempts=0,contextBounds=null;
+  let contextGeometry={type:'FeatureCollection',features:[]};
+  function paintContext(){
+    if(!$('context-legend'))return;
+    $('context-legend').hidden=true;$('context-zoom').hidden=true;
+    if(!map||!mapReady||mapMode!=='statewide')return;
+    try{
+      const source=map.getSource('context-selected');
+      if(!source)return;
+      source.setData(contextGeometry);
+      const visible=contextGeometry.features.length>0;
+      $('context-legend').hidden=!visible;
+      $('context-city-legend').hidden=!contextGeometry.features.some(f=>f.properties.kind==='city');
+      $('context-county-legend').hidden=!contextGeometry.features.some(f=>f.properties.kind==='county');
+      $('context-zoom').hidden=!visible||!contextBounds;
+    }catch{noMap();}
+  }
   const contextSHA='6a31a1ce816b1e4bb3f37125523673a50d18acccf276ac174019410b540b3346';
   function contextReset(){
     contextRevision++;
+    contextBounds=null; contextGeometry={type:'FeatureCollection',features:[]};
     if(!$('context-panel'))return;
+    paintContext();
     $('context-status').textContent='Choose a California point.';
     $('context-results').replaceChildren();$('context-estimate').hidden=true;
     if(mapMode==='statewide'){try {marker?.remove();}catch{noMap();}marker=null;}
@@ -877,6 +902,11 @@
       });
       if(seq!==contextRevision||mapMode!=='statewide')return;
       $('context-status').textContent=result.reason;
+      // Only independently resolved city/county geometries from verified
+      // partition bytes. Near-city-boundary results carry county only.
+      contextGeometry={type:'FeatureCollection',features:[result.county,result.city].filter(Boolean).map(entry=>({type:'Feature',properties:{kind:entry.kind},geometry:entry.geometry}))};
+      contextBounds=(result.city||result.county)?.bbox || null;
+      paintContext();
       for(const entry of [result.city,result.county]){
         if(!entry)continue;
         const heading=document.createElement('h2');heading.textContent=entry.name;$('context-results').append(heading);
@@ -898,6 +928,7 @@
     }
   }
   if($('context-panel')){
+    $('context-zoom').onclick=()=>{if(map&&contextBounds)try{map.fitBounds([[contextBounds[0],contextBounds[1]],[contextBounds[2],contextBounds[3]]],{padding:32,maxZoom:14,duration:0});}catch{noMap();}};
     $('context-locate').onclick=()=>contextLookup($('context-lng').valueAsNumber,$('context-lat').valueAsNumber);
     for(const id of ['context-lng','context-lat'])$(id).addEventListener('input',contextReset);
   }

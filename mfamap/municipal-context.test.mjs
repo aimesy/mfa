@@ -29,6 +29,8 @@ for(const x of fixtures)test(x.name,async()=>{
  if("city" in x)assert.equal(r.city?.geoid??null,x.city);
  if("county" in x)assert.equal(r.county?.geoid??null,x.county);
  assert.equal(r.cost,null);assert.equal(r.actual_assessment,null);
+ for(const entity of [r.city,r.county].filter(Boolean)){assert(entity.bbox.length===4);assert(["Polygon","MultiPolygon"].includes(entity.geometry.type));}
+ if(r.status==="boundary")assert.equal(r.city,null);
  // Our actual point corpus should require few county assets, not a statewide bulk load.
  assert(requests<=4);
 });

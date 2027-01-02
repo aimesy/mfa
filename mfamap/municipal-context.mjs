@@ -37,7 +37,7 @@ function classify(g,p){
   }
   return {contains,edge};
 }
-const publicContext = o => ({name:o.name,geoid:o.geoid,kind:o.kind,primary_agency:o.primary_agency,schedule_links:o.schedule_links,schedule_status:o.schedule_status});
+const publicContext = o => ({name:o.name,geoid:o.geoid,kind:o.kind,primary_agency:o.primary_agency,schedule_links:o.schedule_links,schedule_status:o.schedule_status,bbox:o.bbox,geometry:o.geometry});
 const unknown = (status,reason) => ({status,reason,county:null,city:null,actual_assessment:null,cost:null});
 // expected index SHA should be pinned to versioned code. readAsset gets exact allowlisted name.
 export async function lookupMunicipalContext(index,p,readAsset) {
