@@ -15,6 +15,18 @@ const STATIC_STORAGE = "version-bound-static-assets-v1";
 const STATIC_MAX_BYTES = 25 * 1024 * 1024;
 const STATIC_MAX_FILES = 20000;
 const staticRoute = (path,sha) => "/_map-static/"+sha+path;
+const municipalIndexFile='municipal-context-index.json';
+const municipalIndexBody=readFileSync(new URL('municipal-assets/'+municipalIndexFile,import.meta.url));
+const municipalIndexSHA='6a31a1ce816b1e4bb3f37125523673a50d18acccf276ac174019410b540b3346';
+assert.equal(digest(municipalIndexBody),municipalIndexSHA);
+assert.deepEqual(municipalIndexBody,readFileSync(new URL("municipal-context-lock.json",import.meta.url)));
+const municipalIndex=JSON.parse(municipalIndexBody);
+assert.equal(municipalIndex.counties.length,58);
+assert.equal(municipalIndex.municipal_count,483);
+const municipalAssets=[{file:municipalIndexFile,sha256:municipalIndexSHA,bytes:municipalIndexBody.length},...municipalIndex.counties.map(c=>{
+  assert.match(c.geoid,/^06[0-9]{3}$/); assert.equal(c.asset.file,'county-'+c.geoid+'.json');return c.asset;
+})];
+assert.equal(new Set(municipalAssets.map(a=>a.file)).size,59);
 const type = {
   "/": "text/html",
   "/app.js": "text/javascript",
@@ -32,6 +44,8 @@ const type = {
   "/retail-water-snapshots.mjs":"text/javascript",
   "/retail-water-place-overlaps.json":"application/json",
   ...Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>["/"+s.id+".geojson","application/geo+json"])),
+  "/municipal-context.mjs":"text/javascript",
+  ...Object.fromEntries(municipalAssets.map(a=>["/"+a.file,"application/json"])),
   "/health": "application/json",
 };
 export const zoneDigest = "4742fe4e272accfede1bafeae299ca6f40a318c3b738c6e566c7ac4d9fb44034";
@@ -89,6 +103,14 @@ export function build() {
     assert.ok(!externalAssets.has(url),"Duplicate static geometry path");
     externalAssets.set(url,{path:url,assetPath:staticRoute(url,s.sha256),sha256:s.sha256,bytes:body.length,body});
   }
+  districtFiles["/municipal-context.mjs"]=read("municipal-context.mjs");
+  for(const a of municipalAssets){
+    const url="/"+a.file,input=new URL('municipal-assets/'+a.file,import.meta.url);
+    assert.ok(lstatSync(input).isFile()&&!lstatSync(input).isSymbolicLink());
+    const body=readFileSync(input);
+    assert.equal(digest(body),a.sha256);assert.equal(body.length,a.bytes);assert.ok(body.length>0&&body.length<=STATIC_MAX_BYTES);
+    assert.ok(!externalAssets.has(url));externalAssets.set(url,{path:url,assetPath:staticRoute(url,a.sha256),sha256:a.sha256,bytes:a.bytes,body});
+  }
   assert.ok(externalAssets.size<=STATIC_MAX_FILES,"Too many Free static assets");
   const staticPaths = Object.fromEntries([
     ...Object.entries({[zoneFile]:zones, ...districtFiles}).map(([path,body])=>[path, '/assets/'+digest(body)+path]),
@@ -124,7 +146,7 @@ export function build() {
     const sri = createHash("sha256").update(body).digest("base64");
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
-  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published", point_estimates:{oakland:"three impact fees; parcel or point as labeled",chico:"eight selected city components; point only",petaluma:"three selected city components; point only"},
+  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"not-published", municipal_context:{vintage:"2026 TIGER/Line",counties:58,incorporated_places:483,scope:"geographic context only",index_sha256:municipalIndexSHA}, point_estimates:{oakland:"three impact fees; parcel or point as labeled",chico:"eight selected city components; point only",petaluma:"three selected city components; point only"},
     map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])),regional_retail_water_snapshots:RETAIL_SOURCE_KIND,regional_retail_water_snapshot_sha256:Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>[s.id,s.sha256])),regional_retail_water_overlap_sha256:RETAIL_OVERLAPS_SHA256};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),

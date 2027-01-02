@@ -557,8 +557,8 @@
       'Street map unavailable. See the district panel for source verification and overlap status.' : mapMode === 'fallbrook' ?
       'Street map unavailable. See the historical panel for source verification status.' : isWaterMode(mapMode) ?
       (isRetailMode(mapMode)?'Street map unavailable. See the MWDOC regional retail snapshot panel for source review status.':'Street map unavailable. See the drinking-water snapshot panel for source verification status.') :
-      isCityEstimate(mapMode) ? 'Street map unavailable; enter coordinates in the city panel.' : 'Street map unavailable. Enter coordinates to look up an Oakland location.';
-    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterLabel(mapMode)+(isRetailMode(mapMode)?' MWDOC regional retail outline displayed. See snapshot panel.':' drinking-water outline displayed. See snapshot panel.'):isCityEstimate(mapMode)?'Street map unavailable; enter coordinates in the city panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
+      mapMode==='statewide'?'Street map unavailable; enter coordinates in the context panel.':isCityEstimate(mapMode) ? 'Street map unavailable; enter coordinates in the city panel.' : 'Street map unavailable. Enter coordinates to look up an Oakland location.';
+    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterLabel(mapMode)+(isRetailMode(mapMode)?' MWDOC regional retail outline displayed. See snapshot panel.':' drinking-water outline displayed. See snapshot panel.'):mapMode==='statewide'?'Street map unavailable; enter context coordinates.':isCityEstimate(mapMode)?'Street map unavailable; enter coordinates in the city panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
   }
   function noMap() {
     // Clear state before removal: an error event emitted during teardown must
@@ -601,6 +601,7 @@
               current.addLayer({id:mode+'-city-outline',type:'line',source:mode+'-city',layout:{visibility:mapMode===mode?'visible':'none'},paint:{'line-color':'#155f59','line-width':2,'line-dasharray':[3,2]}});
             }
             if(activeCity())current.jumpTo({center:activeCity().scenario.geometry.inside_lnglat,zoom:12});
+            if(mapMode==='statewide')current.jumpTo({center:[-119.7,37.2],zoom:5});
           }
           mapReady = true;
           if (mapMode === 'district') displayDistrictLayer();
@@ -610,7 +611,7 @@
       });
       current.on('render',()=>confirmBoundaryRender(current));
       current.on('idle',()=>confirmBoundaryRender(current));
-      current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); else if(map === current && isCityEstimate(mapMode)) chicoLookup(e.lngLat.lng,e.lngLat.lat); });
+      current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); else if(map === current && isCityEstimate(mapMode)) chicoLookup(e.lngLat.lng,e.lngLat.lat); else if(map===current && mapMode==='statewide') contextLookup(e.lngLat.lng,e.lngLat.lat); });
       current.on('error',e => {
         if(map!==current)return;
         // Basemap tiles may fail independently. A reviewed GeoJSON source
@@ -813,19 +814,20 @@
     }
   }
   function changeMapMode(mode) {
-    if ((!['oakland','district','fallbrook','chico','petaluma'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
-    districtRevision++; clearBoundaryRender();
+    if ((!['oakland','district','fallbrook','chico','petaluma','statewide'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
+    districtRevision++; clearBoundaryRender(); contextReset();
     $('history-details').hidden=true;$('history-legend').hidden=true;clearWaterPanel();
     reset(); // Abort pending Oakland lookups and clear previous calculation.
     mapMode = mode;
     $('oakland-panel').hidden = mode !== 'oakland';
+    if($('context-panel'))$('context-panel').hidden=mode!=='statewide';
     if ($('chico-panel')) { $('chico-panel').hidden = !isCityEstimate(mode); if(isCityEstimate(mode)) initCityPanel(); else chicoReset(); }
     $('district-panel').hidden = mode !== 'district';
     $('history-panel').hidden = mode !== 'fallbrook';
     $('water-panel').hidden = !isWaterMode(mode);
     mapLabel(mode === 'district' ?
       'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' : isWaterMode(mode)?waterPendingLabel(mode):
-      isCityEstimate(mode) ? activeCity()?.scenario.geometry.name+': click a point to check the approximate city outline.' : 'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
+      mode==='statewide'?'California geographic context: click a point, or enter coordinates.':isCityEstimate(mode) ? activeCity()?.scenario.geometry.name+': click a point to check the approximate city outline.' : 'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
     if (!map) mapFallback();
     if (map && mapReady) {
       try {
@@ -835,12 +837,66 @@
         if(CHICO)for(const key of estimateModes)map.setLayoutProperty(key+'-city-outline','visibility', mode===key?'visible':'none');
         if(mode==='oakland')map.jumpTo(oaklandView);
         if(activeCity())map.jumpTo({center:activeCity().scenario.geometry.inside_lnglat,zoom:12});
+        if(mode==='statewide')map.jumpTo({center:[-119.7,37.2],zoom:5});
       } catch { noMap(); }
     }
-    if(mode==='oakland'||isCityEstimate(mode))return;
+    if(mode==='oakland'||isCityEstimate(mode)||mode==='statewide')return;
     if(mode==='fallbrook')void loadHistoryPanel();
     else if(isWaterMode(mode))void loadWaterPanel(mode);
     else void loadDistrictPanel();
+  }
+  let contextRevision=0,contextModule,contextIndex,contextModuleAttempts=0;
+  const contextSHA='6a31a1ce816b1e4bb3f37125523673a50d18acccf276ac174019410b540b3346';
+  function contextReset(){
+    contextRevision++;
+    if(!$('context-panel'))return;
+    $('context-status').textContent='Choose a California point.';
+    $('context-results').replaceChildren();$('context-estimate').hidden=true;
+    if(mapMode==='statewide'){try {marker?.remove();}catch{noMap();}marker=null;}
+  }
+  async function contextLookup(lng,lat){
+    if(mapMode!=='statewide')return;
+    contextReset();const seq=contextRevision,point=[lng,lat];
+    if(!point.every(Number.isFinite)||Math.abs(lng)>180||Math.abs(lat)>90){$('context-status').textContent='Enter valid longitude and latitude.';return;}
+    $('context-lng').value=lng.toFixed(8);$('context-lat').value=lat.toFixed(8);
+    if(map)try{marker=new maplibregl.Marker({color:'#155f59'}).setLngLat(point).addTo(map);if(!map.getBounds().contains(point))map.easeTo({center:point,zoom:9});}catch{noMap();}
+    $('context-status').textContent='Checking source-bound city and county boundaries...';
+    try{
+      if(!contextModule){
+        const retry=contextModuleAttempts++?'?retry='+contextModuleAttempts:'';
+        contextModule=await import((ASSET_PATHS?assetPath('/municipal-context.mjs'):'./municipal-context.mjs')+retry);
+      }
+      if(!contextIndex)contextIndex=await contextModule.verifiedJSON(await districtBytes('/municipal-context-index.json'),contextSHA,35215);
+      const known=new Set(contextIndex.counties.map(c=>c.asset.file));
+      const result=await contextModule.lookupMunicipalContext(contextIndex,point,async file=>{
+        if(!known.has(file))throw Error('Unreviewed context asset');
+        return districtBytes('/'+file);
+      });
+      if(seq!==contextRevision||mapMode!=='statewide')return;
+      $('context-status').textContent=result.reason;
+      for(const entry of [result.city,result.county]){
+        if(!entry)continue;
+        const heading=document.createElement('h2');heading.textContent=entry.name;$('context-results').append(heading);
+        const body=document.createElement('p');body.textContent=entry.schedule_links?.length?'Recorded schedule source(s), not verified applicability or completeness.':'No matched schedule source in the pinned index. Unknown, not zero.';$('context-results').append(body);
+        for(const link of entry.schedule_links||[]){
+          const url=new URL(link.url);if(url.origin!=='https://mfa.amyc.us'||url.pathname!=='/'||url.searchParams.get('view')!=='schedules'||url.searchParams.get('scagency')!==link.agency)continue;
+          const a=document.createElement('a');a.href=url.href;a.textContent=link.agency+' schedules';$('context-results').append(a,document.createElement('br'));
+        }
+      }
+      const cityKey=result.status==='context'&&result.city?(result.city.geoid==='0653000'?'oakland':Object.keys(CHICO||{}).find(key=>CHICO[key].scenario.geoid===result.city.geoid)):null;
+      if(cityKey){
+        const btn=$('context-estimate');btn.hidden=false;btn.textContent='Explore selected '+result.city.name+' impact-fee estimate';
+        // Search results may not contain the selected city. Clear filter first,
+        // then dispatch the regular mode change to preserve the actual state.
+        btn.onclick=()=>{const search=$('map-search');if(search){search.value='';search.dispatchEvent(new Event('input'));}$('map-mode').value=cityKey;$('map-mode').dispatchEvent(new Event('change'));if(cityKey==='oakland')lookup(...point);else chicoLookup(...point);};
+      }
+    }catch{
+      if(seq===contextRevision&&mapMode==='statewide')$('context-status').textContent='Boundary source unavailable or unverified; no city or county determined. Retry point lookup.';
+    }
+  }
+  if($('context-panel')){
+    $('context-locate').onclick=()=>contextLookup($('context-lng').valueAsNumber,$('context-lat').valueAsNumber);
+    for(const id of ['context-lng','context-lat'])$(id).addEventListener('input',contextReset);
   }
   const estimateModes = ['chico','petaluma'];
   const activeCity = () => CHICO?.[mapMode];
