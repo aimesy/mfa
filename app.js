@@ -16,8 +16,7 @@ import {
   fmtUsd, fmtSum, fmtInt, fmtBytes, fmtFy, fyRanges, humanize, scopeSymbol, entityTypeLabel,
   figureLandUse, landUseParam, landUseTree, landUseFilterLabel, matchesLandUse,
   basisLabel, grossNetLabel, roleLabel, statusLabel, publicationTypeLabel,
-  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, scopedFigureRollup, comparePresent, reportedPrimaryAmount as rollupAmount, sumReportedGroups, sumReportedFigures, splitChoice, SEP, SORT_COLUMNS, FIGURE_EXTRA_COLUMNS, feeKey, fyStartYear, searchTerms,
-} from "./lib/model.js";
+  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, scopedFigureRollup, comparePresent, reportedPrimaryAmount as rollupAmount, sumReportedGroups, sumReportedFigures, splitChoice, SEP, SORT_COLUMNS, FIGURE_EXTRA_COLUMNS, feeKey, fyStartYear, searchTerms, sourceMatchingFigures } from "./lib/model.js";
 import {
   categoryLabel, categoryParam, categoryTree, lawLabel, areaLabel, namespaceLabel, NOT_CLASSIFIED,
 } from "./lib/taxonomy.js";
@@ -334,7 +333,7 @@ const state = {
   entity: "",
   eq: "", eagency: "", ecat: "", etype: "", ecounty: "", efy: "", escope: "",
   esort: { ...DEFAULT_ENTITY_SORT },
-  sq: "", sentity: "", sagencytype: "", scat: "", scounty: "", stype: "", sfy: "",
+  sq: "", sentity: "", sagencytype: "", scat: "", scounty: "", stype: "", sfy: "", sfigurefy:"", sscope:"",
   ssort: { ...DEFAULT_SOURCE_SORT },
   dch: "ad", dn: "",
   dsort: { ...DEFAULT_DISTRICT_SORT },
@@ -490,6 +489,8 @@ function readState() {
   state.scounty = cleanChoice(p.get("scounty"));
   state.stype = cleanChoice(p.get("stype"), undefined, sourceTypeNorm);
   state.sfy = cleanChoice(p.get("sfy"), fyPart);
+  state.sfigurefy=cleanChoice(p.get("sfigurefy"),fyPart);
+  state.sscope=cleanChoice(p.get("sscope"),v=>Boolean(landUseParam(v)),landUseParam);
   state.ssort = parseSort(p.get("ssort"), DEFAULT_SOURCE_SORT, SOURCE_SORTS);
   state.dch = p.get("dch") === "sd" ? "sd" : "ad";
   state.dn = cleanChoice(p.get("dn"), (v) => v !== NONE && seatPart(state.dch === "sd" ? 40 : 80)(v), seatNorm).split(SEP)[0];
@@ -572,7 +573,7 @@ function stateParams({ pinRef = false } = {}) {
       put("fsort", sortParam(state.fsort, DEFAULT_FEE_SORT));
     }
   } else if (state.view === "sources") {
-    put("sq", state.sq); put("sentity", state.sentity); put("sagencytype",state.sagencytype); put("scat",state.scat); put("scounty",state.scounty); put("stype", state.stype); put("sfy", state.sfy);
+    put("sq", state.sq); put("sentity", state.sentity); put("sagencytype",state.sagencytype); put("scat",state.scat); put("scounty",state.scounty); put("stype", state.stype); put("sfy", state.sfy); put("sfigurefy",state.sfigurefy); put("sscope",state.sscope);
     put("ssort", sortParam(state.ssort, DEFAULT_SOURCE_SORT));
   } else if (state.view === "districts") {
     put("q",f.q); put("type",f.type); put("county",f.county); put("cat",f.cat); put("scope",f.scope); put("fy",f.fy); put("entity",f.entity);
@@ -1060,20 +1061,27 @@ const TABS = {
   },
   sources: {
     label: "Sources",
-    filter: () => ({ sq: state.sq, sentity: state.sentity, sagencytype:state.sagencytype, scat:state.scat, scounty:state.scounty, stype: state.stype, sfy: state.sfy, ad: state.ad, sd: state.sd }),
+    filter: () => ({ sq: state.sq, sentity: state.sentity, sagencytype:state.sagencytype, scat:state.scat, scounty:state.scounty, stype: state.stype, sfy: state.sfy, sfigurefy:state.sfigurefy, sscope:state.sscope, ad: state.ad, sd: state.sd }),
     rows: (f) => sourceMatches(f),
     set: (k, v) => { state[k] = v; },
-    clear: () => { state.sq = ""; state.sentity = ""; state.sagencytype=""; state.scat=""; state.scounty=""; state.stype = ""; state.sfy = ""; },
+    clear: () => { state.sq = ""; state.sentity = ""; state.sagencytype=""; state.scat=""; state.scounty=""; state.stype = ""; state.sfy = ""; state.sfigurefy=""; state.sscope=""; },
     agency: (s) => sourceWhere(s),
-    boxes: ["sentity","sagencytype","scounty","scat","stype","sfy"],
-    tags: ["sentity","sagencytype","scounty","scat","stype","sfy"],
+    boxes: ["sentity","sagencytype","scounty","scat","sscope","sfigurefy","stype","sfy"],
+    tags: ["sentity","sagencytype","scounty","scat","sscope","sfigurefy","stype","sfy"],
     defs: {
       sagencytype:{label:"Entity type",value:s=>sourceWhere(s)[1]?.type,text:noneText(entityTypeLabel)},
-      scat: {...categoryDef(s=>relatedSourceFigures(s).map(f=>f.cat)), note:"Categories from the figures matched to each publication. Unindexed publications are not assigned a category."},
+      scat: {...categoryDef(s=>sourceMatchingFigures(model,s,{scope:state.sscope,fy:state.sfigurefy}).map(f=>f.cat)), note:"Categories of linked primary collection figures matching the other figure filters. Unindexed publications have no category evidence."},
+      sscope:{label:"Land use",tree:true,sort:"given",preserveParentSelection:true,text:landUseFilterLabel,
+        note:"Land use of linked primary collection figures, not the entire publication. All selected figure filters must match the same figure.",
+        options: rows=>landUseTree(rows,s=>sourceMatchingFigures(model,s,{cat:state.scat,fy:state.sfigurefy}).map(f=>f.landUse),state.sscope,{supported:model.sources})},
+      sfigurefy:{label:"Figure fiscal year",sort:"num",text:noneText(fmtFy,"(not recorded on figure)"),
+        note:"Fiscal year of linked primary collection figures. Covers is the publication's separately stated coverage period.",
+        options: rows=>facetOptions(rows.filter(s=>sourceMatchingFigures(model,s,{cat:state.scat,scope:state.sscope}).length),
+          s=>sourceMatchingFigures(model,s,{cat:state.scat,scope:state.sscope}).map(f=>f.fy || NONE),noneText(fmtFy,"(not recorded on figure)"))},
       scounty:{label:"County",value:s=>sourceWhere(s)[1]?.county,text:noneText(v=>v)},
       sentity: { label: "Jurisdiction", many: true, value: (s) => s.receiving_entity, text: (v) => v },
       stype: { label: "Publication type", value: sourceType, text: noneText((v) => v) },
-      sfy: { label: "Covers", sort: "num", value: (s) => coversYears(s), text: noneText(fmtFy, "(no year named)") },
+      sfy: { label: "Covers", sort: "num", value: (s) => coversYears(s), text: noneText(fmtFy, "(no year named)"), note:"Period named by the publication, separate from the fiscal year on a linked primary figure." },
     },
   },
   coverage: {
@@ -1372,7 +1380,7 @@ function renderAll() {
   renderTabs();
   renderToolbar();
   const ck = JSON.stringify([state.view, state.filters, state.sort, state.page, state.pageSize, state.entity, state.ad, state.sd, Boolean(districts),
-    state.eq, state.eagency, state.ecat, state.etype, state.ecounty, state.efy, state.escope, state.esort, state.sq, state.sentity, state.sagencytype,state.scat,state.scounty,state.stype, state.sfy, state.ssort,
+    state.eq, state.eagency, state.ecat, state.etype, state.ecounty, state.efy, state.escope, state.esort, state.sq, state.sentity, state.sagencytype,state.scat,state.scounty,state.stype, state.sfy,state.sfigurefy,state.sscope,state.ssort,
     state.fee, state.fq, state.fcat, state.ftype, state.fcounty, state.fentity, state.ffy, state.fscope, state.fsort,
     state.statsYears, state.cyr, state.ccls, state.ctype, state.ccounty, state.cagency, state.cq, state.cstat, state.csort, state.cpage,
     state.dch, state.dn, state.dsort, state.dpsort,
@@ -2558,16 +2566,20 @@ function sourceTypeNorm(v) {
   return v !== NONE && /^[a-z0-9_]+$/.test(v) ? publicationTypeLabel(v) : v;
 }
 
-function relatedSourceFigures(s) {return [...(model.figuresBySource.get(s._docKey)||[])];}
+function sourceFigureAxes(f) {return {cat:f.scat||"",scope:f.sscope||"",fy:f.sfigurefy||""};}
+const sourceFigureActive=axes=>Object.values(axes).some(Boolean);
+const sourceFigureCount=(s,axes)=>sourceFigureActive(axes)?sourceMatchingFigures(model,s,axes).length:s._figures;
+const SOURCE_SCOPE_NOTE="Category, Land use and Figure fiscal year match the same linked primary collection figure (including restatements). Figures counts those matches; pages, size and fund rows describe whole publications. Covers is the publication's stated period. Unindexed publications have no figure-scope evidence.";
 
 function sourceMatches(f) {
   const q = (f.sq || "").trim().toLowerCase();
   const inDistricts = districtTest(f);
+  const axes=sourceFigureAxes(f), scoped=sourceFigureActive(axes);
   return model.sources.filter((s) => (!f.sentity || matchesChoice(f.sentity, s.receiving_entity)) &&
     (!f.sagencytype || matchesChoice(f.sagencytype, sourceWhere(s)[1]?.type || "")) &&
     (!f.scounty || matchesChoice(f.scounty, sourceWhere(s)[1]?.county || "")) &&
     (!f.stype || matchesChoice(f.stype, sourceType(s))) &&
-    (!f.scat || relatedSourceFigures(s).some(fig=>matchesCategory(f.scat,fig.cat))) &&
+    (!scoped || sourceMatchingFigures(model,s,axes).length>0) &&
     (!f.sfy || coversMatch(f.sfy, s)) &&
     (!q || s._search.includes(q)) &&
     (!inDistricts || inDistricts(...sourceWhere(s))));
@@ -2577,9 +2589,11 @@ function sourceRows(f = TABS.sources.filter()) {
   let list = sourceMatches(f);
   const { col, dir } = state.ssort;
   const d = dir === "asc" ? 1 : -1;
+  const axes=sourceFigureAxes(f);
+  const counts=col === "figures" ? new Map(list.map(s=>[s,sourceFigureCount(s,axes)])) : null;
   const key = {
     agency: (s) => s.receiving_entity, title: (s) => s.publication_title, type: (s) => s.publication_type,
-    fy: (s) => s.covers_fiscal_year, pages: (s) => s._pages || 0, bytes: (s) => s._bytes || 0, figures: (s) => s._figures, fundRows: (s) => s._fundRows || 0,
+    fy: (s) => s.covers_fiscal_year, pages: (s) => s._pages || 0, bytes: (s) => s._bytes || 0, figures: (s) => counts.get(s), fundRows: (s) => s._fundRows || 0,
   }[col];
   list = [...list].sort((a, b) => {
     const x = key(a);
@@ -2593,10 +2607,12 @@ function sourceRows(f = TABS.sources.filter()) {
 function sourcesTable(list, { compact = false, sortable = false } = {}) {
   const s = state.ssort;
   const onSort = (col) => { state.ssort = toggleSort(state.ssort, col, NUMERIC_SORTS.has(col)); update(); };
+  const axes=sortable?sourceFigureAxes(TABS.sources.filter()):{};
   const th = (label, col, cls = "", filter = "") => (sortable ? sortHeader(label, col, s, onSort, cls, filter && boxSpec("sources", filter)) : el("th", { scope: "col", class: cls }, el("span", { class: "col-label", text: label })));
   const body = el("tbody");
   for (const src of list) {
     const off = officialUrl(src.official_source_url);
+    const count=sourceFigureCount(src,axes);
     const accounts = src._accounts;
     const accountTitle = accounts?.map(a => a.name + " • " + fmtInt(a.primary) + " primary of " + fmtInt(a.records) + " fund rows").join("\n");
     body.append(el("tr", {
@@ -2610,11 +2626,11 @@ function sourcesTable(list, { compact = false, sortable = false } = {}) {
       el("td", { class: "col-fy", text: fmtFy(src.covers_fiscal_year) }),
       el("td", { class: "num", text: src._pages ? fmtInt(src._pages) : "" }),
       el("td", { class: "num", text: fmtBytes(src._bytes) }),
-      el("td", { class: "num" }, src._figures ? el("a", {
-        href: figuresHref({ source: src._docKey, sort: "page.asc" }),
-        title: "Show these figures in table",
-        onclick: (ev) => { ev.preventDefault(); showSourceFigures(src._docKey); },
-        text: fmtInt(src._figures),
+      el("td", { class: "num" }, count ? el("a", {
+        href: figuresHref({ source: src._docKey, ...axes, sort: "page.asc" }),
+        title: sourceFigureActive(axes)? "Show matching figures ("+fmtInt(src._figures)+" linked in total)" : "Show these figures in table",
+        onclick: (ev) => { ev.preventDefault(); showSourceFigures(src._docKey,axes); },
+        text: fmtInt(count),
       }) : "0"),
       model.accountSources ? el("td", { class: "num" },
         !accounts ? "—" : accounts.length === 1 ? el("a", {
@@ -2644,9 +2660,9 @@ function sourcesTable(list, { compact = false, sortable = false } = {}) {
     body));
 }
 
-function showSourceFigures(sourceId) {
+function showSourceFigures(sourceId,axes={}) {
   state.view = "figures";
-  state.filters = { ...FIGURE_FILTERS, source: sourceId };
+  state.filters = { ...FIGURE_FILTERS, ...axes, source: sourceId };
   state.sort = { col: "page", dir: "asc" };
   state.page = 1;
   state.entity = "";
@@ -2661,6 +2677,7 @@ function renderSources(content) {
       el("span", { class: "count" }, countOf(list.length, model.sources.length, "publication", filtersActive(TABS.sources.filter())), ` · ${fmtInt(files)} distinct PDF${files === 1 ? "" : "s"} · ${fmtInt(pages)} pages`),
       el("span", { class: "active-filters" }, searchTag(state.sq, () => setFilter("sources", "sq", "")), boxTags("sources")),
       districtNote()),
+    el("p",{class:"note",text:SOURCE_SCOPE_NOTE}),
     model.accountSources ? el("p", { class: "note", text: "Fund rows include repeat appearances in the same or later reports. The Funds tab uses primary entries. Several publications can share one PDF." }) : null,
     sourcesTable(list, { sortable: true }),
   );
@@ -5364,15 +5381,17 @@ async function tabExport(view, { page = true } = {}) {
     };
   }
   if (view === "sources") {
+    const filters=TABS.sources.filter(), axes=sourceFigureAxes(filters);
     return {
-      view, label: "Sources", base: "sources", rows: sourceRows(), agency: (s) => sourceWhere(s), filters: words,
+      view, label: "Sources", base: "sources", rows: sourceRows(filters), agency: (s) => sourceWhere(s), filters: words, note:SOURCE_SCOPE_NOTE,
       columns: [
         { key: "agency", label: "Agency", value: (s) => s.receiving_entity },
         { key: "title", label: "Publication", kind: "link", value: (s) => officialLink(s.publication_title, s.official_source_url) },
         { key: "type", label: "Type", value: (s) => publicationTypeLabel(s.publication_type) },
         { key: "covers", label: "Covers", value: (s) => coversYears(s).map(fmtFy).join(", ") || s.covers_fiscal_year },
         { key: "pages", label: "Pages", kind: "int", value: (s) => s._pages },
-        { key: "figures", label: "Figures", kind: "int", value: (s) => s._figures },
+        { key: "figures", label: "Linked figures (all)", kind: "int", value: (s) => s._figures },
+        {key:"matching_figures", label:"Matching figures",kind:"int",value:s=>sourceFigureCount(s,axes)},
         ...(model.accountSources ? [{ key: "fund_rows", label: "Fund rows", kind: "int", value: s => s._fundRows ?? null }] : []),
         { key: "source", label: "Source id", kind: "link", value: (s) => siteLink(s.source_id, { view: "sources", doc: s._docKey }) },
       ],
@@ -5387,6 +5406,7 @@ async function tabExport(view, { page = true } = {}) {
         { key: "pages", value: (s) => s._pages },
         { key: "bytes", value: (s) => s._bytes },
         { key: "figures", value: (s) => s._figures },
+        {key:"matching_figures",value:s=>sourceFigureCount(s,axes)},
         ...(model.accountSources ? [{ key: "fund_rows", value: (s) => s._fundRows ?? "" }] : []),
         { key: "official_source_url", value: (s) => officialUrl(s.official_source_url) || "" },
         { key: "retrieved_utc", value: (s) => s.retrieved_utc },

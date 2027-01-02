@@ -427,3 +427,5 @@ await import("./coverage-review.test.mjs");
 await import("./municipal-release-coverage.test.mjs");
 await import("./districts.test.mjs");
 await import("./viewer-evidence-switch.test.mjs");
+
+await import("./source-figure-scope.test.mjs");
