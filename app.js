@@ -941,7 +941,7 @@ const latestPrimary = fee => (model.feeByKey.get(fee.id) || fee).figures.at(-1).
 const feeProgram = fee => (model.feeByKey.get(fee.id) || fee).figures.at(-1).program;
 const rollupYearsDef = {label:"Fiscal year", sort:"num", value:r=>r.yearList.map(y=>y||NONE), text:noneText(fmtFy)};
 function rollupScopeNote(...axisValues) {
-  if (!axisValues.some(Boolean)) return null;
+  if (!axisValues.some(Boolean)) return document.createDocumentFragment();
   return el("p", {class:"year-guide", text:"Sums use matching primary figures from collection reports. They are not official totals or fees assessed on permits."});
 }
 function rollupLandUseDef(rows, key) {
@@ -2719,6 +2719,11 @@ function filterLink(text, filters) {
   if (filters.cat && state.filters.cat) {
     const sameGroup = splitChoice(state.filters.cat).filter(cat => cat.split("/")[0] === filters.cat);
     if (sameGroup.length) scope.cat = sameGroup.join(SEP);
+  }
+  if (filters.scope && state.filters.scope) {
+    const sameGroup = splitChoice(state.filters.scope)
+      .map(landUseParam).filter(k => k && k.split("/")[0] === filters.scope);
+    if (sameGroup.length) scope.scope = sameGroup.join(SEP);
   }
   return el("a", {
     href: figuresHref(scope), text,

@@ -658,6 +658,32 @@ try {
   await page.waitForSelector(".filter-tag");
   assert.equal((await page.locator(".result-bar .count strong").innerText()).replace(/,/g, ""), catCount);
 
+  // A Stats parent row must retain explicitly selected land-use leaves
+  // when it drills down to Figures, rather than broadening to the parent.
+  const landLeaf = primary.map(figureLandUse).find(k =>
+    primary.some(r => figureLandUse(r).split("/")[0] === k.split("/")[0] && figureLandUse(r) !== k));
+  if (landLeaf) {
+    await page.goto(`${base}&view=stats&statsYears=all&scope=${encodeURIComponent(landLeaf)}`);
+    const land = page.locator(".stats-cols .stats-block").filter({
+      has: page.getByRole("heading", {name:"Land use",exact:true})
+    }).locator("tbody tr").first();
+    await land.waitFor();
+    const expected = (await land.locator("td").nth(1).innerText()).replace(/,/g,"");
+    assert.equal(new URL(await land.locator("a").getAttribute("href"),page.url()).searchParams.get("scope"),landLeaf);
+    await land.locator("a").click();
+    await page.waitForSelector(".figures-grid");
+    assert.equal(new URL(page.url()).searchParams.get("scope"),landLeaf);
+    assert.equal((await page.locator(".result-bar .count strong").innerText()).replace(/,/g,""),expected);
+  }
+
+  // Native append(null) used to render a bare "null" after the result bar.
+  for (const [view, grid] of [["entities",".entities-grid"],["fees",".fees-grid"]]) {
+    await page.goto(`${base}&view=${view}`);
+    await page.waitForSelector(grid);
+    assert.equal(await page.locator("#content").evaluate(node =>
+      [...node.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim() === "null")), false);
+  }
+
   // Funds: an agency in the list opens its accounts.
   await page.goto(`${base}&view=funds`);
   const fundLink = page.locator('.funds-view tbody a[href*="fa="]').first();
