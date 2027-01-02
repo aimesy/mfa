@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "a7c50d1e6d6ec00781ad3cd7d9cc146f672ccc8a",
+    "manifest_sha256": "69fdb9f00fa86574e93913bab682deebd1c5bba5ba23255baa87f876f1084c84",
+    "schedule_csv_sha256": "b1120c52294245b47f95c63ce5bf174d686ed85c7ed55ede467a054c5f7910ad"
+  },
+  "cities": [
+    {
+      "geoid": "0627000",
+      "agency": "City of Fresno",
+      "geometry": {
+        "name": "Fresno",
+        "geoid": "0627000",
+        "source": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip",
+        "source_zip_sha256": "4f1475be8db892b1d4894011846c5c857fe445bf876e470003170cd333d68032",
+        "source_member_sha256": {
+          "tl_2026_06_place.shp": "9fd3070effe253be88865f50844de2e9444117a5cdf68ad860dc967a57ec44ca",
+          "tl_2026_06_place.dbf": "254081db19b8de3141e7836c2b9ab2d9e356ec3d07deb86e67d35d4db73627f9",
+          "tl_2026_06_place.shx": "6b3f51f710e188b70fa6c6a184ac030b4622f2c6c58baaae448dfbde16f3c0d6",
+          "tl_2026_06_place.prj": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+          "tl_2026_06_place.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+        },
+        "source_crs": "EPSG:4269",
+        "output_crs": "EPSG:4326",
+        "no_simplification": true,
+        "approximate_city_boundary_not_parcel_or_zoning": true,
+        "geometry_file": "0627000.geojson",
+        "geometry_sha256": "1bbd8c205e0db26203547de67af8d52c16be529d36627c827cd9f762221bc18f",
+        "geometry_bytes": 142358,
+        "inside_lnglat": [
+          -119.7961839,
+          36.7826971
+        ],
+        "outside_lnglat": [
+          -119.984397,
+          36.612680000000005
+        ],
+        "inside_boundary_distance_m": 712.65
+      },
+      "scenario": "Selected municipal impact-fee components only",
+      "eligibility": "New detached market-rate single-family dwelling(s) on vacant land; no ADU, demolition, prior use, mixed use, affordable housing, infill or other waiver/reduction, credits, deferral or vested permit; qualifying maps filed after Aug 30 2005, developments after Nov 27 2005. Citywide single-family rates, no Quimby assumption. Point inside approximate city outline does not establish parcel or eligibility; user must affirm.",
+      "start_date": "2026-07-01",
+      "review_window_end": "2027-06-30",
+      "end_note": "Exact issuer planning and police links plus PDF SHA verified Jan 2; each selected line explicitly annual July 1 adjustment, hence FY26-27 window not legal repeal.",
+      "components": [
+        {
+          "schedule_row_id": "fresno-9d753aefcdd2-p54-001",
+          "name": "Fire Impact Fee - Citywide",
+          "cents_per_dwelling_unit": 228613,
+          "source_id": "fresno-9d753aefcdd2",
+          "source_sha256": "9d753aefcdd2d080f4950ef5b05463712a92088c740c074a14d5a7f40f87a18e",
+          "official_source_url": "https://www.fresno.gov/wp-content/uploads/2026/07/MFS-Planning_593_CPI_CPI-UGM_CPI-Parking-ED-2026.07.01-10w1657.pdf",
+          "physical_pdf_page": 54,
+          "printed_page": "129",
+          "printed_row": "Single family residential / per unit 2,286.13",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.fresno.gov/finance/budget/",
+            "capture_sha256": "eee189a1477544a644e1bc4d16380e5dc25557c3d7cfb6ae9ac4a8bf48be234b"
+          }
+        },
+        {
+          "schedule_row_id": "fresno-9d753aefcdd2-p55-park-1-1",
+          "name": "Park Facility Impact Fee - Citywide",
+          "cents_per_dwelling_unit": 356778,
+          "source_id": "fresno-9d753aefcdd2",
+          "source_sha256": "9d753aefcdd2d080f4950ef5b05463712a92088c740c074a14d5a7f40f87a18e",
+          "official_source_url": "https://www.fresno.gov/wp-content/uploads/2026/07/MFS-Planning_593_CPI_CPI-UGM_CPI-Parking-ED-2026.07.01-10w1657.pdf",
+          "physical_pdf_page": 55,
+          "printed_page": "130",
+          "printed_row": "Single Family Dwelling 3,567.78 1,542.77 5,110.55",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.fresno.gov/finance/budget/",
+            "capture_sha256": "eee189a1477544a644e1bc4d16380e5dc25557c3d7cfb6ae9ac4a8bf48be234b"
+          }
+        },
+        {
+          "schedule_row_id": "fresno-9d753aefcdd2-p56-018",
+          "name": "Traffic Signal Mitigation Impact Fees",
+          "cents_per_dwelling_unit": 76239,
+          "source_id": "fresno-9d753aefcdd2",
+          "source_sha256": "9d753aefcdd2d080f4950ef5b05463712a92088c740c074a14d5a7f40f87a18e",
+          "official_source_url": "https://www.fresno.gov/wp-content/uploads/2026/07/MFS-Planning_593_CPI_CPI-UGM_CPI-Parking-ED-2026.07.01-10w1657.pdf",
+          "physical_pdf_page": 56,
+          "printed_page": "131",
+          "printed_row": "Single Family Residential / per Single Family Dwelling Unit 762.39",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.fresno.gov/finance/budget/",
+            "capture_sha256": "eee189a1477544a644e1bc4d16380e5dc25557c3d7cfb6ae9ac4a8bf48be234b"
+          }
+        },
+        {
+          "schedule_row_id": "fresno-a214b95dbab9-p2-police-1",
+          "name": "Police Facilities Impact Fee - Citywide",
+          "cents_per_dwelling_unit": 94847,
+          "source_id": "fresno-a214b95dbab9",
+          "source_sha256": "a214b95dbab94ac47f6927deadc22ee2d70822e7fce6b12379c29f1d1eafdaf2",
+          "official_source_url": "https://www.fresno.gov/wp-content/uploads/2026/12/599-MFS-Police-Upload-10w1955.pdf",
+          "physical_pdf_page": 2,
+          "printed_page": "145",
+          "printed_row": "Single Family Resident / per unit | 948.47",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.fresno.gov/finance/budget/",
+            "capture_sha256": "eee189a1477544a644e1bc4d16380e5dc25557c3d7cfb6ae9ac4a8bf48be234b"
+          }
+        }
+      ],
+      "subtotal_cents_per_unit": 756477,
+      "worked_examples": [
+        {
+          "units": 1,
+          "subtotal_cents": 756477
+        },
+        {
+          "units": 2,
+          "subtotal_cents": 1512954
+        }
+      ],
+      "not_included": "Quimby/land dedication ($1,542.77 printed, conditional; do not add printed total), acreage regional/new growth street alternatives, UGM zones, utilities, schools, regional, building and inspections, credits/exemptions, all other fees; not total development cost.",
+      "actual_assessment": null
+    }
+  ]
+}

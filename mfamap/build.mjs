@@ -123,14 +123,28 @@ export function build() {
     assert.match(mode,/^[a-z][a-z-]+$/);
     const raw=read(r.scenario_file), geo=read(r.geometry_file);
     assert.equal(digest(raw),r.scenario_sha256); assert.equal(digest(geo),r.geometry_sha256);
-    const scenarios=JSON.parse(raw).cities, boundary=JSON.parse(geo);
+    const obj=JSON.parse(raw), scenarios=obj.cities||[obj.city], boundary=JSON.parse(geo);
     assert.equal(scenarios.length,1);
     const scenario=scenarios[0];
     assert.equal(scenario.geoid,boundary.features[0].properties.GEOID);
     assert.equal(scenario.geometry.geometry_sha256,r.geometry_sha256);
     assert.equal(scenario.actual_assessment,null);
-    assert.ok(scenario.components.length>0);
-    assert.equal(scenario.components.reduce((sum,row)=>{assert.ok(Number.isSafeInteger(row.cents_per_dwelling_unit)&&row.cents_per_dwelling_unit>0);return sum+row.cents_per_dwelling_unit;},0),scenario.subtotal_cents_per_unit);
+    function validateRows(rows,subtotal){
+      assert.ok(Array.isArray(rows)&&rows.length>0);
+      assert.equal(rows.reduce((sum,row)=>{assert.ok(Number.isSafeInteger(row.cents_per_dwelling_unit)&&row.cents_per_dwelling_unit>0);assert.match(row.source_sha256,/^[a-f0-9]{64}$/);assert.match(row.official_source_url,/^https:\/\//);assert.ok(Number.isSafeInteger(row.physical_pdf_page)&&row.physical_pdf_page>0&&row.printed_row);return sum+row.cents_per_dwelling_unit;},0),subtotal);
+      assert.equal(new Set(rows.map(row=>row.name)).size,rows.length);
+    }
+    if(scenario.bands){
+      assert.equal(obj.schema_version,2);
+      assert.equal(scenario.bands.length,30);
+      assert.equal(scenario.held_endpoint_rows.length,2);
+      scenario.bands.forEach((band,i)=>{
+        assert.equal(band.min_unit_sf,1001+i*50);assert.equal(band.max_unit_sf,1050+i*50);
+        assert.deepEqual(band.components.map(row=>row.name),['Park DIF','Library DIF','Mobility DIF']);
+        assert.ok(band.components.every(row=>row.source_sha256===scenario.source_sha256));
+        validateRows(band.components,band.subtotal_cents_per_unit);
+      });
+    }else validateRows(scenario.components,scenario.subtotal_cents_per_unit);
     return [mode,{scenario,boundary}];
   }));
   assert.equal(new Set(Object.values(cityEstimates).map(r=>r.scenario.geoid)).size,Object.keys(cityEstimates).length);
@@ -161,7 +175,7 @@ export function build() {
     const sri = createHash("sha256").update(body).digest("base64");
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
-  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"no-rehosted-ledger", observed_permit_fees:{ventura:"live exact public unique APN/permit joins; individual observed fee entries, no payment or total inference"}, municipal_context:{vintage:"2026 TIGER/Line",counties:58,incorporated_places:483,scope:"geographic context only",index_sha256:municipalIndexSHA}, point_estimates:{oakland:"three impact fees; parcel or point as labeled",...Object.fromEntries(Object.entries(cityEstimates).map(([mode,{scenario}])=>[mode,scenario.components.length+" selected city components; point only"]))},
+  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"no-rehosted-ledger", observed_permit_fees:{ventura:"live exact public unique APN/permit joins; individual observed fee entries, no payment or total inference"}, municipal_context:{vintage:"2026 TIGER/Line",counties:58,incorporated_places:483,scope:"geographic context only",index_sha256:municipalIndexSHA}, point_estimates:{oakland:"three impact fees; parcel or point as labeled",...Object.fromEntries(Object.entries(cityEstimates).map(([mode,{scenario}])=>[mode,(scenario.bands?scenario.bands[0].components.length+" selected city components; one dwelling, 1001–2500 whole sq ft":scenario.components.length+" selected city components; point only")]))},
     map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])),regional_retail_water_snapshots:RETAIL_SOURCE_KIND,regional_retail_water_snapshot_sha256:Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>[s.id,s.sha256])),regional_retail_water_overlap_sha256:RETAIL_OVERLAPS_SHA256};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),

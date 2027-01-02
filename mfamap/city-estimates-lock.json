@@ -34,5 +34,17 @@
     "scenario_sha256": "e8ef86933bb241a803ff68068b4f1976de9dac7f8dcb62fb34142d9d644f8003",
     "geometry_file": "0600394.geojson",
     "geometry_sha256": "39997e79189735afb713fa6cce821442c301cd59e51280f95d9c121f6d00b49e"
+  },
+  "fresno": {
+    "scenario_file": "fresno-scenario.json",
+    "scenario_sha256": "6029ad47a6e2dad5538491562bcacd66c287d8bb1284fd235f07e5a472d57dfe",
+    "geometry_file": "0627000.geojson",
+    "geometry_sha256": "1bbd8c205e0db26203547de67af8d52c16be529d36627c827cd9f762221bc18f"
+  },
+  "san-diego": {
+    "scenario_file": "san-diego-bands.json",
+    "scenario_sha256": "966dc724edad901e82286bd24c6c7ce5f7b38f01db2541507812483a97587c09",
+    "geometry_file": "0666000.geojson",
+    "geometry_sha256": "901b66055f5106955e49ac4761e8a25a8defa3a1a855560eeaaee07186ad56a2"
   }
 }
