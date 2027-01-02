@@ -1743,6 +1743,24 @@ if (contractPath && existsSync(contractPath)) {
   const records = confirmations => scheduleCoverage(roster,[archived,current],now,confirmations).records;
   assert.deepEqual(records(declared).map(scheduleCoverageStatus),["current","current","absent"]);
   assert.deepEqual(records(empty).map(scheduleCoverageStatus),["other","current","absent"]);
+  const expired = {...listing,valid_through:"2026-12-23"};
+  const stale=records([expired])[0];
+  assert.equal(scheduleCoverageStatus(stale),"recheck");
+  assert.equal(stale.dated,0);
+  assert.equal(stale.recheckRates,1);
+  assert.equal(stale.recheckListings.size,1);
+  // A new exact observation proves current without changing printed dates.
+  assert.equal(scheduleCoverageStatus(records([expired,listing])[0]),"current");
+  assert.equal(records([expired,listing])[0].recheckRates,undefined);
+  // Mismatched scope and expired underlying rate never earn recheck provenance.
+  for(const edit of [{schedule_row_ids:["wrong"]},{fee_program:"Wrong"},{required_page:17},{required_effective_date:"2020-01-01"}]) {
+    const r=records([{...expired,...edit}])[0];
+    assert.equal(scheduleCoverageStatus(r),"other");
+    assert.equal(r.recheckRates,undefined);
+  }
+  const ended=scheduleCoverage(roster,[{...archived,end_date:"2026-12-23"}],now,[expired]).records[0];
+  assert.equal(scheduleCoverageStatus(ended),"other");
+  assert.equal(ended.recheckRates,undefined);
   assert.deepEqual(records(unavailable).map(scheduleCoverageStatus),["currentness_unknown","current","absent"]);
   assert.deepEqual(records(unavailable).map(r=>r.rates),[1,1,0]); // printed rates preserved
   assert.deepEqual(records(unavailable).map(r=>r.dated),[0,1,0]); // positive dated lower bound preserved
@@ -1769,6 +1787,29 @@ if (contractPath && existsSync(contractPath)) {
   assert.equal(result.records[0].dated,1);
   assert.deepEqual([...current],[ordinary.schedule_row_id]);
   assert.equal(rate.rate,"10539.11");
+}
+
+// Los Banos 2026 July-start Exhibit A: a 2026 edition is not a December
+// expiry. Exact source binding only; no inferred rate carry to the next FY.
+{
+  const {scheduleCoverage}=await import("../lib/schedules.js");
+  const roster=[{name:"Los Banos city",county:"Merced",type:"city",cls:"municipal"}];
+  const row={agency:"City of Los Banos",county:"Merced",entity_type:"city",
+    rate_status:"adopted",rate:"10",basis:"per_unit",fee_program:"Parks",review_status:"verified",
+    source_id:"los-banos-75ad868bd785",
+    source_sha256:"75ad868bd785a392992c902187d8785a2a0be69392e22eeb164659fb7156e320",
+    official_source_url:"https://losbanos.org/wp-content/uploads/2026/07/Fee-Table-2026.pdf",
+    physical_pdf_page:"1",schedule_row_id:"test-los-banos",effective_date:"2026-07-01",end_date:"",
+    date_as_printed:"2026 Adjusted Development Impact Fees • July 1, 2026",
+    adopting_instrument:"City Council Resolution No. 7082, approved April 15, 2026."};
+  const check=(day,edit={})=>scheduleCoverage(roster,[{...row,...edit}],day).records[0].dated;
+  assert.equal(check("2026-12-31"),1);
+  assert.equal(check("2027-01-02"),1);
+  assert.equal(check("2027-06-30"),1);
+  assert.equal(check("2027-07-01"),0);
+  for (const edit of [{source_id:"wrong"},{source_sha256:"a".repeat(64)},
+    {physical_pdf_page:"2"},{adopting_instrument:"Wrong resolution"},{official_source_url:"https://example.gov/"}])
+    assert.equal(check("2027-01-02",edit),0);
 }
 
 console.log("schedules tests passed");
