@@ -45,11 +45,11 @@ import { municipalReleaseCoverage, municipalYearIndex } from "./lib/municipal-re
 import { renderFeeSummaryTables } from "./lib/fee-summary.js";
 import { fiscalFeeTotals, renderFiscalFeeTotals } from "./lib/fiscal-fee-totals.js";
 import { captureSharedScope, decodeSharedScope, applySharedScope, putSharedScope, unsupportedSharedScope, dropUnavailableSharedScope } from "./lib/shared-scope.js";
+import { resolveImmutableReleaseRef, markRefTransportFailure } from "./lib/release-ref.js";
 
 // ============================================================ CONFIG
 
 const REPO = "aimesy/mfa-data";
-const DEFAULT_BRANCH = "main";
 // The release Worker (worker/): /<ref>/<path> mirrors the repository's raw
 // files, /releases/download/<tag>/<name> its release assets, and /ref answers
 // the commit at main.
@@ -229,13 +229,27 @@ function ensureSession(fresh = false) {
 // the one it has and the check runs only when the Worker asks. `timeout`
 // (ms) applies to each request, not to the check between them. A refusal
 // (401 again, 403, 429) throws the Worker's own message.
-async function dataFetch(url, { timeout, ...init } = {}) {
+async function dataFetch(url, { timeout, readRefText=false, ...init } = {}) {
   if (cfg.local) return fetch(url, init);
-  const get = () => {
+  const get = async () => {
     if (!timeout) return fetch(url, { ...init, credentials: "include" });
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeout);
-    return fetch(url, { ...init, signal: ctrl.signal, credentials: "include" }).finally(() => clearTimeout(timer));
+    try {
+      const res=await fetch(url, { ...init, signal:ctrl.signal, credentials:"include" });
+      if(!readRefText)return res;
+      // Keep the ref body (not only the headers) inside the deadline. An
+      // explicit policy refusal retains its status and headers even if its
+      // error body cannot be read; normal 401 session handling is below.
+      let text;
+      try{text=await res.text();}
+      catch(err){if(![401,403,429].includes(res.status))throw err;text="";}
+      return {status:res.status,ok:res.ok,headers:res.headers,text:async()=>text};
+    }catch(err){
+      // This is only the direct fetch/body; errors from ensureSession
+      // below must not be mistaken for ref transport errors.
+      throw readRefText?markRefTransportFailure(err):err;
+    }finally{clearTimeout(timer);}
   };
   // A check under way sets the cookie this request needs.
   if (sessionPromise) await sessionPromise.catch(() => {});
@@ -256,18 +270,9 @@ setDataFetch(dataFetch);
 
 async function resolveRef() {
   if (cfg.local || cfg.ref) return;
-  try {
-    // The timeout leaves out a human check the Worker asks for.
-    const res = await dataFetch(`${DATA_ROOT}ref`, { timeout: 6000 });
-    const sha = (await res.text()).trim();
-    if (res.ok && /^[0-9a-f]{40}$/.test(sha)) {
-      cfg.ref = sha;
-      return;
-    }
-  } catch {
-    // Offline or timed out: fall back to the branch head.
-  }
-  cfg.ref = DEFAULT_BRANCH;
+  // Retry one transient direct ref failure, never an explicit refusal or
+  // failed browser check. Do not mix files from a mutable main fallback.
+  cfg.ref=await resolveImmutableReleaseRef(timeout=>dataFetch(`${DATA_ROOT}ref`,{timeout,readRefText:true}));
 }
 
 const ELK_GROVE_ISSUER_URL = "https://elkgrove.gov/sites/default/files/city-files/city-government/city-council/council-meetings/resolutions/2026/09-23-26-8-2-2026-202.pdf";
