@@ -346,7 +346,7 @@ const state = {
   cyr: "", ccls: "", ctype: "", cagency: "", ccounty: "", cq: "", cstat: "",
   csort: { col: "name", dir: "asc" },
   cpage: 1,
-  fa: "", faq: "", facounty: "", fatype: "",
+  fa: "", faq: "", facounty: "", fatype: "", faentity:"", fafy:"",
   sc: Object.fromEntries(SCHEDULE_KEYS.map((k) => [k, ""])),
   permits: emptyPermitsState(),
   figure: "",
@@ -519,6 +519,8 @@ function readState() {
   state.faq = p.get("faq") || "";
   state.facounty = cleanChoice(p.get("facounty"));
   state.fatype = cleanChoice(p.get("fatype"));
+  state.faentity = cleanChoice(p.get("faentity"));
+  state.fafy = cleanChoice(p.get("fafy"), v=>/^\d{4}-\d{2}$/.test(v));
   // Schedules' box filters take "|" lists; the rest are single values.
   state.sc = Object.fromEntries(SCHEDULE_KEYS.map((k) => {
     const raw = p.get(`sc${k}`) || "";
@@ -584,11 +586,11 @@ function stateParams({ pinRef = false } = {}) {
     if (state.cpage > 1) p.set("cpage", state.cpage);
   } else if (state.view === "funds") {
     if (state.fa) put("fa", state.fa);
-    else {
-      put("faq", state.faq);
-      put("facounty", state.facounty);
-      put("fatype", state.fatype);
-    }
+    else put("faq", state.faq);
+    put("facounty", state.facounty);
+    put("fatype", state.fatype);
+    put("faentity", state.faentity);
+    put("fafy", state.fafy);
   } else if (state.view === "schedules") {
     for (const k of SCHEDULE_KEYS) {
       const v = String(state.sc[k] ?? "");
@@ -1374,7 +1376,7 @@ function renderAll() {
     state.fee, state.fq, state.fcat, state.ftype, state.fcounty, state.fentity, state.ffy, state.fscope, state.fsort,
     state.statsYears, state.cyr, state.ccls, state.ctype, state.ccounty, state.cagency, state.cq, state.cstat, state.csort, state.cpage,
     state.dch, state.dn, state.dsort, state.dpsort,
-    state.fa, state.facounty, state.fatype, state.sc, permitsKey(state.permits), sharedScope]);
+    state.fa, state.facounty, state.fatype, state.faentity,state.fafy,state.sc, permitsKey(state.permits), sharedScope]);
   if (ck !== contentKey) {
     contentKey = ck;
     renderContent();
@@ -4636,15 +4638,17 @@ function fundsCtx() {
     q: state.faq,
     county: state.facounty,
     type: state.fatype,
+    entity:state.faentity, fy:state.fafy,
     isCurrent: () => state.view === "funds",
     rerender: rerenderContent,
     // The search filters the list in place; only the address bar follows it.
-    onSelect: ({ agency, q, county, type }) => {
+    onSelect: ({ agency, q, county, type, entity, fy }) => {
       const push = agency !== state.fa;
       state.fa = agency;
       state.faq = q;
       state.facounty = county;
       state.fatype = type;
+      state.faentity=entity; state.fafy=fy;
       writeUrl(push);
     },
   };
