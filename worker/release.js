@@ -152,6 +152,66 @@ function addVary(headers, name) {
   else if (!vary.split(",").some((v) => v.trim().toLowerCase() === name.toLowerCase())) headers.set("Vary", `${vary}, ${name}`);
 }
 
+// Compress only the two large, identity-decoded CSV representations at the
+// uncached gateway, after the normal access and quota checks. Never vary the
+// cached Release service's request or response by client coding.
+const COMPRESS_CSV = new Set(["data/fee-schedules.csv", "data/reported-fee-collections.csv"]);
+
+export function selectCsvEncoding(request, ranged = false) {
+  // Cloudflare normalizes the header before the Worker. The original client
+  // value takes precedence, including an explicitly empty header.
+  const original = request.cf?.clientAcceptEncoding;
+  const header = typeof original === "string" ? original : request.headers.get("Accept-Encoding");
+  const weights = new Map();
+  for (const item of (header || "").split(",")) {
+    const [raw, ...params] = item.trim().split(";");
+    const coding = raw.trim().toLowerCase();
+    if (!/^(?:[!#$%&'*+.^_\`|~0-9a-z-]+)$/.test(coding)) continue;
+    let q = 1;
+    if (params.length) {
+      const m = params.length === 1 && /^\s*q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?)\s*$/i.exec(params[0]);
+      q = m ? Number(m[1]) : 0;
+    }
+    weights.set(coding, Math.min(weights.get(coding) ?? 1, q));
+  }
+  const gzip = weights.get("gzip") ?? weights.get("*") ?? 0;
+  const identity = weights.get("identity") ?? (weights.get("*") === 0 ? 0 : 1);
+  if (!ranged && gzip > 0 && (identity === 0 || !weights.has("identity") || gzip >= identity)) return "gzip";
+  return identity > 0 ? "identity" : null;
+}
+
+function representCsv(out, request, target) {
+  if (target.kind !== "file" || !COMPRESS_CSV.has(target.path)) return out;
+  // An error, partial response, or unexpected upstream coding must not be
+  // transformed. The Release implementation produces decoded identity CSVs.
+  if (![200, 206, 304].includes(out.status)) return out;
+  addVary(out.headers, "Accept-Encoding");
+  if (out.status === 304) return out;
+  if (out.headers.has("Content-Encoding")) return out;
+  const ranged = out.status === 206 || request.headers.has("Range") || out.headers.has("Content-Range");
+  const coding = selectCsvEncoding(request, ranged);
+  if (!coding) {
+    // Refusal is after the access gate and never returns index data.
+    if (out.body) void out.body.cancel().catch(() => {});
+    const headers = new Headers(out.headers);
+    for (const name of ["Content-Length", "Content-Range", "Content-Encoding", "ETag", "Accept-Ranges", "Last-Modified"]) headers.delete(name);
+    headers.set("Cache-Control", "private, no-store");
+    headers.set("Content-Type", "text/plain; charset=utf-8");
+    return new Response(request.method === "HEAD" ? null : "No acceptable CSV representation.\n", { status: 406, headers });
+  }
+  if (coding !== "gzip" || !/^text\/csv(?:;|$)/i.test(out.headers.get("Content-Type") || "") ||
+      (request.method !== "HEAD" && !out.body)) return out;
+  const headers = new Headers(out.headers);
+  headers.set("Content-Encoding", "gzip");
+  headers.delete("Content-Length");
+  headers.set("Accept-Ranges", "none");
+  const tag = headers.get("ETag");
+  if (tag && /^"[^"]*"$/.test(tag)) headers.set("ETag", "W/" + tag);
+  // Workers automatically encode the decoded stream at the transport.
+  // Do not add CompressionStream here: it would result in double encoding.
+  return new Response(request.method === "HEAD" ? null : out.body, { status: out.status, statusText: out.statusText, headers, encodeBody: "automatic" });
+}
+
 // Default export. `release(request)` calls the cached Release entrypoint
 // (ctx.exports.Release.fetch in index.js; a stub in the tests). `counters`
 // answers the DailyQuota objects for a browser and an address (gate.js
@@ -261,7 +321,7 @@ export async function handleGateway(request, env, { release, counters, fetchImpl
   addVary(out.headers, "Origin");
   out.headers.set("X-Robots-Tag", "noindex");
   out.headers.set(GATE.sessionHeader, session.state);
-  return out;
+  return representCsv(out, request, target);
 }
 
 function upstreamHeaders(env, extra = {}) {

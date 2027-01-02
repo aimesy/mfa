@@ -469,3 +469,5 @@ console.log("worker tests passed");
     for (const k of ["Authorization","Cookie","Range"]) assert.equal(hdr.has(k),false);
   }
 }
+
+import "./compression.test.mjs";
