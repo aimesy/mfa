@@ -7,6 +7,8 @@ export const BRIDGE_SHA256="e4d3ae1e11dbcdf2a4fb067cfce2abc079619752d4f7a8001d8e
 export const NEXT_BRIDGE_SHA256="c877aa8c9f09744446bc83f17e7a030a5c757e2d48efcb61e956b23e7e972f8d";
 export const buildBridgeCities=(raw,index,readPartition)=>normalizeBridge(raw,index,readPartition,BRIDGE_SHA256,"428452563cafdf9239a0b2b34b45815c8cdc94f1aa18e3bb06797dc6830b462c",6);
 export const buildNextBridgeCities=(raw,index,readPartition)=>normalizeBridge(raw,index,readPartition,NEXT_BRIDGE_SHA256,"1dc8450eb9ca04db49fcd02320ab9f784f4161b032249617ae6fabba888a1942",3);
+export const THIRD_BRIDGE_SHA256="36d95c414ab3663b3b348cda0383d070ec18bd37807bcce1501d4667e10d0aca";
+export const buildThirdBridgeCities=(raw,index,readPartition)=>normalizeBridge(raw,index,readPartition,THIRD_BRIDGE_SHA256,"e0104cacf7028ca9e63b9bce7914bc69ff2c3dee26952ccfc56580d9635748ff",5);
 function normalizeBridge(raw,index,readPartition,expectedSHA,originalSHA,count){
  assert.equal(digest(raw),expectedSHA);
  const bridge=JSON.parse(raw);

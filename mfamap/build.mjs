@@ -1,6 +1,6 @@
 // Build the asset-only MFAMap Worker with Node 22. Water geometry uses a version-bound static asset binding.
 import assert from "node:assert/strict";
-import {buildBridgeCities,buildNextBridgeCities} from "./bridge-cities.mjs";
+import {buildBridgeCities,buildNextBridgeCities,buildThirdBridgeCities} from "./bridge-cities.mjs";
 import {createHash} from "node:crypto";
 import {readFileSync, writeFileSync, mkdirSync, lstatSync} from "node:fs";
 import {fileURLToPath} from "node:url";
@@ -171,7 +171,8 @@ export function build() {
   }));
   const extras=buildBridgeCities(read("bridge-city-scenarios.json"),municipalIndex,file=>readFileSync(new URL("municipal-assets/"+file,import.meta.url)));
   const more=buildNextBridgeCities(read("bridge-next-scenarios.json"),municipalIndex,file=>readFileSync(new URL("municipal-assets/"+file,import.meta.url)));
-  for(const [mode,entry] of [...Object.entries(extras),...Object.entries(more)]){assert.ok(!Object.hasOwn(cityEstimates,mode));cityEstimates[mode]=entry;}
+  const third=buildThirdBridgeCities(read("bridge-third-scenarios.json"),municipalIndex,file=>readFileSync(new URL("municipal-assets/"+file,import.meta.url)));
+  for(const [mode,entry] of [...Object.entries(extras),...Object.entries(more),...Object.entries(third)]){assert.ok(!Object.hasOwn(cityEstimates,mode));cityEstimates[mode]=entry;}
   assert.equal(new Set(Object.values(cityEstimates).map(r=>r.scenario.geoid)).size,Object.keys(cityEstimates).length);
   const sourceJS = read("app.js")
     .replace("const CHICO = null; // BUILD_CHICO", "const CHICO = Object.freeze(" + JSON.stringify(cityEstimates) + ");");
