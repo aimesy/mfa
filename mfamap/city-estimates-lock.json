@@ -1,0 +1,38 @@
+{
+  "chico": {
+    "scenario_file": "chico-scenario.json",
+    "scenario_sha256": "53e091a3dd53c0cef9820c2d4f6edde8b6d20c1815cc14394f4c3340ab5a1596",
+    "geometry_file": "0613014.geojson",
+    "geometry_sha256": "8adf55a3c2ef870f4d69f52a0a972bcb705948546e91b6e34d82889d127cef9a"
+  },
+  "petaluma": {
+    "scenario_file": "petaluma-scenario.json",
+    "scenario_sha256": "63018d702a6034a1b03d89e0206981ca069c5d680746b35d0ed5eeff7b4a3929",
+    "geometry_file": "0656784.geojson",
+    "geometry_sha256": "643bc38f7a9ca20991a1f9dfb59f1ba0f4a86daec846ca2651e9e4b11c15005e"
+  },
+  "brentwood": {
+    "scenario_file": "brentwood-scenario.json",
+    "scenario_sha256": "621c7124f22ea08803fe39f088b69a7d3fe103084889e249ccb3deca5e55ca14",
+    "geometry_file": "0608142.geojson",
+    "geometry_sha256": "7a1dde6ab44e3fa6f5eebc1b3ce027feb7f87b7d01ffcc603172bd2ae2453a23"
+  },
+  "dixon": {
+    "scenario_file": "dixon-scenario.json",
+    "scenario_sha256": "f99fc8cff5af2ba985e3a535ce75fd0c692bf188389ba454813a46cb41c50935",
+    "geometry_file": "0619402.geojson",
+    "geometry_sha256": "cbe3e85728f8b490af9be4e4a167a537d9169a343d5cf7949b49b3041705b6e3"
+  },
+  "brawley": {
+    "scenario_file": "brawley-scenario.json",
+    "scenario_sha256": "16d05d4fe4091016bcd75c319ce5b42e70e5232142bd227474d13be4b9d72e8b",
+    "geometry_file": "0608058.geojson",
+    "geometry_sha256": "290c4c6dd05031cf72f2c55159c2a6ab96187960f0a8e569cb09a83f83e9f910"
+  },
+  "agoura-hills": {
+    "scenario_file": "agoura-hills-scenario.json",
+    "scenario_sha256": "e8ef86933bb241a803ff68068b4f1976de9dac7f8dcb62fb34142d9d644f8003",
+    "geometry_file": "0600394.geojson",
+    "geometry_sha256": "39997e79189735afb713fa6cce821442c301cd59e51280f95d9c121f6d00b49e"
+  }
+}

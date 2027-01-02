@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "a7c50d1e6d6ec00781ad3cd7d9cc146f672ccc8a",
+    "manifest_sha256": "69fdb9f00fa86574e93913bab682deebd1c5bba5ba23255baa87f876f1084c84",
+    "schedule_csv_sha256": "b1120c52294245b47f95c63ce5bf174d686ed85c7ed55ede467a054c5f7910ad"
+  },
+  "cities": [
+    {
+      "geoid": "0608058",
+      "agency": "City of Brawley",
+      "geometry": {
+        "name": "Brawley",
+        "geoid": "0608058",
+        "source": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip",
+        "source_zip_sha256": "4f1475be8db892b1d4894011846c5c857fe445bf876e470003170cd333d68032",
+        "source_member_sha256": {
+          "tl_2026_06_place.shp": "9fd3070effe253be88865f50844de2e9444117a5cdf68ad860dc967a57ec44ca",
+          "tl_2026_06_place.dbf": "254081db19b8de3141e7836c2b9ab2d9e356ec3d07deb86e67d35d4db73627f9",
+          "tl_2026_06_place.shx": "6b3f51f710e188b70fa6c6a184ac030b4622f2c6c58baaae448dfbde16f3c0d6",
+          "tl_2026_06_place.prj": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+          "tl_2026_06_place.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+        },
+        "source_crs": "EPSG:4269",
+        "output_crs": "EPSG:4326",
+        "no_simplification": true,
+        "approximate_city_boundary_not_parcel_or_zoning": true,
+        "geometry_file": "0608058.geojson",
+        "geometry_sha256": "290c4c6dd05031cf72f2c55159c2a6ab96187960f0a8e569cb09a83f83e9f910",
+        "geometry_bytes": 12191,
+        "inside_lnglat": [
+          -115.5285688,
+          32.9784542
+        ],
+        "outside_lnglat": [
+          -115.619976,
+          32.901845
+        ],
+        "inside_boundary_distance_m": 1675.43
+      },
+      "scenario": "Selected municipal impact-fee components only",
+      "eligibility": "Net-new detached market-rate single-family homes on vacant land, not ADUs; no prior-use or demolition, change-of-use offset, mixed use, affordable or other exemption, deferral or fee reduction. Each unit is an independent new single-family home. Point inside approximate city outline does not establish parcel identity, entitlement or eligibility; user must affirm conditions.",
+      "start_date": "2026-12-22",
+      "review_window_end": "2027-01-02",
+      "end_note": "Effective April 25 2011 as printed; issuer observed Dec 22 and Jan 2 2027, FY24/25 report corroborates included components. Example narrowed to observation interval, not a legal expiry.",
+      "components": [
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-001",
+          "name": "General Government Facilities",
+          "cents_per_dwelling_unit": 18018,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "General Government Facilities $ 180.18 $ 135.30 $ 189.09 $ 48.51",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        },
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-005",
+          "name": "Library Facilities",
+          "cents_per_dwelling_unit": 28182,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Library Facilities $ 281.82 $ 211.53 $ N/A $ N/A",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        },
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-007",
+          "name": "Parks and Recreation Facilities",
+          "cents_per_dwelling_unit": 109626,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Parks and Recreation Facilities $ 1,096.26 $ 822.03 $ N/A $ N/A",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        },
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-013",
+          "name": "Police Facilities",
+          "cents_per_dwelling_unit": 23925,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Police Facilities $ 239.25 $ 179.52 $ 251.13 $ 64.35",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        },
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-017",
+          "name": "Fire Facilities",
+          "cents_per_dwelling_unit": 22440,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Fire Facilities $ 224.40 $ 168.30 $ 235.29 $ 60.39",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        },
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-021",
+          "name": "Animal Control Facilities",
+          "cents_per_dwelling_unit": 1089,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Animal Control Facilities $ 10.89 $ 8.25 $ 11.55 $ 2.97",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        },
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-025",
+          "name": "Transportation",
+          "cents_per_dwelling_unit": 183645,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Transportation $ 1,836.45 $ 1,285.68 $ 5,642.34 $ 938.19",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        },
+        {
+          "schedule_row_id": "brawley-83db50fb9ceb-p1-029",
+          "name": "Storm Water Facilities",
+          "cents_per_dwelling_unit": 9339,
+          "source_id": "brawley-83db50fb9ceb",
+          "source_sha256": "83db50fb9ceb53b85d9b5eb95478362a7979dd888d227993c85d0940b3ac72c5",
+          "official_source_url": "https://www.brawley-ca.gov/assets/planning/land_use_fees/development-impact-fee-schedule.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Storm Water Facilities $ 93.39 $ 47.52 $ 66.99 $ 53.13",
+          "effective_date": "2011-04-25",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.brawley-ca.gov/departments/development-services/planning/land-use-fees",
+            "capture_sha256": "ab2729a41e6259b276947ea92d9307b64f8df21b7bcfe688f0276527170b9b79"
+          }
+        }
+      ],
+      "subtotal_cents_per_unit": 396264,
+      "worked_examples": [
+        {
+          "units": 1,
+          "subtotal_cents": 396264
+        },
+        {
+          "units": 2,
+          "subtotal_cents": 792528
+        }
+      ],
+      "not_included": "Airport and administration entries not within exact current confirmation scope, separate utility capacity, schools, permits and other fees. Not total development cost.",
+      "actual_assessment": null
+    }
+  ]
+}

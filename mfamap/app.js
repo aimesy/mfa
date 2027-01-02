@@ -149,9 +149,14 @@
     if (polygons.flat(2).some(edge=>near(p,edge,50))) return 'edge';
     return polygons.some(poly=>contains(p,poly)) ? 'inside' : 'outside';
   }
+  function validCityDate(date) {
+    if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+    const millis=Date.parse(date+'T00:00:00Z');
+    return Number.isFinite(millis)&&new Date(millis).toISOString().slice(0,10)===date;
+  }
   function chicoEstimate(scenario, {point, units, date, affirmed}) {
     if (point !== 'inside' || !affirmed || !Number.isSafeInteger(units) || units < 1 || units > 999999 ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < scenario.start_date || date > scenario.review_window_end) return null;
+      !validCityDate(date) || date < scenario.start_date || date > scenario.review_window_end) return null;
     const components = scenario.components.map(row=>({...row,cents:row.cents_per_dwelling_unit * units}));
     return {components,total:components.reduce((sum,c)=>sum+c.cents,0)};
   }
@@ -625,7 +630,7 @@
         // Basemap tiles may fail independently. A reviewed GeoJSON source
         // failure cannot leave a visible or cached supposedly verified layer.
         const sourceId=e?.sourceId||e?.source?.id;
-        if(reviewedSources.has(sourceId)||sourceId==='chico-city'||sourceId==='petaluma-city'||sourceId==='context-selected'){noMap();return;}
+        if(reviewedSources.has(sourceId)||estimateModes.some(mode=>sourceId===mode+'-city')||sourceId==='context-selected'){noMap();return;}
         if (!mapReady && !sourceId && !e.tile && !current.isStyleLoaded()) noMap();
       });
     } catch { noMap(); }
@@ -822,7 +827,7 @@
     }
   }
   function changeMapMode(mode) {
-    if ((!['oakland','district','fallbrook','chico','petaluma','statewide','ventura'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
+    if ((!['oakland','district','fallbrook','statewide','ventura'].includes(mode)&&!isWaterMode(mode)&&!isCityEstimate(mode)) || mode === mapMode) return;
     districtRevision++; clearBoundaryRender(); contextReset(); venturaReset();
     $('history-details').hidden=true;$('history-legend').hidden=true;clearWaterPanel();
     reset(); // Abort pending Oakland lookups and clear previous calculation.
@@ -992,7 +997,7 @@
     for(const id of ['ventura-lng','ventura-lat','ventura-apn'])$(id).addEventListener('input',venturaReset);
     for(const id of ['ventura-filter','ventura-sort'])$(id).addEventListener('input',venturaRender);
   }
-  const estimateModes = ['chico','petaluma'];
+  const estimateModes = Object.keys(CHICO||{});
   const activeCity = () => CHICO?.[mapMode];
   const isCityEstimate = mode => estimateModes.includes(mode);
   let chicoSelection = null;
@@ -1003,8 +1008,11 @@
     $('city-heading').textContent='Estimate selected '+name+' fees';
     $('chico-lat').value=point[1]; $('chico-lng').value=point[0];
     $('chico-date').min=s.start_date; $('chico-date').max=s.review_window_end;
-    $('city-date-note').textContent='Reviewed FY 2026-27 schedule window: '+s.start_date+' to '+s.review_window_end+'. No extrapolation.';
+    const today=oaklandDate(new Date());
+    $('chico-date').value=today>=s.start_date&&today<=s.review_window_end?today:s.review_window_end;
+    $('city-date-note').textContent='Reviewed date window: '+s.start_date+' to '+s.review_window_end+'. '+(s.end_note||'No extrapolation.')+(today>s.review_window_end?' Defaulting to last reviewed date; not a current quote.':'');
     $('city-scope').textContent=s.eligibility;
+    $('city-sort').value='';
     $('city-fee-label').textContent=s.components.length+' selected municipal fees - partial estimate';
     $('city-exclusions').textContent=s.not_included;
     $('city-schedule-link').textContent='Explore '+name+' schedules on MFA';
@@ -1025,13 +1033,16 @@
     const answer = activeCity() && chicoEstimate(activeCity().scenario,{point:chicoSelection,units:$('chico-units').valueAsNumber,date:$('chico-date').value,affirmed:$('chico-affirm').checked});
     $('chico-result').textContent = answer ? money(answer.total) : 'No estimate';
     if (!answer) return;
-    for (const fee of answer.components) {
+    const sort=$('city-sort').value;
+    const components=sort?[...answer.components].sort((a,b)=>sort==='high'?b.cents-a.cents:a.cents-b.cents):answer.components;
+    for (const fee of components) {
       const row = rows.insertRow(), label = row.insertCell(), price = row.insertCell(), link = document.createElement('a');
       link.href = fee.official_source_url + '#page=' + fee.physical_pdf_page;
       link.target='_blank'; link.rel='noopener noreferrer';
       link.textContent=fee.name + ' (p. ' + (fee.printed_page || fee.physical_pdf_page) + ')'; label.append(link);
       if(fee.authority){ const authority=document.createElement('a');authority.href=fee.authority.official_source_url+'#page='+fee.authority.physical_pdf_page;authority.target='_blank';authority.rel='noopener noreferrer';authority.textContent=' Fee rules';label.append(authority); }
       price.textContent=money(fee.cents);
+      const details=document.createElement('small');details.className='hint';details.textContent=money(fee.cents_per_dwelling_unit)+' per dwelling unit; '+fee.printed_row;label.append(document.createElement('br'),details);
     }
   }
   function chicoLookup(lng,lat) {
@@ -1049,7 +1060,7 @@
   if ($('chico-panel')) {
     $('chico-date').value=oaklandDate(new Date());
     $('chico-locate').onclick=()=>chicoLookup($('chico-lng').valueAsNumber,$('chico-lat').valueAsNumber);
-    for(const id of ['chico-units','chico-date','chico-affirm']) $(id).addEventListener('input',chicoRender);
+    for(const id of ['chico-units','chico-date','chico-affirm','city-sort']) $(id).addEventListener('input',chicoRender);
     for(const id of ['chico-lng','chico-lat']) $(id).addEventListener('input',chicoReset);
   }
   async function loadZones() {

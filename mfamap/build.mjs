@@ -118,19 +118,32 @@ export function build() {
     ...Object.entries({[zoneFile]:zones, ...districtFiles}).map(([path,body])=>[path, '/assets/'+digest(body)+path]),
     ...Array.from(externalAssets,([path,a])=>[path,'/assets/'+a.sha256+path]),
   ]);
-  const chicoScenario = read("chico-scenario.json"), chicoGeometry = read("0613014.geojson");
-  assert.equal(digest(chicoScenario), "53e091a3dd53c0cef9820c2d4f6edde8b6d20c1815cc14394f4c3340ab5a1596");
-  assert.equal(digest(chicoGeometry), "8adf55a3c2ef870f4d69f52a0a972bcb705948546e91b6e34d82889d127cef9a");
-  const petalumaScenario=read("petaluma-scenario.json"),petalumaGeometry=read("0656784.geojson");
-  assert.equal(digest(petalumaScenario),"63018d702a6034a1b03d89e0206981ca069c5d680746b35d0ed5eeff7b4a3929");
-  assert.equal(digest(petalumaGeometry),"643bc38f7a9ca20991a1f9dfb59f1ba0f4a86daec846ca2651e9e4b11c15005e");
+  const cityRegistry=JSON.parse(read("city-estimates-lock.json"));
+  const cityEstimates=Object.fromEntries(Object.entries(cityRegistry).map(([mode,r])=>{
+    assert.match(mode,/^[a-z][a-z-]+$/);
+    const raw=read(r.scenario_file), geo=read(r.geometry_file);
+    assert.equal(digest(raw),r.scenario_sha256); assert.equal(digest(geo),r.geometry_sha256);
+    const scenarios=JSON.parse(raw).cities, boundary=JSON.parse(geo);
+    assert.equal(scenarios.length,1);
+    const scenario=scenarios[0];
+    assert.equal(scenario.geoid,boundary.features[0].properties.GEOID);
+    assert.equal(scenario.geometry.geometry_sha256,r.geometry_sha256);
+    assert.equal(scenario.actual_assessment,null);
+    assert.ok(scenario.components.length>0);
+    assert.equal(scenario.components.reduce((sum,row)=>{assert.ok(Number.isSafeInteger(row.cents_per_dwelling_unit)&&row.cents_per_dwelling_unit>0);return sum+row.cents_per_dwelling_unit;},0),scenario.subtotal_cents_per_unit);
+    return [mode,{scenario,boundary}];
+  }));
+  assert.equal(new Set(Object.values(cityEstimates).map(r=>r.scenario.geoid)).size,Object.keys(cityEstimates).length);
   const sourceJS = read("app.js")
-    .replace("const CHICO = null; // BUILD_CHICO", "const CHICO = Object.freeze(" + JSON.stringify({chico:{scenario:JSON.parse(chicoScenario).cities[0],boundary:JSON.parse(chicoGeometry)},petaluma:{scenario:JSON.parse(petalumaScenario).cities[0],boundary:JSON.parse(petalumaGeometry)}}) + ");");
+    .replace("const CHICO = null; // BUILD_CHICO", "const CHICO = Object.freeze(" + JSON.stringify(cityEstimates) + ");");
   const marker = "const ASSET_PATHS = null; // BUILD_ASSET_PATHS";
   assert.equal(sourceJS.split(marker).length,2);
   const js = sourceJS.replace(marker, "const ASSET_PATHS = Object.freeze("+JSON.stringify(staticPaths)+");");
   const css = read("style.css");
   let html = read("index.html");
+  const cityOptions=Object.entries(cityEstimates).map(([mode,{scenario}])=>{assert.match(scenario.geometry.name,/^[A-Za-z ]+$/);return '<option value="'+mode+'">'+scenario.geometry.name+' impact-fee estimate (partial)</option>';}).join('');
+  assert.equal(html.split('<!-- BUILD_CITY_ESTIMATE_OPTIONS -->').length,2);
+  html=html.replace('<!-- BUILD_CITY_ESTIMATE_OPTIONS -->',cityOptions);
   for (const name of ["theme.css","theme-bar.css","bug-report.css","theme.js","bug-report.js"]) {
     assert.equal(html.split('https://aimesy.github.io/themes/src/' + name + '"').length, 2, name);
   }
@@ -148,7 +161,7 @@ export function build() {
     const sri = createHash("sha256").update(body).digest("base64");
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
-  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"no-rehosted-ledger", observed_permit_fees:{ventura:"live exact public unique APN/permit joins; individual observed fee entries, no payment or total inference"}, municipal_context:{vintage:"2026 TIGER/Line",counties:58,incorporated_places:483,scope:"geographic context only",index_sha256:municipalIndexSHA}, point_estimates:{oakland:"three impact fees; parcel or point as labeled",chico:"eight selected city components; point only",petaluma:"three selected city components; point only"},
+  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"no-rehosted-ledger", observed_permit_fees:{ventura:"live exact public unique APN/permit joins; individual observed fee entries, no payment or total inference"}, municipal_context:{vintage:"2026 TIGER/Line",counties:58,incorporated_places:483,scope:"geographic context only",index_sha256:municipalIndexSHA}, point_estimates:{oakland:"three impact fees; parcel or point as labeled",...Object.fromEntries(Object.entries(cityEstimates).map(([mode,{scenario}])=>[mode,scenario.components.length+" selected city components; point only"]))},
     map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])),regional_retail_water_snapshots:RETAIL_SOURCE_KIND,regional_retail_water_snapshot_sha256:Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>[s.id,s.sha256])),regional_retail_water_overlap_sha256:RETAIL_OVERLAPS_SHA256};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),

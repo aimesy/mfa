@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "a7c50d1e6d6ec00781ad3cd7d9cc146f672ccc8a",
+    "manifest_sha256": "69fdb9f00fa86574e93913bab682deebd1c5bba5ba23255baa87f876f1084c84",
+    "schedule_csv_sha256": "b1120c52294245b47f95c63ce5bf174d686ed85c7ed55ede467a054c5f7910ad"
+  },
+  "cities": [
+    {
+      "geoid": "0600394",
+      "agency": "City of Agoura Hills",
+      "geometry": {
+        "name": "Agoura Hills",
+        "geoid": "0600394",
+        "source": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip",
+        "source_zip_sha256": "4f1475be8db892b1d4894011846c5c857fe445bf876e470003170cd333d68032",
+        "source_member_sha256": {
+          "tl_2026_06_place.shp": "9fd3070effe253be88865f50844de2e9444117a5cdf68ad860dc967a57ec44ca",
+          "tl_2026_06_place.dbf": "254081db19b8de3141e7836c2b9ab2d9e356ec3d07deb86e67d35d4db73627f9",
+          "tl_2026_06_place.shx": "6b3f51f710e188b70fa6c6a184ac030b4622f2c6c58baaae448dfbde16f3c0d6",
+          "tl_2026_06_place.prj": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+          "tl_2026_06_place.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+        },
+        "source_crs": "EPSG:4269",
+        "output_crs": "EPSG:4326",
+        "no_simplification": true,
+        "approximate_city_boundary_not_parcel_or_zoning": true,
+        "geometry_file": "0600394.geojson",
+        "geometry_sha256": "39997e79189735afb713fa6cce821442c301cd59e51280f95d9c121f6d00b49e",
+        "geometry_bytes": 10323,
+        "inside_lnglat": [
+          -118.7639301,
+          34.1489422
+        ],
+        "outside_lnglat": [
+          -118.85042,
+          34.075329
+        ],
+        "inside_boundary_distance_m": 1117.87
+      },
+      "scenario": "Selected municipal impact-fee components only",
+      "eligibility": "Net-new detached market-rate single-family homes on vacant land, not ADUs; no prior-use or demolition, change-of-use offset, mixed use, affordable or other exemption, deferral or fee reduction. No traffic mitigation credits or other applicable reduction. Point inside approximate city outline does not establish parcel identity, entitlement or eligibility; user must affirm conditions.",
+      "start_date": "2026-07-01",
+      "review_window_end": "2027-01-02",
+      "end_note": "Printed July 1 2026; Jan 2 issuer re-observation exact PDF. No future date asserted.",
+      "components": [
+        {
+          "schedule_row_id": "agoura-hills-c92fb4fb9f46-p1-001",
+          "name": "Transportation Impact Fee",
+          "cents_per_dwelling_unit": 877200,
+          "source_id": "agoura-hills-c92fb4fb9f46",
+          "source_sha256": "c92fb4fb9f46d25064b7fe327dbec1799bcca3815181a7b9c94cf8a2f8dd6621",
+          "official_source_url": "https://www.agourahillscity.gov/Documents/Government/Departments/Public Works/Fee Schedule/7-1-2026 TIF Fee Schedule.pdf?t=202607071954360",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "Single-Family $8,772",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2027-01-02",
+            "url": "https://www.agourahillscity.gov/government/departments/public_works/fee_schedule.php",
+            "capture_sha256": "d97462754753154c30b82807a46830fa5943e6a45aeb45b6c2108bdbbace2b70"
+          }
+        }
+      ],
+      "subtotal_cents_per_unit": 877200,
+      "worked_examples": [
+        {
+          "units": 1,
+          "subtotal_cents": 877200
+        },
+        {
+          "units": 2,
+          "subtotal_cents": 1754400
+        }
+      ],
+      "not_included": "All other municipal charges, location-specific, utility, school, regional, permits and plan-check fees. Only this one city transportation component is estimated. Not total development cost.",
+      "actual_assessment": null
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "a7c50d1e6d6ec00781ad3cd7d9cc146f672ccc8a",
+    "manifest_sha256": "69fdb9f00fa86574e93913bab682deebd1c5bba5ba23255baa87f876f1084c84",
+    "schedule_csv_sha256": "b1120c52294245b47f95c63ce5bf174d686ed85c7ed55ede467a054c5f7910ad"
+  },
+  "cities": [
+    {
+      "geoid": "0608142",
+      "agency": "City of Brentwood",
+      "geometry": {
+        "name": "Brentwood",
+        "geoid": "0608142",
+        "source": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_06_place.zip",
+        "source_zip_sha256": "4f1475be8db892b1d4894011846c5c857fe445bf876e470003170cd333d68032",
+        "source_member_sha256": {
+          "tl_2026_06_place.shp": "9fd3070effe253be88865f50844de2e9444117a5cdf68ad860dc967a57ec44ca",
+          "tl_2026_06_place.dbf": "254081db19b8de3141e7836c2b9ab2d9e356ec3d07deb86e67d35d4db73627f9",
+          "tl_2026_06_place.shx": "6b3f51f710e188b70fa6c6a184ac030b4622f2c6c58baaae448dfbde16f3c0d6",
+          "tl_2026_06_place.prj": "0b9041e921d9ebb43247d314608fe9e38a0b008ee793067fc1806199ea1fb9dd",
+          "tl_2026_06_place.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+        },
+        "source_crs": "EPSG:4269",
+        "output_crs": "EPSG:4326",
+        "no_simplification": true,
+        "approximate_city_boundary_not_parcel_or_zoning": true,
+        "geometry_file": "0608142.geojson",
+        "geometry_sha256": "7a1dde6ab44e3fa6f5eebc1b3ce027feb7f87b7d01ffcc603172bd2ae2453a23",
+        "geometry_bytes": 16200,
+        "inside_lnglat": [
+          -121.7189698,
+          37.9355778
+        ],
+        "outside_lnglat": [
+          -121.81004,
+          37.838831000000006
+        ],
+        "inside_boundary_distance_m": 1900.39
+      },
+      "scenario": "Selected municipal impact-fee components only",
+      "eligibility": "Net-new detached market-rate single-family homes on vacant land, not ADUs; no prior-use or demolition, change-of-use offset, mixed use, affordable or other exemption, deferral or fee reduction. One or more individual legal parcels each with one detached dwelling, and no more than 8 units per acre; no dedication or fee credits. Point inside approximate city outline does not establish parcel identity, entitlement or eligibility; user must affirm conditions.",
+      "start_date": "2026-07-01",
+      "review_window_end": "2027-06-30",
+      "end_note": "Resolution 2021-20 \u00a77 annually adjusts July 1, so bounded to FY 2026-27; issuer confirmed Dec 15. Not repeal. Current issuer page returned 403 on Jan 2; archived original bytes match the confirmed source.",
+      "components": [
+        {
+          "schedule_row_id": "brentwood-p9-001",
+          "name": "Administration Fee",
+          "cents_per_dwelling_unit": 89215,
+          "source_id": "brentwood-9a5ee3a78ca9",
+          "source_sha256": "9a5ee3a78ca9e67a0adfc172018f8737ee3cc29f828fa20c8b67c746479299c1",
+          "official_source_url": "https://www.brentwoodca.gov/home/showpublisheddocument/4664/639172887286070000",
+          "physical_pdf_page": 9,
+          "printed_page": "",
+          "printed_row": "Administration $ 892.15 $ 523.60 $ 0.4815 $ 0.6322 $ 0.3777",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2026-12-15",
+            "url": "https://www.brentwoodca.gov/government/engineering/fees",
+            "capture_sha256": "4a3e9245c177c6d7ce4bf02098216ee1ddb885439ed168c869a0ae9bdbf704a3"
+          }
+        },
+        {
+          "schedule_row_id": "brentwood-p9-006",
+          "name": "Community Facilities Fee",
+          "cents_per_dwelling_unit": 87934,
+          "source_id": "brentwood-9a5ee3a78ca9",
+          "source_sha256": "9a5ee3a78ca9e67a0adfc172018f8737ee3cc29f828fa20c8b67c746479299c1",
+          "official_source_url": "https://www.brentwoodca.gov/home/showpublisheddocument/4664/639172887286070000",
+          "physical_pdf_page": 9,
+          "printed_page": "",
+          "printed_row": "Community Facilities $ 879.34 $ 516.08 $ 0.0125 $ 0.0164 $ 0.0098",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2026-12-15",
+            "url": "https://www.brentwoodca.gov/government/engineering/fees",
+            "capture_sha256": "4a3e9245c177c6d7ce4bf02098216ee1ddb885439ed168c869a0ae9bdbf704a3"
+          }
+        },
+        {
+          "schedule_row_id": "brentwood-p9-011",
+          "name": "Park and Trail Facilities Fee",
+          "cents_per_dwelling_unit": 1338792,
+          "source_id": "brentwood-9a5ee3a78ca9",
+          "source_sha256": "9a5ee3a78ca9e67a0adfc172018f8737ee3cc29f828fa20c8b67c746479299c1",
+          "official_source_url": "https://www.brentwoodca.gov/home/showpublisheddocument/4664/639172887286070000",
+          "physical_pdf_page": 9,
+          "printed_page": "",
+          "printed_row": "Park and Trail $ 13,387.92 $ 9,895.01",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2026-12-15",
+            "url": "https://www.brentwoodca.gov/government/engineering/fees",
+            "capture_sha256": "4a3e9245c177c6d7ce4bf02098216ee1ddb885439ed168c869a0ae9bdbf704a3"
+          }
+        },
+        {
+          "schedule_row_id": "brentwood-p9-013",
+          "name": "Roadway Facilities Fee",
+          "cents_per_dwelling_unit": 1491359,
+          "source_id": "brentwood-9a5ee3a78ca9",
+          "source_sha256": "9a5ee3a78ca9e67a0adfc172018f8737ee3cc29f828fa20c8b67c746479299c1",
+          "official_source_url": "https://www.brentwoodca.gov/home/showpublisheddocument/4664/639172887286070000",
+          "physical_pdf_page": 9,
+          "printed_page": "",
+          "printed_row": "Roadway $ 14,913.59 $ 9,246.43 $ 5.5572 $ 6.6664 $ 4.1162",
+          "effective_date": "2026-07-01",
+          "issuer_confirmation": {
+            "date": "2026-12-15",
+            "url": "https://www.brentwoodca.gov/government/engineering/fees",
+            "capture_sha256": "4a3e9245c177c6d7ce4bf02098216ee1ddb885439ed168c869a0ae9bdbf704a3"
+          }
+        }
+      ],
+      "subtotal_cents_per_unit": 3007300,
+      "worked_examples": [
+        {
+          "units": 1,
+          "subtotal_cents": 3007300
+        },
+        {
+          "units": 2,
+          "subtotal_cents": 6014600
+        }
+      ],
+      "not_included": "Water and wastewater, CCWD Los Vaqueros alternatives, outside-area agency fees, fire district charges, solid waste, permits, other fees and reductions. Not total development cost.",
+      "actual_assessment": null
+    }
+  ]
+}
