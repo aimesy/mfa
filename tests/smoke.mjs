@@ -684,6 +684,31 @@ try {
       [...node.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim() === "null")), false);
   }
 
+  // Figure display preferences survive sorting, navigation and reload.
+  // CSV still contains the same filtered records and all export fields.
+  const colAgency=primary[0].receiving_entity;
+  await page.goto(`${base}&view=figures&entity=${encodeURIComponent(colAgency)}`);
+  await page.waitForSelector(".figures-grid");
+  const beforeColumns=await downloadCsv(page);
+  const columnsPicker=page.locator(".mfa-table-columns");
+  await columnsPicker.locator("summary").click();
+  await columnsPicker.getByLabel("Figure ID",{exact:true}).check();
+  await columnsPicker.getByLabel("Area",{exact:true}).uncheck();
+  assert.ok(await page.locator('.figures-grid th:has(.col-label:text-is("Figure ID"))').isVisible());
+  assert.ok(!(await page.getByRole("button",{name:"Area",exact:true}).count()));
+  await columnsPicker.locator("summary").click();
+  await page.getByRole("button",{name:"Figure ID",exact:true}).click();
+  await page.waitForFunction(()=>new URL(location.href).searchParams.get("sort")==="figureId.asc");
+  const afterColumns=await downloadCsv(page);
+  assert.deepEqual(afterColumns.columns,beforeColumns.columns);
+  assert.deepEqual(new Set(afterColumns.rows.map(r=>r.figure_group_id)),new Set(beforeColumns.rows.map(r=>r.figure_group_id)));
+  await page.reload();
+  await page.waitForSelector(".figures-grid");
+  assert.ok(await page.locator('.figures-grid th:has(.col-label:text-is("Figure ID"))').isVisible());
+  assert.equal(await page.locator(".figures-grid th.col-area").isVisible(),false);
+  await page.locator(".mfa-table-columns summary").click();
+  await page.getByRole("button",{name:"Reset columns",exact:true}).click();
+
   // Funds: an agency in the list opens its accounts.
   await page.goto(`${base}&view=funds`);
   const fundLink = page.locator('.funds-view tbody a[href*="fa="]').first();

@@ -1412,3 +1412,10 @@ th .col-filter-btn[aria-expanded="true"]:not(.active) { background: var(--paper)
 
 .stats-view.schedules-view { max-width:none; }
 .project-panel .project-scroll > .grid { width:max-content; min-width:100%; }
+
+/* Main-list optional column controls use schedule picker styling. */
+.mfa-column-toolbar { margin: .25rem 0; }
+.mfa-table-columns .cf-row { min-height: 2.3rem; align-items: center; }
+.mfa-table-columns .cf-row input { margin: 0; }
+.mfa-table-columns p { margin: .35rem 0; }
+.figures-grid .col-extra { min-width: 7rem; max-width: 18rem; overflow-wrap: anywhere; white-space: normal; }

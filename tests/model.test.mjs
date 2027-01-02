@@ -80,6 +80,13 @@ assert.equal(fmtFy("['2021-22';'2022-23']"), "['2021-22';'2022-23']");
   assert.equal(filterFigures(m.figures, { q: '"city of example" 2024' }).length, 1);
   assert.deepEqual(searchTerms('a "b c" d'), ["a", "b c", "d"]);
   assert.deepEqual(sortFigures(m.figures, { col: "value", dir: "desc" }).map((f) => f.id), ["g1", "g3", "g2"]);
+  const byOptional=[{...m.figures[0],id:"a",primary:{...m.figures[0].primary,county:"Z"}},
+    {...m.figures[0],id:"b",primary:{...m.figures[0].primary,county:"A"}},
+    {...m.figures[0],id:"c",primary:{...m.figures[0].primary,county:""}}];
+  assert.deepEqual(sortFigures(byOptional,{col:"county",dir:"asc"}).map(f=>f.id),["b","a","c"]);
+  assert.deepEqual(sortFigures(byOptional,{col:"county",dir:"desc"}).map(f=>f.id),["a","b","c"]);
+  assert.deepEqual(sortFigures(byOptional,{col:"figureId",dir:"desc"}).map(f=>f.id),["c","b","a"]);
+
 
   const mx = entityMatrix(m.entityByName.get("City of Example"));
   assert.deepEqual(mx.years, ["2022-23", "2024-25"]);

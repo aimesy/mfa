@@ -16,7 +16,7 @@ import {
   fmtUsd, fmtSum, fmtInt, fmtBytes, fmtFy, fyRanges, humanize, scopeSymbol, entityTypeLabel,
   figureLandUse, landUseParam, landUseTree, landUseFilterLabel, matchesLandUse,
   basisLabel, grossNetLabel, roleLabel, statusLabel, publicationTypeLabel,
-  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, scopedFigureRollup, comparePresent, reportedPrimaryAmount as rollupAmount, sumReportedGroups, sumReportedFigures, splitChoice, SEP, SORT_COLUMNS, feeKey, fyStartYear, searchTerms,
+  splitLimitations, EMPTY_FILTERS, NONE, matchesChoice, matchesCategory, scopedFigureRollup, comparePresent, reportedPrimaryAmount as rollupAmount, sumReportedGroups, sumReportedFigures, splitChoice, SEP, SORT_COLUMNS, FIGURE_EXTRA_COLUMNS, feeKey, fyStartYear, searchTerms,
 } from "./lib/model.js";
 import {
   categoryLabel, categoryParam, categoryTree, lawLabel, areaLabel, namespaceLabel, NOT_CLASSIFIED,
@@ -1450,6 +1450,55 @@ function toggleSort(sort, col, numeric) {
 
 const NUMERIC_SORTS = new Set(["value", "fy", "sum", "figures", "fees", "sources", "years", "pages", "bytes", "fundRows"]);
 
+// One display-only picker for the main collection grids. Optional columns
+// have stable label keys, local preferences survive navigation and refresh,
+// and exports continue to contain all underlying fields and filtered rows.
+function attachColumnPicker(table, key, fixed, extras = []) {
+  const columns = [...table.tHead.rows[0].cells].map(th => th.querySelector(".col-label")?.textContent || th.textContent);
+  const known = new Set(columns), required = new Set(fixed);
+  const defaults = columns.filter(label=>!extras.includes(label));
+  const storageKey="mfa:table-columns:"+key+":v1";
+  let visible = new Set(defaults);
+  try {
+    const saved=JSON.parse(localStorage.getItem(storageKey));
+    if(Array.isArray(saved)) visible=new Set(saved.filter(v=>known.has(v)));
+  } catch {}
+  for(const label of fixed)visible.add(label);
+  const picker=el("details",{class:"schedules-column-menu mfa-table-columns"});
+  const summary=el("summary",{class:"btn","aria-label":key+" columns"});
+  const checks=new Map();
+  function draw(save=false){
+    const shown=columns.filter(label=>visible.has(label)).length;
+    summary.textContent="Columns ("+shown+"/"+columns.length+")";
+    for(const row of table.rows){
+      if(row.cells.length===1 && row.classList.contains("empty-row")){
+        row.cells[0].colSpan=shown;
+        continue;
+      }
+      for(let i=0;i<columns.length;i++){
+        if(!row.cells[i])continue;
+        row.cells[i].hidden=!visible.has(columns[i]);
+        row.cells[i].style.display=visible.has(columns[i])?"":"none";
+      }
+    }
+    for(const [label,input] of checks)input.checked=visible.has(label);
+    if(save)try{localStorage.setItem(storageKey,JSON.stringify([...visible]));}catch{}
+  }
+  for(const label of columns.filter(label=>!required.has(label))){
+    checks.set(label,el("input",{type:"checkbox",value:label,checked:visible.has(label),onchange:e=>{
+      if(e.target.checked)visible.add(label);else visible.delete(label);
+      draw(true);
+    }}));
+  }
+  const options=el("div",{class:"sched-column-options"},
+    [...checks.entries()].map(([label,input])=>el("label",{class:"cf-row"},input,el("span",{text:label}))),
+    el("button",{class:"btn",type:"button",text:"Reset columns",onclick:()=>{visible=new Set([...defaults,...fixed]);draw(true);}}));
+  picker.append(summary,options,el("p",{class:"muted",text:"Display only. Downloads retain the filtered rows and full export fields."}));
+  const container=el("div",{class:"toolbar mfa-column-toolbar"},picker);
+  table.parentElement.before(container);
+  draw();
+}
+
 // ------------------------------------------------------------ FIGURES
 
 function renderFigures(content) {
@@ -1482,6 +1531,7 @@ function renderFigures(content) {
       sortHeader("Amount", "value", s, onSort, "col-amount num"),
       el("th", { class: "col-notes", scope: "col" }, el("span", { class: "col-label", text: "Notes" })),
       sortHeader("Evidence", "page", s, onSort, "col-evidence"),
+      FIGURE_EXTRA_COLUMNS.map(([key,label,,filter])=>sortHeader(label,key,s,onSort,"col-extra",filter)),
     )),
   );
   const body = el("tbody");
@@ -1501,6 +1551,7 @@ function renderFigures(content) {
   );
 
   content.append(bar, el("div", { class: "table-scroll" }, table), pager);
+  attachColumnPicker(table,"Figures",["Jurisdiction","Amount","Evidence"],FIGURE_EXTRA_COLUMNS.map(([,label])=>label));
 }
 
 function scrollContentTop() {
@@ -1695,6 +1746,7 @@ function figureRow(fig, list) {
     el("td", { class: "col-amount num", title: `Printed as “${p.source_value_text}”` }, fmtUsd(fig.value)),
     el("td", { class: "col-notes" }, figureBadges(fig)),
     evidenceCell(fig, list),
+    FIGURE_EXTRA_COLUMNS.map(([,label,read])=>el("td",{class:"col-extra",text:read(fig)||"—",title:read(fig)||""})),
   );
   return tr;
 }
@@ -1828,6 +1880,7 @@ function renderEntities(content) {
       )),
       body)),
   );
+  attachColumnPicker(content.querySelector(".entities-grid"),"Jurisdictions",["Jurisdiction"]);
 }
 
 function entityHref(name) {
@@ -2210,6 +2263,7 @@ function renderFees(content) {
       )),
       body)),
   );
+  attachColumnPicker(content.querySelector(".fees-grid"),"Fees",["Jurisdiction","Fee"]);
 }
 
 // How a later name was joined to an earlier one (see fee-links.js).
@@ -2541,6 +2595,7 @@ function renderSources(content) {
     model.accountSources ? el("p", { class: "note", text: "Fund rows include repeat appearances in the same or later reports. The Funds tab uses primary entries. Several publications can share one PDF." }) : null,
     sourcesTable(list, { sortable: true }),
   );
+  attachColumnPicker(content.querySelector(".sources-grid"),"Sources",["Agency","Publication","Report"]);
 }
 
 // ------------------------------------------------------------ STATS
