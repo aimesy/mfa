@@ -356,6 +356,10 @@ const state = {
 };
 
 let model = null;
+// A Schedules deep link needs source metadata/roster, not all annual collections.
+// Explicitly separate partial source-ready state from the complete annual model.
+let sourcesPromise = null, collectionsPromise = null, collectionsReady = false;
+let collectionRenderWait = null;
 let sharedScope = {};
 const commonEntityTypes = () => [...new Set([
   "city","town","county","city_and_county","school_district","unified_school_district",
@@ -708,10 +712,62 @@ async function verifiedSourceDirectory(path) {
   return directoryPromises.get(key);
 }
 
+// Source-only build is semantically identical for publisher page bindings and
+// source identity: buildModel derives these from sourceRows, not feeRows.
+function loadSourceModel() {
+  if (!sourcesPromise) {
+    const pending = Promise.all([
+      fetchText("sources/index.csv"),
+      verifiedSourceDirectory("sources/publisher-pages.json").catch(err => { console.warn(err); return []; }),
+    ]).then(([sourceText, publisherIndex]) => {
+      const sources = parseCsvObjects(sourceText);
+      if (!collectionsReady) {
+        model = buildModel([], sources.rows);
+        if (publisherIndex && !attachPublisherPages(model, ...publisherIndex))
+          console.warn("Publisher page references could not be verified.");
+      }
+      return {sources, publisherIndex};
+    });
+    sourcesPromise = pending;
+    pending.catch(() => { if (sourcesPromise === pending) sourcesPromise = null; });
+  }
+  return sourcesPromise;
+}
+function ensureCollections() {
+  if (collectionsReady) return Promise.resolve(model);
+  if (!collectionsPromise) {
+    // Keep the full boot parallel as before, and reuse sources already loaded
+    // by a deep link rather than refetching or mixing release identities.
+    const pending = Promise.all([
+      loadSourceModel(),
+      fetchText("data/reported-fee-collections.csv"),
+      verifiedSourceDirectory("data/municipal-years.json").then(v => v?.[0] ?? null).catch(err => { console.warn(err); return null; }),
+      verifiedSourceDirectory("sources/fund-references.json").catch(err => { console.warn(err); return null; }),
+    ]).then(([{sources,publisherIndex}, feeText, municipalIndex, accountIndex]) => {
+      const fees = parseCsvObjects(feeText);
+      indexMunicipalYears(municipalIndex);
+      columns = fees.columns;
+      const full = buildModel(fees.rows, sources.rows);
+      full.accountSources = Boolean(accountIndex && attachAccountSources(full, accountIndex[0],
+        accountIndex[1].get("data/fee-account-figures.csv")?.sha256));
+      if (publisherIndex && !attachPublisherPages(full, ...publisherIndex))
+        console.warn("Publisher page references could not be verified.");
+      if (full.problems.length) console.warn("Figure groups without exactly one primary row:", full.problems);
+      model = full;
+      collectionsReady = true;
+      indexPages();
+      listCache = { key:"", list:[] };
+      renderStats();
+      return full;
+    });
+    collectionsPromise = pending;
+    pending.catch(() => { if (collectionsPromise === pending) collectionsPromise = null; });
+  }
+  return collectionsPromise;
+}
+const requiresCollections = () => state.view !== "schedules" || Boolean(state.figure || state.doc || legacyFy);
 async function boot() {
   try {
-    // A key from a #key= link is redeemed with a check; otherwise the first
-    // request shows whether this browser still has a session.
     if (!cfg.local && trustedKey) {
       showLoading("Loading", "Checking browser.");
       await ensureSession().catch((err) => console.warn(err));
@@ -720,36 +776,15 @@ async function boot() {
     await resolveRef();
     renderReleaseLabel();
     showLoading("Loading", "Reading release.");
-    const [feeText, sourceText, municipalIndex, accountIndex, publisherIndex] = await Promise.all([
-      fetchText("data/reported-fee-collections.csv"),
-      fetchText("sources/index.csv"),
-      verifiedSourceDirectory("data/municipal-years.json").then(v => v?.[0] ?? null).catch(err => { console.warn(err); return null; }),
-      verifiedSourceDirectory("sources/fund-references.json").catch(err => { console.warn(err); return null; }),
-      verifiedSourceDirectory("sources/publisher-pages.json").catch(err => { console.warn(err); return []; }),
-    ]);
-    const fees = parseCsvObjects(feeText);
-    const sources = parseCsvObjects(sourceText);
-    indexMunicipalYears(municipalIndex);
-    columns = fees.columns;
-    model = buildModel(fees.rows, sources.rows);
-    model.accountSources = Boolean(accountIndex && attachAccountSources(model, accountIndex[0],
-      accountIndex[1].get("data/fee-account-figures.csv")?.sha256));
-    // Older releases have no page directory. A failed check on a declared
-    // directory leaves the links usable without unverified page fragments.
-    if (publisherIndex && !attachPublisherPages(model, ...publisherIndex))
-      console.warn("Publisher page references could not be verified.");
-    if (model.problems.length) console.warn("Figure groups without exactly one primary row:", model.problems);
-    indexPages();
+    if (requiresCollections()) await ensureCollections();
+    else await loadSourceModel();
     const given = new URLSearchParams(location.search);
-    // An about link, or a publication type given by its release code.
     let rewrite = given.get("view") === "about" || (given.has("stype") && given.get("stype") !== state.stype);
     if (legacyFy) {
       state.filters.fy = legacyYears(legacyFy);
       legacyFy = null;
       rewrite = true;
     }
-    // A district in the link filters the first rows drawn, so its file
-    // comes first; a failure shows on the tab, with Retry.
     if (state.ad || state.sd) {
       showLoading("Loading", "Reading legislative districts.");
       await ensureDistricts().catch((err) => console.warn(err));
@@ -796,6 +831,10 @@ function renderReleaseLabel() {
 }
 
 function renderStats() {
+  if (!collectionsReady) {
+    $("stats").textContent = "Fee schedules · Annual collection figures load on demand";
+    return;
+  }
   $("stats").textContent = `${fmtInt(model.figures.length)} printed figures · ${fmtInt(model.rows.length)} rows · ${fmtInt(model.entities.length)} jurisdictions · ${fmtInt(model.sources.length)} publications`;
 }
 
@@ -1297,6 +1336,34 @@ function resolveMercedDossier(model, state) {
 
 function renderAll() {
   if (!model) return;
+  // Never render a collection view, report, or figure/document drawer using
+  // the partial model. Navigating back to Schedules remains responsive.
+  if (!collectionsReady && requiresCollections()) {
+    closeFilterBox({focus:false});
+    renderTabs();
+    $("toolbar").hidden = true;
+    toolbarView = "";
+    contentKey = "";
+    $("content").replaceChildren(el("p",{class:"muted",role:"status",text:"Loading annual collection figures…"}));
+    if (!collectionRenderWait) {
+      const pending = ensureCollections();
+      collectionRenderWait = pending;
+      pending.then(() => {
+        if (collectionRenderWait !== pending) return;
+        collectionRenderWait = null;
+        contentKey = ""; panelKey = ""; toolbarView = "";
+        renderAll();
+      }, err => {
+        if (collectionRenderWait !== pending) return;
+        collectionRenderWait = null;
+        if (requiresCollections()) {
+          $("content").replaceChildren(el("p",{class:"muted",role:"alert",text:"Annual collection figures could not be loaded: "+String(err.message||err)}),
+            el("button",{class:"btn",type:"button",text:"Retry",onclick:()=>renderAll()}));
+        }
+      });
+    }
+    return;
+  }
   if (resolveMercedDossier(model, state)) writeUrl();
   // A render redraws what an open box counts and where it sits.
   closeFilterBox({ focus: false });
@@ -5211,6 +5278,7 @@ function coverageYearWords(d, m) {
 // columns, CSV columns, rows, filters in words and the agency of a row.
 // Async, since Coverage and Districts may need their files first.
 async function tabExport(view, { page = true } = {}) {
+  if (view !== "schedules") await ensureCollections();
   const words = tabFilterWords(view);
   if ((state.ad || state.sd) && view !== "districts") await ensureDistricts();
   // figures marks rows that are figures, which the report's key statistics
@@ -5775,6 +5843,8 @@ async function buildReport(views, progress) {
 // (a district page counts as one). Roster tiles come from the Coverage tab,
 // or from the whole roster when the figures do. scope says what was counted.
 async function reportStats(xs) {
+  // A schedules-only report intentionally includes whole-release collection totals.
+  await ensureCollections();
   const by = new Map(xs.map((x) => [x.view, x]));
   const open = by.get(state.view);
   const figTab = open?.figures ? open : xs.find((x) => x.figures);
