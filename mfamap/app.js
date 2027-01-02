@@ -168,7 +168,14 @@
     }
     if(!Array.isArray(sourceRows))return null;
     const components = sourceRows.map(row=>({...row,cents:row.cents_per_dwelling_unit * units}));
-    return {components,total:components.reduce((sum,c)=>sum+c.cents,0),band:band?{min:band.min_unit_sf,max:band.max_unit_sf}:null};
+    const total=components.reduce((sum,c)=>sum+c.cents,0);
+    let fireOptions=null;
+    if(band&&scenario.fire_options){
+      const matches=scenario.fire_options.bands.filter(x=>x.min_sf===band.min_unit_sf&&x.max_sf===band.max_unit_sf);
+      const opt=matches[0];
+      if(matches.length===1&&opt.other_three_partial_cents===total&&opt.alternatives.length===2&&opt.alternatives.every(x=>x.conditional_selected_four_subtotal_cents===total+x.current_rate_cents_per_dwelling_unit))fireOptions=opt;
+    }
+    return {components,total,band:band?{min:band.min_unit_sf,max:band.max_unit_sf}:null,fireOptions};
   }
   function parcelZone(index, point, zone, data) {
     if (!data || data.error || data.type !== 'FeatureCollection' || !Array.isArray(data.features))
@@ -1035,7 +1042,7 @@
       $('city-parcel-status').textContent='Confirmed mapped APN '+answer.apn+'; full parcel within current city GIS. Parcel and zoning are geographic context, not legal title or permit eligibility. Checked '+answer.checkedAt.slice(0,10)+'.';
       const z=answer.zoning;
       $('city-parcel-zone').textContent=z.kind==='whole'?'Current whole-parcel base zone: '+z.labels.join(', ')+(z.description?' ('+z.description+')':'')+(z.overlay?'; published overlay '+z.overlay:'')+(z.sourceDate?'; source implementation '+z.sourceDate:'')+(z.ordinance?'; ordinance '+z.ordinance:'')+'. Not a zoning clearance.':z.kind==='context'&&z.labels.length?'Intersecting zone context: '+z.labels.join(', ')+'. Whole-parcel zoning not confirmed.':'Whole-parcel zoning unknown.';
-      if(mode==='san-diego')$('city-parcel-zone').textContent+=' Fire DIF alternative remains unknown; not included.';
+      if(mode==='san-diego')$('city-parcel-zone').textContent+=' Fire DIF alternative remains unknown; not included in the three-fee subtotal.';
       for(const [label,url] of Object.entries(answer.sources)){
         const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=({parcel:'Parcel source',city:'City boundary source',zone:'Zoning source',terms:'GIS terms'})[label];$('city-parcel-sources').append(link,document.createTextNode(' · '));
       }
@@ -1098,6 +1105,20 @@
     $('chico-result').textContent = answer ? money(answer.total) : 'No estimate';
     $('city-band-note').textContent=answer?.band?'Exact reviewed dwelling size band: '+answer.band.min.toLocaleString('en-US')+'–'+answer.band.max.toLocaleString('en-US')+' sq ft.':'';
     $('city-band-note').hidden=!answer?.band;
+    $('city-fire-panel').hidden=!answer?.fireOptions;
+    const conditional=$('city-fire-options');conditional.replaceChildren();
+    if(answer?.fireOptions){
+      const fixture=activeCity().scenario.fire_options;
+      $('city-fire-source').href=fixture.source.url+'#page='+fixture.source.physical_pdf_page;
+      $('city-fire-worksheet').href=fixture.official_apn_verification_link;
+      for(const a of answer.fireOptions.alternatives){
+        const row=conditional.insertRow();
+        const label=row.insertCell();label.textContent=a.name;
+        const condition=document.createElement('small');condition.className='hint';condition.textContent=a.applicability;label.append(document.createElement('br'),condition);
+        row.insertCell().textContent=money(a.current_rate_cents_per_dwelling_unit);
+        row.insertCell().textContent=money(a.conditional_selected_four_subtotal_cents);
+      }
+    }
     if (!answer) return;
     const sort=$('city-sort').value;
     const components=sort?[...answer.components].sort((a,b)=>sort==='high'?b.cents-a.cents:a.cents-b.cents):answer.components;

@@ -120,6 +120,11 @@ export function build() {
     ...Object.entries({[zoneFile]:zones, ...districtFiles}).map(([path,body])=>[path, '/assets/'+digest(body)+path]),
     ...Array.from(externalAssets,([path,a])=>[path,'/assets/'+a.sha256+path]),
   ]);
+  const fireRaw=read("published-fire-options.json");
+  assert.equal(digest(fireRaw),"04b18a1f606a6e5e1315d9e672391637ec29f5bf4eeaaedc67567e51b97f7154");
+  const fireOptions=JSON.parse(fireRaw);
+  assert.equal(fireOptions.official_apn_verification_link,"https://www.sandiego.gov/sites/default/files/citywide_dif_calculator.xlsx");
+  assert.equal(fireOptions.source.url,"https://www.sandiego.gov/sites/default/files/feeschedule.pdf");
   const cityRegistry=JSON.parse(read("city-estimates-lock.json"));
   const cityEstimates=Object.fromEntries(Object.entries(cityRegistry).map(([mode,r])=>{
     assert.match(mode,/^[a-z][a-z-]+$/);
@@ -145,8 +150,22 @@ export function build() {
         assert.deepEqual(band.components.map(row=>row.name),['Park DIF','Library DIF','Mobility DIF']);
         assert.ok(band.components.every(row=>row.source_sha256===scenario.source_sha256));
         validateRows(band.components,band.subtotal_cents_per_unit);
+        if(mode==="san-diego"){
+          assert.equal(fireOptions.bands.length,30);
+          const option=fireOptions.bands[i];
+          assert.equal(option.min_sf,band.min_unit_sf);assert.equal(option.max_sf,band.max_unit_sf);
+          assert.equal(option.other_three_partial_cents,band.subtotal_cents_per_unit);
+          assert.equal(option.printed_row,band.components[0].printed_row);
+          assert.equal(fireOptions.source.source_sha256,scenario.source_sha256);
+          assert.equal(fireOptions.source.fiscal_review_start,scenario.start_date);
+          assert.equal(fireOptions.source.fiscal_review_end,scenario.review_window_end);
+          assert.deepEqual(option.alternatives.map(a=>a.name),["Fire DIF (standard)","Fire DIF (Underserved)"]);
+          assert.deepEqual(option.alternatives.map(a=>a.current_rate_cents_per_dwelling_unit),band.excluded_fire_alternatives_cents);
+          for(const a of option.alternatives)assert.equal(a.conditional_selected_four_subtotal_cents,band.subtotal_cents_per_unit+a.current_rate_cents_per_dwelling_unit);
+        }
       });
     }else validateRows(scenario.components,scenario.subtotal_cents_per_unit);
+    if(mode==="san-diego")scenario.fire_options=fireOptions;
     return [mode,{scenario,boundary}];
   }));
   assert.equal(new Set(Object.values(cityEstimates).map(r=>r.scenario.geoid)).size,Object.keys(cityEstimates).length);
@@ -177,7 +196,7 @@ export function build() {
     const sri = createHash("sha256").update(body).digest("base64");
     html = html.replace('"'+asset+'"','"'+versionPath+'" integrity="sha256-'+sri+'"');
   }
-  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"no-rehosted-ledger", parcel_context:{fresno:"bounded public APN and whole-city GIS check",san_diego:"bounded public APN and whole-city GIS check; fire alternative unknown"}, observed_permit_fees:{ventura:"live exact public unique APN/permit joins; individual observed fee entries, no payment or total inference"}, municipal_context:{vintage:"2026 TIGER/Line",counties:58,incorporated_places:483,scope:"geographic context only",index_sha256:municipalIndexSHA}, point_estimates:{oakland:"three impact fees; parcel or point as labeled",...Object.fromEntries(Object.entries(cityEstimates).map(([mode,{scenario}])=>[mode,(scenario.bands?scenario.bands[0].components.length+" selected city components; one dwelling, 1001–2500 whole sq ft":scenario.components.length+" selected city components; point only")]))},
+  const health = {status:"ok", release:"oakland-public-preview-" + hash, assessments:"no-rehosted-ledger", conditional_fire_options:{san_diego:"two mutually exclusive published rate alternatives; no classified or actual rate; three-fee subtotal preserved"}, parcel_context:{fresno:"bounded public APN and whole-city GIS check",san_diego:"bounded public APN and whole-city GIS check; fire alternative unknown"}, observed_permit_fees:{ventura:"live exact public unique APN/permit joins; individual observed fee entries, no payment or total inference"}, municipal_context:{vintage:"2026 TIGER/Line",counties:58,incorporated_places:483,scope:"geographic context only",index_sha256:municipalIndexSHA}, point_estimates:{oakland:"three impact fees; parcel or point as labeled",...Object.fromEntries(Object.entries(cityEstimates).map(([mode,{scenario}])=>[mode,(scenario.bands?scenario.bands[0].components.length+" selected city components; one dwelling, 1001–2500 whole sq ft":scenario.components.length+" selected city components; point only")]))},
     map:"public-source-live-preview", zones:"City of Oakland, Impact Fee Zones", zone_sha256:zoneDigest, district_boundary:"reviewed-tax-fund-jurisdiction-only", district_sha256:digest(districtFiles["/rainbow-district.geojson"]),water_snapshots:"selected-verified-drinking-water-source-records",water_asset_storage:STATIC_STORAGE,water_snapshot_sha256:Object.fromEntries(WATER_SNAPSHOTS.map(s=>[s.pwsid,s.sha256])),regional_retail_water_snapshots:RETAIL_SOURCE_KIND,regional_retail_water_snapshot_sha256:Object.fromEntries(RETAIL_SNAPSHOTS.map(s=>[s.id,s.sha256])),regional_retail_water_overlap_sha256:RETAIL_OVERLAPS_SHA256};
   const contents = {
     "/": html, "/style.css":css, "/app.js":js, [zoneFile]:zones, ...districtFiles, "/health": JSON.stringify(health),
