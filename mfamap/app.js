@@ -154,8 +154,8 @@
     const millis=Date.parse(date+'T00:00:00Z');
     return Number.isFinite(millis)&&new Date(millis).toISOString().slice(0,10)===date;
   }
-  function chicoEstimate(scenario, {point, units, unitSF, date, affirmed}) {
-    if (point !== 'inside' || !affirmed || !Number.isSafeInteger(units) || units < 1 || units > 999999 ||
+  function chicoEstimate(scenario, {point, units, unitSF, date, affirmed, densityAffirmed}) {
+    if (point !== 'inside' || !affirmed || (scenario.required_density&&densityAffirmed!==true) || !Number.isSafeInteger(units) || units < 1 || units > 999999 ||
       !validCityDate(date) || date < scenario.start_date || date > scenario.review_window_end) return null;
     const bands=scenario.bands;
     let sourceRows=scenario.components, band=null;
@@ -1082,6 +1082,8 @@
     $('chico-date').value=today>=s.start_date&&today<=s.review_window_end?today:s.review_window_end;
     $('city-date-note').textContent='Reviewed date window: '+s.start_date+' to '+s.review_window_end+'. '+(s.end_note||'No extrapolation.')+(today>s.review_window_end?' Defaulting to last reviewed date; not a current quote.':'');
     $('city-scope').textContent=s.eligibility;
+    $('city-density-panel').hidden=!s.required_density;
+    $('city-density-affirm').checked=false;
     $('city-sort').value='';
     $('city-fee-label').textContent=(banded?s.bands[0].components.length:s.components.length)+' selected municipal fees - partial estimate';
     $('city-exclusions').textContent=s.not_included;
@@ -1096,12 +1098,13 @@
     if(isCityEstimate(mapMode)){ try { marker?.remove(); } catch{noMap();} marker=null; }
     $('chico-status').textContent = 'Choose a point inside the selected city.';
     $('chico-affirm').checked = false;
+    $('city-density-affirm').checked=false;
     chicoRender();
   }
   function chicoRender() {
     if (!$('chico-panel')) return;
     const rows = $('chico-fees'); rows.replaceChildren();
-    const answer = activeCity() && chicoEstimate(activeCity().scenario,{point:chicoSelection,units:$('chico-units').valueAsNumber,unitSF:$('city-sf').valueAsNumber,date:$('chico-date').value,affirmed:$('chico-affirm').checked});
+    const answer = activeCity() && chicoEstimate(activeCity().scenario,{point:chicoSelection,units:$('chico-units').valueAsNumber,unitSF:$('city-sf').valueAsNumber,date:$('chico-date').value,affirmed:$('chico-affirm').checked,densityAffirmed:$('city-density-affirm').checked});
     $('chico-result').textContent = answer ? money(answer.total) : 'No estimate';
     $('city-band-note').textContent=answer?.band?'Exact reviewed dwelling size band: '+answer.band.min.toLocaleString('en-US')+'–'+answer.band.max.toLocaleString('en-US')+' sq ft.':'';
     $('city-band-note').hidden=!answer?.band;
@@ -1128,6 +1131,8 @@
       link.target='_blank'; link.rel='noopener noreferrer';
       link.textContent=fee.name + ' (p. ' + (fee.printed_page || fee.physical_pdf_page) + ')'; label.append(link);
       if(fee.authority){ const authority=document.createElement('a');authority.href=fee.authority.official_source_url+'#page='+fee.authority.physical_pdf_page;authority.target='_blank';authority.rel='noopener noreferrer';authority.textContent=' Fee rules';label.append(authority); }
+      if(fee.authority_url){const a=document.createElement('a');a.href=fee.authority_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=fee.authority_label;label.append(document.createElement('br'),a);}
+      if(fee.authority_finance_url){const a=document.createElement('a');a.href=fee.authority_finance_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Finance schedule listing';label.append(document.createElement('br'),a);}
       price.textContent=money(fee.cents);
       const details=document.createElement('small');details.className='hint';details.textContent=money(fee.cents_per_dwelling_unit)+' per dwelling unit; '+fee.printed_row;label.append(document.createElement('br'),details);
     }
@@ -1150,7 +1155,7 @@
     $('chico-locate').onclick=()=>chicoLookup($('chico-lng').valueAsNumber,$('chico-lat').valueAsNumber);
     $('city-apn').addEventListener('input',()=>{const raw=$('city-apn').value;chicoReset();$('city-apn').value=raw;});
     $('city-apn-lookup').onclick=()=>{const raw=$('city-apn').value;chicoReset();$('city-apn').value=raw;void lookupCityParcel({apn:raw});};
-    for(const id of ['chico-units','city-sf','chico-date','chico-affirm','city-sort']) $(id).addEventListener('input',chicoRender);
+    for(const id of ['chico-units','city-sf','chico-date','chico-affirm','city-density-affirm','city-sort']) $(id).addEventListener('input',chicoRender);
     for(const id of ['chico-lng','chico-lat']) $(id).addEventListener('input',chicoReset);
   }
   async function loadZones() {

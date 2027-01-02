@@ -4,12 +4,15 @@ const digest=x=>createHash("sha256").update(x).digest("hex");
 // Derived from the exact source-reviewed fixture; no local source paths or
 // workbook/private parcel content. Existing pinned county partitions only.
 export const BRIDGE_SHA256="e4d3ae1e11dbcdf2a4fb067cfce2abc079619752d4f7a8001d8ebf51d28f8586";
-export function buildBridgeCities(raw,index,readPartition){
- assert.equal(digest(raw),BRIDGE_SHA256);
+export const NEXT_BRIDGE_SHA256="c877aa8c9f09744446bc83f17e7a030a5c757e2d48efcb61e956b23e7e972f8d";
+export const buildBridgeCities=(raw,index,readPartition)=>normalizeBridge(raw,index,readPartition,BRIDGE_SHA256,"428452563cafdf9239a0b2b34b45815c8cdc94f1aa18e3bb06797dc6830b462c",6);
+export const buildNextBridgeCities=(raw,index,readPartition)=>normalizeBridge(raw,index,readPartition,NEXT_BRIDGE_SHA256,"1dc8450eb9ca04db49fcd02320ab9f784f4161b032249617ae6fabba888a1942",3);
+function normalizeBridge(raw,index,readPartition,expectedSHA,originalSHA,count){
+ assert.equal(digest(raw),expectedSHA);
  const bridge=JSON.parse(raw);
- assert.equal(bridge.review_source_fixture_sha256,"428452563cafdf9239a0b2b34b45815c8cdc94f1aa18e3bb06797dc6830b462c");
+ assert.equal(bridge.review_source_fixture_sha256,originalSHA);
  assert.equal(bridge.schema_version,1);
- assert.equal(Object.keys(bridge.cities).length,6);
+ assert.equal(Object.keys(bridge.cities).length,count);
  const seen=new Set();
  return Object.fromEntries(Object.entries(bridge.cities).map(([mode,s])=>{
   assert.match(mode,/^[a-z][a-z-]+$/);assert.match(s.geoid,/^06\d{5}$/);
@@ -27,6 +30,8 @@ export function buildBridgeCities(raw,index,readPartition){
    assert.ok(Number.isSafeInteger(r.cents_per_dwelling_unit)&&r.cents_per_dwelling_unit>0);
    assert.equal(r.source_sha256,s.source_capture.expected);assert.equal(r.official_source_url,s.source_capture.url);assert.ok(Number.isSafeInteger(r.physical_pdf_page)&&r.physical_pdf_page>0&&r.printed_row);
    assert.equal(r.basis,"per_dwelling_unit");assert.equal(r.land_use_class,"residential_single_family");
+   if(r.authority_url){assert.match(r.authority_url,/^https:\/\//);assert.match(r.authority_sha256,/^[a-f0-9]{64}$/);}
+   if(r.authority_finance_url){assert.match(r.authority_finance_url,/^https:\/\//);assert.match(r.authority_finance_sha256,/^[a-f0-9]{64}$/);}
    assert.ok(!seen.has(r.schedule_row_id)&&!feeNames.has(r.name));seen.add(r.schedule_row_id);feeNames.add(r.name);
    return n+r.cents_per_dwelling_unit;
   },0);

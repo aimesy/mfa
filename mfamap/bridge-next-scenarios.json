@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "review_source_fixture_sha256": "1dc8450eb9ca04db49fcd02320ab9f784f4161b032249617ae6fabba888a1942",
+  "cities": {
+    "manteca": {
+      "agency": "City of Manteca",
+      "geoid": "0645484",
+      "county_fips": "06077",
+      "geometry_context_ref": {
+        "file": "county-06077.json",
+        "sha256": "deb3830b6e4fe7649afe1edef035424c16f616f97cc1d6b75760f42da1f3a0fc",
+        "city_geoid": "0645484",
+        "census_intpt": [
+          -121.2260765,
+          37.7928386
+        ],
+        "geometry_kind": "Existing statewide census city boundary context; not parcel proof"
+      },
+      "scenario": "Partial flat fee subtotal",
+      "eligibility": "Net-new detached market-rate single-family unit on an individual legal parcel within city boundary; no ADU, demolition or prior-use credit, affordable housing reduction, special-project agreement or fee adjustment. User must affirm project eligibility and independently verify entitlement; point boundary not parcel/zoning/service proof. Low/very-low density residential only. Each counted dwelling must be a separate qualifying net-new detached home on its own legal parcel.",
+      "start_date": "2026-07-01",
+      "review_window_end": "2027-01-02",
+      "end_note": "Issuer PDF independently re-observed Jan 2, 2027. Physical p3 Major Equipment Fee same $350 for both low/very-low and medium/high densities; selected exact low/very-low row; p5 Transportation PFIP $10,688 per dwelling, citywide no zone tier on that table. Reviewed date window is not legal expiry; no future rate inferred beyond it.",
+      "components": [
+        {
+          "schedule_row_id": "manteca-2f5f8675-p3-s007",
+          "name": "Major Equipment Purchase Fee",
+          "cents_per_dwelling_unit": 35000,
+          "source_id": "manteca-2f5f867510a8",
+          "source_sha256": "2f5f867510a81c399a0003bf6290a34484ad489e197cd8308f88c7af15a8dc4c",
+          "official_source_url": "https://www.manteca.gov/DocumentCenter/View/2782/Development-Fee-Schedule-8-15-2026-PDF",
+          "physical_pdf_page": 3,
+          "printed_page": "",
+          "printed_row": "Low or Very Low Density Residential Major Equipment Purchase Fee $350",
+          "effective_date": "2026-07-01",
+          "end_date": "",
+          "date_as_printed": "rates effective 7/1/26",
+          "unit_as_printed": "per dwelling unit",
+          "land_use_as_printed": "Low or Very Low Density Residential",
+          "rate_status": "adopted",
+          "source_asset_observation": "2027-01-02",
+          "basis": "per_dwelling_unit",
+          "land_use_class": "residential_single_family",
+          "applicability_conditions": ""
+        },
+        {
+          "schedule_row_id": "manteca-2f5f8675-p5-s154",
+          "name": "Transportation PFIP Fee",
+          "cents_per_dwelling_unit": 1068800,
+          "source_id": "manteca-2f5f867510a8",
+          "source_sha256": "2f5f867510a81c399a0003bf6290a34484ad489e197cd8308f88c7af15a8dc4c",
+          "official_source_url": "https://www.manteca.gov/DocumentCenter/View/2782/Development-Fee-Schedule-8-15-2026-PDF",
+          "physical_pdf_page": 5,
+          "printed_page": "",
+          "printed_row": "Single Family Residential Transportation PFIP Fee $10,688",
+          "effective_date": "2026-04-01",
+          "end_date": "",
+          "date_as_printed": "rates effective 4/1/26",
+          "unit_as_printed": "per dwelling",
+          "land_use_as_printed": "Single Family Residential",
+          "rate_status": "adopted",
+          "source_asset_observation": "2027-01-02",
+          "basis": "per_dwelling_unit",
+          "land_use_class": "residential_single_family",
+          "applicability_conditions": ""
+        }
+      ],
+      "subtotal_cents_per_unit": 1103800,
+      "not_included": "For new low/very-low density detached single family only; exclude other density candidate despite same amount. January 2026 park acquisition/in-lieu values and conditional existing park fee held (timing/eligibility); storm drain and sewer zonal programs, meter/fire/school/other fees excluded. Not total development cost.",
+      "actual_assessment": null,
+      "source_capture": {
+        "source_id": "manteca-2f5f867510a8",
+        "url": "https://www.manteca.gov/DocumentCenter/View/2782/Development-Fee-Schedule-8-15-2026-PDF",
+        "expected": "2f5f867510a81c399a0003bf6290a34484ad489e197cd8308f88c7af15a8dc4c",
+        "actual": "2f5f867510a81c399a0003bf6290a34484ad489e197cd8308f88c7af15a8dc4c",
+        "final_url": "https://www.manteca.gov/DocumentCenter/View/2782/Development-Fee-Schedule-8-15-2026-PDF",
+        "bytes": 232714,
+        "exact": true
+      },
+      "required_density": "low/very-low density residential"
+    },
+    "cupertino": {
+      "agency": "City of Cupertino",
+      "geoid": "0617610",
+      "county_fips": "06085",
+      "geometry_context_ref": {
+        "file": "county-06085.json",
+        "sha256": "65823c8b42a781e4233029bdb02f785f4129d6446326431fde885302e98aa06c",
+        "city_geoid": "0617610",
+        "census_intpt": [
+          -122.0449572,
+          37.3193996
+        ],
+        "geometry_kind": "Existing statewide census city boundary context; not parcel proof"
+      },
+      "scenario": "Partial flat fee subtotal",
+      "eligibility": "Net-new detached market-rate single-family unit on an individual legal parcel within city boundary; no ADU, demolition or prior-use credit, affordable housing reduction, special-project agreement or fee adjustment. User must affirm project eligibility and independently verify entitlement; point boundary not parcel/zoning/service proof. Each counted dwelling must be a separate qualifying net-new detached home on its own legal parcel.",
+      "start_date": "2026-07-01",
+      "review_window_end": "2027-06-30",
+      "end_note": "Issuer PDF independently re-observed Jan 2, 2027. Physical p1 visual table: $6,797 per single family unit, headline Resolution 26-047 effective 7/1/26 although printed column says Proposed Fee. Official City Council action newsletter dated 4/21/26 confirms Council adopted Resolution 26-047 approving Schedules A-D; source still byte-identical. Reviewed date window is not legal expiry; no future rate inferred beyond it.",
+      "components": [
+        {
+          "schedule_row_id": "cupertino-120d05dc-p1-s001",
+          "name": "Transportation Impact Fee",
+          "cents_per_dwelling_unit": 679700,
+          "source_id": "cupertino-120d05dcd90b",
+          "source_sha256": "120d05dcd90b116829b8d003a2e47a8a5fd099e40a1e33e6795bb8788e3305f1",
+          "official_source_url": "https://www.cupertino.gov/files/assets/city/v/2/departments/documents/community-development/building/forms-amp-handouts-amp-fees/fees/fee-schedule-engineering-fees.pdf",
+          "physical_pdf_page": 1,
+          "printed_page": "",
+          "printed_row": "- Single Family Per Unit $6,797",
+          "effective_date": "2026-07-01",
+          "end_date": "",
+          "date_as_printed": "Fees Effective July 1, 2026",
+          "unit_as_printed": "Per Unit",
+          "land_use_as_printed": "Single Family",
+          "rate_status": "adopted",
+          "source_asset_observation": "2027-01-02",
+          "basis": "per_dwelling_unit",
+          "land_use_class": "residential_single_family",
+          "applicability_conditions": "FY 2026-27 Proposed Fee column as printed, in adopted Resolution 26-047 schedule. Citywide new development, additions and changes of use subject to Chapter 14.02. Pay prior to building permit unless code exception.",
+          "authority_url": "https://content.govdelivery.com/accounts/CACUPERTINO/bulletins/415fe45",
+          "authority_label": "Council adoption confirmation",
+          "authority_sha256": "1eb97239d5dd4c99e20235079343c4a6d99f1c7d04b47c4ecdb8d1f53a969da5"
+        }
+      ],
+      "subtotal_cents_per_unit": 679700,
+      "not_included": "Only selected citywide TIF; no credit/exemption, park, affordable housing, public works permit, utility, school or other fee included. Not total development cost.",
+      "actual_assessment": null,
+      "source_capture": {
+        "source_id": "cupertino-120d05dcd90b",
+        "url": "https://www.cupertino.gov/files/assets/city/v/2/departments/documents/community-development/building/forms-amp-handouts-amp-fees/fees/fee-schedule-engineering-fees.pdf",
+        "expected": "120d05dcd90b116829b8d003a2e47a8a5fd099e40a1e33e6795bb8788e3305f1",
+        "actual": "120d05dcd90b116829b8d003a2e47a8a5fd099e40a1e33e6795bb8788e3305f1",
+        "final_url": "https://www.cupertino.gov/files/assets/city/v/2/departments/documents/community-development/building/forms-amp-handouts-amp-fees/fees/fee-schedule-engineering-fees.pdf",
+        "bytes": 5400964,
+        "exact": true
+      }
+    },
+    "citrus-heights": {
+      "agency": "City of Citrus Heights",
+      "geoid": "0613588",
+      "county_fips": "06067",
+      "geometry_context_ref": {
+        "file": "county-06067.json",
+        "sha256": "2509e00ea26ced6771a926b5f3ba2c7e901ab8d445f3ff4d5f323b2a2a8b7bca",
+        "city_geoid": "0613588",
+        "census_intpt": [
+          -121.2879525,
+          38.6948103
+        ],
+        "geometry_kind": "Existing statewide census city boundary context; not parcel proof"
+      },
+      "scenario": "Partial flat fee subtotal",
+      "eligibility": "Net-new detached market-rate single-family unit on an individual legal parcel within city boundary; no ADU, demolition or prior-use credit, affordable housing reduction, special-project agreement or fee adjustment. User must affirm project eligibility and independently verify entitlement; point boundary not parcel/zoning/service proof. Each counted dwelling must be a separate qualifying net-new detached home on its own legal parcel.",
+      "start_date": "2026-01-01",
+      "review_window_end": "2027-01-02",
+      "end_note": "Issuer PDF independently re-observed Jan 2, 2027. City Permit & Development Fees page directly links exact July 9, 2026 applicant PDF at document 21440; Finance master page still lists Impact Fee Schedule January 1, 2026. P2 single-family rate $2,934 per unit already includes roadway, transit and administration; Resolution 2022-049. New source observation Jan2 only, no future annual continuation assumed. Reviewed date window is not legal expiry; no future rate inferred beyond it.",
+      "components": [
+        {
+          "schedule_row_id": "citrus-heights-56d01ea4b36d-p2-002",
+          "name": "Multimodal Impact Fee",
+          "cents_per_dwelling_unit": 293400,
+          "source_id": "citrus-heights-56d01ea4b36d",
+          "source_sha256": "56d01ea4b36d7392a91ec56503d152d3b91b9b6d0f937cf03eeb058ba2106494",
+          "official_source_url": "https://www.citrusheights.net/DocumentCenter/View/21440",
+          "physical_pdf_page": 2,
+          "printed_page": "",
+          "printed_row": " Single-family $2,934 per unit",
+          "effective_date": "2026-01-01",
+          "end_date": "",
+          "date_as_printed": "Effective 1/1/26 • July 9, 2026",
+          "unit_as_printed": "per unit",
+          "land_use_as_printed": "Single-family",
+          "rate_status": "adopted",
+          "source_asset_observation": "2027-01-02",
+          "basis": "per_dwelling_unit",
+          "land_use_class": "residential_single_family",
+          "applicability_conditions": "City finance schedule effective January 1, 2026 lists this rate and resolution. July 9 is the brochure date.",
+          "authority_url": "https://www.citrusheights.net/165/Permit-Development-Fees",
+          "authority_label": "Current issuer listing",
+          "authority_sha256": "43c463b577bdd7962ec615360545ce8201d4957985003e8898fd644709c3b1eb",
+          "authority_finance_url": "https://citrusheights.net/1022/Master-Fee-Schedule",
+          "authority_finance_sha256": "7927e66d3c491c3759854bd27c4252262025bb6829032ae726558b79ef0d7900"
+        }
+      ],
+      "subtotal_cents_per_unit": 293400,
+      "not_included": "Only multimodal fee. No separate road/transit/admin amount added. Park, Measure A countywide mitigation, drainage, fire, utility, school and any other city or district fees excluded. Not total development cost.",
+      "actual_assessment": null,
+      "source_capture": {
+        "source_id": "citrus-heights-56d01ea4b36d",
+        "url": "https://www.citrusheights.net/DocumentCenter/View/21440",
+        "expected": "56d01ea4b36d7392a91ec56503d152d3b91b9b6d0f937cf03eeb058ba2106494",
+        "actual": "56d01ea4b36d7392a91ec56503d152d3b91b9b6d0f937cf03eeb058ba2106494",
+        "final_url": "https://www.citrusheights.net/DocumentCenter/View/21440/Development-Impact-Fees-brochure_July2026?bidId=",
+        "bytes": 351200,
+        "exact": true
+      }
+    }
+  }
+}
