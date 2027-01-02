@@ -31,7 +31,7 @@ test('reproducible build serves reviewed public files only', async () => {
   assert.ok(html.includes('id="mapZone"'));
   assert.ok(html.includes('id="actual"'));
   assert.deepEqual(await (await get('/health')).json(),health);
-  assert.equal(health.assessments,'not-published');
+  assert.equal(health.assessments,'no-rehosted-ledger');
   assert.equal(health.zone_sha256,zoneDigest);
   for(const file of ['app.js','style.css','oakland-fee-zones.geojson']) {
     const body=Buffer.from(await (await get('/'+file+'?v='+version)).arrayBuffer());
@@ -115,7 +115,7 @@ test('historical public geometry routes contain exact reviewed source bytes and 
      assert.equal(createHash('sha256').update(data).digest('base64'),match[3]);
    }
    const app=await (await get('/app.js')).text();const paths=JSON.parse(app.match(/const ASSET_PATHS = Object.freeze\(([^;]+)\);/)[1]);
-   assert.equal(Object.keys(paths).length,12+WATER_SNAPSHOTS.length+RETAIL_SNAPSHOTS.length+59);
+   assert.equal(Object.keys(paths).length,13+WATER_SNAPSHOTS.length+RETAIL_SNAPSHOTS.length+59);
    for(const [canonical,address] of Object.entries(paths)){
      const ordinary=await get(canonical);const bytes=Buffer.from(await ordinary.arrayBuffer());
      assert.equal(address,'/assets/'+hash(bytes)+canonical);

@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {venturaObserved} from "./ventura-observed.mjs";
+const fee={features:[{attributes:{FID:4,PERMITNUM:"TEST-001",FEENAME:"Test fee",FEEAMOUNT:12.34}}]};
+const permit={features:[{attributes:{FID:3,PERMITNUM:"TEST-001",PARCELNUM:"999-0-999-999",PTYPENAME:"Synthetic permit",ISSUEDDATE:20230315}}]};
+const parcel={features:[{attributes:{APN:"999-0-999-999",OBJECTID:2}}]};
+const stub=(...responses)=>async()=>new Response(JSON.stringify(responses.shift()),{status:200});
+let r=await venturaObserved({point:[-119.23635,34.2641]},{fetcher:stub(parcel,permit,fee)});
+assert.equal(r.lines[0].assessedCents,1234); assert.equal(r.lines[0].feeDate,null);assert.equal(r.assessmentTotalCents,null);assert.equal(r.apn,"999-0-999-999");
+r=await venturaObserved({apn:"9990999999"},{fetcher:stub(parcel,permit,{features:[...fee.features,...fee.features]})});assert.equal(r.lines.length,1);
+r=await venturaObserved({apn:"9990999999"},{fetcher:stub({features:[]})});assert.equal(r.status,"no-parcel");assert.equal(r.assessmentTotalCents,null);
+r=await venturaObserved({point:[-119.23635,34.2641]},{fetcher:stub({features:[...parcel.features,{attributes:{APN:"999-0-999-998",OBJECTID:7}}]})});assert.equal(r.status,"ambiguous");
+await assert.rejects(()=>venturaObserved({apn:"x' OR 1=1"},{fetcher:stub()}),/Invalid/);
+await assert.rejects(()=>venturaObserved({point:[0,0]},{fetcher:stub()}),/outside/);
+await assert.rejects(()=>venturaObserved({apn:"9990999999"},{fetcher:stub(parcel,permit,{...fee,exceededTransferLimit:true})}),/scope unavailable/);
+await assert.rejects(()=>venturaObserved({apn:"9990999999"},{fetcher:stub(parcel,permit,{features:[...fee.features,{attributes:{...fee.features[0].attributes,FEEAMOUNT:99}}]})}),/duplicate/);
+await assert.rejects(()=>venturaObserved({apn:"9990999999"},{timeoutMs:1,fetcher:async(_url,{signal})=>{await new Promise((resolve,reject)=>{const timer=setTimeout(resolve,30);signal.addEventListener("abort",()=>{clearTimeout(timer);reject(signal.reason)},{once:true})});return new Response("{}")}}),/timeout/i);
+console.log("PASS exact fixture, duplicate, missing, overlap, malformed, bounds, transfer cap, conflict and timeout");

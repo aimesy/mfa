@@ -557,8 +557,8 @@
       'Street map unavailable. See the district panel for source verification and overlap status.' : mapMode === 'fallbrook' ?
       'Street map unavailable. See the historical panel for source verification status.' : isWaterMode(mapMode) ?
       (isRetailMode(mapMode)?'Street map unavailable. See the MWDOC regional retail snapshot panel for source review status.':'Street map unavailable. See the drinking-water snapshot panel for source verification status.') :
-      mapMode==='statewide'?'Street map unavailable; enter coordinates in the context panel.':isCityEstimate(mapMode) ? 'Street map unavailable; enter coordinates in the city panel.' : 'Street map unavailable. Enter coordinates to look up an Oakland location.';
-    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterLabel(mapMode)+(isRetailMode(mapMode)?' MWDOC regional retail outline displayed. See snapshot panel.':' drinking-water outline displayed. See snapshot panel.'):mapMode==='statewide'?'Street map unavailable; enter context coordinates.':isCityEstimate(mapMode)?'Street map unavailable; enter coordinates in the city panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
+      mapMode==='ventura'?'Street map unavailable; enter Ventura coordinates or APN.':mapMode==='statewide'?'Street map unavailable; enter coordinates in the context panel.':isCityEstimate(mapMode) ? 'Street map unavailable; enter coordinates in the city panel.' : 'Street map unavailable. Enter coordinates to look up an Oakland location.';
+    mapLabel(mapMode==='district'?'Street map unavailable; no Rainbow outline displayed. See district panel.':mapMode==='fallbrook'?'Street map unavailable; no Fallbrook outlines displayed. See historical panel.':isWaterMode(mapMode)?'Street map unavailable; no '+waterLabel(mapMode)+(isRetailMode(mapMode)?' MWDOC regional retail outline displayed. See snapshot panel.':' drinking-water outline displayed. See snapshot panel.'):mapMode==='ventura'?'Street map unavailable; enter Ventura coordinates or APN.':mapMode==='statewide'?'Street map unavailable; enter context coordinates.':isCityEstimate(mapMode)?'Street map unavailable; enter coordinates in the city panel.':'Street map unavailable; enter Oakland coordinates in the panel.');
   }
   function noMap() {
     // Clear state before removal: an error event emitted during teardown must
@@ -602,6 +602,7 @@
             }
             if(activeCity())current.jumpTo({center:activeCity().scenario.geometry.inside_lnglat,zoom:12});
             if(mapMode==='statewide')current.jumpTo({center:[-119.7,37.2],zoom:5});
+            if(mapMode==='ventura')current.jumpTo({center:[-119.23635,34.2641],zoom:12});
           }
           mapReady = true;
           if (mapMode === 'district') displayDistrictLayer();
@@ -611,7 +612,7 @@
       });
       current.on('render',()=>confirmBoundaryRender(current));
       current.on('idle',()=>confirmBoundaryRender(current));
-      current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); else if(map === current && isCityEstimate(mapMode)) chicoLookup(e.lngLat.lng,e.lngLat.lat); else if(map===current && mapMode==='statewide') contextLookup(e.lngLat.lng,e.lngLat.lat); });
+      current.on('click',e => { if (map === current && mapMode === 'oakland') lookup(e.lngLat.lng,e.lngLat.lat); else if(map === current && isCityEstimate(mapMode)) chicoLookup(e.lngLat.lng,e.lngLat.lat); else if(map===current && mapMode==='statewide') contextLookup(e.lngLat.lng,e.lngLat.lat); else if(map===current && mapMode==='ventura') venturaLookup({point:[e.lngLat.lng,e.lngLat.lat]}); });
       current.on('error',e => {
         if(map!==current)return;
         // Basemap tiles may fail independently. A reviewed GeoJSON source
@@ -814,20 +815,21 @@
     }
   }
   function changeMapMode(mode) {
-    if ((!['oakland','district','fallbrook','chico','petaluma','statewide'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
-    districtRevision++; clearBoundaryRender(); contextReset();
+    if ((!['oakland','district','fallbrook','chico','petaluma','statewide','ventura'].includes(mode)&&!isWaterMode(mode)) || mode === mapMode) return;
+    districtRevision++; clearBoundaryRender(); contextReset(); venturaReset();
     $('history-details').hidden=true;$('history-legend').hidden=true;clearWaterPanel();
     reset(); // Abort pending Oakland lookups and clear previous calculation.
     mapMode = mode;
     $('oakland-panel').hidden = mode !== 'oakland';
     if($('context-panel'))$('context-panel').hidden=mode!=='statewide';
+    if($('ventura-panel'))$('ventura-panel').hidden=mode!=='ventura';
     if ($('chico-panel')) { $('chico-panel').hidden = !isCityEstimate(mode); if(isCityEstimate(mode)) initCityPanel(); else chicoReset(); }
     $('district-panel').hidden = mode !== 'district';
     $('history-panel').hidden = mode !== 'fallbrook';
     $('water-panel').hidden = !isWaterMode(mode);
     mapLabel(mode === 'district' ?
       'Rainbow district view; boundary verification pending, no verified outline displayed.' : mode === 'fallbrook' ? 'Fallbrook historical view; boundary verification pending, no verified outlines displayed.' : isWaterMode(mode)?waterPendingLabel(mode):
-      mode==='statewide'?'California geographic context: click a point, or enter coordinates.':isCityEstimate(mode) ? activeCity()?.scenario.geometry.name+': click a point to check the approximate city outline.' : 'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
+      mode==='ventura'?'Ventura: choose one public GIS point or enter a parcel number.':mode==='statewide'?'California geographic context: click a point, or enter coordinates.':isCityEstimate(mode) ? activeCity()?.scenario.geometry.name+': click a point to check the approximate city outline.' : 'Interactive street map. Click a location to look up public Oakland parcel boundaries.');
     if (!map) mapFallback();
     if (map && mapReady) {
       try {
@@ -838,9 +840,10 @@
         if(mode==='oakland')map.jumpTo(oaklandView);
         if(activeCity())map.jumpTo({center:activeCity().scenario.geometry.inside_lnglat,zoom:12});
         if(mode==='statewide')map.jumpTo({center:[-119.7,37.2],zoom:5});
+        if(mode==='ventura')map.jumpTo({center:[-119.23635,34.2641],zoom:12});
       } catch { noMap(); }
     }
-    if(mode==='oakland'||isCityEstimate(mode)||mode==='statewide')return;
+    if(mode==='oakland'||isCityEstimate(mode)||mode==='statewide'||mode==='ventura')return;
     if(mode==='fallbrook')void loadHistoryPanel();
     else if(isWaterMode(mode))void loadWaterPanel(mode);
     else void loadDistrictPanel();
@@ -883,12 +886,12 @@
           const a=document.createElement('a');a.href=url.href;a.textContent=link.agency+' schedules';$('context-results').append(a,document.createElement('br'));
         }
       }
-      const cityKey=result.status==='context'&&result.city?(result.city.geoid==='0653000'?'oakland':Object.keys(CHICO||{}).find(key=>CHICO[key].scenario.geoid===result.city.geoid)):null;
+      const cityKey=result.status==='context'&&result.city?(result.city.geoid==='0653000'?'oakland':result.city.geoid==='0665042'?'ventura':Object.keys(CHICO||{}).find(key=>CHICO[key].scenario.geoid===result.city.geoid)):null;
       if(cityKey){
-        const btn=$('context-estimate');btn.hidden=false;btn.textContent='Explore selected '+result.city.name+' impact-fee estimate';
+        const btn=$('context-estimate');btn.hidden=false;btn.textContent=cityKey==='ventura'?'Look up observed Ventura permit fee entries':'Explore selected '+result.city.name+' impact-fee estimate';
         // Search results may not contain the selected city. Clear filter first,
         // then dispatch the regular mode change to preserve the actual state.
-        btn.onclick=()=>{const search=$('map-search');if(search){search.value='';search.dispatchEvent(new Event('input'));}$('map-mode').value=cityKey;$('map-mode').dispatchEvent(new Event('change'));if(cityKey==='oakland')lookup(...point);else chicoLookup(...point);};
+        btn.onclick=()=>{const search=$('map-search');if(search){search.value='';search.dispatchEvent(new Event('input'));}$('map-mode').value=cityKey;$('map-mode').dispatchEvent(new Event('change'));if(cityKey==='oakland')lookup(...point);else if(cityKey==='ventura')venturaLookup({point});else chicoLookup(...point);};
       }
     }catch{
       if(seq===contextRevision&&mapMode==='statewide')$('context-status').textContent='Boundary source unavailable or unverified; no city or county determined. Retry point lookup.';
@@ -897,6 +900,66 @@
   if($('context-panel')){
     $('context-locate').onclick=()=>contextLookup($('context-lng').valueAsNumber,$('context-lat').valueAsNumber);
     for(const id of ['context-lng','context-lat'])$(id).addEventListener('input',contextReset);
+  }
+  let venturaRevision=0,venturaModule,venturaAttempts=0,venturaResult=null;
+  function venturaReset(){
+    venturaRevision++;venturaResult=null;
+    if(!$('ventura-panel'))return;
+    $('ventura-status').textContent='Select one Ventura point or enter an APN.';
+    $('ventura-parcel').textContent='No parcel selected';
+    $('ventura-results').replaceChildren();$('ventura-sources').replaceChildren();$('ventura-count').textContent='';
+    $('ventura-results-panel').hidden=true;
+    if(mapMode==='ventura'){try{marker?.remove();}catch{noMap();}marker=null;}
+  }
+  function permitIssue(value){
+    // City uses integer YYYYMMDD, not a fee assessment or payment date.
+    const raw=String(value??'');
+    if(!/^[12][0-9]{7}$/.test(raw))return 'Unknown';
+    const date=raw.slice(0,4)+'-'+raw.slice(4,6)+'-'+raw.slice(6);
+    const parsed=new Date(date+'T00:00:00Z');return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date?date:'Unknown';
+  }
+  function venturaRender(){
+    if(!venturaResult||!$('ventura-panel'))return;
+    const q=$('ventura-filter').value.trim().toLowerCase();
+    const rows=venturaResult.lines.filter(line=>(line.feeName+' '+line.permitNumber+' '+line.permitType).toLowerCase().includes(q));
+    const sort=$('ventura-sort').value;
+    if(sort==='high'||sort==='low')rows.sort((a,b)=>(sort==='high'?b.assessedCents-a.assessedCents:a.assessedCents-b.assessedCents)||a.feeID-b.feeID);
+    const table=$('ventura-results');table.replaceChildren();
+    for(const line of rows){
+      const r=table.insertRow();
+      for(const value of [line.feeName,money(line.assessedCents),line.permitNumber,line.permitType,permitIssue(line.permitIssuedDate)])r.insertCell().textContent=value;
+      const link=document.createElement('a');link.href='https://map.cityofventura.net/arcgis/rest/services/CityShift/EnerGovEnt/MapServer/2/query?'+new URLSearchParams({where:'FID = '+line.feeID,outFields:'FID,FEENAME,FEEAMOUNT,PERMITNUM',returnGeometry:'false',f:'json'});link.target='_blank';link.rel='noopener noreferrer';link.textContent='Fee source';
+      r.insertCell().append(link);
+    }
+    $('ventura-count').textContent=rows.length+' of '+venturaResult.lines.length+' observed fee entries (not the parcel total)';
+  }
+  async function venturaLookup(input){
+    if(mapMode!=='ventura')return;
+    venturaReset();const seq=venturaRevision;
+    if(input.point){
+      const [lng,lat]=input.point;
+      if(!input.point.every(Number.isFinite)){ $('ventura-status').textContent='Enter valid coordinates.';return;}
+      $('ventura-lng').value=lng.toFixed(8);$('ventura-lat').value=lat.toFixed(8);$('ventura-apn').value='';
+      if(map)try{marker=new maplibregl.Marker({color:'#155f59'}).setLngLat(input.point).addTo(map);if(!map.getBounds().contains(input.point))map.easeTo({center:input.point,zoom:15});}catch{noMap();}
+    }
+    $('ventura-status').textContent='Querying exact public city parcel, permit and fee records...';
+    try{
+      if(!venturaModule){const retry=venturaAttempts++?'?retry='+venturaAttempts:'';venturaModule=await import((ASSET_PATHS?assetPath('/ventura-observed.mjs'):'./ventura-observed.mjs')+retry);}
+      const r=await venturaModule.venturaObserved(input);
+      if(seq!==venturaRevision||mapMode!=='ventura')return;
+      $('ventura-parcel').textContent=r.apn?'Observed city GIS parcel '+r.apn:'No unique parcel selected';
+      $('ventura-status').textContent=({'observed-fees':'Observed fee entries returned from the city permit service. Fees may be incomplete and include non-development charges; not amounts paid or a parcel total.','no-parcel':'No matching public city parcel record. Unknown, not zero.','ambiguous':'More than one public parcel record. Choose a point inside a single parcel.','no-permit-records':'No matching public permit records. Unknown, not zero.','no-fee-records':'No matching public fee entries. Unknown, not zero.'})[r.status]||'Source result could not be verified. Unknown, not zero.';
+      for(const [label,url] of [['Parcel query',r.parcelSource],['Permit query',r.permitSource],['Fee query',r.feeSource]]){
+        if(!url)continue;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;$('ventura-sources').append(a,document.createElement('br'));
+      }
+      if(r.status==='observed-fees'){venturaResult=r;$('ventura-results-panel').hidden=false;venturaRender();}
+    }catch{if(seq===venturaRevision&&mapMode==='ventura')$('ventura-status').textContent='City source unavailable, location unsupported, or result exceeds the review limits. No verified fee result; retry with a single parcel.';}
+  }
+  if($('ventura-panel')){
+    $('ventura-point').onclick=()=>venturaLookup({point:[$('ventura-lng').valueAsNumber,$('ventura-lat').valueAsNumber]});
+    $('ventura-apn-lookup').onclick=()=>venturaLookup({apn:$('ventura-apn').value});
+    for(const id of ['ventura-lng','ventura-lat','ventura-apn'])$(id).addEventListener('input',venturaReset);
+    for(const id of ['ventura-filter','ventura-sort'])$(id).addEventListener('input',venturaRender);
   }
   const estimateModes = ['chico','petaluma'];
   const activeCity = () => CHICO?.[mapMode];
