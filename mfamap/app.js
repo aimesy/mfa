@@ -1008,13 +1008,61 @@
     for(const id of ['ventura-filter','ventura-sort'])$(id).addEventListener('input',venturaRender);
   }
   const estimateModes = Object.keys(CHICO||{});
+  const parcelModes=['fresno','san-diego'];
+  let parcelSeq=0,parcelAbort=null,parcelModule=null,parcelAttempts=0;
+  function resetCityParcel(){
+    parcelSeq++;parcelAbort?.abort();parcelAbort=null;
+    if(!$('city-parcel-panel'))return;
+    $('city-apn').value='';$('city-parcel-status').textContent='No parcel selected.';
+    $('city-parcel-zone').textContent='';$('city-parcel-sources').replaceChildren();
+    if(isCityEstimate(mapMode))paint(null);
+  }
+  async function lookupCityParcel(input){
+    const mode=mapMode;if(!parcelModes.includes(mode))return;
+    const seq=++parcelSeq;parcelAbort?.abort();parcelAbort=new AbortController();
+    $('city-parcel-status').textContent='Checking public parcel and city GIS...';
+    try{
+      if(!parcelModule){const retry=parcelAttempts++?'?retry='+parcelAttempts:'';parcelModule=await import((ASSET_PATHS?assetPath('/city-parcel.mjs'):'./city-parcel.mjs')+retry);}
+      if(seq!==parcelSeq||mode!==mapMode)return;
+      const answer=await parcelModule.cityParcel(mode,input,{signal:parcelAbort.signal});
+      if(seq!==parcelSeq||mode!==mapMode)return;
+      if(answer.status!=='confirmed'){
+        $('city-parcel-status').textContent=({'outside':'Point outside reviewed city query bounds.','ambiguous':'Multiple parcels returned; choose one interior point or full APN.','missing':'No matching public parcel record.','edge':'Point on or near parcel boundary; choose an interior point.','mismatch':'Point and APN geometry could not be reconciled.','city-unconfirmed':'Full parcel city containment could not be confirmed.'})[answer.status]||'Parcel identity unavailable.';
+        $('city-parcel-zone').textContent='Parcel context unknown; any displayed estimate is citywide point-only.';
+        return;
+      }
+      $('city-apn').value=answer.apn;
+      $('city-parcel-status').textContent='Confirmed mapped APN '+answer.apn+'; full parcel within current city GIS. Parcel and zoning are geographic context, not legal title or permit eligibility. Checked '+answer.checkedAt.slice(0,10)+'.';
+      const z=answer.zoning;
+      $('city-parcel-zone').textContent=z.kind==='whole'?'Current whole-parcel base zone: '+z.labels.join(', ')+(z.description?' ('+z.description+')':'')+(z.overlay?'; published overlay '+z.overlay:'')+(z.sourceDate?'; source implementation '+z.sourceDate:'')+(z.ordinance?'; ordinance '+z.ordinance:'')+'. Not a zoning clearance.':z.kind==='context'&&z.labels.length?'Intersecting zone context: '+z.labels.join(', ')+'. Whole-parcel zoning not confirmed.':'Whole-parcel zoning unknown.';
+      if(mode==='san-diego')$('city-parcel-zone').textContent+=' Fire DIF alternative remains unknown; not included.';
+      for(const [label,url] of Object.entries(answer.sources)){
+        const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=({parcel:'Parcel source',city:'City boundary source',zone:'Zoning source',terms:'GIS terms'})[label];$('city-parcel-sources').append(link,document.createTextNode(' · '));
+      }
+      paint(answer.feature);
+      if(input.apn){
+        chicoSelection='inside';$('chico-status').textContent='Selected parcel confirmed within current city GIS. Estimate is the reviewed citywide scenario only, not a parcel-specific fee determination.';
+        $('chico-lng').value='';$('chico-lat').value='';
+      }
+      if(map&&mapReady)try{
+        marker?.remove();marker=null;
+        if(input.apn)map.fitBounds([[answer.bounds[0],answer.bounds[1]],[answer.bounds[2],answer.bounds[3]]],{padding:60,maxZoom:17,duration:0});
+      }catch{noMap();}
+      chicoRender();
+    }catch{
+      if(seq!==parcelSeq||mode!==mapMode)return;
+      $('city-parcel-status').textContent='Public parcel source unavailable, incomplete or ambiguous; no parcel confirmed.';
+      $('city-parcel-zone').textContent='Parcel context unknown; any displayed estimate is citywide point-only.';
+    }
+  }
   const activeCity = () => CHICO?.[mapMode];
   const isCityEstimate = mode => estimateModes.includes(mode);
   let chicoSelection = null;
   function initCityPanel() {
     const entry=activeCity(); if (!entry || !$('chico-panel')) return;
     const s=entry.scenario, name=s.geometry.name, point=s.geometry.inside_lnglat;
-    $('city-pill').textContent=name.toUpperCase()+' - POINT ONLY';
+    $('city-pill').textContent=name.toUpperCase()+' - CITYWIDE ESTIMATE';
+    $('city-parcel-panel').hidden=!parcelModes.includes(mapMode);
     $('city-heading').textContent='Estimate selected '+name+' fees';
     $('chico-lat').value=point[1]; $('chico-lng').value=point[0];
     $('chico-date').min=s.start_date; $('chico-date').max=s.review_window_end;
@@ -1037,6 +1085,7 @@
   function chicoReset() {
     chicoSelection = null;
     if (!$('chico-panel')) return;
+    resetCityParcel();
     if(isCityEstimate(mapMode)){ try { marker?.remove(); } catch{noMap();} marker=null; }
     $('chico-status').textContent = 'Choose a point inside the selected city.';
     $('chico-affirm').checked = false;
@@ -1073,10 +1122,13 @@
       marker?.remove(); marker=new maplibregl.Marker({color:'#155f59'}).setLngLat([lng,lat]).addTo(map);
     } catch { noMap(); }
     chicoRender();
+    if(parcelModes.includes(mapMode)&&Number.isFinite(lng)&&Number.isFinite(lat))void lookupCityParcel({point:[lng,lat]});
   }
   if ($('chico-panel')) {
     $('chico-date').value=oaklandDate(new Date());
     $('chico-locate').onclick=()=>chicoLookup($('chico-lng').valueAsNumber,$('chico-lat').valueAsNumber);
+    $('city-apn').addEventListener('input',()=>{const raw=$('city-apn').value;chicoReset();$('city-apn').value=raw;});
+    $('city-apn-lookup').onclick=()=>{const raw=$('city-apn').value;chicoReset();$('city-apn').value=raw;void lookupCityParcel({apn:raw});};
     for(const id of ['chico-units','city-sf','chico-date','chico-affirm','city-sort']) $(id).addEventListener('input',chicoRender);
     for(const id of ['chico-lng','chico-lat']) $(id).addEventListener('input',chicoReset);
   }

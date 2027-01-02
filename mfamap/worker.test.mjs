@@ -115,7 +115,7 @@ test('historical public geometry routes contain exact reviewed source bytes and 
      assert.equal(createHash('sha256').update(data).digest('base64'),match[3]);
    }
    const app=await (await get('/app.js')).text();const paths=JSON.parse(app.match(/const ASSET_PATHS = Object.freeze\(([^;]+)\);/)[1]);
-   assert.equal(Object.keys(paths).length,13+WATER_SNAPSHOTS.length+RETAIL_SNAPSHOTS.length+59);
+   assert.equal(Object.keys(paths).length,14+WATER_SNAPSHOTS.length+RETAIL_SNAPSHOTS.length+59);
    for(const [canonical,address] of Object.entries(paths)){
      const ordinary=await get(canonical);const bytes=Buffer.from(await ordinary.arrayBuffer());
      assert.equal(address,'/assets/'+hash(bytes)+canonical);
