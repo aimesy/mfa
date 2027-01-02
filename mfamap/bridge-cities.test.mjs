@@ -1,0 +1,31 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createRequire} from "node:module";
+import {buildBridgeCities} from "./bridge-cities.mjs";
+const require=createRequire(import.meta.url);
+const {chicoPoint,chicoEstimate}=require("./app.js");
+const read=x=>readFileSync(new URL(x,import.meta.url));
+const raw=read("bridge-city-scenarios.json"),index=JSON.parse(read("municipal-context-lock.json"));
+const cities=buildBridgeCities(raw,index,f=>read("municipal-assets/"+f));
+const expected={escalon:[8,2439200],"monterey-park":[7,921700],"nevada-city":[5,577004],oroville:[5,813600],richmond:[1,196800],"santa-clarita":[1,76000]};
+for(const [key,{scenario:s,boundary:b}] of Object.entries(cities))test(key+" exact county geometry, source row subtotal and independent dates",()=>{
+ assert.equal(chicoPoint(b,...s.geometry.inside_lnglat,s.geoid),"inside");
+ assert.equal(chicoPoint(b,...s.geometry.outside_lnglat,s.geoid),"outside");
+ const g=b.features[0].geometry,vertex=g.type==="Polygon"?g.coordinates[0][0]:g.coordinates[0][0][0];
+ assert.equal(chicoPoint(b,...vertex,s.geoid),"edge");
+ assert.equal(chicoPoint(b,...s.geometry.inside_lnglat,"0000000"),"unavailable");
+ const params={point:"inside",units:1,date:s.review_window_end,affirmed:true};
+ assert.equal(chicoEstimate(s,params).total,expected[key][1]);
+ assert.equal(chicoEstimate(s,params).components.length,expected[key][0]);
+ assert.equal(chicoEstimate(s,{...params,units:2}).total,2*expected[key][1]);
+ assert.equal(chicoEstimate(s,{...params,date:s.start_date}).total,expected[key][1]);
+ const delta=(date,days)=>new Date(new Date(date+"T00:00:00Z").getTime()+days*86400000).toISOString().slice(0,10);
+ for(const tweak of [{point:"outside"},{point:"edge"},{point:"unavailable"},{affirmed:false},{units:0},{units:1.5},{date:delta(s.start_date,-1)},{date:delta(s.review_window_end,1)},{date:"2026-11-31"}])assert.equal(chicoEstimate(s,{...params,...tweak}),null);
+ assert.ok(chicoEstimate(s,params).fireOptions===null);
+});
+test("exact county partition hash/fixture mutation holds",()=>{
+ const bad=Buffer.from(raw);bad[0]=1;
+ assert.throws(()=>buildBridgeCities(bad,index,f=>read("municipal-assets/"+f)));
+ assert.throws(()=>buildBridgeCities(raw,index,()=>Buffer.from("{}")));
+});
